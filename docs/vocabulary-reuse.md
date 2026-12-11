@@ -869,7 +869,19 @@ Schema.org `Certification` should be evaluated as the preferred generic
 model for certification schemes, while CCCEV should be reused for
 criteria, requirements and evidence where applicable.
 
-OAKE should not introduce a taxonomy of recognition types at this stage.
+OAKE should evaluate a minimal SKOS concept scheme for the initial dark-sky demonstrator, reusing authoritative identifiers where available. Do not introduce a parallel OWL class hierarchy for recognition types.
+
+| Candidate programme authority | Candidate recognition type |
+|---|---|
+| DarkSky International | International Dark Sky Reserve (IDSR); Réserve internationale de ciel étoilé (RICE, French label for the same concept) |
+| DarkSky International | International Dark Sky Park |
+| DarkSky International | International Dark Sky Sanctuary |
+| DarkSky International | International Dark Sky Community |
+| DarkSky International | Urban Night Sky Place |
+| ANPCEN | Villes et Villages Étoilés (VVE) |
+| ANPCEN | Territoires de Villes et Villages Étoilés (TVVE) |
+
+DarkSky France is a candidate actor; its exact organisational relationship and role in awards must be sourced, not inferred. Core and buffer zones are candidate spatial roles, separate from recognition types. Programme creation dates belong to programme entities, not to the creation date of a SKOS record. Preserve award dates, levels, validity and provenance separately using PROV-O, OWL-Time and suitable existing terms. Official names, programme dates, identifiers and reuse conditions remain to be verified before publishing factual records.
 
 Additional controlled terminology should only be introduced or extended
 where existing shared vocabularies do not adequately represent the
@@ -893,7 +905,7 @@ recognition types required by OAKE use cases.
 
 For v0.1.0, prioritise vocabulary requirements demonstrated by TESS-W and
 Allsky, including actor classifications, contextual roles, network types
-and instrument types. FRIPON is a candidate for testing extensibility in
+and instrument types, plus the minimal dark-sky recognition vocabulary. FRIPON is a candidate for testing extensibility in
 v0.2.0. Other vocabulary domains remain in scope for investigation, not
 mandatory release deliverables.
 

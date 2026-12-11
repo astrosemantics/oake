@@ -14,6 +14,9 @@ This matrix maps **proposed** v0.1.0 requirements to the existing stable compete
 | FR-08 | CQ6, CQ15, CQ37 | SOSA/SSN; model and configuration only where documented | Allsky camera + lens | SPARQL: configuration at date (optional) | Deferred/partial |
 | FR-09 | CQ1, CQ4, CQ16–CQ20, CQ29, CQ31, CQ40, CQ42, CQ43 | PROV-O, ORG, FOAF, contextual roles | Both pilots | SPARQL: documented actors and roles; no inferred affiliation or collaboration | To design; CQ43 partial if evidence limited |
 | FR-10 | CQ40, CQ41, CQ44 | PROV-O, source identifiers, curated identity links | Both pilots and external records | SPARQL: source records and discrepancies; negative same-name match | To design; CQ44 coverage may be partial |
+| FR-11 | CQ24–CQ27, CQ45–CQ47 | SKOS, programme and award records, ORG, OWL-Time | Dark-sky demonstrator | Query programme creation, authority and validity; unknown dates remain unknown | To implement |
+| FR-12 | CQ48–CQ50 | PROV-O, historical awards, GeoSPARQL and OWL-Time | Dark-sky demonstrator | Query successive awards and source evidence; test temporal overlap and containment only with evidence | To implement; CQ50 conditional |
+| NFR-11 | MP15; CQ39, CQ45–CQ50 | Distinct temporal fields and provenance | All evolving records | Test year precision, unknown dates, revisions and preserved prior records | To implement |
 | NFR-01 | MP1–MP4, MP9 | Term-level reuse rationale | Ontology core | Review every newly coined OAKE term | To review |
 | NFR-02 | MP5–MP6 | SKOS and curated mapping assertions | Phenomenon/status vocabularies | Check URI, definition and mapping justification | To review |
 | NFR-03 | CQ39 | PROV-O and distinct time fields | Data source records | Verify validity/update/ingestion separation | To design |

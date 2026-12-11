@@ -10,9 +10,9 @@ OAKE provides a shared semantic foundation for **independently maintained knowle
 
 ## 2. Scope for v0.1.0
 
-**In scope:** instruments, observations and results; observing sites and time; operational status; instrument operators; networks and participation; associated datasets/services; information provenance. Include a minimal actor model (identity, organisation type, roles, affiliations and documented relationships), source discovery, identifier alignment and reproducible integration. Use Allsky and TESS-W / STARS4ALL as the two initial pilot scenarios, without assuming source coverage or institutional agreements. FRIPON is a proposed v0.2.0 extension.
+**In scope:** instruments, observations and results; observing sites and time; operational status; instrument operators; networks and participation; associated datasets/services; information provenance. Include a minimal actor model (identity, organisation type, roles, affiliations and documented relationships), source discovery, identifier alignment and reproducible integration. Use Allsky and TESS-W / STARS4ALL as the two initial pilot scenarios, without assuming source coverage or institutional agreements. FRIPON is a proposed v0.2.0 extension. Include a minimal dark-sky recognition scenario covering programme types, awarding organisations, territorial awards, dates and provenance.
 
-**Deferred:** comprehensive instrument specifications (spectral range, sensitivity, field of view), full astronomical phenomenon taxonomy, detailed quality scoring, dark-sky recognition schemes, exhaustive regional ecosystem, full historical reconciliation and large-scale ingestion. These remain possible future requirements, not rejected requirements.
+**Deferred:** comprehensive instrument specifications (spectral range, sensitivity, field of view), full astronomical phenomenon taxonomy, detailed quality scoring, exhaustive dark-sky territorial inventories, exhaustive regional ecosystem, full historical reconciliation and large-scale ingestion. These remain possible future requirements, not rejected requirements.
 
 **Important distinction:** instrument capability, current operational status, actual observation and availability/quality of resulting data are distinct assertions. An instrument's location may change across deployments. The source of a statement and its period of validity are distinct from its ingestion/update dates.
 
@@ -22,6 +22,8 @@ OAKE provides a shared semantic foundation for **independently maintained knowle
 |---|---|---|---|
 | FR-09 | Identify astronomical actors, their documented roles, affiliations and relationships across sources. | CQ1, CQ4, CQ16–CQ20, CQ29, CQ31, CQ40, CQ42, CQ43 | Must (minimal model) |
 | FR-10 | Connect records from existing directories and knowledge graphs while preserving source identifiers, attribution and mapping evidence. | CQ40, CQ41, CQ44 | Must (pilot scope) |
+| FR-11 | Describe recognition programmes, their creation dates, types, awarding organisations and territorial awards. | CQ24–CQ27, CQ45–CQ47 | Must (minimal demonstrator) |
+| FR-12 | Preserve sourced recognition history and connect instruments to recognised territories where evidence permits. | CQ48–CQ50 | Must (history); Should (spatial linkage) |
 | FR-01 | Identify observation target, instrument, observing site, time and result. | CQ5–CQ10 | Must |
 | FR-02 | Identify instrument type, operator, location, operational status and documented capabilities. | CQ11–CQ15 | Must |
 | FR-03 | Identify network participation without conflating membership, coordination, operation and instrument contribution. | CQ31 | Must |
@@ -31,7 +33,7 @@ OAKE provides a shared semantic foundation for **independently maintained knowle
 | FR-07 | Filter activities and resources spatially and temporally when the source supports it. | CQ2–CQ3, CQ13, CQ35 | Should |
 | FR-08 | Relate observations and instrument configurations to relevant amateur/professional scenarios. | CQ6, CQ15, CQ37 | Should (CQ37 partial) |
 
-The existing CQ1–CQ44 remain authoritative in `docs/competency-questions.md`. This ORSD does not renumber or replace them. Selection here is a **proposed release scope**, not a claim that all requirements are implemented.
+The existing CQ1–CQ50 remain authoritative in `docs/competency-questions.md`. This ORSD does not renumber or replace them. Selection here is a **proposed release scope**, not a claim that all requirements are implemented.
 
 CQ40–CQ44 address actor discovery, identity reconciliation, roles, collaboration and source discrepancies. CQ43 and broader CQ44 coverage may be partial in v0.1.0, depending on evidence. See `requirements-traceability.md` for candidate acceptance tests.
 
@@ -42,6 +44,7 @@ CQ40–CQ44 address actor discovery, identity reconciliation, roles, collaborati
 | NFR-01 | Reuse-first and minimal core (MP1–MP4, MP9). | Each OAKE-specific term has documented necessity and rejected reuse alternatives. |
 | NFR-02 | Controlled classifications (MP5–MP6). | Roles, statuses and phenomenon types use documented concepts; no unverified `owl:sameAs`/`skos:exactMatch`. |
 | NFR-03 | Provenance and temporal interpretation. | Source and update information documented where available; unknown dates not invented. |
+| NFR-11 | Preserve temporal history (MP15). | Distinguish event, validity, source and ingestion dates; preserve precision and prior records; test unknown dates and revisions. |
 | NFR-04 | Interoperability. | Candidate mappings assessed against SOSA/SSN, PROV-O, ORG, GeoSPARQL, OWL-Time, DCAT, SKOS; astronomical vocabularies assessed separately. |
 | NFR-05 | Validation and reproducibility. | RDF syntax checks, reasoner checks where applicable, SHACL reports and CQ SPARQL expected-result tests. |
 | NFR-06 | FAIR publication readiness. | Stable namespace policy, version metadata, human-readable documentation, licence, citation and resolvable publication plan. |
@@ -79,6 +82,8 @@ Use one stable IRI per concept, independent of language. The registered project 
 3. **Actor federation:** connect documented actors from the two pilots to external records where reliable identifiers or evidence exist; preserve unmatched records and provenance.
 
 4. **Cross-network scenario:** distinguish *could observe* from *did observe*; query only operational instruments where status history exists.
+
+5. **Dark-sky recognition:** evaluate programme creation, awarding authority, territorial validity and provenance using official evidence; test history with clearly marked synthetic fixtures if historical records are unavailable.
 
 FRIPON is a subsequent evaluation scenario for v0.2.0, not a v0.1.0 acceptance requirement.
 

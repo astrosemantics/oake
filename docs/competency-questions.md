@@ -390,6 +390,52 @@ Which sources describe a given astronomical actor, which attributes do they prov
 
 ---
 
+## CQ45 — Recognition programme creation
+
+**Question:**
+When was a recognition programme established?
+
+**Relevant concepts:** Recognition programme, Time, Source
+
+## CQ46 — Recognition programmes and authorities
+
+**Question:**
+Which organisations administer or award which recognition types?
+
+**Relevant concepts:** Organisation, Programme, Recognition type, Role
+
+## CQ47 — Recognition at a date
+
+**Question:**
+Which recognitions were valid for a territory at a given date?
+
+**Relevant concepts:** Territory, Recognition, Validity
+
+## CQ48 — Recognition history
+
+**Question:**
+How have the awards, levels and validity of a territory’s recognitions changed over time?
+
+**Relevant concepts:** Recognition, Award event, Level, Time
+
+## CQ49 — Recognition evidence
+
+**Question:**
+Which sources support programme dates, awards and their changes, and when were the records retrieved?
+
+**Relevant concepts:** Source, Provenance, Time
+
+## CQ50 — Instruments in recognised territories
+
+**Question:**
+Which instruments were deployed within recognised territories during overlapping validity periods?
+
+**Relevant concepts:** Instrument, Deployment, Territory, Recognition, Time
+
+Unknown dates, missing geometry and incomplete histories must not be interpreted as positive or negative evidence of validity or containment.
+
+---
+
 # Use of Competency Questions
 
 Competency questions are used to evaluate whether existing semantic resources can satisfy OAKE requirements before new semantic terms are introduced.
@@ -406,17 +452,21 @@ The following examples are proposed validation scenarios, not assertions about e
 | Brittany | CQ1–CQ4, CQ17, CQ30, CQ33 | Which associations offer public astronomy activities within territory T during period P, and where? | Associations, activities, locations and dates matching the requested area and period, with evidence of public access | Organisation–activity participation; activity–place; activity–time; place–territory; activity audience/access | Collaborative uMap as a starting point, supplemented by association and event sources |
 | Across networks | CQ31, CQ32, CQ35 | Which sites or instruments are associated with more than one network during period P? | Reconciled entity identifiers, their networks and overlapping participation periods | Entity identity links; network participation; participation periods | Reconciled metadata from the participating graphs |
 | Data and services | CQ38 | Where can resources associated with instrument P1 be accessed? | Resource identifiers, resource types, access locations and documented access conditions | Instrument–resource association; resource–access information | Documented data catalogues, network services and contributor pages |
+| Dark-sky recognition | CQ24–CQ27, CQ45–CQ50 | Which recognition applied at date D, and what evidence supports it? | Sourced programme and award records with documented validity; instrument linkage only where supported | Programme–authority; award–territory; validity; provenance | Official DarkSky and ANPCEN sources, subject to verification |
 | Provenance | CQ39 | Which source supports the statement that organisation A operates station S1? | The relevant source and available statement update information, separately from any operating period | Statement–source; statement update time; relationship validity period | Source records and metadata transformation logs |
 
 Temporal examples can only be answered when the relevant history is available. A current map or configuration record alone does not establish past deployments, configurations or participation.
 
 ## Release priorities and requirement traceability
 
-For v0.1.0, TESS-W / STARS4ALL and Allsky are the initial pilot networks. FRIPON is a proposed v0.2.0 scenario; Brittany and broader actor coverage are subsequent candidates. Existing questions remain valid even when deferred.
+For v0.1.0, TESS-W / STARS4ALL and Allsky are the initial pilot networks, complemented by a minimal dark-sky recognition demonstrator. FRIPON is a proposed v0.2.0 scenario; Brittany and broader actor coverage are subsequent candidates. Existing questions remain valid even when deferred.
 
 | Requirement | Additional questions | Proposed v0.1.0 scope |
 | --- | --- | --- |
 | FR-09 | CQ40, CQ42, CQ43 | Minimal actor discovery and documented roles; cross-community collaboration where evidence exists |
+| FR-11 | CQ24–CQ27, CQ45–CQ47 | Sourced programme and award records |
+| FR-12 | CQ48–CQ50 | Historical records and conditional spatial/temporal linkage |
+| NFR-11 | CQ39, CQ45–CQ50 | Preserve precision, validity and revision history |
 | FR-10 | CQ40, CQ41, CQ44 | Source records, verified identity links and provenance in selected pilot data |
 | NFR-09 | CQ40–CQ42 | Reproducible query across two independently identifiable pilot graphs |
 | NFR-10 | CQ41, CQ44 | Authorised source data, uncertain matches kept distinct and traceable discrepancies |

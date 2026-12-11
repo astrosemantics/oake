@@ -96,7 +96,7 @@ OAKE does not attempt to model astronomy from scratch.
 
 Instead, it provides a stable semantic foundation for integrating existing semantic artefacts and supporting specialised domain modules.
 
-Examples of future modules include:
+Examples of thematic areas include:
 
 - observations;
 - instrumentation;
@@ -108,7 +108,7 @@ Examples of future modules include:
 
 ## Progressive implementation
 
-The first release (v0.1.0) is intended to establish a minimal shared model of actors, organisations, networks, sites and instruments, illustrated through TESS-W / STARS4ALL and the Allsky ecosystem initiated by Thomas Jacquin. These use cases should test the ability to connect existing descriptions and represent missing relationships.
+The first release (v0.1.0) is intended to establish a minimal shared model of actors, organisations, networks, sites and instruments, illustrated through TESS-W / STARS4ALL and the Allsky ecosystem initiated by Thomas Jacquin. These use cases should test the ability to connect existing descriptions and represent missing relationships. A complementary minimal dark-sky recognition scenario connects protection organisations, territorial labels and certifications to the observation ecosystem. Provenance and historical validity are cross-cutting requirements; comprehensive territorial inventories are deferred.
 
 Subsequent maintenance releases should consolidate the model, documentation and alignments. FRIPON is envisaged as the next network use case, to test extensibility and connections between amateur and professional astronomy. Further extensions should be driven by demonstrated needs and community contributions rather than an exhaustive initial inventory.
 
