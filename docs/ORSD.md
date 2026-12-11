@@ -1,7 +1,7 @@
 # OAKE v0.1.0 — Ontology Requirements Specification Document (draft)
 
 **Status:** working draft for review; not an approved release.  
-**Basis:** `VISION.md`, `MODELLING_PRINCIPLES.md`, `ROADMAP.md`, `docs/competency-questions.md`, `docs/conceptual-model.md`, `docs/vocabulary-reuse.md` in the supplied repository archive.  
+**Basis:** `VISION.md`, `MODELLING_PRINCIPLES.md`, `ROADMAP.md`, `docs/competency-questions.md`, `docs/conceptual-model.md`, `docs/vocabulary-reuse.md` in this repository.  
 **Method:** LOT — specification phase; subsequent design, implementation, evaluation, publication and maintenance remain iterative.
 
 ## 1. Purpose and intended users
@@ -20,8 +20,8 @@ OAKE provides a shared semantic foundation for **independently maintained knowle
 
 | Requirement | Requirement statement | Source CQs | Priority |
 |---|---|---|---|
-| FR-09 | Identify astronomical actors, their documented roles, affiliations and relationships across sources. | CQ1, CQ4, CQ16–CQ20, CQ29, CQ31 | Must (minimal model) |
-| FR-10 | Connect records from existing directories and knowledge graphs while preserving source identifiers, attribution and mapping evidence. | New CQs to be specified | Must (pilot scope) |
+| FR-09 | Identify astronomical actors, their documented roles, affiliations and relationships across sources. | CQ1, CQ4, CQ16–CQ20, CQ29, CQ31, CQ40, CQ42, CQ43 | Must (minimal model) |
+| FR-10 | Connect records from existing directories and knowledge graphs while preserving source identifiers, attribution and mapping evidence. | CQ40, CQ41, CQ44 | Must (pilot scope) |
 | FR-01 | Identify observation target, instrument, observing site, time and result. | CQ5–CQ10 | Must |
 | FR-02 | Identify instrument type, operator, location, operational status and documented capabilities. | CQ11–CQ15 | Must |
 | FR-03 | Identify network participation without conflating membership, coordination, operation and instrument contribution. | CQ31 | Must |
@@ -31,9 +31,9 @@ OAKE provides a shared semantic foundation for **independently maintained knowle
 | FR-07 | Filter activities and resources spatially and temporally when the source supports it. | CQ2–CQ3, CQ13, CQ35 | Should |
 | FR-08 | Relate observations and instrument configurations to relevant amateur/professional scenarios. | CQ6, CQ15, CQ37 | Should (CQ37 partial) |
 
-The existing CQ1–CQ39 remain authoritative in `docs/competency-questions.md`. This ORSD does not renumber or replace them. Selection here is a **proposed release scope**, not a claim that all requirements are implemented.
+The existing CQ1–CQ44 remain authoritative in `docs/competency-questions.md`. This ORSD does not renumber or replace them. Selection here is a **proposed release scope**, not a claim that all requirements are implemented.
 
-New competency questions for actor identity reconciliation, cross-source discovery and cross-community relationships should be added with stable identifiers in the CQ document before acceptance testing.
+CQ40–CQ44 address actor discovery, identity reconciliation, roles, collaboration and source discrepancies. CQ43 and broader CQ44 coverage may be partial in v0.1.0, depending on evidence. See `requirements-traceability.md` for candidate acceptance tests.
 
 ## 4. Non-functional requirements
 
@@ -78,8 +78,9 @@ Use one stable IRI per concept, independent of language. The registered project 
 2. **TESS-W / STARS4ALL:** a verified photometer and its deployment/status/measurements or services, with provenance and source timestamps when known.
 3. **Actor federation:** connect documented actors from the two pilots to external records where reliable identifiers or evidence exist; preserve unmatched records and provenance.
 
-FRIPON is a subsequent evaluation scenario for v0.2.0, not a v0.1.0 acceptance requirement.
 4. **Cross-network scenario:** distinguish *could observe* from *did observe*; query only operational instruments where status history exists.
+
+FRIPON is a subsequent evaluation scenario for v0.2.0, not a v0.1.0 acceptance requirement.
 
 For each selected CQ: prepare one positive and one negative test case; document expected query results; validate relevant RDF shapes; record `supported`, `partially supported` or `unresolved` and distinguish modelling gaps from missing data. Avoid inferring historical state from a current snapshot.
 

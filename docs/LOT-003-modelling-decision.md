@@ -19,7 +19,7 @@ Distinguish (1) an organisational collaboration, (2) an observing network, (3) a
 ## Alternatives and open issues
 
 - `org:Membership` is appropriate for organisation/person membership in an organisation, but is not automatically appropriate for a physical sensor joining an observing network.
-- `prov:Activity` expresses a temporally bounded process; long-lived membership may instead need a dedicated relationship/participation record. Review against real TESS/FRIPON metadata before approval.
+- `prov:Activity` expresses a temporally bounded process; long-lived membership may instead need a dedicated relationship/participation record. Review against real TESS-W / STARS4ALL and Allsky metadata (FRIPON in a subsequent release) before approval.
 - Avoid introducing `oake:Network`, `oake:NetworkParticipation`, or an OAKE role taxonomy before demonstrating a semantic gap.
 - Dates in the fixture are synthetic and must not be interpreted as real network affiliations.
 

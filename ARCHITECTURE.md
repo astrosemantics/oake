@@ -29,7 +29,7 @@ The architecture is organised into four complementary layers:
 - **Semantic Artefacts**, which provide the machine-readable resources developed within OAKE;
 - **Applications and Communities**, which reuse these resources in practical contexts.
 
-Semantic integration is a cross-cutting function connecting external resources to the Semantic Artefacts layer. Figure 1 remains a project-level overview; the integration workflow is described separately below.
+Semantic integration is a cross-cutting function connecting external resources to the Semantic Artefacts layer. Figure 1 remains a project-level overview and predates the explicit actor-federation strategy; the integration workflow described separately below is the current reference for that function. The SVG will be updated separately.
 
 Information flows progressively from strategic decisions to conceptual documentation, then to semantic artefacts and finally to their implementation in real-world applications.
 
