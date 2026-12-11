@@ -6,7 +6,7 @@
 
 ## Decision proposed
 
-Use `ssn:Deployment` to describe a time-qualified installation context of an instrument (`sosa:Sensor`) on a hosting `sosa:Platform`. Identify sites independently as `geo:Feature`; associate a site with each deployment using `prov:atLocation` as a candidate. Use an `time:Interval` record for deployment validity. Keep the same physical instrument identifier across moves. Do not introduce new OAKE classes or properties at this stage.
+Use `sosa:Deployment` to describe a time-qualified installation context of an instrument (`sosa:Sensor`) on a hosting `sosa:Platform`. Identify sites independently as `geo:Feature`; associate a site with each deployment using `prov:atLocation` as a candidate. Use an `time:Interval` record for deployment validity. Keep the same physical instrument identifier across moves. Do not introduce new OAKE classes or properties at this stage.
 
 ## Alternatives and rationale
 
