@@ -1,0 +1,21 @@
+# Synthetic illustration only: no real halo occurrence or camera detection is asserted.
+@prefix ex: <https://example.org/oake-demo/> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+ex:demoObservation a sosa:Observation ;
+    rdfs:label "Synthetic halo classification example"@en ;
+    sosa:madeBySensor ex:demoSensor ;
+    sosa:hasFeatureOfInterest ex:demoSkyRegion ;
+    sosa:observedProperty ex:phenomenonType ;
+    sosa:hasResult ex:demoClassification .
+ex:demoSensor a sosa:Sensor .
+ex:demoSkyRegion a sosa:FeatureOfInterest .
+ex:phenomenonType a sosa:ObservableProperty ;
+    rdfs:label "Detected phenomenon type"@en .
+ex:demoClassification a sosa:Result ;
+    dcterms:subject <http://codes.wmo.int/bufr4/codeflag/0-20-063/82> ;
+    dcterms:source <https://cloudatlas.wmo.int/en/photometeors.html> ;
+    rdfs:comment "Synthetic reporting result; not a measured occurrence."@en .
