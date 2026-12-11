@@ -1,0 +1,44 @@
+name: OWL validation
+
+on:
+  push:
+    branches: [main, 'release/**']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  owl-validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Set up Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install ROBOT
+        run: |
+          curl --fail --location --retry 3 \
+            https://github.com/ontodev/robot/releases/download/v1.9.8/robot.jar \
+            --output robot.jar
+          java -jar robot.jar --version
+
+      - name: Validate OWL 2 DL profile
+        run: |
+          java -jar robot.jar validate-profile \
+            --input ontology/core/oake.ttl \
+            --profile DL
+
+      - name: Check logical consistency with HermiT
+        run: |
+          java -Xmx4G -jar robot.jar reason \
+            --input ontology/core/oake.ttl \
+            --reasoner hermit \
+            --output /tmp/oake-reasoned.owl
