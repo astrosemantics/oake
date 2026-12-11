@@ -343,6 +343,51 @@ What is the source of a given statement about an astronomical entity or relation
 
 **Scope clarification:** Distinguish the period when a fact applies from the date when its description was updated. Where available, retain the source's update date separately from the date of ingestion into the graph. Unknown dates must remain unspecified. Provenance must be traceable to the relevant statement, even when it is recorded for a group of statements sharing a source.
 
+## CQ40 — Actor discovery across sources
+
+**Question:**
+Which astronomical actors associated with a given network, territory or activity are described in existing directories or knowledge graphs, and in which sources?
+
+**Relevant concepts:** Agent, Organisation, Network, Place, Activity, Source, Record
+
+**Scope clarification:** Return documented actors and their source records without assuming exhaustive coverage.
+
+## CQ41 — Actor identity reconciliation
+
+**Question:**
+Which records in different sources refer to the same astronomical actor, and what identifiers and evidence support that correspondence?
+
+**Relevant concepts:** Agent, Identifier, Source Record, Identity, Evidence
+
+**Scope clarification:** Preserve source identifiers. Uncertain matches remain distinct; similar names alone do not establish identity.
+
+## CQ42 — Actor roles and affiliations across networks
+
+**Question:**
+Which documented roles and affiliations does a given astronomical actor hold across networks and organisations, and during which periods?
+
+**Relevant concepts:** Agent, Organisation, Network, Role, Affiliation, Time
+
+**Scope clarification:** Distinguish membership, employment, coordination and instrument operation. Do not infer roles or dates from missing information.
+
+## CQ43 — Cross-community collaboration
+
+**Question:**
+Which amateur, professional and citizen-science actors collaborate through a documented activity, project or network, and what are their respective contributions?
+
+**Relevant concepts:** Agent, Organisation, Activity, Project, Network, Role, Contribution
+
+**Scope clarification:** Community classifications may overlap. Shared participation alone does not establish a direct collaboration; return supporting evidence where available.
+
+## CQ44 — Source coverage and discrepancies
+
+**Question:**
+Which sources describe a given astronomical actor, which attributes do they provide, and where do their documented statements differ?
+
+**Relevant concepts:** Agent, Source, Statement, Attribute, Provenance, Time
+
+**Scope clarification:** Preserve conflicting statements and their provenance; distinguish missing information from contradictory information and changes over time.
+
 ---
 
 # Use of Competency Questions
@@ -355,7 +400,7 @@ The following examples are proposed validation scenarios, not assertions about e
 
 | Use case | Questions | Example information need | Expected answer | Required relationships | Candidate sources |
 | --- | --- | --- | --- | --- | --- |
-| TESS / STARS4ALL | CQ13, CQ31, CQ36 | Where was photometer P1 deployed at date D? | P1, its platform, site and a deployment period covering D; network participation if documented | Instrument–deployment–platform; platform/site location; deployment period; network participation | Network metadata and deployment records, if available from the teams |
+| TESS-W / STARS4ALL | CQ13, CQ31, CQ36 | Where was photometer P1 deployed at date D? | P1, its platform, site and a deployment period covering D; network participation if documented | Instrument–deployment–platform; platform/site location; deployment period; network participation | Network metadata and deployment records, if available from the teams |
 | Allsky | CQ11, CQ15, CQ37 | Which installations used camera model M and lens model L at date D? | Matching installation identifiers, camera and lens components, their models and configuration periods | Installation–component; device–model; configuration period | Camera map metadata and contributor-supplied configuration records, where available |
 | FRIPON | CQ19, CQ20, CQ31 | Which organisations contribute to network N, and which stations do they operate? | Organisations, their participation roles and the stations they operate; validity periods where known | Organisation–network participation; participation role; organisation–station operation | Network and station documentation, to be assessed with the teams |
 | Brittany | CQ1–CQ4, CQ17, CQ30, CQ33 | Which associations offer public astronomy activities within territory T during period P, and where? | Associations, activities, locations and dates matching the requested area and period, with evidence of public access | Organisation–activity participation; activity–place; activity–time; place–territory; activity audience/access | Collaborative uMap as a starting point, supplemented by association and event sources |
@@ -364,6 +409,28 @@ The following examples are proposed validation scenarios, not assertions about e
 | Provenance | CQ39 | Which source supports the statement that organisation A operates station S1? | The relevant source and available statement update information, separately from any operating period | Statement–source; statement update time; relationship validity period | Source records and metadata transformation logs |
 
 Temporal examples can only be answered when the relevant history is available. A current map or configuration record alone does not establish past deployments, configurations or participation.
+
+## Release priorities and requirement traceability
+
+For v0.1.0, TESS-W / STARS4ALL and Allsky are the initial pilot networks. FRIPON is a proposed v0.2.0 scenario; Brittany and broader actor coverage are subsequent candidates. Existing questions remain valid even when deferred.
+
+| Requirement | Additional questions | Proposed v0.1.0 scope |
+| --- | --- | --- |
+| FR-09 | CQ40, CQ42, CQ43 | Minimal actor discovery and documented roles; cross-community collaboration where evidence exists |
+| FR-10 | CQ40, CQ41, CQ44 | Source records, verified identity links and provenance in selected pilot data |
+| NFR-09 | CQ40–CQ42 | Reproducible query across two independently identifiable pilot graphs |
+| NFR-10 | CQ41, CQ44 | Authorised source data, uncertain matches kept distinct and traceable discrepancies |
+
+Additional pilot acceptance scenarios (fictional identifiers):
+
+| Scenario | Questions | Expected answer | Negative test |
+| --- | --- | --- | --- |
+| Actor discovery | CQ40, CQ42 | Actors A and B, documented roles and source records across the pilot graphs | An undocumented affiliation is not returned |
+| Identity reconciliation | CQ41 | Two records linked to actor A with verified identity evidence and retained source identifiers | Two actors sharing a name are not merged without evidence |
+| Cross-community collaboration | CQ43 | Actors and documented contributions to a shared activity | Mere membership of the same network does not imply collaboration |
+| Source discrepancies | CQ44, CQ39 | Source-specific statements and available dates, including conflicting values | A missing attribute is not treated as a contradiction |
+
+These scenarios are proposed tests, not evidence that such relationships already exist in the pilot data. CQ43 and broader coverage of CQ44 may remain partially supported at the initial release.
 
 ## Evaluation approach
 
