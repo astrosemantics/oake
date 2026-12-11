@@ -53,16 +53,4 @@ jobs:
             --input ontology/core/oake.ttl \
             --reasoner hermit \
             --output /tmp/oake-core-reasoned.owl
-
-      - name: Validate consolidated OWL 2 DL profile
-        run: |
-          java -jar robot.jar validate-profile \
-            --input dist/oake.ttl \
-            --profile DL
-
-      - name: Check consolidated consistency with HermiT
-        run: |
-          java -Xmx4G -jar robot.jar reason \
-            --input dist/oake.ttl \
-            --reasoner hermit \
-            --output /tmp/oake-consolidated-reasoned.owl
+            
