@@ -12,6 +12,36 @@ OAKE is intended to provide a shared semantic foundation for multiple knowledge 
 
 The ontology schema and knowledge graph instances will be maintained separately. Feedback from practical applications will inform the evolution of the shared model.
 
+## Release strategy
+
+**Current status:** conceptual design; no ontology release has yet been published.
+
+Each minor release should have one primary objective. Later milestones are indicative, not commitments or delivery dates. Community feedback may change their order or scope.
+
+| Release | Primary objective | Expected outcome | Contributions sought |
+| --- | --- | --- | --- |
+| **0.1.0 — initial foundation** | Connect astronomical actors and demonstrate the shared model with TESS-W and Allsky | Minimal ontology, documented mappings, two pilot graphs and representative queries | Network maintainers, amateur and professional astronomers, semantic modelling reviewers |
+| **0.1.x — consolidation** | Correct and stabilise the initial foundation | Corrections, documentation, validation and alignment improvements | Feedback, issue reports and review |
+| **0.2.0 — FRIPON** | Test extensibility with a third observation network | FRIPON pilot reusing the shared model; documented gaps | FRIPON community and meteor observation specialists |
+| **0.3.0 — actors and collaborations** | Enrich the initial actor model and its relationships | Broader representation of affiliations, roles and collaborations; potential territorial pilot | Associations, federations, laboratories and directory maintainers |
+| **0.4.0 — professional interoperability** | Strengthen connections with professional astronomy infrastructures | Demonstrated cross-community links and queries using relevant existing standards | Professional infrastructures, IVOA and semantic resource maintainers |
+
+Cross-community interoperability and reuse of professional resources are guiding principles from 0.1.0, not work deferred entirely to 0.4.0. No external participation is assumed.
+
+## Foundational priority — astronomical actors and semantic federation
+
+Before expanding the instrument and observation model, identify existing descriptions of organisations, people, communities, networks, programmes and their relationships. Reuse authoritative identifiers and descriptions, transform non-semantic resources where permitted, and fill only demonstrated gaps.
+
+- [ ] Inventory existing directories, registries, ontologies and knowledge graphs, with particular attention to amateur and participatory astronomy and their links to professional research
+- [ ] Assess candidate sources such as the AFA directory, NASA Night Sky Network, IAU pro-am initiatives, Wikidata, ROR, ORCID and IVOA registries; verify coverage, access, licensing, identifiers and update mechanisms
+- [ ] Document existing semantic coverage and gaps; distinguish directories, structured datasets and RDF knowledge graphs
+- [ ] Evaluate reuse of ORG, FOAF, PROV-O and other relevant vocabularies for the minimal actor model
+- [ ] Define source attribution, identity reconciliation, temporal validity and privacy requirements
+- [ ] Demonstrate the actor model with selected TESS-W and Allsky entities, without attempting a worldwide census
+- [ ] Document reproducible mappings and transformations and demonstrate cross-source discovery through representative queries
+
+The existence or absence of a comparable global semantic federation remains a question for the state-of-the-art review. The initial release does not require a production federation service or exhaustive coverage.
+
 ## Legend
 
 - [x] Completed
@@ -93,6 +123,7 @@ Particular attention will be given to use cases that cross traditional community
 - [ ] Review existing ontologies and controlled vocabularies
 - [ ] Prioritise reuse before introducing OAKE-specific terms
 - [ ] Evaluate reuse and alignments involving SOSA/SSN, SAREF and SAREF4ENVI
+- [ ] Review GitHub issue #10 and correct SOSA/SSN term namespaces in the draft examples according to the applicable specification; document the selected vocabulary version
 - [ ] Evaluate reuse and alignments involving SKOS, PROV-O, ORG, GeoSPARQL, OWL-Time, DCAT and Schema.org
 - [ ] Review astronomy-specific resources, including relevant IVOA vocabularies and the Unified Astronomy Thesaurus (UAT)
 - [ ] Review citizen science resources, including PPSR Core and the Citizen Science Ontology (CSO)
@@ -105,7 +136,7 @@ The resources listed here are candidates for evaluation, not commitments to impo
 
 ## Core ontology
 
-- [ ] Define and stabilise the ontology namespace and identifier policy
+- [ ] Document and stabilise the registered W3ID namespace and identifier policy
 - [ ] Define ontology metadata
 - [ ] Formalise the shared model using existing classes and properties wherever appropriate
 - [ ] Define additional OAKE classes, object properties and datatype properties only where justified by identified gaps
@@ -113,23 +144,23 @@ The resources listed here are candidates for evaluation, not commitments to impo
 - [ ] Provide representative RDF examples
 - [ ] Define SHACL validation shapes where useful
 - [ ] Test the model with competency questions and example queries
-- [ ] Publish OAKE v0.1 with documentation and versioned artefacts
+- [ ] Publish OAKE v0.1.0 with documentation and versioned artefacts
 
 ---
 
 ## Knowledge graph development
 
-OAKE will be tested through complementary real-world knowledge graph use cases. These applications are not intended as a fixed sequence or progression in complexity: each explores different parts and relationships of the astronomical knowledge ecosystem.
+OAKE will be tested through complementary real-world knowledge graph use cases. Each application explores different parts and relationships of the astronomical knowledge ecosystem. TESS-W and Allsky are the initial release priorities; FRIPON is the next proposed network integration.
 
-Initial use cases include TESS / STARS4ALL, Allsky, FRIPON and the territorial astronomy ecosystem in Brittany. Additional knowledge graphs should progressively be contributed by other communities and projects.
+The initial use cases are TESS-W / STARS4ALL and Allsky. FRIPON and the territorial astronomy ecosystem in Brittany are subsequent candidates. Additional knowledge graphs should progressively be contributed by other communities and projects.
 
 These are proposed applications, not established partnerships or commitments by the networks concerned. Their purpose is both to demonstrate useful applications of OAKE and to expose requirements that can improve the shared semantic model. Ingestion of observation streams or image archives is not assumed as an initial requirement.
 
-### 1. TESS / STARS4ALL — international photometer network
+### 1. TESS-W / STARS4ALL — international photometer network
 
-⏳ Planned
+⏳ Planned — v0.1.0
 
-- [ ] Initiate discussions with the STARS4ALL teams about a dedicated knowledge graph for the international TESS network
+- [ ] Initiate discussions with the STARS4ALL teams about a dedicated knowledge graph for the international TESS-W network
 - [ ] Jointly clarify needs, scope, available metadata, reuse conditions and possible maintenance arrangements
 - [ ] Map relevant instruments, sites, deployments, actors and services to OAKE
 - [ ] Develop and review a pilot before considering broader international coverage
@@ -137,27 +168,27 @@ These are proposed applications, not established partnerships or commitments by 
 
 ### 2. Allsky — Thomas Jacquin / Allsky community
 
-⏳ Planned
+⏳ Planned — v0.1.0
 
 - [ ] Explore a dedicated knowledge graph for the international Allsky camera network
 - [ ] Discuss the approach with the relevant maintainers and contributors
 - [ ] Assess metadata available through the camera map and other documented sources
 - [ ] Describe camera installations, camera–lens configurations, sites, contributors and accessible services
-- [ ] Reuse the shared model and identify requirements not covered by the TESS use case
+- [ ] Reuse the shared model and identify requirements not covered by the TESS-W use case
 - [ ] Define provenance, validation and update processes
 
 ### 3. FRIPON — meteor detection network
 
-⏳ Planned
+⏳ Proposed — v0.2.0
 
 - [ ] Explore the relevance of an OAKE-based knowledge graph with the FRIPON teams
 - [ ] Identify accessible metadata, reuse conditions and network-specific requirements
 - [ ] Describe stations, instruments, sites, participating organisations and services
-- [ ] Evaluate which patterns can be shared with TESS and Allsky and which require additional modelling
+- [ ] Evaluate which patterns can be shared with TESS-W and Allsky and which require additional modelling
 
 ### 4. Astronomy in Brittany — territorial knowledge graph
 
-⏳ Planned
+⏳ Proposed — v0.3.0 or later
 
 - [ ] Use the collaborative uMap of astronomy in Brittany as an initial data source
 - [ ] Review, structure and map its metadata to OAKE
@@ -186,12 +217,32 @@ These are proposed applications, not established partnerships or commitments by 
 
 - [ ] Engage potential contributors around the conceptual model and use cases
 - [ ] Discuss proposed applications with the relevant network teams before treating them as collaborative deliverables
-- [ ] Publish OAKE on an appropriate OntoPortal instance
+- [ ] Publish OAKE on OntoPortal-Astro, subject to its submission requirements
 - [ ] Publish versioned releases on Zenodo
 - [ ] Create the project website
 - [ ] Present OAKE at conferences
 - [ ] Build an international community
 - [ ] Establish a feedback process from knowledge graph maintainers to the shared ontology
+
+---
+
+## Future integration and collaboration opportunities
+
+The following candidates illustrate the intended breadth of OAKE. They are invitations to explore reuse and co-development, not confirmed partnerships, assigned releases or commitments to ingest data. Each candidate should be assessed against existing semantic resources, concrete use cases, reuse conditions and community interest.
+
+| Domain | Candidate initiatives | Potential connections |
+| --- | --- | --- |
+| Variable stars | [AAVSO](https://www.aavso.org/) | Observers, observing programmes, research collaborations |
+| Exoplanets | [ExoClock](https://www.exoclock.space/), [Exoplanet Watch](https://exoplanets.nasa.gov/exoplanet-watch/) | Transit observations, amateur contributors, professional missions |
+| Meteors | [Global Meteor Network](https://globalmeteornetwork.org/) | Stations, cameras, complementary networks including FRIPON |
+| Dark skies | [Globe at Night](https://globeatnight.org/) | Citizen science, sites, light pollution, complementary TESS-W activities |
+| Occultations | [IOTA](https://occultations.org/) | Observers, campaigns and scientific collaborations |
+| Radio astronomy | [Radio JOVE](https://radiojove.gsfc.nasa.gov/) | Participatory radio observations, instruments and education |
+| Lunar and planetary astronomy | [ALPO](https://alpo-astronomy.org/), [BAA](https://britastro.org/) | Associations, observing sections and scientific programmes |
+| Participatory observing | Unistellar science programmes | Distributed instruments and research collaborations |
+| Comets | Sungrazer Project | Citizen scientists, space-based observations and discoveries |
+
+Additional candidates may be proposed by their communities. ExoClock and AAVSO are particularly promising exploratory candidates for broadening the initial use cases into astrophysical research; no release is assigned to them.
 
 ---
 
