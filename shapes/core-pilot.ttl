@@ -1,0 +1,46 @@
+# OAKE v0.1.0 candidate application profile; not a new ontology.
+# SHACL Core (2017); no remote imports or inference required.
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix oake: <https://w3id.org/astrosemantics/oake/> .
+@prefix shape: <https://w3id.org/astrosemantics/oake/shapes/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:NetworkParticipationShape a sh:NodeShape ;
+    sh:targetClass oake:NetworkParticipation ;
+    sh:property [ sh:path oake:participatingEntity ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path oake:inObservingNetwork ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:class oake:ObservingNetwork ] ;
+    sh:property [ sh:path oake:participationRole ; sh:nodeKind sh:IRI ; sh:class skos:Concept ] ;
+    sh:property [ sh:path prov:wasDerivedFrom ; sh:minCount 1 ; sh:nodeKind sh:IRI ] .
+
+shape:RecognitionProgrammeShape a sh:NodeShape ;
+    sh:targetClass oake:RecognitionProgramme ;
+    sh:property [ sh:path oake:administeredBy ; sh:minCount 1 ; sh:nodeKind sh:IRI ; sh:class org:Organization ] ;
+    sh:property [ sh:path oake:recognitionType ; sh:nodeKind sh:IRI ; sh:class skos:Concept ] ;
+    sh:property [ sh:path prov:wasDerivedFrom ; sh:minCount 1 ; sh:nodeKind sh:IRI ] .
+
+shape:RecognitionAwardShape a sh:NodeShape ;
+    sh:targetClass oake:RecognitionAward ;
+    sh:property [ sh:path oake:recognitionProgramme ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ; sh:class oake:RecognitionProgramme ] ;
+    sh:property [ sh:path oake:recognitionRecipient ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path oake:recognitionType ; sh:nodeKind sh:IRI ; sh:class skos:Concept ] ;
+    sh:property [ sh:path oake:recognitionLevel ; sh:nodeKind sh:IRI ; sh:class skos:Concept ] ;
+    sh:property [ sh:path oake:awardingOrganisation ; sh:nodeKind sh:IRI ; sh:class org:Organization ] ;
+    sh:property [ sh:path oake:awardActivity ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class prov:Activity ] ;
+    sh:property [ sh:path prov:wasDerivedFrom ; sh:minCount 1 ; sh:nodeKind sh:IRI ] .
+
+# Unknown validity dates are allowed. Validate only periods actually supplied.
+# The partial-information profile accepts a beginning and/or an end.
+shape:ValidityRecordShape a sh:NodeShape ;
+    sh:targetSubjectsOf oake:validDuring ;
+    sh:property [ sh:path oake:validDuring ; sh:maxCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class time:Interval ; sh:node shape:ValidityIntervalShape ] .
+
+shape:ValidityIntervalShape a sh:NodeShape ;
+    sh:property [ sh:path time:hasBeginning ; sh:maxCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class time:Instant ; sh:node shape:TimestampShape ] ;
+    sh:property [ sh:path time:hasEnd ; sh:maxCount 1 ; sh:nodeKind sh:BlankNodeOrIRI ; sh:class time:Instant ; sh:node shape:TimestampShape ] .
+
+shape:TimestampShape a sh:NodeShape ;
+    sh:property [ sh:path time:inXSDDateTimeStamp ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:dateTimeStamp ] .

@@ -1,0 +1,56 @@
+name: OWL validation
+
+on:
+  push:
+    branches: [main, 'release/**']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  owl-validation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Python dependencies
+        run: python -m pip install -r requirements-dev.txt
+
+      - name: Build RDF distributions
+        run: python scripts/build_distributions.py
+
+      - name: Set up Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Install ROBOT
+        run: |
+          curl --fail --location --retry 3 \
+            https://github.com/ontodev/robot/releases/download/v1.9.8/robot.jar \
+            --output robot.jar
+          java -jar robot.jar --version
+
+      - name: Validate core OWL 2 DL profile
+        run: |
+          java -jar robot.jar validate-profile \
+            --input ontology/core/oake.ttl \
+            --profile DL
+
+      - name: Check core consistency with HermiT
+        run: |
+          java -Xmx4G -jar robot.jar reason \
+            --input ontology/core/oake.ttl \
+            --reasoner hermit \
+            --output /tmp/oake-core-reasoned.owl
+            

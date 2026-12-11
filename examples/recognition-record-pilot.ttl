@@ -1,0 +1,43 @@
+# Entirely synthetic. Not a real DarkSky or ANPCEN programme or award.
+@prefix ex: <https://example.org/oake/recognition-pilot/> .
+@prefix oake: <https://w3id.org/astrosemantics/oake/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:administrator a org:Organization .
+ex:awarder a org:Organization .
+ex:territory a geo:Feature .
+ex:source a prov:Entity ; dcterms:modified "2025-03-01"^^xsd:date .
+ex:source-renewal a prov:Entity ; dcterms:modified "2026-03-01"^^xsd:date .
+ex:designation a skos:Concept ; skos:prefLabel "Illustrative dark-sky designation"@en .
+ex:level-one a skos:Concept ; skos:notation "1" .
+ex:level-two a skos:Concept ; skos:notation "2" .
+ex:programme a oake:RecognitionProgramme ;
+    oake:administeredBy ex:administrator ; oake:recognitionType ex:designation ;
+    dcterms:created "2024"^^xsd:gYear ; prov:wasDerivedFrom ex:source .
+ex:grant a prov:Activity .
+ex:renewal a prov:Activity .
+ex:award-a a oake:RecognitionAward, prov:Entity ;
+    oake:recognitionProgramme ex:programme ; oake:recognitionRecipient ex:territory ;
+    oake:recognitionType ex:designation ; oake:recognitionLevel ex:level-one ;
+    oake:awardingOrganisation ex:awarder ; oake:awardActivity ex:grant ;
+    oake:validDuring [ a time:Interval ;
+        time:hasBeginning [ a time:Instant ; time:inXSDDateTimeStamp "2025-01-01T00:00:00Z"^^xsd:dateTimeStamp ] ;
+        time:hasEnd [ a time:Instant ; time:inXSDDateTimeStamp "2026-01-01T00:00:00Z"^^xsd:dateTimeStamp ] ] ;
+    prov:wasDerivedFrom ex:source .
+ex:award-b a oake:RecognitionAward, prov:Entity ;
+    oake:recognitionProgramme ex:programme ; oake:recognitionRecipient ex:territory ;
+    oake:recognitionType ex:designation ; oake:recognitionLevel ex:level-two ;
+    oake:awardingOrganisation ex:awarder ; oake:awardActivity ex:renewal ;
+    oake:validDuring [ a time:Interval ;
+        time:hasBeginning [ a time:Instant ; time:inXSDDateTimeStamp "2026-01-01T00:00:00Z"^^xsd:dateTimeStamp ] ;
+        time:hasEnd [ a time:Instant ; time:inXSDDateTimeStamp "2027-01-01T00:00:00Z"^^xsd:dateTimeStamp ] ] ;
+    prov:wasDerivedFrom ex:source-renewal .
+ex:undated a oake:RecognitionAward, prov:Entity ;
+    oake:recognitionProgramme ex:programme ; oake:recognitionRecipient ex:territory ;
+    prov:wasDerivedFrom ex:source .

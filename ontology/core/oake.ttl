@@ -1,0 +1,425 @@
+# OAKE v0.1.0 — OWL core (TBox).
+# Descriptive metadata: ontology/metadata/oake-metadata.ttl.
+@prefix oake: <https://w3id.org/astrosemantics/oake/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+
+skos:definition a owl:AnnotationProperty .
+
+oake:administeredBy a owl:ObjectProperty ;
+    rdfs:label "تديره"@ar,
+        "Verwaltet durch"@de,
+        "administered by"@en,
+        "administrado por"@es,
+        "administré par"@fr,
+        "द्वारा प्रशासित"@hi,
+        "Amministrato da"@it,
+        "運営組織"@ja,
+        "Administrado por"@pt,
+        "Администрируется"@ru,
+        "管理机构"@zh-Hans ;
+    rdfs:domain oake:RecognitionProgramme ;
+    rdfs:isDefinedBy oake: ;
+    rdfs:range org:Organization ;
+    skos:definition "يحدد المنظمة الموثق أنها تدير برنامجاً لمنح التقدير."@ar,
+        "Identifiziert eine Organisation, die laut Dokumentation ein Auszeichnungsprogramm verwaltet."@de,
+        "Identifies an organisation documented as administering a recognition programme."@en,
+        "Identifica una organización que consta como administradora de un programa de reconocimiento."@es,
+        "Identifie un organisme dont l’administration d’un programme de labellisation est documentée."@fr,
+        "उस संगठन को पहचानता है जिसे मान्यता कार्यक्रम का प्रशासन करने वाला बताया गया है।"@hi,
+        "Identifica un'organizzazione documentata come responsabile dell'amministrazione di un programma di riconoscimento."@it,
+        "認定・表彰プログラムを運営していると文書化されている組織を特定する。"@ja,
+        "Identifica uma organização que consta como responsável pela administração de um programa de reconhecimento."@pt,
+        "Указывает организацию, документированную в качестве администратора программы признания заслуг."@ru,
+        "标识有记录表明负责管理认可计划的组织。"@zh-Hans .
+
+oake:awardActivity a owl:ObjectProperty ;
+    rdfs:label "نشاط منح التقدير"@ar,
+        "Verleihungsaktivität"@de,
+        "award activity"@en,
+        "actividad de otorgamiento"@es,
+        "activité d’attribution"@fr,
+        "मान्यता प्रदान करने की गतिविधि"@hi,
+        "Attività di conferimento"@it,
+        "授与活動"@ja,
+        "Atividade de atribuição"@pt,
+        "Деятельность по присуждению"@ru,
+        "授予活动"@zh-Hans ;
+    rdfs:domain oake:RecognitionAward ;
+    rdfs:isDefinedBy oake: ;
+    rdfs:range prov:Activity ;
+    skos:definition "يحدد نشاط المنح أو التجديد الموثق في سجل منح التقدير، لا النشاط الذي أنشأ السجل."@ar,
+        "Identifiziert die im Auszeichnungsdatensatz dokumentierte Verleihungs- oder Verlängerungsaktivität, nicht die Aktivität, durch die der Datensatz erstellt wurde."@de,
+        "Identifies the granting or renewal activity documented by a recognition award record, rather than the activity that created the record."@en,
+        "Identifica la actividad de otorgamiento o renovación documentada por un registro de distinción, y no la actividad que creó dicho registro."@es,
+        "Identifie l’activité d’attribution ou de renouvellement documentée par un enregistrement de distinction, et non l’activité ayant créé cet enregistrement."@fr,
+        "मान्यता अभिलेख में दर्ज सम्मान या मान्यता प्रदान करने अथवा नवीनीकरण की गतिविधि को पहचानता है, न कि अभिलेख बनाने की गतिविधि को।"@hi,
+        "Identifica l'attività di conferimento o rinnovo documentata da una registrazione di riconoscimento, anziché l'attività che ha creato la registrazione."@it,
+        "授与記録に文書化された認定・表彰の授与または更新の活動を特定する。記録自体を作成した活動ではない。"@ja,
+        "Identifica a atividade de atribuição ou renovação documentada por um registo de distinção, e não a atividade que criou o registo."@pt,
+        "Указывает деятельность по присуждению или продлению, документированную записью о присуждении, а не деятельность по созданию самой записи."@ru,
+        "标识认可授予记录所记载的授予或续期活动，而非创建该记录的活动。"@zh-Hans .
+
+oake:awardingOrganisation a owl:ObjectProperty ;
+    rdfs:label "الجهة المانحة للتقدير"@ar,
+        "Verleihende Organisation"@de,
+        "awarding organisation"@en,
+        "organización otorgante"@es,
+        "organisme d’attribution"@fr,
+        "मान्यता प्रदान करने वाला संगठन"@hi,
+        "Organizzazione conferente"@it,
+        "認定・表彰の授与組織"@ja,
+        "Organização atribuidora"@pt,
+        "Присуждающая организация"@ru,
+        "授予机构"@zh-Hans ;
+    rdfs:domain oake:RecognitionAward ;
+    rdfs:isDefinedBy oake: ;
+    rdfs:range org:Organization ;
+    skos:definition "يحدد المنظمة التي منحت التقدير الموثق في سجل المنح."@ar,
+        "Identifiziert die Organisation, die die im Auszeichnungsdatensatz dokumentierte Auszeichnung verliehen hat."@de,
+        "Identifies the organisation that granted the distinction documented by the award record."@en,
+        "Identifica la organización que otorgó la distinción documentada por el registro."@es,
+        "Identifie l’organisme ayant attribué la distinction documentée par l’enregistrement."@fr,
+        "उस संगठन को पहचानता है जिसने अभिलेख में दर्ज सम्मान या मान्यता प्रदान की।"@hi,
+        "Identifica l'organizzazione che ha conferito il riconoscimento documentato dalla registrazione."@it,
+        "授与記録に文書化された認定や表彰を授与した組織を特定する。"@ja,
+        "Identifica a organização que atribuiu a distinção documentada pelo registo de atribuição."@pt,
+        "Указывает организацию, присудившую знак отличия, документированный записью о присуждении."@ru,
+        "标识授予记录所记载的称号或荣誉的授予机构。"@zh-Hans .
+
+oake:inObservingNetwork a owl:ObjectProperty ;
+    rdfs:label "في شبكة الرصد"@ar,
+        "Im Beobachtungsnetzwerk"@de,
+        "in observing network"@en,
+        "en la red de observación"@es,
+        "dans le réseau d’observation"@fr,
+        "प्रेक्षण नेटवर्क में"@hi,
+        "Nella rete di osservazione"@it,
+        "観測ネットワークへの所属"@ja,
+        "Na rede de observação"@pt,
+        "В наблюдательной сети"@ru,
+        "所在观测网络"@zh-Hans ;
+    rdfs:domain oake:NetworkParticipation ;
+    rdfs:isDefinedBy oake: ;
+    rdfs:range oake:ObservingNetwork ;
+    skos:definition "يحدد شبكة الرصد التي يشير إليها سجل المشاركة."@ar,
+        "Identifiziert das Beobachtungsnetzwerk, auf das sich ein Teilnahmedatensatz bezieht."@de,
+        "Identifies the observing network to which a participation record refers."@en,
+        "Identifica la red de observación a la que se refiere un registro de participación."@es,
+        "Identifie le réseau d’observation auquel se rapporte un enregistrement de participation."@fr,
+        "उस प्रेक्षण नेटवर्क को पहचानता है जिससे सहभागिता अभिलेख संबंधित है।"@hi,
+        "Identifica la rete di osservazione a cui si riferisce una registrazione di partecipazione."@it,
+        "参加記録が参照する観測ネットワークを特定する。"@ja,
+        "Identifica a rede de observação a que se refere um registo de participação."@pt,
+        "Указывает наблюдательную сеть, к которой относится запись об участии."@ru,
+        "标识参与记录所指的观测网络。"@zh-Hans .
+
+oake:participatingEntity a owl:ObjectProperty ;
+    rdfs:label "الكيان المشارك"@ar,
+        "Teilnehmende Entität"@de,
+        "participating entity"@en,
+        "entidad participante"@es,
+        "entité participante"@fr,
+        "सहभागी इकाई"@hi,
+        "Entità partecipante"@it,
+        "参加実体"@ja,
+        "Entidade participante"@pt,
+        "Участвующая сущность"@ru,
+        "参与实体"@zh-Hans ;
+    rdfs:domain oake:NetworkParticipation ;
+    rdfs:isDefinedBy oake: ;
+    skos:definition "يحدد الكيان الذي يوثق السجل مشاركته في شبكة رصد."@ar,
+        "Identifiziert die Entität, deren Teilnahme an einem Beobachtungsnetzwerk durch den Datensatz dokumentiert ist."@de,
+        "Identifies the entity whose participation in an observing network is documented by the record."@en,
+        "Identifica la entidad cuya participación en una red de observación está documentada por el registro."@es,
+        "Identifie l’entité dont la participation à un réseau d’observation est documentée par l’enregistrement."@fr,
+        "उस इकाई को पहचानता है जिसकी प्रेक्षण नेटवर्क में सहभागिता अभिलेख में दर्ज है।"@hi,
+        "Identifica l'entità la cui partecipazione a una rete di osservazione è documentata dalla registrazione."@it,
+        "観測ネットワークへの参加が記録により文書化されている実体を特定する。"@ja,
+        "Identifica a entidade cuja participação numa rede de observação é documentada pelo registo."@pt,
+        "Указывает сущность, участие которой в наблюдательной сети документировано записью."@ru,
+        "标识其参与观测网络的情况由记录所记载的实体。"@zh-Hans .
+
+oake:participationRole a owl:ObjectProperty ;
+    rdfs:label "دور المشاركة"@ar,
+        "Teilnahmerolle"@de,
+        "participation role"@en,
+        "función de participación"@es,
+        "rôle de participation"@fr,
+        "सहभागिता की भूमिका"@hi,
+        "Ruolo di partecipazione"@it,
+        "参加の役割"@ja,
+        "Papel de participação"@pt,
+        "Роль участия"@ru,
+        "参与角色"@zh-Hans ;
+    rdfs:domain oake:NetworkParticipation ;
+    rdfs:isDefinedBy oake: ;
+    rdfs:range skos:Concept ;
+    skos:definition "يحدد دوراً من مفردات مضبوطة يصف كيفية مشاركة كيان في شبكة."@ar,
+        "Identifiziert eine Rolle aus einem kontrollierten Vokabular, die beschreibt, wie eine Entität an einem Netzwerk teilnimmt."@de,
+        "Identifies a controlled role describing how an entity participates in a network."@en,
+        "Identifica una función controlada que describe cómo participa una entidad en una red."@es,
+        "Identifie un rôle contrôlé décrivant la manière dont une entité participe à un réseau."@fr,
+        "नियंत्रित शब्दावली की उस भूमिका को पहचानता है जो बताती है कि कोई इकाई नेटवर्क में कैसे भाग लेती है।"@hi,
+        "Identifica un ruolo da un vocabolario controllato che descrive come un'entità partecipa a una rete."@it,
+        "実体がネットワークにどのように参加するかを記述する統制語彙の役割を特定する。"@ja,
+        "Identifica um papel de um vocabulário controlado que descreve como uma entidade participa numa rede."@pt,
+        "Указывает роль из контролируемого словаря, описывающую способ участия сущности в сети."@ru,
+        "标识受控词表中的角色，用以描述实体参与网络的方式。"@zh-Hans .
+
+oake:recognitionLevel a owl:ObjectProperty ;
+    rdfs:label "مستوى التقدير"@ar,
+        "Auszeichnungsstufe"@de,
+        "recognition level"@en,
+        "nivel de distinción"@es,
+        "niveau de distinction"@fr,
+        "मान्यता का स्तर"@hi,
+        "Livello di riconoscimento"@it,
+        "認定・表彰の等級"@ja,
+        "Nível de distinção"@pt,
+        "Уровень знака отличия"@ru,
+        "认可等级"@zh-Hans ;
+    rdfs:domain oake:RecognitionAward ;
+    rdfs:isDefinedBy oake: ;
+    rdfs:range skos:Concept ;
+    skos:definition "يحدد مستوى مضبوطاً للتقدير خاصاً بنظام معين، مثل فئة النجوم."@ar,
+        "Identifiziert eine programmspezifische kontrollierte Stufe einer Auszeichnung, etwa eine Sternekategorie."@de,
+        "Identifies a scheme-specific controlled level of a distinction, such as a star category."@en,
+        "Identifica un nivel controlado de distinción propio de un sistema, como una categoría de estrellas."@es,
+        "Identifie un niveau contrôlé de distinction propre à un dispositif, tel qu’une catégorie d’étoiles."@fr,
+        "किसी विशिष्ट योजना के सम्मान या मान्यता के नियंत्रित स्तर को पहचानता है, जैसे तारों की श्रेणी।"@hi,
+        "Identifica un livello controllato di riconoscimento specifico di un sistema, come una categoria di stelle."@it,
+        "星の数による区分など、制度固有の統制された認定・表彰の等級を特定する。"@ja,
+        "Identifica um nível controlado de distinção específico de um sistema, como uma categoria de estrelas."@pt,
+        "Указывает предусмотренный конкретной системой уровень знака отличия из контролируемого словаря, например категорию по числу звёзд."@ru,
+        "标识特定计划所规定的受控认可等级，例如星级类别。"@zh-Hans .
+
+oake:recognitionProgramme a owl:ObjectProperty ;
+    rdfs:label "برنامج منح التقدير"@ar,
+        "Auszeichnungsprogramm"@de,
+        "recognition programme"@en,
+        "programa de reconocimiento"@es,
+        "programme de labellisation"@fr,
+        "मान्यता कार्यक्रम"@hi,
+        "Programma di riconoscimento"@it,
+        "認定・表彰プログラム"@ja,
+        "Programa de reconhecimento"@pt,
+        "Программа признания заслуг"@ru,
+        "认可计划"@zh-Hans ;
+    rdfs:domain oake:RecognitionAward ;
+    rdfs:isDefinedBy oake: ;
+    rdfs:range oake:RecognitionProgramme ;
+    skos:definition "يحدد البرنامج الذي مُنح التقدير في إطاره."@ar,
+        "Identifiziert das Programm, in dessen Rahmen eine Auszeichnung verliehen wurde."@de,
+        "Identifies the programme under which a distinction was granted."@en,
+        "Identifica el programa en cuyo marco se otorgó una distinción."@es,
+        "Identifie le programme dans le cadre duquel une distinction a été attribuée."@fr,
+        "उस कार्यक्रम को पहचानता है जिसके अंतर्गत सम्मान या मान्यता प्रदान की गई।"@hi,
+        "Identifica il programma nell'ambito del quale è stato conferito un riconoscimento."@it,
+        "認定や表彰が授与された制度を特定する。"@ja,
+        "Identifica o programa no âmbito do qual foi atribuída uma distinção."@pt,
+        "Указывает программу, в рамках которой был присуждён знак отличия."@ru,
+        "标识授予称号或荣誉所依据的计划。"@zh-Hans .
+
+oake:recognitionRecipient a owl:ObjectProperty ;
+    rdfs:label "المستفيد من التقدير"@ar,
+        "Empfänger der Auszeichnung"@de,
+        "recognition recipient"@en,
+        "beneficiario de la distinción"@es,
+        "bénéficiaire de la distinction"@fr,
+        "मान्यता प्राप्तकर्ता"@hi,
+        "Destinatario del riconoscimento"@it,
+        "認定・表彰の授与対象"@ja,
+        "Destinatário da distinção"@pt,
+        "Получатель знака отличия"@ru,
+        "认可获授对象"@zh-Hans ;
+    rdfs:domain oake:RecognitionAward ;
+    rdfs:isDefinedBy oake: ;
+    skos:definition "يحدد الكيان الذي مُنح التقدير الموثق في سجل المنح."@ar,
+        "Identifiziert die Entität, der die im Auszeichnungsdatensatz dokumentierte Auszeichnung verliehen wurde."@de,
+        "Identifies the entity to which the distinction documented by the award record was granted."@en,
+        "Identifica la entidad a la que se otorgó la distinción documentada por el registro."@es,
+        "Identifie l’entité à laquelle la distinction documentée par l’enregistrement a été attribuée."@fr,
+        "उस इकाई को पहचानता है जिसे अभिलेख में दर्ज सम्मान या मान्यता प्रदान की गई।"@hi,
+        "Identifica l'entità a cui è stato conferito il riconoscimento documentato dalla registrazione."@it,
+        "授与記録に文書化された認定や表彰を受けた実体を特定する。"@ja,
+        "Identifica a entidade à qual foi atribuída a distinção documentada pelo registo de atribuição."@pt,
+        "Указывает сущность, которой присуждён знак отличия, документированный записью о присуждении."@ru,
+        "标识授予记录所记载的称号或荣誉的获授实体。"@zh-Hans .
+
+oake:recognitionType a owl:ObjectProperty ;
+    rdfs:label "نوع التقدير"@ar,
+        "Auszeichnungsart"@de,
+        "recognition type"@en,
+        "tipo de distinción"@es,
+        "type de distinction"@fr,
+        "मान्यता का प्रकार"@hi,
+        "Tipo di riconoscimento"@it,
+        "認定・表彰の種類"@ja,
+        "Tipo de distinção"@pt,
+        "Тип знака отличия"@ru,
+        "认可类型"@zh-Hans ;
+    rdfs:isDefinedBy oake: ;
+    rdfs:range skos:Concept ;
+    skos:definition "يحدد نوعاً من التقدير في مفردات مضبوطة، مُنح في إطار جائزة أو يتيحه برنامج لمنح التقدير."@ar,
+        "Identifiziert eine kontrollierte Art von Auszeichnung, die bei einer Verleihung vergeben oder durch ein Auszeichnungsprogramm angeboten wird."@de,
+        "Identifies a controlled type of distinction granted in an award or offered by a recognition programme."@en,
+        "Identifica un tipo controlado de distinción otorgada u ofrecida por un programa de reconocimiento."@es,
+        "Identifie un type contrôlé de distinction attribuée ou proposée par un programme de labellisation."@fr,
+        "नियंत्रित शब्दावली में सम्मान या मान्यता के उस प्रकार को पहचानता है जो किसी पुरस्कार के रूप में प्रदान किया गया है या किसी मान्यता कार्यक्रम में उपलब्ध है।"@hi,
+        "Identifica un tipo controllato di riconoscimento conferito o previsto da un programma di riconoscimento."@it,
+        "個別に授与された、または認定・表彰プログラムで提供される認定や表彰の統制語彙上の種類を特定する。"@ja,
+        "Identifica um tipo controlado de distinção atribuído numa concessão ou disponibilizado por um programa de reconhecimento."@pt,
+        "Указывает тип знака отличия из контролируемого словаря, присуждённого при награждении или предусмотренного программой признания заслуг."@ru,
+        "标识受控词表中的称号或荣誉类型，该类型可以是已授予的或由认可计划提供的。"@zh-Hans .
+
+oake:validDuring a owl:ObjectProperty ;
+    rdfs:label "ساري خلال"@ar,
+        "Gültig während"@de,
+        "valid during"@en,
+        "válido durante"@es,
+        "valide pendant"@fr,
+        "के दौरान वैध"@hi,
+        "Valido durante"@it,
+        "有効期間"@ja,
+        "Válido durante"@pt,
+        "Действительно в течение"@ru,
+        "有效期间"@zh-Hans ;
+    rdfs:isDefinedBy oake: ;
+    rdfs:range time:Interval ;
+    rdfs:subPropertyOf time:hasTime ;
+    skos:definition "يربط مورداً أو سجل علاقة بفترة زمنية تكون فيها الواقعة الموصوفة سارية."@ar,
+        "Verknüpft eine Ressource oder einen Beziehungsdatensatz mit einem Zeitintervall, in dem der beschriebene Sachverhalt gültig ist."@de,
+        "Relates a resource or relationship record to an interval during which the described fact is valid."@en,
+        "Relaciona un recurso o un registro de relación con un intervalo durante el cual el hecho descrito es válido."@es,
+        "Relie une ressource ou un enregistrement de relation à un intervalle pendant lequel le fait décrit est valide."@fr,
+        "किसी संसाधन या संबंध अभिलेख को उस समय अंतराल से जोड़ता है जिसमें वर्णित तथ्य वैध है।"@hi,
+        "Collega una risorsa o una registrazione di una relazione a un intervallo durante il quale il fatto descritto è valido."@it,
+        "資源または関係の記録を、記述された事実が有効である時間区間に関連付ける。"@ja,
+        "Relaciona um recurso ou um registo de uma relação com um intervalo durante o qual o facto descrito é válido."@pt,
+        "Связывает ресурс или запись об отношении с интервалом, в течение которого описанный факт действителен."@ru,
+        "将资源或关系记录与所述事实有效的时间区间关联起来。"@zh-Hans .
+
+time:Interval a owl:Class .
+
+time:hasTime a owl:ObjectProperty .
+
+prov:Activity a owl:Class .
+
+oake:ObservingNetwork a owl:Class ;
+    rdfs:label "شبكة رصد"@ar,
+        "Beobachtungsnetzwerk"@de,
+        "Observing network"@en,
+        "Red de observación"@es,
+        "Réseau d’observation"@fr,
+        "प्रेक्षण नेटवर्क"@hi,
+        "Rete di osservazione"@it,
+        "観測ネットワーク"@ja,
+        "Rede de observação"@pt,
+        "Наблюдательная сеть"@ru,
+        "观测网络"@zh-Hans ;
+    rdfs:isDefinedBy oake: ;
+    skos:definition "شبكة منسقة من الموارد تدعم أنشطة الرصد الفلكي."@ar,
+        "Ein koordiniertes Netzwerk von Ressourcen zur Unterstützung astronomischer Beobachtungsaktivitäten."@de,
+        "A coordinated network of resources supporting astronomical observing activities."@en,
+        "Red coordinada de recursos que apoyan actividades de observación astronómica."@es,
+        "Réseau coordonné de ressources soutenant des activités d’observation astronomique."@fr,
+        "खगोलीय प्रेक्षण गतिविधियों का समर्थन करने वाले संसाधनों का समन्वित नेटवर्क।"@hi,
+        "Una rete coordinata di risorse a sostegno delle attività di osservazione astronomica."@it,
+        "天文観測活動を支援する、連携した資源のネットワーク。"@ja,
+        "Uma rede coordenada de recursos que apoia atividades de observação astronómica."@pt,
+        "Скоординированная сеть ресурсов, поддерживающих астрономические наблюдения."@ru,
+        "支持天文观测活动的协调资源网络。"@zh-Hans .
+
+org:Organization a owl:Class .
+
+prov:Entity a owl:Class .
+
+oake:RecognitionProgramme a owl:Class ;
+    rdfs:label "برنامج منح التقدير"@ar,
+        "Auszeichnungsprogramm"@de,
+        "Recognition programme"@en,
+        "Programa de reconocimiento"@es,
+        "Programme de labellisation"@fr,
+        "मान्यता कार्यक्रम"@hi,
+        "Programma di riconoscimento"@it,
+        "認定・表彰プログラム"@ja,
+        "Programa de reconhecimento"@pt,
+        "Программа признания заслуг"@ru,
+        "认可计划"@zh-Hans ;
+    rdfs:isDefinedBy oake: ;
+    skos:definition "نظام منظم لمنح أوجه التميّز وفق معايير محددة."@ar,
+        "Ein organisiertes Verfahren zur Vergabe von Auszeichnungen nach festgelegten Kriterien."@de,
+        "An organised scheme for granting distinctions according to defined criteria."@en,
+        "Sistema organizado para otorgar distinciones según criterios definidos."@es,
+        "Dispositif organisé d’attribution de distinctions selon des critères définis."@fr,
+        "निर्धारित मानदंडों के अनुसार सम्मान या मान्यता प्रदान करने की एक संगठित व्यवस्था।"@hi,
+        "Un sistema organizzato per conferire riconoscimenti secondo criteri definiti."@it,
+        "定められた基準に従って認定や表彰を行う組織的な制度。"@ja,
+        "Um sistema organizado para atribuir distinções segundo critérios definidos."@pt,
+        "Организованная система присуждения знаков отличия в соответствии с установленными критериями."@ru,
+        "依据明确标准授予称号或荣誉的有组织计划。"@zh-Hans .
+
+skos:Concept a owl:Class .
+
+oake:NetworkParticipation a owl:Class ;
+    rdfs:label "سجل المشاركة في شبكة"@ar,
+        "Datensatz zur Netzwerkteilnahme"@de,
+        "Network participation record"@en,
+        "Registro de participación en una red"@es,
+        "Enregistrement de participation à un réseau"@fr,
+        "नेटवर्क सहभागिता अभिलेख"@hi,
+        "Registrazione della partecipazione a una rete"@it,
+        "ネットワーク参加記録"@ja,
+        "Registo de participação numa rede"@pt,
+        "Запись об участии в сети"@ru,
+        "网络参与记录"@zh-Hans ;
+    rdfs:isDefinedBy oake: ;
+    rdfs:subClassOf prov:Entity ;
+    skos:definition "سجل يصف مشاركة كيان محدد الهوية في شبكة رصد، بما في ذلك دوره وفترة سريان مشاركته عند توثيقهما."@ar,
+        "Ein Datensatz, der die Teilnahme einer identifizierten Entität an einem Beobachtungsnetzwerk beschreibt, einschließlich ihrer Rolle und der Gültigkeitsdauer, sofern diese dokumentiert sind."@de,
+        "A record describing the participation of an identified entity in an observing network, including its role and validity when documented."@en,
+        "Registro que describe la participación de una entidad identificada en una red de observación, con su función y su período de validez cuando están documentados."@es,
+        "Enregistrement décrivant la participation d’une entité identifiée à un réseau d’observation, avec son rôle et sa période de validité lorsqu’ils sont documentés."@fr,
+        "किसी पहचानी गई इकाई की प्रेक्षण नेटवर्क में सहभागिता का वर्णन करने वाला अभिलेख, जिसमें दस्तावेज़ित होने पर उसकी भूमिका और वैधता अवधि शामिल होती है।"@hi,
+        "Una registrazione che descrive la partecipazione di un'entità identificata a una rete di osservazione, incluso il suo ruolo e il periodo di validità, se documentati."@it,
+        "特定された実体の観測ネットワークへの参加を記述する記録であり、文書化されている場合はその役割と有効期間を含む。"@ja,
+        "Um registo que descreve a participação de uma entidade identificada numa rede de observação, incluindo o seu papel e o período de validade, quando documentados."@pt,
+        "Запись, описывающая участие идентифицированной сущности в наблюдательной сети, включая её роль и период действия участия, если они документированы."@ru,
+        "描述已识别实体参与观测网络的记录，包括有据可查的角色和有效期。"@zh-Hans .
+
+oake:RecognitionAward a owl:Class ;
+    rdfs:label "سجل منح تقدير"@ar,
+        "Datensatz zur Auszeichnung"@de,
+        "Recognition award record"@en,
+        "Registro de distinción otorgada"@es,
+        "Enregistrement de distinction"@fr,
+        "प्रदत्त मान्यता का अभिलेख"@hi,
+        "Registrazione di un riconoscimento conferito"@it,
+        "認定・表彰の授与記録"@ja,
+        "Registo de distinção atribuída"@pt,
+        "Запись о присуждении знака отличия"@ru,
+        "认可授予记录"@zh-Hans ;
+    rdfs:isDefinedBy oake: ;
+    rdfs:subClassOf prov:Entity ;
+    skos:definition "سجل لتقدير محدد مُنح لمستفيد محدد الهوية في إطار برنامج لمنح التقدير."@ar,
+        "Ein Datensatz über eine bestimmte Auszeichnung, die einem identifizierten Empfänger im Rahmen eines Auszeichnungsprogramms verliehen wurde."@de,
+        "A record of a specific distinction granted to an identified recipient under a recognition programme."@en,
+        "Registro de una distinción específica otorgada a un beneficiario identificado en el marco de un programa de reconocimiento."@es,
+        "Enregistrement d’une distinction particulière attribuée à un bénéficiaire identifié dans le cadre d’un programme de labellisation."@fr,
+        "किसी मान्यता कार्यक्रम के अंतर्गत पहचाने गए प्राप्तकर्ता को प्रदान किए गए विशिष्ट सम्मान या मान्यता का अभिलेख।"@hi,
+        "Una registrazione di uno specifico riconoscimento conferito a un destinatario identificato nell'ambito di un programma di riconoscimento."@it,
+        "認定・表彰プログラムの下で、特定された対象に授与された個別の認定や表彰の記録。"@ja,
+        "Um registo de uma distinção específica atribuída a um destinatário identificado no âmbito de um programa de reconhecimento."@pt,
+        "Запись о конкретном знаке отличия, присуждённом идентифицированному получателю в рамках программы признания заслуг."@ru,
+        "在认可计划下向已识别的获授对象授予某项特定称号或荣誉的记录。"@zh-Hans .
+
+oake: a owl:Ontology ;
+    rdfs:seeAlso <https://github.com/astrosemantics/oake/blob/main/ontology/metadata/oake-metadata.ttl> ;
+    owl:versionIRI <https://w3id.org/astrosemantics/oake/0.1.0> ;
+    owl:versionInfo "0.1.0" .
+

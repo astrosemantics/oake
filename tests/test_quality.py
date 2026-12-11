@@ -57,12 +57,11 @@ class QualityTests(unittest.TestCase):
                 with self.subTest(path=path, target=target):
                     self.assertTrue((path.parent / unquote(url.path)).exists())
 
-    def test_shacl(self):
+    def test_shacl_files(self):
+        from rdflib import RDF, SH
         shapes = list((ROOT / "shapes").rglob("*.ttl"))
-        if not shapes:
-            self.skipTest("No SHACL shapes implemented yet")
-        # Validate shape syntax; semantic validation needs explicit fixture/shape pairs.
+        self.assertTrue(shapes, "Expected SHACL profiles")
         for path in shapes:
             with self.subTest(path=path):
-                Graph().parse(path, format="turtle")
-        self.skipTest("Semantic SHACL fixture mappings not implemented yet")
+                graph = Graph().parse(path, format="turtle")
+                self.assertTrue(any(graph.subjects(RDF.type, SH.NodeShape)))
