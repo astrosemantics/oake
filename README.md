@@ -10,44 +10,55 @@
 
 ## Overview
 
-Astronomy is one of the most collaborative scientific disciplines, bringing together professional observatories, space agencies, research infrastructures, amateur astronomers, citizen-science initiatives, educational institutions, public outreach organisations and environmental monitoring networks.
+Astronomy brings together professional observatories, space agencies, research infrastructures, amateur astronomers, citizen-science initiatives, educational institutions, public outreach organisations and environmental monitoring networks.
 
 These communities produce, exchange and reuse a wide variety of knowledge resources, including observations, datasets, software, publications, educational materials, standards and services.
 
-Although many semantic resources already exist for specific domains, there is currently no ontology providing a unified description of the Astronomical Knowledge Ecosystem as a whole.
+Much of this knowledge is distributed across heterogeneous catalogues, directories, databases and semantic resources. OAKE aims to federate, structure and interconnect these resources, with particular emphasis on bridging professional, amateur and participatory astronomy.
 
-OAKE aims to fill this gap.
+Rather than replacing existing resources, OAKE seeks to connect them, provide semantic representations where needed and address gaps in their coverage. The extent of these gaps will be assessed through an ongoing review of existing initiatives.
 
 ## Objectives
 
 OAKE aims to:
 
-- provide a shared conceptual model of the astronomical knowledge ecosystem;
-- improve interoperability between heterogeneous astronomical resources;
-- support FAIR knowledge graphs;
-- facilitate semantic integration across professional and amateur astronomy;
-- promote the reuse of existing ontologies whenever possible.
+- provide a lightweight, shared conceptual model of the astronomical knowledge ecosystem;
+- reuse existing ontologies, vocabularies, persistent identifiers and knowledge graphs wherever possible;
+- enable the semantic representation and integration of existing directories and other non-semantic resources;
+- connect organisations, people, networks, scientific programmes, observation sites, instruments and knowledge resources;
+- support FAIR, interoperable knowledge graphs with documented provenance;
+- facilitate discovery and collaboration across professional, amateur and participatory astronomy.
 
-## Project status
+## Approach
 
-**Current status:** early conceptual design (v0.1)
+OAKE envisages three complementary components:
 
-The repository currently focuses on defining the vision, scope and conceptual foundations of the ontology before its implementation in OWL.
+- **Ontology:** a shared semantic model, following a reuse-first approach.
+- **Semantic integration:** mappings and transformations connecting heterogeneous source resources while preserving their provenance.
+- **Federated knowledge graphs:** interconnected representations of the astronomical ecosystem, built progressively through concrete use cases and community contributions.
 
-## Repository roadmap
+An initial priority is to identify and connect existing descriptions of astronomical actors, organisations and networks, particularly in amateur and participatory astronomy. OAKE will focus on missing semantic representations and relationships rather than duplicating authoritative resources.
 
-- Vision paper
-- Conceptual model
-- Competency questions
-- Ontology specification
-- Example knowledge graphs
-- Documentation
+## Project status and roadmap
+
+**Current status:** early conceptual design; first ontology release (v0.1.0) in preparation.
+
+The initial release will focus on a minimal shared model of actors, organisations, networks, sites and instruments, illustrated through two concrete use cases:
+
+- **TESS-W / STARS4ALL:** light pollution monitoring through a distributed photometer network.
+- **Allsky (Thomas Jacquin):** distributed all-sky camera installations and their associated actors and resources.
+
+Subsequent releases are expected to consolidate this foundation and progressively extend its coverage, with **FRIPON** envisaged as the next network use case. Further integrations will depend on demonstrated needs, existing semantic resources and community contributions.
+
+See [ROADMAP.md](ROADMAP.md) for the development roadmap and [VISION.md](VISION.md) for the long-term vision.
 
 ## Contributing
 
-The project is currently under active development.
+OAKE is an open initiative under active development. Contributions, comments and discussions are welcome from professional and amateur astronomers, citizen-science communities, network coordinators and Semantic Web practitioners.
 
-Contributions, comments and discussions are welcome.
+Potential contributions include identifying reusable resources, proposing use cases, reviewing semantic models, developing mappings and contributing knowledge graphs for existing astronomical networks.
+
+See [GOVERNANCE.md](GOVERNANCE.md) for the project governance framework.
 
 ## License
 
