@@ -8,7 +8,7 @@ Rather than introducing a new upper ontology, OAKE relies on a small number of u
 
 The objective is to provide a stable conceptual foundation for semantic interoperability across the astronomy ecosystem.
 
-This revision connects the conceptual model to [CQ1–CQ39](competency-questions.md). It defines conceptual requirements and working modelling choices; it does not constitute a final OWL schema or a set of validated semantic alignments.
+This revision connects the conceptual model to [CQ1–CQ44](competency-questions.md). It defines conceptual requirements and working modelling choices; it does not constitute a final OWL schema or a set of validated semantic alignments.
 
 ---
 
@@ -30,6 +30,31 @@ These anchors do not constitute an exhaustive model of the astronomical ecosyste
 Entities and relationships can be described independently of a recorded activity. For example, describing an association, an instrument model or a network does not require inventing an activity.
 
 The anchors provide a general structuring framework. Competency questions and use cases identify additional concepts and relationships, whose implementation should first be sought in existing semantic resources.
+
+## Astronomical actors and semantic federation
+
+Actor discovery is a foundational priority. An actor is a conceptual umbrella for people and organisations involved in astronomy, not a proposed new OAKE class. Amateur, professional and participatory contexts may overlap; they should be described through documented roles and activities rather than mutually exclusive identity categories.
+
+| Conceptual requirement | Working distinction | Competency questions |
+| --- | --- | --- |
+| Actor and source record | Distinguish the real-world actor from each directory entry or graph description. Preserve source identifiers. | CQ40–CQ41 |
+| Identity reconciliation | Link records only when evidence supports the match; retain uncertain candidates separately. | CQ41 |
+| Role and affiliation | Distinguish actor identity, organisational affiliation, network participation and contextual roles, with validity periods where known. | CQ42 |
+| Collaboration | Describe documented shared activities and contributions; common membership alone does not establish collaboration. | CQ43 |
+| Source-specific statement | Preserve differing claims, their provenance and dates; absence of a value is not a contradiction. | CQ44 |
+
+```mermaid
+flowchart LR
+    R1[Source record A] -->|describes, verified| A[Actor]
+    R2[Source record B] -->|describes, verified| A
+    A -->|has documented affiliation| O[Organisation]
+    A -->|participates through a role| P[Activity]
+    B[Other actor] -->|documented contribution| P
+    R1 --> S1[Source A]
+    R2 --> S2[Source B]
+```
+
+This is a conceptual pattern, not an RDF schema. Existing directories and knowledge graphs should be connected rather than replaced. Non-semantic resources may be transformed into RDF when access conditions permit. Independent graphs retain their source attribution and update responsibilities. The extent of existing semantic federation remains a question for the state-of-the-art review.
 
 ## Conceptual relationships
 
@@ -132,6 +157,7 @@ OAKE retains the reuse-first orientation of the initial conceptual model.
 | Place and spatial relationships | GeoSPARQL |
 | Organisation | W3C ORG |
 | Person | FOAF |
+| Actor identifiers and reconciliation | ORCID, ROR and Wikidata as candidate identifier sources, subject to scope, evidence and access conditions |
 | Time | OWL-Time |
 | Observation and result | SOSA/SSN |
 | Instrument, platform and deployment | SOSA/SSN; SAREF and SAREF4ENVI for complementary device requirements |
@@ -188,14 +214,16 @@ A knowledge graph can use the shared foundation without requiring a dedicated ex
 
 ## Initial applications and coverage
 
-The intended sequence follows the roadmap: TESS / STARS4ALL, Allsky, FRIPON, then the astronomy ecosystem in Brittany. These are proposed applications; network-specific choices are to be discussed with the relevant teams.
+The intended sequence follows the roadmap: TESS-W / STARS4ALL and Allsky in v0.1.0, FRIPON in v0.2.0, then broader actor coverage including the astronomy ecosystem in Brittany as a candidate for v0.3.0 or later. These are proposed applications; network-specific choices are to be discussed with the relevant teams.
 
 | Application | Main conceptual requirements | Initial CQ coverage |
 | --- | --- | --- |
-| TESS / STARS4ALL | Photometers, sites, deployments, operators, network participation and resource access | CQ11–CQ15, CQ20–CQ23, CQ31, CQ36, CQ38–CQ39 |
+| TESS-W / STARS4ALL | Photometers, sites, deployments, operators, network participation and resource access | CQ11–CQ15, CQ20–CQ23, CQ31, CQ36, CQ38–CQ39 |
 | Allsky | Camera installations, camera–lens configurations, sites, contributors and image or service access | CQ11–CQ15, CQ30–CQ31, CQ36–CQ39 |
 | FRIPON | Stations, instruments, sites, participating organisations and network roles | CQ12–CQ15, CQ19–CQ20, CQ31, CQ36, CQ38–CQ39 |
 | Astronomy in Brittany | Organisations, activities, places, facilities, resources, networks and territorial relationships | CQ1–CQ4, CQ16–CQ20, CQ24–CQ35, CQ38–CQ39 |
+
+CQ40–CQ42 are cross-cutting priorities for the two initial pilots. CQ43 and CQ44 may be partially supported depending on source coverage.
 
 Coverage does not imply that every source contains the required data. Observations and their results remain within OAKE's scope even where an initial graph concentrates on infrastructure metadata.
 
@@ -231,8 +259,25 @@ These are expected outcomes for a future RDF fixture and queries, not results of
 
 ---
 
+### Actor federation validation scenario
+
+In a fictional fixture, records R1 and R2 from separate sources describe actor A, with verified identity evidence. R1 documents affiliation with organisation O; R2 documents a contribution to activity P shared with actor B. The sources report different values for an attribute of A, with overlapping validity periods. A third record R3 shares A's name but lacks identity evidence.
+
+Expected answers:
+
+- **CQ40:** discover A through both source records and retain their identifiers.
+- **CQ41:** reconcile R1 and R2, but do not merge R3 on name alone.
+- **CQ42:** return the documented affiliation and contextual roles, without inventing missing dates.
+- **CQ43:** return the documented shared activity and contributions, not inferred collaboration from common membership.
+- **CQ44:** return both source-specific values and their provenance; do not silently select one or interpret a missing value as a contradiction.
+
+These are proposed acceptance tests, not implemented query results.
+
 ## Open modelling decisions
 
+- [ ] Evaluate actor identifier sources and select patterns for source records, verified identity links, affiliations and contextual roles.
+- [ ] Select a pattern for preserving source-specific claims and discrepancies across independent graphs, respecting source access and personal data constraints.
+- [ ] Implement actor federation fixtures and test CQ40–CQ44, documenting partial coverage.
 - [ ] Select and version the concrete patterns for instrument type, device model and component configuration.
 - [ ] Resolve the boundaries between observing facility, installation, station, site and platform using representative cases.
 - [ ] Select patterns for network dimensions, participation roles and validity periods.
@@ -256,6 +301,9 @@ This conceptual model follows the OAKE Modelling Principles:
 - MP3 — Prefer modularity
 - MP4 — Prefer generic semantic relations
 - MP5 — Prefer controlled vocabularies
+- MP12 — Connect rather than replace existing resources
+- MP13 — Prioritise actors and cross-community relationships
+- MP14 — Preserve provenance and validate integrated knowledge
 
 Future revisions should remain consistent with these principles and retain traceability to the competency questions.
 
