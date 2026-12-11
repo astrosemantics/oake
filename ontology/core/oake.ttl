@@ -1,4 +1,4 @@
-# OAKE v0.1.0 candidate — OWL core (TBox).
+# OAKE v0.1.0 — OWL core (TBox).
 # Descriptive metadata: ontology/metadata/oake-metadata.ttl.
 @prefix oake: <https://w3id.org/astrosemantics/oake/> .
 @prefix org: <http://www.w3.org/ns/org#> .
@@ -420,6 +420,6 @@ oake:RecognitionAward a owl:Class ;
 
 oake: a owl:Ontology ;
     rdfs:seeAlso <https://github.com/astrosemantics/oake/blob/main/ontology/metadata/oake-metadata.ttl> ;
-    owl:versionIRI <https://w3id.org/astrosemantics/oake/version/0.1.0> ;
+    owl:versionIRI <https://w3id.org/astrosemantics/oake/0.1.0> ;
     owl:versionInfo "0.1.0" .
 
