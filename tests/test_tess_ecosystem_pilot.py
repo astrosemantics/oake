@@ -1,0 +1,49 @@
+"""Offline regression checks for the additive TESS catalogue pilot."""
+import unittest
+from pathlib import Path
+from rdflib import Graph, Namespace, URIRef
+from rdflib.namespace import RDF, SKOS, DCTERMS, OWL
+
+ROOT = Path(__file__).resolve().parents[1]
+EX = Namespace('https://w3id.org/astrosemantics/oake/examples/tess/')
+SAREF = Namespace('https://saref.etsi.org/core/')
+S4 = Namespace('https://saref.etsi.org/saref4envi/')
+SOSA = Namespace('http://www.w3.org/ns/sosa/')
+DCAT = Namespace('http://www.w3.org/ns/dcat#')
+
+class TessEcosystemTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.pilot = Graph().parse(ROOT / 'examples/tess-ecosystem-pilot.ttl')
+        cls.combined = Graph().parse(ROOT / 'examples/tess-ecosystem-pilot.ttl')
+        cls.combined.parse(ROOT / 'examples/tess-stars1523.ttl')
+
+    def test_four_models(self):
+        for model in ('w','p','tas','c4'):
+            self.assertIn((EX['tess-model-'+model], RDF.type, SAREF.DeviceKind), self.pilot)
+        self.assertIn((EX['tess-model-tas'], DCTERMS.relation, S4.TESS), self.pilot)
+
+    def test_device_kind_path(self):
+        rows = list(self.combined.query('''PREFIX saref: <https://saref.etsi.org/core/>
+        PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+        PREFIX ex: <https://w3id.org/astrosemantics/oake/examples/tess/>
+        SELECT DISTINCT ?kind WHERE { ex:stars1523 saref:hasDeviceKind ?kind .
+            ?kind skos:broader+ <https://saref.etsi.org/saref4envi/TESS> . }'''))
+        self.assertEqual([r.kind for r in rows], [EX['tess-model-w']])
+        self.assertIn((EX.stars1523, RDF.type, SOSA.Sensor), self.combined)
+
+    def test_revisions(self):
+        self.assertEqual(set(self.pilot.subjects(DCTERMS.isVersionOf, EX['tess-model-c4'])),
+                         {EX['tess-model-c4-first'], EX['tess-model-c4-second']})
+        self.assertFalse(list(self.combined.objects(EX.stars1523, SAREF.hasVersion)))
+        self.assertFalse(list(self.combined.objects(EX.stars1523, SAREF.hasRevisionNumber)))
+
+    def test_project_catalogue(self):
+        project = URIRef('https://doi.org/10.3030/688135')
+        self.assertIn((EX['tess-network'], DCTERMS.relation, project), self.pilot)
+        self.assertIn((EX['stars4all-zenodo'], DCAT.landingPage, URIRef('https://zenodo.org/communities/stars4all/records')), self.pilot)
+        self.assertNotEqual(EX['stars4all-foundation'], project)
+
+    def test_no_new_tbox_terms(self):
+        for t in (OWL.Class, OWL.ObjectProperty, OWL.DatatypeProperty, OWL.Ontology):
+            self.assertFalse(list(self.pilot.subjects(RDF.type, t)))

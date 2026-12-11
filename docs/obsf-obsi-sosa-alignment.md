@@ -18,7 +18,7 @@ Inputs: OBSF `facilities_1.0(1).ttl`, v1.0; OBSI `merged_IVOA-2026-05-29_instrum
 | Literal objects of owl:sameAs | 2,370 | 97 |
 | Original Turtle parses | No | Yes |
 
-OBSF was parsed after prepending the missing RDFS prefix in memory. The supplied source files were not modified. The catalogue class and entity identifiers use HTTPS namespaces; preserve these exact IRIs. The catalogue metadata and identity assertions require further review before any complete import. In particular, literal-valued identity assertions must not be copied as OWL identity axioms. The absence of a declared licence must be clarified before redistributing catalogue content.
+OBSF was parsed after prepending the missing RDFS prefix in memory. The supplied source files were not modified. The catalogue class and entity identifiers use HTTPS namespaces; preserve these exact IRIs. The catalogue metadata and identity assertions require further review before any complete import. In particular, literal-valued identity assertions must not be copied as OWL identity axioms. The supplied catalogue distributions contain no explicit `dcterms:license` statements. The canonical IVOA OBSF vocabulary, however, falls under the IVOA registry default CC0 licence (unless otherwise specified), consistent with the user-provided WebVOWL screenshot. This does not establish licensing for additional content in the portal distribution or for OBSI. Verify each distribution before redistribution. The canonical OBSF vocabulary dated 2026-06-09 is explicitly preliminary; its terms may disappear without notice. Treat OBSF links as experimental and record their version and evidence. The WebVOWL screenshot reports 3,152 `skos:Concept` individuals, unlike the supplied portal Turtle which has no explicit `skos:Concept` typing. A direct RDF comparison remains pending. Preserve exact IRIs and distinguish catalogue concepts from physical entities. Neither SKOS broader/narrower relations nor matching labels alone establish physical containment or identity. See `ontoportal-astro-reuse-assessment.md` for the maturity and identifier stability policy.
 
 ### Integration decisions
 
@@ -67,12 +67,14 @@ The WMDR terms and BUFR codes are not interchangeable. The former describe obser
 
 ## 5. Verification and open work
 
-Run `python tests/check_alignment_pilot.py PATH_TO_OAKE_ARCHIVE.zip` and `python tests/check_wmo_phenomenon.py` with RDFLib. These smoke tests demonstrate query patterns, not OWL 2 DL consistency, full competency-question coverage or observational accuracy. The archive used was `oake-main_202612111045.zip`.
+Run `python -m unittest discover -s tests -v` from the repository root with the dependencies in `requirements-dev.txt`. The seven SPARQL smoke checks and the check against identity assertions are included in `tests/test_alignment_pilots.py` and are discovered by the existing quality-checks workflow. The tests read the repository-local examples, require no external archive or network access, and demonstrate query patterns, not OWL 2 DL consistency, full competency-question coverage or observational accuracy. The initial reference snapshot was `oake-main_202612111045.zip`.
 
 Before release: confirm the final SOSA/SSN version and term status; review the UCD integration pattern, licence and catalogue identity evidence; check the WMO taxonomy for additional stable identifiers; reconcile the documentation with the final TBox; check whether existing vocabularies already cover any remaining phenomena. No new ontology class or property is warranted by these examples alone. Keep FRIPON integration on the existing later-release roadmap.
 
 ## References (consulted 2026-12-11)
 
+- IVOA registry and default CC0 licence: https://www.ivoa.net/rdf/
+- Official OBSF description and draft status: https://www.ivoa.net/rdf/obsfacility/2026-06-09/obsfacility.html
 - W3C SOSA/SSN 2023 edition: https://www.w3.org/TR/vocab-ssn-2023/
 - WMO Cloud Atlas classification: https://cloudatlas.wmo.int/en/general-classification-of-meteors.html
 - Photometeors: https://cloudatlas.wmo.int/en/photometeors.html

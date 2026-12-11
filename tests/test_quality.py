@@ -38,7 +38,7 @@ class QualityTests(unittest.TestCase):
                 self.assertEqual([row.asdict()[variable] for row in rows], [URIRef(expected)])
 
     def test_deprecated_ssn_in_queries(self):
-        pattern = r"ssn:(?:" + "|".join(DEPRECATED) + r")(?![\\w-])"
+        pattern = r"ssn:(?:" + "|".join(DEPRECATED) + r")(?![\w-])"
         for path in (ROOT / "queries").rglob("*.rq"):
             with self.subTest(path=path):
                 text = path.read_text(encoding="utf-8")
@@ -50,7 +50,7 @@ class QualityTests(unittest.TestCase):
         for path in ROOT.rglob("*.md"):
             text = path.read_text(encoding="utf-8")
             text = re.sub(r"```.*?```", "", text, flags=re.S)
-            for target in re.findall(r"!?\\[[^\\]]*\\]\\(([^)\\s]+)\\)", text):
+            for target in re.findall(r"!?\[[^\]]*\]\(([^)\s]+)\)", text):
                 url = urlsplit(target)
                 if url.scheme or url.netloc or not url.path:
                     continue
