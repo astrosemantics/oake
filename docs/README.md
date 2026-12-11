@@ -20,3 +20,13 @@ Scientific and technical documentation for OAKE.
 - [instrument-modelling.md](instrument-modelling.md)
 - [deployment-modelling.md](deployment-modelling.md)
 - [network-participation-modelling.md](network-participation-modelling.md)
+
+## Experimental interoperability assessments and pilots
+
+These documents and the associated examples are non-normative. Candidate terms and mappings are subject to review before the core ontology is released.
+
+- [allsky-ecosystem-pilot.md](allsky-ecosystem-pilot.md)
+- [darksky-history-pilot.md](darksky-history-pilot.md)
+- [obsf-obsi-sosa-alignment.md](obsf-obsi-sosa-alignment.md)
+- [ontoportal-astro-reuse-assessment.md](ontoportal-astro-reuse-assessment.md)
+- [tess-ecosystem-pilot.md](tess-ecosystem-pilot.md)

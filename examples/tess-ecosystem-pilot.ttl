@@ -1,0 +1,75 @@
+# Non-normative pilot. Local IRIs identify proposed catalogue records,
+# not new OAKE ontology terms. No hardware revision is asserted for stars1523.
+@prefix ex: <https://w3id.org/astrosemantics/oake/examples/tess/> .
+@prefix oake: <https://w3id.org/astrosemantics/oake/> .
+@prefix saref: <https://saref.etsi.org/core/> .
+@prefix s4envi: <https://saref.etsi.org/saref4envi/> .
+@prefix schema: <https://schema.org/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<https://doi.org/10.3030/688135> a schema:Project ;
+    rdfs:label "STARS4ALL" ; dct:identifier "688135" ;
+    schema:startDate "2016-01-01"^^xsd:date ; schema:endDate "2018-12-31"^^xsd:date ;
+    dct:source <https://cordis.europa.eu/project/id/688135> .
+
+ex:stars4all-foundation a org:Organization ;
+    rdfs:label "STARS4ALL Foundation"@en ;
+    schema:url <https://foundation.stars4all.eu/> ;
+    dct:relation <https://doi.org/10.3030/688135> ;
+    dct:description "Supports the continued production and maintenance of the TESS network and provision of open data."@en ;
+    dct:source <https://foundation.stars4all.eu/> .
+
+ex:tess-network a oake:ObservingNetwork ;
+    rdfs:label "STARS4ALL TESS photometer network"@en ;
+    dct:relation <https://doi.org/10.3030/688135>, ex:stars4all-foundation ;
+    dct:references ex:tess-model-w, ex:tess-model-c4, ex:stars4all-zenodo, ex:tess-dashboard, ex:tess-monthly-archive ;
+    dct:source <https://guaix.fis.ucm.es/tess/>, <https://foundation.stars4all.eu/> .
+
+ex:tess-model-w a saref:DeviceKind ; rdfs:label "TESS-W" ; saref:hasModel "TESS-W" ;
+    skos:broader s4envi:TESS ;
+    dct:description "Fixed-site night-sky brightness monitoring photometer with Wi-Fi and MQTT data transmission."@en ;
+    dct:relation <https://doi.org/10.3030/688135> ;
+    dct:references <https://github.com/cristogg/TESS-W>, <https://doi.org/10.5281/zenodo.1492285> ;
+    dct:source <https://guaix.fis.ucm.es/tess/models> .
+ex:tess-model-p a saref:DeviceKind ; rdfs:label "TESS-P" ; saref:hasModel "TESS-P" ;
+    skos:broader s4envi:TESS ;
+    dct:description "Portable photometer with Bluetooth connection and smartphone-assisted geolocation."@en ;
+    dct:source <https://guaix.fis.ucm.es/tess/models> .
+ex:tess-model-tas a saref:DeviceKind ; rdfs:label "TAS" ; saref:hasModel "TAS" ;
+    dct:relation s4envi:TESS ;
+    dct:description "Automated scanning equipment for mapping sky brightness over the celestial vault."@en ;
+    dct:source <https://guaix.fis.ucm.es/tess/models> .
+ex:tess-model-c4 a saref:DeviceKind ; rdfs:label "TESS-4C" ; saref:hasModel "TESS-4C" ;
+    skos:broader s4envi:TESS ;
+    dct:description "Four-channel photometer for spectral characterisation of night-sky brightness."@en ;
+    dct:references <https://zenodo.org/records/13992527> ;
+    dct:source <https://guaix.fis.ucm.es/tess/TESS-4C> .
+
+# Descriptive revision labels from the UCM page; not formal version numbers.
+ex:tess-model-c4-first a saref:DeviceKind ; rdfs:label "TESS-4C (first version)"@en ;
+    skos:broader ex:tess-model-c4 ; dct:isVersionOf ex:tess-model-c4 ;
+    dct:source <https://guaix.fis.ucm.es/tess/TESS-4C> .
+ex:tess-model-c4-second a saref:DeviceKind ; rdfs:label "TESS-4C (second version)"@en ;
+    skos:broader ex:tess-model-c4 ; dct:isVersionOf ex:tess-model-c4 ;
+    dct:source <https://guaix.fis.ucm.es/tess/TESS-4C> .
+
+ex:stars4all-zenodo a dcat:Catalog ;
+    dct:title "Community of STARS4ALL Project"@en ;
+    dcat:landingPage <https://zenodo.org/communities/stars4all/records> ;
+    dct:relation <https://doi.org/10.3030/688135> .
+ex:tess-dashboard a schema:WebSite ; rdfs:label "STARS4ALL Grafana dashboards"@en ;
+    schema:url <https://tess.dashboards.stars4all.eu/> ;
+    dct:source <https://guaix.fis.ucm.es/tess/models> .
+ex:tess-monthly-archive a schema:WebSite ; rdfs:label "UCM GUAIX monthly sky-brightness archive"@en ;
+    schema:url <https://fta-cloud.fis.ucm.es/index.php/s/Gr9DAbfiX8Pdm86> ;
+    dct:description "Public monthly files per photometer, using the IDA-IAU sky-brightness reporting format as stated by UCM."@en ;
+    dct:source <https://guaix.fis.ucm.es/tess/models> .
+
+# Additive link to the device already described in tess-stars1523.ttl.
+# Network participation dates and hardware / firmware versions remain unasserted.
+ex:stars1523 saref:hasDeviceKind ex:tess-model-w .

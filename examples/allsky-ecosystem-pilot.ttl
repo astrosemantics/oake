@@ -1,0 +1,61 @@
+# Non-normative additive graph; no new OAKE ontology terms.
+# Map registration, physical observing system and software are distinct.
+@prefix ex: <https://w3id.org/astrosemantics/oake/examples/allsky/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix schema: <https://schema.org/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:thomas-jacquin a foaf:Person, prov:Agent ;
+    foaf:name "Thomas Jacquin" ;
+    dct:source <https://www.thomasjacquin.com/all-sky-camera/>,
+        <https://allskyteam.github.io/allsky/> .
+
+ex:allsky-team a prov:Agent ;
+    rdfs:label "Allsky Team"@en ;
+    foaf:homepage <https://github.com/AllskyTeam> ;
+    dct:description "Collaborative software development team."@en ;
+    dct:source <https://allskyteam.github.io/allsky/>, <https://github.com/AllskyTeam> .
+
+ex:allsky-project a schema:Project ;
+    rdfs:label "Allsky Camera project"@en, "Projet Allsky Camera"@fr ;
+    schema:founder ex:thomas-jacquin ;
+    dct:relation ex:allsky-team, ex:allsky-upstream-software, ex:allsky-map ;
+    dct:references ex:allsky-origin-article ;
+    dct:source <https://www.thomasjacquin.com/all-sky-camera/>, <https://github.com/AllskyTeam/allsky> .
+
+ex:allsky-origin-article a schema:BlogPosting ;
+    dct:title "All Sky Camera"@en ;
+    dct:creator ex:thomas-jacquin ;
+    dct:issued "2016-02-05"^^xsd:date ;
+    schema:url <https://www.thomasjacquin.com/all-sky-camera/> .
+
+ex:allsky-upstream-software a schema:SoftwareApplication, prov:Entity ;
+    rdfs:label "Allsky software"@en ;
+    dct:creator ex:thomas-jacquin ;
+    schema:maintainer ex:allsky-team ;
+    schema:softwareHelp <https://allskyteam.github.io/allsky/> ;
+    dct:relation ex:allsky-project, ex:allsky-source-code, ex:allsky-map ;
+    dct:source <https://github.com/AllskyTeam/allsky>, <https://allskyteam.github.io/allsky/> .
+
+ex:allsky-source-code a schema:SoftwareSourceCode ;
+    rdfs:label "Allsky source code"@en ;
+    schema:codeRepository <https://github.com/AllskyTeam/allsky> ;
+    schema:targetProduct ex:allsky-upstream-software ;
+    dct:license <https://spdx.org/licenses/MIT.html> ;
+    dct:references <https://github.com/AllskyTeam/allsky/tags> ;
+    dct:source <https://github.com/AllskyTeam/allsky> .
+
+ex:allsky-map a schema:WebApplication, schema:Map ;
+    rdfs:label "Allsky Map"@en, "Carte mondiale Allsky"@fr ;
+    schema:url <https://www.thomasjacquin.com/allsky-map/> ;
+    dct:description "Discovery map of voluntarily registered Allsky camera installations, with optional links to images and station websites."@en ;
+    dct:relation ex:allsky-project, ex:allsky-upstream-software ;
+    dct:source <https://allskyteam.github.io/allsky/allsky_guide/howtos/allsky_map.html> .
+
+# Additive link to the existing locally described software resource.
+# This does not claim that a particular release is installed or that the
+# observing system is currently registered on the map.
+ex:allsky-software dct:relation ex:allsky-upstream-software .

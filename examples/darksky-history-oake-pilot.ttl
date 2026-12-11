@@ -1,0 +1,244 @@
+# Non-normative pilot. Example IRIs are not production identifiers.
+# Dates of source publication are not assumed to be dates of legal effect.
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix ex: <https://example.org/oake/darksky-pilot/> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix oake: <https://w3id.org/astrosemantics/oake/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix schema: <https://schema.org/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:alpes-azur-mercantour-record-2019 a prov:Entity,
+        oake:RecognitionAward ;
+    dcterms:temporal "2019"^^xsd:gYear ;
+    prov:wasDerivedFrom <https://darksky.org/news/alpes-azur-mercantour-becomes-first-international-dark-sky-reserve-to-expand-its-certified-boundaries/> ;
+    prov:wasGeneratedBy ex:review ;
+    oake:awardingOrganisation ex:darksky ;
+    oake:recognitionProgramme ex:darksky-programme ;
+    oake:recognitionRecipient ex:alpes-azur-mercantour ;
+    oake:recognitionType ex:idsr .
+
+ex:lanester-loss-2024-2025 a prov:Entity ;
+    dcterms:references ex:edition-2024-2025 ;
+    dcterms:relation ex:anpcen-programme ;
+    dcterms:subject ex:lanester ;
+    dcterms:type ex:delabelled ;
+    prov:wasDerivedFrom <https://www.anpcen.fr/docs/20250930195518_868rr8_doc327.pdf#page=18> ;
+    prov:wasGeneratedBy ex:review .
+
+ex:lanester-record-2017 a prov:Entity,
+        oake:RecognitionAward ;
+    dcterms:references ex:edition-2017 ;
+    prov:wasDerivedFrom <https://www.anpcen.fr/docs/20180319183014_3y2r1f_doc225.pdf#page=13> ;
+    prov:wasGeneratedBy ex:review ;
+    oake:awardingOrganisation ex:anpcen ;
+    oake:recognitionLevel ex:stars-1 ;
+    oake:recognitionProgramme ex:anpcen-programme ;
+    oake:recognitionRecipient ex:lanester ;
+    oake:recognitionType ex:vve .
+
+ex:prealpes-record-2019-2020 a prov:Entity,
+        oake:RecognitionAward ;
+    dcterms:references ex:edition-2019-2020 ;
+    prov:wasDerivedFrom <https://www.anpcen.fr/docs/20210526212126_5zymnz_doc303.pdf#page=12> ;
+    prov:wasGeneratedBy ex:review ;
+    oake:awardingOrganisation ex:anpcen ;
+    oake:recognitionProgramme ex:anpcen-programme ;
+    oake:recognitionRecipient ex:prealpes ;
+    oake:recognitionType ex:tvve .
+
+ex:reserve-extent-2026 a prov:Entity,
+        schema:Place ;
+    dcterms:temporal "2026"^^xsd:gYear ;
+    prov:specializationOf ex:alpes-azur-mercantour ;
+    prov:wasDerivedFrom <https://darksky.org/news/alpes-azur-mercantour-becomes-first-international-dark-sky-reserve-to-expand-its-certified-boundaries/> ;
+    prov:wasGeneratedBy ex:review ;
+    prov:wasRevisionOf ex:reserve-extent-2019 ;
+    schema:additionalProperty [ a schema:PropertyValue ;
+            schema:name "Municipalities included" ;
+            schema:unitText "municipalities" ;
+            schema:value 92 ],
+        [ a schema:PropertyValue ;
+            schema:name "Certified area" ;
+            schema:unitText "km²" ;
+            schema:value 3700 ] .
+
+ex:roquesteron-record-2019-2020 a prov:Entity,
+        oake:RecognitionAward ;
+    dcterms:references ex:edition-2019-2020 ;
+    prov:wasDerivedFrom <https://www.anpcen.fr/docs/20210526212126_5zymnz_doc303.pdf#page=13> ;
+    prov:wasGeneratedBy ex:review ;
+    oake:awardingOrganisation ex:anpcen ;
+    oake:recognitionLevel ex:stars-3 ;
+    oake:recognitionProgramme ex:anpcen-programme ;
+    oake:recognitionRecipient ex:roquesteron ;
+    oake:recognitionType ex:vve .
+
+ex:roquesteron-record-2024-2025 a prov:Entity,
+        oake:RecognitionAward ;
+    dcterms:references ex:edition-2024-2025 ;
+    prov:wasDerivedFrom <https://www.anpcen.fr/docs/20250930195518_868rr8_doc327.pdf#page=11> ;
+    prov:wasGeneratedBy ex:review ;
+    oake:awardingOrganisation ex:anpcen ;
+    oake:recognitionLevel ex:stars-4 ;
+    oake:recognitionProgramme ex:anpcen-programme ;
+    oake:recognitionRecipient ex:roquesteron ;
+    oake:recognitionType ex:vve .
+
+ex:salperwick-record-2017 a prov:Entity,
+        oake:RecognitionAward ;
+    dcterms:references ex:edition-2017 ;
+    prov:wasDerivedFrom <https://www.anpcen.fr/docs/20180319183014_3y2r1f_doc225.pdf#page=14> ;
+    prov:wasGeneratedBy ex:review ;
+    oake:awardingOrganisation ex:anpcen ;
+    oake:recognitionLevel ex:stars-2 ;
+    oake:recognitionProgramme ex:anpcen-programme ;
+    oake:recognitionRecipient ex:salperwick ;
+    oake:recognitionType ex:vve .
+
+ex:salperwick-record-2024-2025 a prov:Entity,
+        oake:RecognitionAward ;
+    dcterms:references ex:edition-2024-2025 ;
+    prov:wasDerivedFrom <https://www.anpcen.fr/docs/20250930195518_868rr8_doc327.pdf#page=11> ;
+    prov:wasGeneratedBy ex:review ;
+    oake:awardingOrganisation ex:anpcen ;
+    oake:recognitionLevel ex:stars-4 ;
+    oake:recognitionProgramme ex:anpcen-programme ;
+    oake:recognitionRecipient ex:salperwick ;
+    oake:recognitionType ex:vve .
+
+ex:darksky-programme a oake:RecognitionProgramme ;
+    dcterms:created "2001"^^xsd:gYear ;
+    prov:wasDerivedFrom <https://darksky.org/what-we-do/international-dark-sky-places/conservation/> ;
+    schema:name "International Dark Sky Places" ;
+    oake:administeredBy ex:darksky .
+
+ex:delabelled a skos:Concept ;
+    skos:prefLabel "Removal from the labelled list"@en .
+
+ex:idsr a skos:Concept ;
+    skos:prefLabel "International Dark Sky Reserve"@en .
+
+ex:prealpes a geo:Feature,
+        schema:Place ;
+    schema:name "Parc naturel régional des Préalpes d’Azur"@fr .
+
+ex:reserve-extent-2019 a prov:Entity,
+        schema:Place ;
+    dcterms:temporal "2019"^^xsd:gYear ;
+    prov:specializationOf ex:alpes-azur-mercantour ;
+    prov:wasDerivedFrom <https://darksky.org/news/alpes-azur-mercantour-becomes-first-international-dark-sky-reserve-to-expand-its-certified-boundaries/> ;
+    prov:wasGeneratedBy ex:review ;
+    schema:additionalProperty [ a schema:PropertyValue ;
+            schema:name "Municipalities included" ;
+            schema:unitText "municipalities" ;
+            schema:value 75 ],
+        [ a schema:PropertyValue ;
+            schema:name "Certified area" ;
+            schema:unitText "km²" ;
+            schema:value 2300 ] .
+
+ex:stars-1 a skos:Concept ;
+    skos:notation "1" ;
+    skos:prefLabel "1 étoile"@fr .
+
+ex:stars-2 a skos:Concept ;
+    skos:notation "2" ;
+    skos:prefLabel "2 étoiles"@fr .
+
+ex:stars-3 a skos:Concept ;
+    skos:notation "3" ;
+    skos:prefLabel "3 étoiles"@fr .
+
+ex:tvve a skos:Concept ;
+    skos:prefLabel "Territoire de Villes et Villages Étoilés"@fr .
+
+<https://www.anpcen.fr/docs/20180319183014_3y2r1f_doc225.pdf#page=13> dcterms:isPartOf <https://www.anpcen.fr/docs/20180319183014_3y2r1f_doc225.pdf> .
+
+<https://www.anpcen.fr/docs/20180319183014_3y2r1f_doc225.pdf#page=14> dcterms:isPartOf <https://www.anpcen.fr/docs/20180319183014_3y2r1f_doc225.pdf> .
+
+<https://www.anpcen.fr/docs/20210526212126_5zymnz_doc303.pdf#page=1> dcterms:isPartOf <https://www.anpcen.fr/docs/20210526212126_5zymnz_doc303.pdf> .
+
+<https://www.anpcen.fr/docs/20210526212126_5zymnz_doc303.pdf#page=12> dcterms:isPartOf <https://www.anpcen.fr/docs/20210526212126_5zymnz_doc303.pdf> .
+
+<https://www.anpcen.fr/docs/20210526212126_5zymnz_doc303.pdf#page=13> dcterms:isPartOf <https://www.anpcen.fr/docs/20210526212126_5zymnz_doc303.pdf> .
+
+<https://www.anpcen.fr/docs/20250930195518_868rr8_doc327.pdf#page=18> dcterms:isPartOf <https://www.anpcen.fr/docs/20250930195518_868rr8_doc327.pdf> .
+
+ex:darksky a org:Organization,
+        schema:Organization ;
+    schema:name "DarkSky International" .
+
+ex:edition-2017 a prov:Activity ;
+    rdfs:label "ANPCEN edition 2017" ;
+    dcterms:isPartOf ex:anpcen-programme ;
+    dcterms:references <https://www.anpcen.fr/docs/20180319183014_3y2r1f_doc225.pdf> .
+
+ex:edition-2019-2020 a prov:Activity ;
+    rdfs:label "ANPCEN edition 2019-2020" ;
+    dcterms:isPartOf ex:anpcen-programme ;
+    dcterms:references <https://www.anpcen.fr/docs/20210526212126_5zymnz_doc303.pdf> .
+
+ex:lanester a geo:Feature,
+        schema:AdministrativeArea ;
+    schema:name "Lanester"@fr .
+
+ex:roquesteron a geo:Feature,
+        schema:AdministrativeArea ;
+    schema:name "Roquesteron"@fr .
+
+ex:salperwick a geo:Feature,
+        schema:AdministrativeArea ;
+    schema:name "Salperwick"@fr .
+
+ex:stars-4 a skos:Concept ;
+    skos:notation "4" ;
+    skos:prefLabel "4 étoiles"@fr .
+
+<https://www.anpcen.fr/docs/20250930195518_868rr8_doc327.pdf#page=11> dcterms:isPartOf <https://www.anpcen.fr/docs/20250930195518_868rr8_doc327.pdf> .
+
+ex:alpes-azur-mercantour a geo:Feature,
+        schema:Place ;
+    schema:name "Alpes Azur Mercantour"@fr .
+
+ex:edition-2024-2025 a prov:Activity ;
+    rdfs:label "ANPCEN edition 2024-2025" ;
+    dcterms:isPartOf ex:anpcen-programme ;
+    dcterms:references <https://www.anpcen.fr/docs/20250930195518_868rr8_doc327.pdf> .
+
+<https://darksky.org/news/alpes-azur-mercantour-becomes-first-international-dark-sky-reserve-to-expand-its-certified-boundaries/> a prov:Entity ;
+    dcterms:issued "2026-06-17"^^xsd:date .
+
+<https://www.anpcen.fr/docs/20180319183014_3y2r1f_doc225.pdf> a prov:Entity ;
+    dcterms:issued "2018-03-20"^^xsd:date .
+
+<https://www.anpcen.fr/docs/20250930195518_868rr8_doc327.pdf> a prov:Entity ;
+    dcterms:issued "2025-09-30"^^xsd:date .
+
+ex:vve a skos:Concept ;
+    skos:prefLabel "Villes et Villages Étoilés"@fr .
+
+<https://www.anpcen.fr/docs/20210526212126_5zymnz_doc303.pdf> a prov:Entity ;
+    dcterms:issued "2021-05-27"^^xsd:date .
+
+ex:anpcen a org:Organization,
+        schema:Organization ;
+    schema:name "ANPCEN" .
+
+ex:anpcen-programme a oake:RecognitionProgramme ;
+    dcterms:created "2009"^^xsd:gYear ;
+    prov:wasDerivedFrom <https://www.anpcen.fr/docs/20210526212126_5zymnz_doc303.pdf#page=1> ;
+    prov:wasGeneratedBy ex:review ;
+    schema:name "Villes et Villages Étoilés" ;
+    oake:administeredBy ex:anpcen .
+
+ex:review a prov:Activity ;
+    dcterms:date "2026-12-11"^^xsd:date ;
+    prov:used <https://darksky.org/news/alpes-azur-mercantour-becomes-first-international-dark-sky-reserve-to-expand-its-certified-boundaries/>,
+        <https://www.anpcen.fr/docs/20180319183014_3y2r1f_doc225.pdf>,
+        <https://www.anpcen.fr/docs/20210526212126_5zymnz_doc303.pdf>,
+        <https://www.anpcen.fr/docs/20250930195518_868rr8_doc327.pdf> .
+
