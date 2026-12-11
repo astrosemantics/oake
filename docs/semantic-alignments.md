@@ -29,6 +29,15 @@ OAKE acts as a semantic integration framework between these resources
 rather than attempting to replace them.
 
 
+## Actor discovery and federation
+
+In accordance with MP12–MP14 and CQ40–CQ44, OAKE prioritises the discovery
+and interconnection of astronomical actors across existing directories,
+registries and knowledge graphs. Source records, real-world actors and
+identifiers must remain distinguishable. Existing resources should be
+connected rather than replaced; non-RDF sources may be transformed where
+licensing and access conditions permit.
+
 ## Decision categories
 
 Semantic alignment decisions use the following categories:
@@ -43,12 +52,23 @@ Semantic alignment decisions use the following categories:
 - **OPEN** — further investigation is required before a decision can be made.
 
 
+A decision describes the intended modelling approach, not proof of an
+implemented or validated mapping. Candidate resources are not automatically
+normative dependencies. Record the vocabulary version, term IRI, mapping
+rationale and validation evidence before promoting an alignment to an
+implemented pattern.
+
 ## Current alignment overview
 
 | Concept | Candidate semantic resources | Decision |
 |---|---|---|
 | Agent | PROV-O | REUSE |
 | Activity | PROV-O | REUSE |
+| Person | PROV-O, FOAF | ALIGN |
+| Membership, affiliation and role | W3C ORG, PROV-O, SKOS | ALIGN |
+| Actor identity and external identifiers | ORCID, ROR, Wikidata | ALIGN / OPEN |
+| Source record and provenance | PROV-O, DCAT | ALIGN |
+| Cross-community collaboration | PROV-O, W3C ORG, PPSR Core, CSO | ALIGN / OPEN |
 | Place | GeoSPARQL | REUSE |
 | Time | OWL-Time | REUSE |
 | Organisation | W3C ORG | REUSE |
@@ -63,6 +83,70 @@ Semantic alignment decisions use the following categories:
 | Citizen Science / Public Participation | PPSR Core, CSO, SOSA/SSN, PROV-O | ALIGN |
 | Recognition | Schema.org, CCCEV, PROV-O, W3C ORG, OWL-Time | ALIGN / OPEN |
 
+
+## Actors, identities and relationships
+
+**Requirement**
+
+Represent people, organisations and their contextual relationships across
+professional, amateur and participatory astronomy (CQ40–CQ44).
+
+**Candidate semantic resources**
+
+- PROV-O, FOAF, W3C ORG and SKOS
+- ORCID, ROR and Wikidata as candidate identity resources, not ontologies
+  to be imported wholesale
+- DCAT and PROV-O for source datasets and provenance
+
+**Assessment**
+
+Use `prov:Agent` as a generic actor concept, evaluating `foaf:Person` and
+`org:Organization` for more specific descriptions. Evaluate `org:Membership`,
+`org:member`, `org:organization` and `org:role` for contextual membership.
+Use qualified PROV-O associations where an actor contributes to an activity
+in a particular role. Do not equate membership with participation or infer
+professional status from either. SKOS may describe controlled role concepts.
+
+ORCID, ROR and Wikidata identifiers may support identity reconciliation
+where their scope and evidence are appropriate. They do not cover every
+astronomical actor. Keep local identifiers where necessary. A directory
+record is not necessarily the actor it describes. Use `owl:sameAs` only
+for established identity between resources denoting the same entity, not
+for uncertain matches or links between records and actors. Preserve source
+identifiers, retrieval dates, mapping evidence and conflicting assertions;
+absence of a statement does not establish its negation.
+
+**OAKE decision**
+
+**ALIGN / OPEN**
+
+Reuse generic actor semantics; no OAKE-specific `AstronomicalActor` class
+is introduced at this stage. Evaluate the patterns using TESS-W and Allsky
+in version 0.1.0, with FRIPON as a subsequent extension. Respect source
+licences, privacy and data minimisation, especially for individuals.
+
+**Open issues**
+
+- Inventory existing actor directories and assess coverage, identifiers,
+  licences, access and semantic representations.
+- Validate identity reconciliation and membership patterns against CQ40–CQ44.
+- Define provenance granularity and a reproducible mapping workflow.
+- Use SHACL and representative SPARQL tests to validate graph patterns;
+  distinguish structural validation from factual identity verification.
+- Assess cross-community collaboration patterns without assuming that
+  candidate sources or partnerships are already available.
+
+## SOSA/SSN namespace policy
+
+SOSA/SSN denotes the ontology family, not a single RDF namespace. In
+response to OAKE issue #10, review the exact IRIs of reused terms against
+the targeted SOSA/SSN edition and its published vocabulary. Prefer the
+SOSA namespace for terms defined there in that edition, including the
+relevant system and deployment terms where confirmed. Do not globally
+replace `ssn:` with `sosa:`: SSN-specific terms must retain their correct
+IRIs. Record edition-specific compatibility and check ontology files,
+examples, queries and SHACL shapes together. This document records the
+policy; it does not establish that the migration has been implemented.
 
 ## Physical Resource / Equipment
 
@@ -309,7 +393,8 @@ observation.
 **Assessment**
 
 SOSA/SSN provides `sosa:FeatureOfInterest` for the entity that is the
-target of an execution or deployment.
+feature whose property is observed or otherwise acted upon. A deployment
+should not automatically be treated as an observation of that feature.
 
 This provides an appropriate generic semantic mechanism for linking an
 observation to its target.
@@ -672,6 +757,8 @@ astronomical ecosystem.
 For example, a distributed citizen-science observing network may involve:
 
 - organisations described using W3C ORG;
+- people and contextual affiliations described using FOAF, PROV-O and W3C ORG;
+- reconciled actor identifiers and source records with explicit provenance;
 - participants and projects described using PPSR Core / CSO;
 - instruments, deployments and observations described using SOSA/SSN;
 - acquisition configuration described using the IVOA Provenance Data Model;
@@ -697,6 +784,12 @@ several competency questions and to mappings between the complementary
 semantic resources identified by OAKE.
 
 Current priorities are:
+
+**Foundational work for version 0.1.0:** inventory actor sources, validate
+identity and affiliation patterns against CQ40–CQ44, and audit SOSA/SSN
+term IRIs against issue #10. Use TESS-W and Allsky as pilot cases. The
+following existing investigations remain relevant; their numbering does
+not imply a release commitment.
 
 1. Define mappings between SOSA/SSN, SAREF and astronomy-specific
    resources for instruments and observing facilities.
