@@ -909,3 +909,69 @@ oake:awardActivity a owl:ObjectProperty ;
         "授与記録に文書化された認定・表彰の授与または更新の活動を特定する。記録自体を作成した活動ではない。"@ja,
         "मान्यता अभिलेख में दर्ज सम्मान या मान्यता प्रदान करने अथवा नवीनीकरण की गतिविधि को पहचानता है, न कि अभिलेख बनाने की गतिविधि को।"@hi .
 
+# -----------------------------------------------------------------------------
+# Explicit external term declarations — standalone OWL 2 DL candidate.
+# Annotation declarations reflect local metadata usage only. External vocabulary
+# property types must be reviewed before importing or merging their OWL axioms.
+# No new OAKE terms, imports or external logical axioms are introduced.
+# -----------------------------------------------------------------------------
+
+# AnnotationProperty declarations
+cc:license a owl:AnnotationProperty .
+omv:acronym a owl:AnnotationProperty .
+omv:creationDate a owl:AnnotationProperty .
+omv:description a owl:AnnotationProperty .
+omv:keywords a owl:AnnotationProperty .
+omv:name a owl:AnnotationProperty .
+omv:naturalLanguage a owl:AnnotationProperty .
+omv:status a owl:AnnotationProperty .
+omv:usedOntologyEngineeringTool a owl:AnnotationProperty .
+omv:version a owl:AnnotationProperty .
+dc:coverage a owl:AnnotationProperty .
+dc:language a owl:AnnotationProperty .
+dcterms:abstract a owl:AnnotationProperty .
+dcterms:bibliographicCitation a owl:AnnotationProperty .
+dcterms:created a owl:AnnotationProperty .
+dcterms:creator a owl:AnnotationProperty .
+dcterms:description a owl:AnnotationProperty .
+dcterms:format a owl:AnnotationProperty .
+dcterms:identifier a owl:AnnotationProperty .
+dcterms:language a owl:AnnotationProperty .
+dcterms:license a owl:AnnotationProperty .
+dcterms:publisher a owl:AnnotationProperty .
+dcterms:rightsHolder a owl:AnnotationProperty .
+dcterms:source a owl:AnnotationProperty .
+dcterms:title a owl:AnnotationProperty .
+pav:authoredBy a owl:AnnotationProperty .
+pav:createdBy a owl:AnnotationProperty .
+pav:createdOn a owl:AnnotationProperty .
+pav:curatedBy a owl:AnnotationProperty .
+pav:version a owl:AnnotationProperty .
+vann:preferredNamespacePrefix a owl:AnnotationProperty .
+vann:preferredNamespaceUri a owl:AnnotationProperty .
+voaf:metadataVoc a owl:AnnotationProperty .
+voaf:toDoList a owl:AnnotationProperty .
+skos:definition a owl:AnnotationProperty .
+skos:editorialNote a owl:AnnotationProperty .
+skos:prefLabel a owl:AnnotationProperty .
+skos:scopeNote a owl:AnnotationProperty .
+adms:status a owl:AnnotationProperty .
+dcat:keyword a owl:AnnotationProperty .
+dcat:landingPage a owl:AnnotationProperty .
+prov:wasAttributedTo a owl:AnnotationProperty .
+foaf:name a owl:AnnotationProperty .
+foaf:page a owl:AnnotationProperty .
+schema:codeRepository a owl:AnnotationProperty .
+schema:copyrightHolder a owl:AnnotationProperty .
+mod:acronym a owl:AnnotationProperty .
+mod:competencyQuestion a owl:AnnotationProperty .
+
+# Class declarations
+skos:Concept a owl:Class .
+time:Interval a owl:Class .
+org:Organization a owl:Class .
+prov:Activity a owl:Class .
+prov:Entity a owl:Class .
+
+# ObjectProperty declarations
+time:hasTime a owl:ObjectProperty .
