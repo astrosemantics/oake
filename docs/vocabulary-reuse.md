@@ -25,6 +25,25 @@ amateur astronomy when the same concepts can be represented through a
 shared astronomical vocabulary.
 
 
+## Vocabulary reuse and actor federation
+
+Actor discovery is a foundational priority for OAKE v0.1.0, initially
+through the TESS-W and Allsky pilot networks. Controlled terminology
+should support comparison across existing directories and knowledge graphs
+without replacing their original classifications.
+
+ORCID, ROR and Wikidata are candidate identity and reconciliation resources,
+not interchangeable controlled vocabularies. Their coverage, identifier
+semantics, licensing and suitability must be assessed before integration.
+In particular, ROR should not be assumed to cover all amateur associations.
+
+Source labels and identifiers should be retained alongside any normalised
+classification. SKOS mappings should distinguish exact, close, broader and
+narrower matches according to their actual meaning. Mapping provenance,
+source versions and review status should be recorded. Missing classifications
+must not be interpreted as evidence that an actor lacks a particular role.
+Multilingual labels should be reused where available, with language tags.
+
 ## Decision categories
 
 Vocabulary reuse decisions use the following categories:
@@ -51,6 +70,7 @@ Vocabulary reuse decisions use the following categories:
 | Astronomical object types | IVOA Object Types, SIMBAD, UAT | REUSE / MONITOR |
 | Spectral domains / wavebands | IVOA Messenger vocabulary, UCD1+, PhotDM | REUSE |
 | Organisation types | W3C ORG, SKOS, external organisation classifications | ALIGN / OPEN |
+| Organisational roles and affiliations | W3C ORG, SKOS, source-specific role vocabularies | ALIGN / OPEN |
 | Activity types, techniques and purposes | SOSA/SSN, IVOA semantic resources, UAT, PPSR Core, CSO | ALIGN / OPEN |
 | Network types | W3C ORG, SOSA/SSN, PPSR Core, CSO | ALIGN / OPEN |
 | Operational status | Existing lifecycle and status vocabularies to be investigated | EXTEND / OPEN |
@@ -483,6 +503,36 @@ more systematically.
 - Determine whether astronomy-specific organisation terminology is
   actually required.
 
+## Organisational Roles and Affiliations
+
+**Requirement**
+
+Support discovery of actors and their contextual relationships across
+professional, amateur and participatory astronomy (CQ40–CQ44).
+
+**Candidate resources**
+
+- W3C ORG and SKOS
+- Existing role terminology from astronomical organisations and networks
+- PROV-O for roles in activities
+
+**OAKE decision**
+
+**ALIGN / OPEN**
+
+Distinguish organisational membership and roles from contribution roles,
+organisation types and actor identities. Amateur and professional contexts
+should not be treated as mutually exclusive permanent actor categories.
+Reuse contextual role terminology where available; do not create a new
+OAKE vocabulary before evaluating coverage in the pilot networks.
+
+**Open issues**
+
+- Inventory role labels and classifications in the TESS-W and Allsky sources.
+- Evaluate mappings for membership, coordination and operational roles.
+- Preserve source-specific meanings and temporal context.
+- Assess coverage of CQ40–CQ44 without assuming that all source data are available.
+
 ## Activity Types, Techniques and Purposes
 
 **Requirement**
@@ -837,3 +887,19 @@ recognition types required by OAKE use cases.
   used for its assessment.
 - Represent issuing organisations and validity periods using existing
   semantic resources.
+
+
+## Release priorities and validation
+
+For v0.1.0, prioritise vocabulary requirements demonstrated by TESS-W and
+Allsky, including actor classifications, contextual roles, network types
+and instrument types. FRIPON is a candidate for testing extensibility in
+v0.2.0. Other vocabulary domains remain in scope for investigation, not
+mandatory release deliverables.
+
+Record candidate vocabulary identifiers, versions, licences, coverage,
+mapping decisions and unresolved gaps. Validate mappings against the
+competency questions and representative RDF examples before treating them
+as implemented. Follow the SOSA/SSN 2023 namespace policy in
+[semantic-alignments.md](semantic-alignments.md); do not systematically
+replace the SSN namespace.
