@@ -4,6 +4,8 @@
 
 # OAKE
 
+[![Quality checks](https://github.com/astrosemantics/oake/actions/workflows/quality-checks.yml/badge.svg)](https://github.com/astrosemantics/oake/actions/workflows/quality-checks.yml)
+
 **Ontology for the Astronomical Knowledge Ecosystem**
 
 > A semantic foundation for connecting the worldwide astronomy ecosystem.
