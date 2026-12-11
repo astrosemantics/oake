@@ -1,1 +1,34 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix schema: <https://schema.org/> .
+@prefix mod: <https://w3id.org/mod#> .
+@prefix shape: <https://w3id.org/astrosemantics/oake/shapes/> .
 
+# Validate the consolidated ontology and metadata, not the TBox alone.
+shape:OntologyMetadataShape a sh:NodeShape ;
+    sh:targetNode <https://w3id.org/astrosemantics/oake/> ;
+    sh:property [ sh:path rdf:type ; sh:hasValue owl:Ontology ] ;
+    sh:property [ sh:path dcterms:title ; sh:datatype rdf:langString ; sh:minLength 1 ; sh:uniqueLang true ;
+        sh:qualifiedValueShape [ sh:languageIn ("en") ] ; sh:qualifiedMinCount 1 ] ;
+    sh:property [ sh:path dcterms:title ; sh:qualifiedValueShape [ sh:languageIn ("fr") ] ; sh:qualifiedMinCount 1 ] ;
+    sh:property [ sh:path dcterms:title ; sh:qualifiedValueShape [ sh:languageIn ("es") ] ; sh:qualifiedMinCount 1 ] ;
+    sh:property [ sh:path dcterms:description ; sh:datatype rdf:langString ; sh:minLength 1 ; sh:uniqueLang true ;
+        sh:qualifiedValueShape [ sh:languageIn ("en") ] ; sh:qualifiedMinCount 1 ] ;
+    sh:property [ sh:path dcterms:description ; sh:qualifiedValueShape [ sh:languageIn ("fr") ] ; sh:qualifiedMinCount 1 ] ;
+    sh:property [ sh:path dcterms:description ; sh:qualifiedValueShape [ sh:languageIn ("es") ] ; sh:qualifiedMinCount 1 ] ;
+    sh:property [ sh:path dcterms:creator ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path dcterms:license ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path dcterms:created ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:date ] ;
+    sh:property [ sh:path owl:versionInfo ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
+    sh:property [ sh:path owl:versionIRI ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path dcterms:language ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path vann:preferredNamespaceUri ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue "https://w3id.org/astrosemantics/oake/" ] ;
+    sh:property [ sh:path vann:preferredNamespacePrefix ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue "oake" ] ;
+    sh:property [ sh:path schema:codeRepository ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path dcat:keyword ; sh:minCount 1 ; sh:nodeKind sh:Literal ; sh:minLength 1 ] ;
+    sh:property [ sh:path mod:competencyQuestion ; sh:minCount 1 ; sh:nodeKind sh:Literal ; sh:minLength 1 ] .
