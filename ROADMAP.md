@@ -20,13 +20,22 @@ Each minor release should have one primary objective. Later milestones are indic
 
 | Release | Primary objective | Expected outcome | Contributions sought |
 | --- | --- | --- | --- |
-| **0.1.0 — initial foundation** | Connect astronomical actors and demonstrate the shared model with TESS-W and Allsky | Minimal ontology, documented mappings, two pilot graphs and representative queries | Network maintainers, amateur and professional astronomers, semantic modelling reviewers |
+| **0.1.0 — initial foundation** | Connect astronomical actors and demonstrate the shared model with TESS-W and Allsky | Minimal ontology, documented mappings, two network pilot graphs, a minimal dark-sky recognition demonstrator and representative queries | Network maintainers, amateur and professional astronomers, semantic modelling reviewers |
 | **0.1.x — consolidation** | Correct and stabilise the initial foundation | Corrections, documentation, validation and alignment improvements | Feedback, issue reports and review |
 | **0.2.0 — FRIPON** | Test extensibility with a third observation network | FRIPON pilot reusing the shared model; documented gaps | FRIPON community and meteor observation specialists |
 | **0.3.0 — actors and collaborations** | Enrich the initial actor model and its relationships | Broader representation of affiliations, roles and collaborations; potential territorial pilot | Associations, federations, laboratories and directory maintainers |
 | **0.4.0 — professional interoperability** | Strengthen connections with professional astronomy infrastructures | Demonstrated cross-community links and queries using relevant existing standards | Professional infrastructures, IVOA and semantic resource maintainers |
 
 Cross-community interoperability and reuse of professional resources are guiding principles from 0.1.0, not work deferred entirely to 0.4.0. No external participation is assumed.
+
+## Initial dark-sky recognition demonstrator
+
+- [ ] Assess official sources for DarkSky International, DarkSky France and ANPCEN, including their documented relationships and distinct recognition programmes.
+- [ ] Define a minimal recognition-type vocabulary and represent programme creation dates, awarding events, validity and changes with source evidence.
+- [ ] Demonstrate a sourced recognition record and its connection to a territory; test instrument discovery where spatial and temporal evidence permits.
+- [ ] Preserve historical records and distinguish source updates from real-world changes.
+
+Comprehensive territorial inventories, geometries and historical backfills are deferred.
 
 ## Foundational priority — astronomical actors and semantic federation
 
@@ -251,7 +260,7 @@ Additional candidates may be proposed by their communities. ExoClock and AAVSO a
 💡 Candidate areas to be explored through demonstrated requirements and existing semantic resources:
 
 - Citizen science and participatory astronomy
-- Dark-sky protection and light pollution
+- Extended dark-sky protection and light-pollution coverage beyond the initial recognition demonstrator
 - Astronomical education and outreach
 - Space missions
 - Planetariums

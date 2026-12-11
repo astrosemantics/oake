@@ -28,6 +28,7 @@ Every new modelling decision should be evaluated against these principles.
 | MP12 | Connect rather than replace existing resources |
 | MP13 | Prioritise actors and cross-community relationships |
 | MP14 | Preserve provenance and validate integrated knowledge |
+| MP15 | Preserve temporal history without overwriting facts |
 
 ---
 
@@ -243,6 +244,18 @@ Make integrated knowledge traceable, maintainable and fit for reuse.
 Federation must not obscure the origin, quality or limitations of source records. Preserve source identifiers, attribution, relevant dates, licensing and temporal validity where available. Distinguish source assertions from inferred or manually curated relationships. Document uncertain matches, conflicting claims, coverage gaps and update procedures. Include personal information only where appropriate and lawful.
 
 Use explicit validation rules (such as SHACL where appropriate) to test graph quality independently of OWL inference. Missing information must not be interpreted as evidence that an entity or relationship does not exist. Completeness should be assessed against a documented scope rather than assumed globally.
+
+---
+
+# MP15 — Preserve temporal history without overwriting facts
+
+## Statement
+
+Represent evolving facts as identifiable, sourced records with explicit temporal scope. Preserve prior records and distinguish real-world changes from corrections to descriptions.
+
+## Rationale
+
+Separate programme creation, award and renewal events, validity, withdrawal, source publication, source retrieval and graph generation. Apply PROV-O to identifiable information entities and activities, and OWL-Time to validity intervals where appropriate. Preserve original date precision (including year-only dates); never invent missing dates or infer continuity from snapshots. A missing end date does not establish current validity. Record revisions with `prov:wasRevisionOf` only when a revision relationship is supported. Apply this principle to affiliations, deployments, configurations, statuses and territorial recognition.
 
 ---
 

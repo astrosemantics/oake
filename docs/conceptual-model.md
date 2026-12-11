@@ -8,7 +8,7 @@ Rather than introducing a new upper ontology, OAKE relies on a small number of u
 
 The objective is to provide a stable conceptual foundation for semantic interoperability across the astronomy ecosystem.
 
-This revision connects the conceptual model to [CQ1–CQ44](competency-questions.md). It defines conceptual requirements and working modelling choices; it does not constitute a final OWL schema or a set of validated semantic alignments.
+This revision connects the conceptual model to [CQ1–CQ50](competency-questions.md). It defines conceptual requirements and working modelling choices; it does not constitute a final OWL schema or a set of validated semantic alignments.
 
 ---
 
@@ -145,6 +145,8 @@ The initial network graphs can reference these resources without ingesting compl
 
 For dark-sky recognition, the model must connect the awarded recognition to the relevant place, awarding organisation, validity period and criteria. An award is not itself a measurement of current sky conditions.
 
+Distinguish a recognition programme (with its establishment date), a recognition type (SKOS concept), an individual award record, an awarding or renewal activity, and the beneficiary territory. A record may carry a scheme-specific level (e.g. ANPCEN stars) and a documented validity interval. Preserve successive awards and source-specific descriptions independently. Use PROV-O for information provenance and OWL-Time for validity; evaluate Schema.org Certification for compatible awards without equating all labels with certifications. Core and buffer zones are spatial features with contextual roles, not recognition types. Geographic containment and temporal overlap require evidence; do not infer them from names or current snapshots.
+
 ---
 
 ## Reused semantic artefacts
@@ -220,6 +222,7 @@ The intended sequence follows the roadmap: TESS-W / STARS4ALL and Allsky in v0.1
 | --- | --- | --- |
 | TESS-W / STARS4ALL | Photometers, sites, deployments, operators, network participation and resource access | CQ11–CQ15, CQ20–CQ23, CQ31, CQ36, CQ38–CQ39 |
 | Allsky | Camera installations, camera–lens configurations, sites, contributors and image or service access | CQ11–CQ15, CQ30–CQ31, CQ36–CQ39 |
+| Dark-sky recognition | Programmes, authorities, types, territories, awards, history and provenance | CQ24–CQ27, CQ45–CQ50 |
 | FRIPON | Stations, instruments, sites, participating organisations and network roles | CQ12–CQ15, CQ19–CQ20, CQ31, CQ36, CQ38–CQ39 |
 | Astronomy in Brittany | Organisations, activities, places, facilities, resources, networks and territorial relationships | CQ1–CQ4, CQ16–CQ20, CQ24–CQ35, CQ38–CQ39 |
 
@@ -304,6 +307,7 @@ This conceptual model follows the OAKE Modelling Principles:
 - MP12 — Connect rather than replace existing resources
 - MP13 — Prioritise actors and cross-community relationships
 - MP14 — Preserve provenance and validate integrated knowledge
+- MP15 — Preserve temporal history without overwriting facts
 
 Future revisions should remain consistent with these principles and retain traceability to the competency questions.
 
