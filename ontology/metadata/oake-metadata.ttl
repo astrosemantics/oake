@@ -345,6 +345,7 @@ oake: rdfs:label "OAKE"@ar,
         "连接全球天文学生态系统的语义基础。"@zh-Hans ;
     dcterms:bibliographicCitation "Piel, Steven. Ontology for the Astronomical Knowledge Ecosystem (OAKE), version 0.1.0. https://w3id.org/astrosemantics/oake/0.1.0"@en ;
     dcterms:created "2026-07-31"^^xsd:date ;
+    dcterms:issued "2026-12-12"^^xsd:date ;
     dcterms:creator <https://orcid.org/0009-0008-1759-5254> ;
     dcterms:description "OAKE هي أنطولوجيا خفيفة ومكونة من وحدات وتعطي الأولوية لإعادة الاستخدام، صُممت لربط منظومة علم الفلك العالمية. وتوفر أساسًا دلاليًا مشتركًا لوصف الجهات الفاعلة والمنظمات وشبكات الرصد والبنى التحتية والأجهزة والأنشطة والأرصاد ومبادرات حماية السماء المظلمة والربط بينها. وتدعم التشغيل البيني الدلالي واتحاد الرسوم البيانية المعرفية وتتبع المصدر والتتبع الزمني في علم الفلك الاحترافي والهواة والتشاركي."@ar,
         "OAKE ist eine leichtgewichtige, modulare Ontologie, die Wiederverwendung priorisiert und das weltweite Astronomie-Ökosystem vernetzen soll. Sie bietet eine gemeinsame semantische Grundlage für die Beschreibung und Verknüpfung von Akteuren, Organisationen, Beobachtungsnetzwerken, Infrastrukturen, Instrumenten, Aktivitäten, Beobachtungen und Initiativen zum Schutz des dunklen Nachthimmels. Sie unterstützt semantische Interoperabilität, die Föderation von Wissensgraphen, Provenienz und zeitliche Nachvollziehbarkeit in der professionellen, Amateur- und partizipativen Astronomie."@de,
