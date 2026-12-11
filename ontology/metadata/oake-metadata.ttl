@@ -1,4 +1,4 @@
-# OAKE v0.1.0 candidate — companion RDF metadata.
+# OAKE v0.1.0 — companion RDF metadata.
 # Not an independent ontology or OWL import.
 @prefix adms: <http://www.w3.org/ns/adms#> .
 @prefix cc: <http://creativecommons.org/ns#> .
@@ -73,7 +73,7 @@ oake: rdfs:label "OAKE"@ar,
         "pt",
         "ru",
         "zh-Hans" ;
-    omv:status "Draft" ;
+    omv:status "alpha" ;
     omv:usedOntologyEngineeringTool <https://github.com/RDFLib/rdflib/> ;
     omv:version "0.1.0" ;
     dc:coverage "تغطية عالمية لمنظومة علم الفلك."@ar,
@@ -343,7 +343,7 @@ oake: rdfs:label "OAKE"@ar,
         "Uma base semântica para ligar o ecossistema mundial da astronomia."@pt,
         "Семантическая основа для объединения мировой астрономической экосистемы."@ru,
         "连接全球天文学生态系统的语义基础。"@zh-Hans ;
-    dcterms:bibliographicCitation "Piel, Steven. Ontology for the Astronomical Knowledge Ecosystem (OAKE), version 0.1.0 (draft). https://github.com/astrosemantics/oake"@en ;
+    dcterms:bibliographicCitation "Piel, Steven. Ontology for the Astronomical Knowledge Ecosystem (OAKE), version 0.1.0. https://w3id.org/astrosemantics/oake/0.1.0"@en ;
     dcterms:created "2026-07-31"^^xsd:date ;
     dcterms:creator <https://orcid.org/0009-0008-1759-5254> ;
     dcterms:description "OAKE هي أنطولوجيا خفيفة ومكونة من وحدات وتعطي الأولوية لإعادة الاستخدام، صُممت لربط منظومة علم الفلك العالمية. وتوفر أساسًا دلاليًا مشتركًا لوصف الجهات الفاعلة والمنظمات وشبكات الرصد والبنى التحتية والأجهزة والأنشطة والأرصاد ومبادرات حماية السماء المظلمة والربط بينها. وتدعم التشغيل البيني الدلالي واتحاد الرسوم البيانية المعرفية وتتبع المصدر والتتبع الزمني في علم الفلك الاحترافي والهواة والتشاركي."@ar,
@@ -436,8 +436,8 @@ oake: rdfs:label "OAKE"@ar,
         "OAKE 是一种轻量级、模块化且优先考虑复用的本体，旨在连接全球天文学生态系统。它为描述和关联参与主体、组织、观测网络、基础设施、仪器、活动、观测及暗夜天空保护倡议提供共同的语义基础。它支持专业天文学、业余天文学和参与式天文学之间的语义互操作、知识图谱联邦、来源追溯和时间可追溯性。"@zh-Hans ;
     skos:editorialNote "The English descriptive text was approved by the author. The French descriptive translation was judged correct by the author. The nine other language versions were generated with AI assistance and have not undergone human linguistic review. No human review is required for the initial release. The domain term annotations cover eleven languages. Their English reference definitions are candidate definitions; their non-English translations are AI-assisted and have not undergone formal human review."@en,
         "The project creation date is conventionally based on the GitHub repository creation timestamp (created_at), as supplied by the author; it does not assert the date when conceptual work began."@en,
-        "This draft describes the intended scope of OAKE, not the demonstrated coverage of its current TBox or pilot graphs. The competency questions are design requirements, not claims of successful evaluation."@en,
-        "Version IRI retained from the PR 5 candidate; resolution, release date, distributions, OWL profile, ontology metrics, alignments and dependency declarations must be verified before publication."@en ;
+        "This initial release describes the intended scope of OAKE, not the demonstrated coverage of its current TBox or pilot graphs. The competency questions are design requirements, not claims of successful evaluation."@en,
+        "The OWL core is validated separately against OWL 2 DL. The consolidated RDF distribution includes richer metadata and is not asserted to conform to OWL 2 DL. Individual term resolution and RDF content negotiation at the persistent namespace remain future work."@en ;
     skos:prefLabel "أنطولوجيا لمنظومة المعرفة الفلكية"@ar,
         "Ontologie für das astronomische Wissensökosystem"@de,
         "Ontology for the Astronomical Knowledge Ecosystem"@en,
