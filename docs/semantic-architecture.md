@@ -4,7 +4,7 @@
 
 This document describes the semantic architecture of the Ontology for the Astronomical Knowledge Ecosystem (OAKE).
 
-OAKE is conceived as a semantic integration framework rather than as a single monolithic ontology.
+OAKE distinguishes the lightweight ontology from the broader semantic integration framework and the federated knowledge graphs that apply it.
 
 Its architecture defines how ontologies, controlled vocabularies, knowledge graphs, alignments and applications can work together to support semantic interoperability across the astronomy ecosystem.
 
@@ -33,6 +33,9 @@ flowchart TB
     A --> O
     A --> K
 
+    R[External directories and datasets] --> I[Integration and validation]
+    A --> I
+    I --> K
     K --> S[Applications and Services]
 ```
 
@@ -60,7 +63,10 @@ In particular, it is designed to:
 - prefer controlled vocabularies for classifications;
 - separate conceptual models, terminology and instance data;
 - preserve provenance and traceability;
-- enable gradual adoption.
+- enable gradual adoption;
+- connect existing resources rather than replace them;
+- prioritise actor discovery and cross-community relationships;
+- validate integrated knowledge and preserve source provenance.
 
 ---
 
@@ -95,15 +101,17 @@ The current conceptual anchors are:
 
 - Agent;
 - Activity;
-- Place.
+- Place;
+- Time.
 
-They correspond to three fundamental questions:
+They correspond to four fundamental questions:
 
 | Question | Concept |
 |---|---|
 | Who is involved? | Agent |
 | What happens? | Activity |
 | Where does it happen? | Place |
+| When does it happen? | Time |
 
 These are conceptual anchors rather than necessarily OAKE-defined OWL classes.
 
@@ -148,8 +156,9 @@ Preferred external resources currently include:
 | Semantic need | Preferred resource |
 |---|---|
 | Agents and provenance | PROV-O |
-| Organisations | W3C ORG |
-| Observations and sensors | SOSA/SSN |
+| Organisations and affiliations | W3C ORG |
+| People and agents | FOAF (candidate), PROV-O |
+| Observations and sensors | SOSA/SSN (use the namespace of each reused term) |
 | Spatial information | GeoSPARQL |
 | Temporal information | OWL-Time |
 | Datasets and data services | DCAT |
@@ -222,8 +231,30 @@ Examples could include:
 - a knowledge graph of astronomy organisations;
 - a knowledge graph of dark-sky certifications;
 - a knowledge graph of amateur observatories in Brittany;
-- a knowledge graph of TESS photometers;
+- a knowledge graph of TESS-W photometers (STARS4ALL);
+- a knowledge graph of Allsky cameras and their associated actors;
 - a knowledge graph of semantic resources used in astronomy.
+
+---
+
+## Semantic integration and federation
+
+Actor discovery is a foundational priority. Existing directories, registries and knowledge graphs should be assessed for coverage, licensing, identifiers, update mechanisms and semantic compatibility. ORCID, ROR and Wikidata are candidate identity resources, not mandatory dependencies.
+
+```mermaid
+flowchart LR
+    S[Source resources] --> M[Mappings and transformation]
+    M --> R[Identity reconciliation]
+    R --> V[SHACL validation]
+    V --> G[Source-aware RDF graphs]
+    G --> Q[Cross-graph queries]
+```
+
+Reuse source identifiers where appropriate and retain links to original records. Distinguish an actor from a record describing that actor, and distinguish identity from roles, affiliations and participation. Identity mappings require evidence; `owl:sameAs` is reserved for justified identity equivalence. Preserve conflicting assertions with their provenance rather than silently merging them. Named graphs and PROV-O are candidate mechanisms for source attribution. Record transformation versions and validation results where applicable. Respect licensing and personal-data constraints.
+
+The initial release (0.1.0) targets selected TESS-W and Allsky entities and their associated actors. Cross-graph queries may initially run over a locally assembled RDF dataset. Neither a central triple store nor a public SPARQL endpoint is a release prerequisite. FRIPON is planned for 0.2.0 to test extensibility. Wider actor coverage and professional infrastructure integration remain incremental objectives.
+
+The existence and coverage of comparable federations must be assessed through the state-of-the-art review. External partnerships are not assumed.
 
 ---
 
@@ -459,7 +490,11 @@ Validation rules may specify:
 - cardinalities;
 - controlled vocabulary membership;
 - identifier patterns;
-- spatial or temporal requirements.
+- spatial or temporal requirements;
+- provenance and source identifier requirements for integration profiles;
+- consistency of mappings and role or affiliation records.
+
+SHACL validation does not establish real-world identity or factual accuracy. Identity reconciliation and source conflicts require separate checks. Missing information should not be interpreted as a negative assertion.
 
 SHACL shapes should normally be maintained separately from ontology files.
 
@@ -542,13 +577,13 @@ Possible distributions include:
 
 Human-readable documentation and machine-readable artefacts should be published together.
 
-The provisional OAKE namespace is:
+The registered OAKE W3ID namespace is:
 
 ```text
 https://w3id.org/astrosemantics/oake/
 ```
 
-The namespace remains provisional until it has been reviewed with the relevant astronomy semantic communities.
+The namespace is registered; individual term IRIs and release conventions remain subject to review before the first release.
 
 ---
 
@@ -572,6 +607,9 @@ The repository should reflect the semantic architecture.
 │   ├── conceptual-model.md
 │   ├── competency-questions.md
 │   ├── alignments.md
+│   ├── semantic-alignments.md
+│   ├── vocabulary-reuse.md
+│   ├── ORSD.md
 │   ├── ontology-design.md
 │   └── images/
 │
@@ -581,6 +619,8 @@ The repository should reflect the semantic architecture.
 │
 ├── vocabularies/
 │
+├── mappings/          # proposed integration mappings
+├── scripts/           # proposed reproducible transformations
 ├── shapes/
 │
 ├── knowledge-graphs/
@@ -637,7 +677,8 @@ This document should be read together with:
 - `MODELLING_PRINCIPLES.md`, which defines the rules guiding modelling decisions;
 - `docs/conceptual-model.md`, which describes the conceptual foundation;
 - `docs/competency-questions.md`, which defines the questions OAKE should support;
-- `docs/alignments.md`, which documents reused semantic artefacts and mappings;
+- `docs/ORSD.md`, which specifies requirements;
+- `docs/alignments.md`, `docs/semantic-alignments.md` and `docs/vocabulary-reuse.md`, which document reused semantic artefacts and mappings;
 - `ROADMAP.md`, which describes the planned development stages.
 
 ---
