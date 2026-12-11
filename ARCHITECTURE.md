@@ -181,8 +181,8 @@ The repository is organised according to the role of each artefact rather than a
 ├── ARCHITECTURE.md
 ├── ROADMAP.md
 ├── GOVERNANCE.md
-├── CONTRIBUTING.md
-├── LICENSE
+├── CONTRIBUTING.md   # planned
+├── LICENCE
 ├── CITATION.cff
 │
 ├── docs/
@@ -190,7 +190,8 @@ The repository is organised according to the role of each artefact rather than a
 ├── vocabularies/
 ├── shapes/
 ├── knowledge-graphs/
-└── examples/
+├── examples/
+└── queries/
 ```
 
 The root directory contains project-wide documentation.
@@ -214,7 +215,7 @@ They are intended to remain relatively stable and to provide the entry point for
 | ROADMAP.md | Planned development phases |
 | GOVERNANCE.md | Decision-making and project governance |
 | CONTRIBUTING.md | Contribution process and development guidelines |
-| LICENSE | Licensing information |
+| LICENCE | Licensing information |
 | CITATION.cff | Citation metadata |
 
 These documents define the strategic foundation of OAKE.

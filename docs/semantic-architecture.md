@@ -598,19 +598,17 @@ The repository should reflect the semantic architecture.
 ├── MODELLING_PRINCIPLES.md
 ├── ROADMAP.md
 ├── GOVERNANCE.md
-├── CONTRIBUTING.md
-├── LICENSE
+├── CONTRIBUTING.md   # planned
+├── LICENCE
 ├── CITATION.cff
 │
 ├── docs/
 │   ├── semantic-architecture.md
 │   ├── conceptual-model.md
 │   ├── competency-questions.md
-│   ├── alignments.md
 │   ├── semantic-alignments.md
 │   ├── vocabulary-reuse.md
 │   ├── ORSD.md
-│   ├── ontology-design.md
 │   └── images/
 │
 ├── ontology/
@@ -625,7 +623,8 @@ The repository should reflect the semantic architecture.
 │
 ├── knowledge-graphs/
 │
-└── examples/
+├── examples/
+└── queries/
 ```
 
 The exact structure may evolve as concrete artefacts are developed.
@@ -678,7 +677,7 @@ This document should be read together with:
 - `docs/conceptual-model.md`, which describes the conceptual foundation;
 - `docs/competency-questions.md`, which defines the questions OAKE should support;
 - `docs/ORSD.md`, which specifies requirements;
-- `docs/alignments.md`, `docs/semantic-alignments.md` and `docs/vocabulary-reuse.md`, which document reused semantic artefacts and mappings;
+- `docs/semantic-alignments.md` and `docs/vocabulary-reuse.md`, which document reused semantic artefacts and mappings;
 - `ROADMAP.md`, which describes the planned development stages.
 
 ---
