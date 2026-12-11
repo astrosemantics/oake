@@ -8,7 +8,7 @@ OAKE is conceived as a semantic integration framework for the astronomy ecosyste
 
 Its architecture defines how documentation, semantic artefacts, governance and community processes are organised to support the long-term development of interoperable semantic resources.
 
-This document focuses on the organisation of the project itself.
+This document focuses on the organisation of the project itself, including the integration of existing astronomical resources and the production of interoperable knowledge graphs. OAKE connects rather than replaces source resources, with particular attention to links between amateur, professional and participatory astronomy.
 
 The semantic relationships between ontologies, controlled vocabularies, validation profiles and knowledge graphs are described separately in `docs/semantic-architecture.md`.
 
@@ -28,6 +28,8 @@ The architecture is organised into four complementary layers:
 - **Documentation**, which describes the conceptual foundations and semantic design;
 - **Semantic Artefacts**, which provide the machine-readable resources developed within OAKE;
 - **Applications and Communities**, which reuse these resources in practical contexts.
+
+Semantic integration is a cross-cutting function connecting external resources to the Semantic Artefacts layer. Figure 1 remains a project-level overview; the integration workflow is described separately below.
 
 Information flows progressively from strategic decisions to conceptual documentation, then to semantic artefacts and finally to their implementation in real-world applications.
 
@@ -57,7 +59,7 @@ OAKE follows a reuse-first philosophy.
 
 Whenever an existing ontology, vocabulary or semantic standard already provides an appropriate solution, it should be reused rather than duplicated.
 
-This principle applies to both conceptual modelling and technical implementation.
+This principle applies to both conceptual modelling and technical implementation, including reuse of existing directories, registries, persistent identifiers and knowledge graphs. Non-semantic resources may be transformed into RDF where access and licensing permit.
 
 ---
 
@@ -135,6 +137,8 @@ flowchart LR
     ART --> EX[Examples]
 ```
 
+Integration mappings and transformation scripts are supporting implementation resources. They may be introduced in dedicated directories when needed, without changing the distinction between documentation and semantic artefacts.
+
 The documentation explains the project.
 
 The semantic artefacts implement it.
@@ -159,6 +163,7 @@ The separation of these components improves maintainability, facilitates collabo
 | Validation Shapes | Define application-specific validation constraints | Machines |
 | Knowledge Graphs | Describe real-world entities and their relationships | Humans & Machines |
 | Examples | Illustrate recommended modelling patterns and usage | Humans |
+| Integration mappings and scripts (planned) | Connect external sources to the shared model through reproducible transformations | Humans & Machines |
 
 Although these components are closely related, they should remain independent whenever possible.
 
@@ -366,7 +371,45 @@ Examples include:
 
 Knowledge graphs should reuse ontology modules and controlled vocabularies without modifying them.
 
-Multiple independent knowledge graphs may coexist within the OAKE ecosystem.
+Multiple independent knowledge graphs may coexist within the OAKE ecosystem. Each graph should retain its own provenance, licensing, governance and update policy. Shared identifiers and documented mappings should enable cross-graph discovery without requiring a single centralised dataset.
+
+---
+
+# Semantic Integration and Federation
+
+OAKE distinguishes three complementary functions: the shared semantic model, integration mechanisms and independently maintained knowledge graphs. The integration mechanisms connect source resources to the model; they are not part of the ontology itself.
+
+```mermaid
+flowchart TD
+    S[Directories, registries and network datasets] --> A[Source assessment and mappings]
+    E[Existing RDF graphs] --> A
+    I[External identifiers and vocabularies] --> A
+    A --> T[Transformation or semantic linking]
+    M[OAKE shared model and reused terms] --> T
+    T --> V[Validation and provenance checks]
+    H[SHACL profiles] --> V
+    V --> G1[TESS-W pilot graph]
+    V --> G2[Allsky pilot graph]
+    V -. Future integrations .-> G3[Other knowledge graphs]
+    G1 --> Q[Cross-graph discovery and queries]
+    G2 --> Q
+    G3 --> Q
+```
+
+The initial integration workflow should:
+
+1. Inventory source resources and assess coverage, access, licensing and update mechanisms.
+2. Reuse existing identifiers and semantic descriptions where appropriate; document mappings and unresolved gaps.
+3. Transform non-semantic data where permitted, or link directly to existing semantic resources.
+4. Reconcile identities cautiously, preserve source attribution and temporal validity, and respect privacy requirements.
+5. Validate graph structures using SHACL and review data quality separately from structural conformance.
+6. Publish reproducible graph artefacts and representative queries, with documented limitations and update procedures.
+
+The foundational priority is the representation of astronomical actors: organisations, people where appropriate, networks, programmes, sites and their relationships. Instruments and observations should build on this shared foundation. Existing actor vocabularies and identifiers should be evaluated before new terms are introduced.
+
+For version 0.1.0, selected TESS-W and Allsky entities will provide two pilot applications of the shared model. FRIPON is a candidate for the next minor release to test extensibility. A production federation service, a central triple store and exhaustive worldwide coverage are not prerequisites for the initial release. Cross-graph queries may initially operate over locally assembled RDF datasets. Hosting and query infrastructure will be selected according to demonstrated needs.
+
+The existence of a comparable global semantic federation remains a question for the state-of-the-art review. External sources and partnerships are candidates, not confirmed dependencies.
 
 ---
 
@@ -445,7 +488,7 @@ The recommended workflow is:
 
 1. Identify a community need.
 2. Formulate competency questions.
-3. Review existing semantic resources.
+3. Review existing semantic resources and relevant source datasets, including actor directories and registries.
 4. Define conceptual requirements.
 5. Document semantic alignments.
 6. Decide whether the solution belongs in:
@@ -455,7 +498,7 @@ The recommended workflow is:
    - a knowledge graph.
 7. Produce examples.
 8. Implement semantic artefacts.
-9. Validate the implementation.
+9. Validate the implementation, including graph provenance, mappings and representative cross-source queries where relevant.
 10. Publish a new release.
 
 Every modelling decision should be traceable back to competency questions.
@@ -473,6 +516,7 @@ Dependencies may include:
 - ontology reuse;
 - controlled vocabularies;
 - identifier systems;
+- external data sources and integration mappings;
 - metadata vocabularies;
 - validation profiles.
 
@@ -505,6 +549,7 @@ Different project components evolve at different rates.
 | Controlled Vocabularies | Medium |
 | SHACL Shapes | Medium |
 | Knowledge Graphs | Variable |
+| Integration mappings and scripts | Variable |
 | Examples | Variable |
 
 Ontology releases should remain stable.
@@ -637,6 +682,7 @@ It establishes a clear separation between:
 - ontology engineering;
 - controlled vocabularies;
 - validation;
+- semantic integration mechanisms;
 - knowledge graphs.
 
 This separation is intended to improve maintainability, encourage collaboration and facilitate the long-term evolution of the OAKE ecosystem.
