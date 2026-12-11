@@ -1,0 +1,50 @@
+# Non-normative candidate overlay. Load alongside the existing Allsky and TESS examples.
+# No imported catalogue triples; no identity or class equivalence assertions.
+@prefix ex: <https://w3id.org/astrosemantics/oake/examples/alignment/> .
+@prefix obsf: <https://www.ivoa.net/rdf/obsfacility#> .
+@prefix obsi: <https://www.ivoa.net/rdf/instrument#> .
+@prefix all: <https://w3id.org/astrosemantics/oake/examples/allsky/> .
+@prefix tess: <https://w3id.org/astrosemantics/oake/examples/tess/> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix s4envi: <https://saref.etsi.org/saref4envi/> .
+
+# Professional case: the official site supports this physical hosting relation.
+# Local pilot identifiers do not assert the identity of entire catalogue records.
+ex:green-bank-site a sosa:Platform ;
+    rdfs:label "Green Bank observing site"@en ;
+    sosa:hosts ex:green-bank-100m ;
+    dcterms:source <https://greenbankobservatory.org/green-bank-services/site-facilities/> .
+ex:green-bank-100m a sosa:System ;
+    rdfs:label "100 m Green Bank Telescope"@en ;
+    rdfs:seeAlso obsf:100m-robert-c-byrd-green-bank-telescope-at-national-radio-astronomy-observatory-united-states,
+        obsi:green-bank-telescope ;
+    dcterms:source <https://greenbankobservatory.org/about/telescopes/gbt/> .
+
+# An evidence record, not an asserted owl:sameAs triple.
+ex:gbt-reconciliation-review a prov:Entity ;
+    dcterms:subject obsf:100m-robert-c-byrd-green-bank-telescope-at-national-radio-astronomy-observatory-united-states,
+        obsi:green-bank-telescope ;
+    dcterms:description "Candidate correspondence: matching preferred labels and shared source identifier Q1544579; individual identity to be reviewed before asserting owl:sameAs."@en ;
+    dcterms:references <https://www.wikidata.org/entity/Q1544579> ;
+    prov:wasDerivedFrom <http://www.ivoa.net/rdf/obsfacility>, <https://www.ivoa.net/rdf/instrument#green-bank-telescope> .
+
+# Amateur case: the source example identifies an observing system and a sensor.
+# This proposal adds no fictitious observing platform or cloud measurement.
+all:allsky-kersaint-plabennec a sosa:System .
+all:zwo-asi678mc a sosa:Sensor .
+
+# Candidate UCD annotation: a UCD token is a notation, not an invented official RDF IRI.
+ex:ucd-phot-mag-sb a skos:Concept ;
+    skos:notation "phot.mag.sb" ;
+    rdfs:label "UCD surface brightness in magnitudes"@en ;
+    dcterms:source <https://www.ivoa.net/Documents/UCD1%2B/20241218/EN-UCDlist-1.6-20241218.html> .
+tess:obs-stars1523-20260913T000132-mag dcterms:subject ex:ucd-phot-mag-sb .
+
+# Atmospheric classification of the existing ambient-air property, not the sky-temperature property.
+# Subject annotation is deliberately weaker than property equivalence.
+tess:ambient-air-at-kergreach-temperature dcterms:subject
+    <http://codes.wmo.int/wmdr/ObservedVariableAtmosphere/12166> .
