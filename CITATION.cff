@@ -8,14 +8,15 @@ authors:
     given-names: Steven
     orcid: "https://orcid.org/0009-0008-1759-5254"
 
-repository-code: "https://github.com/spiel-ifremer/oake"
+repository-code: "https://github.com/astrosemantics/oake"
 
 license: "CC-BY-4.0"
 
 abstract: >
   OAKE (Ontology for the Astronomical Knowledge Ecosystem)
-  provides a semantic foundation for describing, integrating
-  and connecting the worldwide astronomy ecosystem, including
+  is an ontology initiative preparing its first official release (v0.1.0).
+  It aims to provide a lightweight, reuse-first semantic foundation for describing, integrating
+  and connecting actors and knowledge graphs across the worldwide astronomy ecosystem, including
   professional astronomy, amateur astronomy, citizen science,
   observing infrastructures, organisations, instruments,
   services, knowledge resources and scientific activities.
