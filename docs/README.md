@@ -30,3 +30,11 @@ These documents and the associated examples are non-normative. Candidate terms a
 - [obsf-obsi-sosa-alignment.md](obsf-obsi-sosa-alignment.md)
 - [ontoportal-astro-reuse-assessment.md](ontoportal-astro-reuse-assessment.md)
 - [tess-ecosystem-pilot.md](tess-ecosystem-pilot.md)
+
+- [lot5b-candidate-validation.md](lot5b-candidate-validation.md)
+- [lot5c-multilingual-review.md](lot5c-multilingual-review.md)
+
+- [lot5d-shacl-review.md](lot5d-shacl-review.md)
+
+- [lot5e-cq-coverage.md](lot5e-cq-coverage.md)
+- [lot5e-owl-review.md](lot5e-owl-review.md)

@@ -1,0 +1,20 @@
+# Minimal, non-exhaustive OAKE profile for the supplied observing pilots.
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://w3id.org/astrosemantics/oake/shapes/> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ObservationShape a sh:NodeShape ;
+    sh:targetClass sosa:Observation ;
+    sh:property [ sh:path sosa:madeBySensor ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:or ( [ sh:property [ sh:path sosa:hasResult ; sh:minCount 1 ] ]
+            [ sh:property [ sh:path sosa:hasSimpleResult ; sh:minCount 1 ] ] ) ;
+    sh:property [ sh:path sosa:hasResult ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path sosa:hasFeatureOfInterest ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path sosa:observedProperty ; sh:nodeKind sh:BlankNodeOrIRI ] ;
+    sh:property [ sh:path sosa:resultTime ; sh:maxCount 1 ; sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:dateTimeStamp ] ) ] .
+
+shape:DeploymentShape a sh:NodeShape ;
+    sh:targetClass sosa:Deployment ;
+    sh:property [ sh:path sosa:deployedSystem ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+    sh:property [ sh:path sosa:deployedOnPlatform ; sh:nodeKind sh:IRI ] .

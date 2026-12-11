@@ -1,0 +1,911 @@
+# OAKE — Ontology for the Astronomical Knowledge Ecosystem
+# Combined draft for v0.1.0 — Lots 5A–5C — 2026-12-11
+# Not an official release; candidate domain axioms follow the metadata.
+# Source: OAKE repository snapshot 2026-12-11 10:45 and approved English text.
+# Metadata structure inspired by OSO v1.2.3; no OSO-specific facts copied.
+# The project creation date follows the repository creation timestamp supplied
+# by the author (GitHub API created_at: 2026-07-31T06:59:14Z).
+# Version IRI follows the PR 5 candidate; resolution has not been verified.
+# Metadata: English approved; French judged correct by the author.
+# Other metadata translations are AI-assisted and not human-reviewed.
+# Domain term labels and definitions: eleven languages, draft; AI-assisted translations are not human-validated.
+# No business individuals, imports or release statistics here.
+# Release gate: confirm version IRI, issue date, formats, stats and dependencies.
+# OMV compatibility: its string-valued fields use the English reference text;
+# multilingual annotations use DCTERMS, RDFS, SKOS and DCAT instead.
+# OMV ontologyPurpose and hasOntologyName are not present in the consulted
+# OMV core term inventory: use rdfs:comment and omv:name instead.
+# CQ questions are copied from the repository, without implied implementation.
+
+
+@prefix oake: <https://w3id.org/astrosemantics/oake/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix dc: <http://purl.org/dc/elements/1.1/> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix mod: <https://w3id.org/mod#> .
+@prefix omv: <http://omv.ontoware.org/2005/05/ontology#> .
+@prefix pav: <http://purl.org/pav/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix voaf: <http://purl.org/vocommons/voaf#> .
+@prefix cc: <http://creativecommons.org/ns#> .
+@prefix schema: <https://schema.org/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix adms: <http://www.w3.org/ns/adms#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+
+oake: a owl:Ontology ;
+
+    # Identity, version and release status
+    dcterms:identifier "https://w3id.org/astrosemantics/oake/" ;
+    owl:versionIRI <https://w3id.org/astrosemantics/oake/version/0.1.0> ;
+    owl:versionInfo "0.1.0" ;
+    pav:version "0.1.0" ;
+    omv:version "0.1.0" ;
+    mod:acronym "OAKE" ;
+    omv:acronym "OAKE" ;
+    vann:preferredNamespacePrefix "oake" ;
+    vann:preferredNamespaceUri "https://w3id.org/astrosemantics/oake/" ;
+    adms:status <http://purl.org/adms/status/UnderDevelopment> ;
+    omv:status "Draft" ;
+
+    # Title and descriptions — eleven languages
+    dcterms:title "Ontology for the Astronomical Knowledge Ecosystem"@en,
+        "Ontologie pour l’écosystème des connaissances astronomiques"@fr,
+        "Ontología para el ecosistema del conocimiento astronómico"@es,
+        "أنطولوجيا لمنظومة المعرفة الفلكية"@ar,
+        "天文学知识生态系统本体"@zh-Hans,
+        "Онтология экосистемы астрономических знаний"@ru,
+        "Ontologie für das astronomische Wissensökosystem"@de,
+        "Ontologia per l’ecosistema della conoscenza astronomica"@it,
+        "Ontologia para o ecossistema do conhecimento astronómico"@pt,
+        "天文学知識エコシステムのためのオントロジー"@ja,
+        "खगोलीय ज्ञान पारितंत्र के लिए ऑन्टोलॉजी"@hi ;
+    rdfs:label "OAKE"@en,
+        "OAKE"@fr,
+        "OAKE"@es,
+        "OAKE"@ar,
+        "OAKE"@zh-Hans,
+        "OAKE"@ru,
+        "OAKE"@de,
+        "OAKE"@it,
+        "OAKE"@pt,
+        "OAKE"@ja,
+        "OAKE"@hi ;
+    skos:prefLabel "Ontology for the Astronomical Knowledge Ecosystem"@en,
+        "Ontologie pour l’écosystème des connaissances astronomiques"@fr,
+        "Ontología para el ecosistema del conocimiento astronómico"@es,
+        "أنطولوجيا لمنظومة المعرفة الفلكية"@ar,
+        "天文学知识生态系统本体"@zh-Hans,
+        "Онтология экосистемы астрономических знаний"@ru,
+        "Ontologie für das astronomische Wissensökosystem"@de,
+        "Ontologia per l’ecosistema della conoscenza astronomica"@it,
+        "Ontologia para o ecossistema do conhecimento astronómico"@pt,
+        "天文学知識エコシステムのためのオントロジー"@ja,
+        "खगोलीय ज्ञान पारितंत्र के लिए ऑन्टोलॉजी"@hi ;
+    dcterms:abstract "A semantic foundation for connecting the worldwide astronomy ecosystem."@en,
+        "Un socle sémantique pour connecter l’écosystème mondial de l’astronomie."@fr,
+        "Una base semántica para conectar el ecosistema mundial de la astronomía."@es,
+        "أساس دلالي لربط منظومة علم الفلك العالمية."@ar,
+        "连接全球天文学生态系统的语义基础。"@zh-Hans,
+        "Семантическая основа для объединения мировой астрономической экосистемы."@ru,
+        "Eine semantische Grundlage zur Vernetzung des weltweiten Astronomie-Ökosystems."@de,
+        "Una base semantica per connettere l’ecosistema astronomico mondiale."@it,
+        "Uma base semântica para ligar o ecossistema mundial da astronomia."@pt,
+        "世界の天文学エコシステムをつなぐセマンティック基盤。"@ja,
+        "विश्वव्यापी खगोल विज्ञान पारितंत्र को जोड़ने के लिए एक अर्थगत आधार।"@hi ;
+    dcterms:description "OAKE is a lightweight, modular and reuse-first ontology designed to connect the worldwide astronomy ecosystem. It provides a shared semantic foundation for describing and interlinking actors, organisations, observing networks, infrastructures, instruments, activities, observations and dark sky protection initiatives. It supports semantic interoperability, knowledge graph federation, provenance and temporal traceability across professional, amateur and participatory astronomy."@en,
+        "OAKE est une ontologie légère, modulaire et privilégiant la réutilisation, conçue pour connecter l’écosystème mondial de l’astronomie. Elle fournit un socle sémantique commun pour décrire et relier les acteurs, les organisations, les réseaux d’observation, les infrastructures, les instruments, les activités, les observations et les initiatives de protection du ciel nocturne. Elle favorise l’interopérabilité sémantique, la fédération de graphes de connaissances, la provenance et la traçabilité temporelle en astronomie professionnelle, amateur et participative."@fr,
+        "OAKE es una ontología ligera, modular y orientada prioritariamente a la reutilización, diseñada para conectar el ecosistema mundial de la astronomía. Proporciona una base semántica común para describir e interconectar actores, organizaciones, redes de observación, infraestructuras, instrumentos, actividades, observaciones e iniciativas de protección del cielo nocturno. Favorece la interoperabilidad semántica, la federación de grafos de conocimiento, la procedencia y la trazabilidad temporal en la astronomía profesional, amateur y participativa."@es,
+        "OAKE هي أنطولوجيا خفيفة ومكونة من وحدات وتعطي الأولوية لإعادة الاستخدام، صُممت لربط منظومة علم الفلك العالمية. وتوفر أساسًا دلاليًا مشتركًا لوصف الجهات الفاعلة والمنظمات وشبكات الرصد والبنى التحتية والأجهزة والأنشطة والأرصاد ومبادرات حماية السماء المظلمة والربط بينها. وتدعم التشغيل البيني الدلالي واتحاد الرسوم البيانية المعرفية وتتبع المصدر والتتبع الزمني في علم الفلك الاحترافي والهواة والتشاركي."@ar,
+        "OAKE 是一种轻量级、模块化且优先考虑复用的本体，旨在连接全球天文学生态系统。它为描述和关联参与主体、组织、观测网络、基础设施、仪器、活动、观测及暗夜天空保护倡议提供共同的语义基础。它支持专业天文学、业余天文学和参与式天文学之间的语义互操作、知识图谱联邦、来源追溯和时间可追溯性。"@zh-Hans,
+        "OAKE — легковесная модульная онтология, ориентированная прежде всего на повторное использование и предназначенная для объединения мировой астрономической экосистемы. Она предоставляет общую семантическую основу для описания и связывания участников, организаций, наблюдательных сетей, инфраструктур, инструментов, видов деятельности, наблюдений и инициатив по защите тёмного неба. Она способствует семантической интероперабельности, федерации графов знаний, прослеживаемости происхождения данных и временной прослеживаемости в профессиональной, любительской и партисипативной астрономии."@ru,
+        "OAKE ist eine leichtgewichtige, modulare Ontologie, die Wiederverwendung priorisiert und das weltweite Astronomie-Ökosystem vernetzen soll. Sie bietet eine gemeinsame semantische Grundlage für die Beschreibung und Verknüpfung von Akteuren, Organisationen, Beobachtungsnetzwerken, Infrastrukturen, Instrumenten, Aktivitäten, Beobachtungen und Initiativen zum Schutz des dunklen Nachthimmels. Sie unterstützt semantische Interoperabilität, die Föderation von Wissensgraphen, Provenienz und zeitliche Nachvollziehbarkeit in der professionellen, Amateur- und partizipativen Astronomie."@de,
+        "OAKE è un’ontologia leggera e modulare che privilegia il riuso, progettata per connettere l’ecosistema astronomico mondiale. Fornisce una base semantica comune per descrivere e collegare attori, organizzazioni, reti di osservazione, infrastrutture, strumenti, attività, osservazioni e iniziative di protezione del cielo buio. Supporta l’interoperabilità semantica, la federazione di grafi di conoscenza, la provenienza e la tracciabilità temporale nell’astronomia professionale, amatoriale e partecipativa."@it,
+        "OAKE é uma ontologia leve e modular que privilegia a reutilização, concebida para ligar o ecossistema mundial da astronomia. Fornece uma base semântica comum para descrever e interligar intervenientes, organizações, redes de observação, infraestruturas, instrumentos, atividades, observações e iniciativas de proteção do céu escuro. Apoia a interoperabilidade semântica, a federação de grafos de conhecimento, a proveniência e a rastreabilidade temporal na astronomia profissional, amadora e participativa."@pt,
+        "OAKE は、世界の天文学エコシステムをつなぐために設計された、軽量でモジュール型の、再利用を優先するオントロジーです。関係者、組織、観測ネットワーク、インフラ、観測機器、活動、観測、暗い夜空の保護に関する取り組みを記述し、相互に関連付けるための共通のセマンティック基盤を提供します。専門家による天文学、アマチュア天文学、市民参加型天文学における意味的相互運用性、知識グラフの連携、来歴情報の管理、時間的な追跡可能性を支援します。"@ja,
+        "OAKE एक हल्की, मॉड्यूलर और पुनः उपयोग को प्राथमिकता देने वाली ऑन्टोलॉजी है, जिसे विश्वव्यापी खगोल विज्ञान पारितंत्र को जोड़ने के लिए बनाया गया है। यह संबंधित पक्षों, संगठनों, प्रेक्षण नेटवर्कों, अवसंरचनाओं, उपकरणों, गतिविधियों, प्रेक्षणों और अंधेरे रात्रि आकाश के संरक्षण की पहलों का वर्णन करने और उन्हें परस्पर जोड़ने के लिए एक साझा अर्थगत आधार प्रदान करती है। यह पेशेवर, शौकिया और सहभागी खगोल विज्ञान में अर्थगत अंतरसंचालनीयता, ज्ञान ग्राफों के संघटन, स्रोत और उत्पत्ति की जानकारी तथा कालगत अनुरेखणीयता का समर्थन करती है।"@hi ;
+    skos:definition "OAKE is a lightweight, modular and reuse-first ontology designed to connect the worldwide astronomy ecosystem. It provides a shared semantic foundation for describing and interlinking actors, organisations, observing networks, infrastructures, instruments, activities, observations and dark sky protection initiatives. It supports semantic interoperability, knowledge graph federation, provenance and temporal traceability across professional, amateur and participatory astronomy."@en,
+        "OAKE est une ontologie légère, modulaire et privilégiant la réutilisation, conçue pour connecter l’écosystème mondial de l’astronomie. Elle fournit un socle sémantique commun pour décrire et relier les acteurs, les organisations, les réseaux d’observation, les infrastructures, les instruments, les activités, les observations et les initiatives de protection du ciel nocturne. Elle favorise l’interopérabilité sémantique, la fédération de graphes de connaissances, la provenance et la traçabilité temporelle en astronomie professionnelle, amateur et participative."@fr,
+        "OAKE es una ontología ligera, modular y orientada prioritariamente a la reutilización, diseñada para conectar el ecosistema mundial de la astronomía. Proporciona una base semántica común para describir e interconectar actores, organizaciones, redes de observación, infraestructuras, instrumentos, actividades, observaciones e iniciativas de protección del cielo nocturno. Favorece la interoperabilidad semántica, la federación de grafos de conocimiento, la procedencia y la trazabilidad temporal en la astronomía profesional, amateur y participativa."@es,
+        "OAKE هي أنطولوجيا خفيفة ومكونة من وحدات وتعطي الأولوية لإعادة الاستخدام، صُممت لربط منظومة علم الفلك العالمية. وتوفر أساسًا دلاليًا مشتركًا لوصف الجهات الفاعلة والمنظمات وشبكات الرصد والبنى التحتية والأجهزة والأنشطة والأرصاد ومبادرات حماية السماء المظلمة والربط بينها. وتدعم التشغيل البيني الدلالي واتحاد الرسوم البيانية المعرفية وتتبع المصدر والتتبع الزمني في علم الفلك الاحترافي والهواة والتشاركي."@ar,
+        "OAKE 是一种轻量级、模块化且优先考虑复用的本体，旨在连接全球天文学生态系统。它为描述和关联参与主体、组织、观测网络、基础设施、仪器、活动、观测及暗夜天空保护倡议提供共同的语义基础。它支持专业天文学、业余天文学和参与式天文学之间的语义互操作、知识图谱联邦、来源追溯和时间可追溯性。"@zh-Hans,
+        "OAKE — легковесная модульная онтология, ориентированная прежде всего на повторное использование и предназначенная для объединения мировой астрономической экосистемы. Она предоставляет общую семантическую основу для описания и связывания участников, организаций, наблюдательных сетей, инфраструктур, инструментов, видов деятельности, наблюдений и инициатив по защите тёмного неба. Она способствует семантической интероперабельности, федерации графов знаний, прослеживаемости происхождения данных и временной прослеживаемости в профессиональной, любительской и партисипативной астрономии."@ru,
+        "OAKE ist eine leichtgewichtige, modulare Ontologie, die Wiederverwendung priorisiert und das weltweite Astronomie-Ökosystem vernetzen soll. Sie bietet eine gemeinsame semantische Grundlage für die Beschreibung und Verknüpfung von Akteuren, Organisationen, Beobachtungsnetzwerken, Infrastrukturen, Instrumenten, Aktivitäten, Beobachtungen und Initiativen zum Schutz des dunklen Nachthimmels. Sie unterstützt semantische Interoperabilität, die Föderation von Wissensgraphen, Provenienz und zeitliche Nachvollziehbarkeit in der professionellen, Amateur- und partizipativen Astronomie."@de,
+        "OAKE è un’ontologia leggera e modulare che privilegia il riuso, progettata per connettere l’ecosistema astronomico mondiale. Fornisce una base semantica comune per descrivere e collegare attori, organizzazioni, reti di osservazione, infrastrutture, strumenti, attività, osservazioni e iniziative di protezione del cielo buio. Supporta l’interoperabilità semantica, la federazione di grafi di conoscenza, la provenienza e la tracciabilità temporale nell’astronomia professionale, amatoriale e partecipativa."@it,
+        "OAKE é uma ontologia leve e modular que privilegia a reutilização, concebida para ligar o ecossistema mundial da astronomia. Fornece uma base semântica comum para descrever e interligar intervenientes, organizações, redes de observação, infraestruturas, instrumentos, atividades, observações e iniciativas de proteção do céu escuro. Apoia a interoperabilidade semântica, a federação de grafos de conhecimento, a proveniência e a rastreabilidade temporal na astronomia profissional, amadora e participativa."@pt,
+        "OAKE は、世界の天文学エコシステムをつなぐために設計された、軽量でモジュール型の、再利用を優先するオントロジーです。関係者、組織、観測ネットワーク、インフラ、観測機器、活動、観測、暗い夜空の保護に関する取り組みを記述し、相互に関連付けるための共通のセマンティック基盤を提供します。専門家による天文学、アマチュア天文学、市民参加型天文学における意味的相互運用性、知識グラフの連携、来歴情報の管理、時間的な追跡可能性を支援します。"@ja,
+        "OAKE एक हल्की, मॉड्यूलर और पुनः उपयोग को प्राथमिकता देने वाली ऑन्टोलॉजी है, जिसे विश्वव्यापी खगोल विज्ञान पारितंत्र को जोड़ने के लिए बनाया गया है। यह संबंधित पक्षों, संगठनों, प्रेक्षण नेटवर्कों, अवसंरचनाओं, उपकरणों, गतिविधियों, प्रेक्षणों और अंधेरे रात्रि आकाश के संरक्षण की पहलों का वर्णन करने और उन्हें परस्पर जोड़ने के लिए एक साझा अर्थगत आधार प्रदान करती है। यह पेशेवर, शौकिया और सहभागी खगोल विज्ञान में अर्थगत अंतरसंचालनीयता, ज्ञान ग्राफों के संघटन, स्रोत और उत्पत्ति की जानकारी तथा कालगत अनुरेखणीयता का समर्थन करती है।"@hi ;
+    rdfs:comment "To facilitate the discovery, integration, interoperability and reuse of astronomical knowledge by connecting existing resources, bridging astronomy communities and supporting the development of federated knowledge graphs."@en,
+        "Faciliter la découverte, l’intégration, l’interopérabilité et la réutilisation des connaissances astronomiques en reliant les ressources existantes, en rapprochant les communautés astronomiques et en favorisant le développement de graphes de connaissances fédérés."@fr,
+        "Facilitar el descubrimiento, la integración, la interoperabilidad y la reutilización del conocimiento astronómico mediante la conexión de recursos existentes, el acercamiento entre comunidades astronómicas y el desarrollo de grafos de conocimiento federados."@es,
+        "تيسير اكتشاف المعرفة الفلكية ودمجها وتشغيلها البيني وإعادة استخدامها من خلال ربط الموارد القائمة والتقريب بين مجتمعات علم الفلك ودعم تطوير رسوم بيانية معرفية اتحادية."@ar,
+        "通过连接现有资源、促进天文学各群体之间的联系并支持联邦知识图谱的发展，促进天文学知识的发现、整合、互操作和复用。"@zh-Hans,
+        "Содействовать поиску, интеграции, интероперабельности и повторному использованию астрономических знаний посредством связывания существующих ресурсов, сближения астрономических сообществ и поддержки развития федеративных графов знаний."@ru,
+        "Die Auffindbarkeit, Integration, Interoperabilität und Wiederverwendung astronomischen Wissens durch die Verknüpfung bestehender Ressourcen, die Vernetzung astronomischer Gemeinschaften und die Förderung föderierter Wissensgraphen erleichtern."@de,
+        "Facilitare la scoperta, l’integrazione, l’interoperabilità e il riuso della conoscenza astronomica collegando le risorse esistenti, avvicinando le comunità astronomiche e sostenendo lo sviluppo di grafi di conoscenza federati."@it,
+        "Facilitar a descoberta, a integração, a interoperabilidade e a reutilização do conhecimento astronómico, ligando os recursos existentes, aproximando as comunidades astronómicas e apoiando o desenvolvimento de grafos de conhecimento federados."@pt,
+        "既存のリソースを結び付け、天文学コミュニティ間の橋渡しを行い、連携型知識グラフの開発を支援することで、天文学知識の発見、統合、相互運用、再利用を促進すること。"@ja,
+        "मौजूदा संसाधनों को जोड़कर, खगोल विज्ञान समुदायों के बीच संपर्क बढ़ाकर और संघबद्ध ज्ञान ग्राफों के विकास का समर्थन करके खगोलीय ज्ञान की खोज, एकीकरण, अंतरसंचालनीयता और पुनः उपयोग को सुगम बनाना।"@hi ;
+    skos:scopeNote "OAKE focuses on the astronomical ecosystem, its actors, resources, activities and relationships. It complements existing domain ontologies and vocabularies rather than replacing them."@en,
+        "OAKE se concentre sur l’écosystème astronomique, ses acteurs, ses ressources, ses activités et leurs relations. Elle complète les ontologies et vocabulaires de domaine existants plutôt que de les remplacer."@fr,
+        "OAKE se centra en el ecosistema astronómico, sus actores, recursos, actividades y relaciones. Complementa las ontologías y los vocabularios de dominio existentes en lugar de sustituirlos."@es,
+        "تركز OAKE على منظومة علم الفلك والجهات الفاعلة فيها ومواردها وأنشطتها وعلاقاتها. وهي تكمل الأنطولوجيات والمفردات التخصصية القائمة بدلًا من أن تحل محلها."@ar,
+        "OAKE 聚焦于天文学生态系统及其参与主体、资源、活动和关系。它旨在补充现有领域本体和词汇表，而不是取代它们。"@zh-Hans,
+        "OAKE охватывает астрономическую экосистему, её участников, ресурсы, деятельность и взаимосвязи. Она дополняет существующие предметные онтологии и словари, а не заменяет их."@ru,
+        "OAKE konzentriert sich auf das astronomische Ökosystem, seine Akteure, Ressourcen, Aktivitäten und Beziehungen. Sie ergänzt bestehende Fachontologien und Vokabulare, statt sie zu ersetzen."@de,
+        "OAKE si concentra sull’ecosistema astronomico, sui suoi attori, sulle risorse, sulle attività e sulle relazioni. Integra le ontologie e i vocabolari di dominio esistenti anziché sostituirli."@it,
+        "OAKE centra-se no ecossistema astronómico, nos seus intervenientes, recursos, atividades e relações. Complementa as ontologias e os vocabulários de domínio existentes em vez de os substituir."@pt,
+        "OAKE は、天文学エコシステムと、その関係者、リソース、活動、関係性を対象とします。既存の分野別オントロジーや語彙を置き換えるのではなく、補完します。"@ja,
+        "OAKE का ध्यान खगोल विज्ञान पारितंत्र, उसके संबंधित पक्षों, संसाधनों, गतिविधियों और संबंधों पर है। यह मौजूदा विषय-क्षेत्र की ऑन्टोलॉजी और शब्दावलियों का स्थान लेने के बजाय उन्हें पूरक बनाती है।"@hi ;
+    dc:coverage "Worldwide coverage of the astronomy ecosystem."@en,
+        "Couverture mondiale de l’écosystème de l’astronomie."@fr,
+        "Cobertura mundial del ecosistema de la astronomía."@es,
+        "تغطية عالمية لمنظومة علم الفلك."@ar,
+        "覆盖全球天文学生态系统。"@zh-Hans,
+        "Глобальный охват астрономической экосистемы."@ru,
+        "Weltweite Abdeckung des Astronomie-Ökosystems."@de,
+        "Copertura mondiale dell’ecosistema astronomico."@it,
+        "Cobertura mundial do ecossistema da astronomia."@pt,
+        "世界の天文学エコシステムを対象とする。"@ja,
+        "खगोल विज्ञान पारितंत्र का विश्वव्यापी कवरेज।"@hi ;
+    omv:name "Ontology for the Astronomical Knowledge Ecosystem" ;
+    omv:description "OAKE is a lightweight, modular and reuse-first ontology designed to connect the worldwide astronomy ecosystem. It provides a shared semantic foundation for describing and interlinking actors, organisations, observing networks, infrastructures, instruments, activities, observations and dark sky protection initiatives. It supports semantic interoperability, knowledge graph federation, provenance and temporal traceability across professional, amateur and participatory astronomy." ;
+    omv:keywords "Astronomy, Professional astronomy, Amateur astronomy, Citizen science, Pro-am collaboration, Observing networks, Observatories, Astronomical instrumentation, Dark sky protection, Light pollution, Ontology, Semantic Web, Linked Data, Knowledge graphs, FAIR principles, Semantic interoperability, Knowledge graph federation, Provenance, Temporal modelling" ;
+
+    # Discovery keywords — nineteen in each language
+    dcat:keyword "Astronomy"@en,
+        "Professional astronomy"@en,
+        "Amateur astronomy"@en,
+        "Citizen science"@en,
+        "Pro-am collaboration"@en,
+        "Observing networks"@en,
+        "Observatories"@en,
+        "Astronomical instrumentation"@en,
+        "Dark sky protection"@en,
+        "Light pollution"@en,
+        "Ontology"@en,
+        "Semantic Web"@en,
+        "Linked Data"@en,
+        "Knowledge graphs"@en,
+        "FAIR principles"@en,
+        "Semantic interoperability"@en,
+        "Knowledge graph federation"@en,
+        "Provenance"@en,
+        "Temporal modelling"@en,
+        "Astronomie"@fr,
+        "Astronomie professionnelle"@fr,
+        "Astronomie amateur"@fr,
+        "Sciences participatives"@fr,
+        "Collaboration professionnels-amateurs"@fr,
+        "Réseaux d’observation"@fr,
+        "Observatoires"@fr,
+        "Instrumentation astronomique"@fr,
+        "Protection du ciel nocturne"@fr,
+        "Pollution lumineuse"@fr,
+        "Ontologie"@fr,
+        "Web sémantique"@fr,
+        "Données liées"@fr,
+        "Graphes de connaissances"@fr,
+        "Principes FAIR"@fr,
+        "Interopérabilité sémantique"@fr,
+        "Fédération de graphes de connaissances"@fr,
+        "Provenance"@fr,
+        "Modélisation temporelle"@fr,
+        "Astronomía"@es,
+        "Astronomía profesional"@es,
+        "Astronomía amateur"@es,
+        "Ciencia ciudadana"@es,
+        "Colaboración entre profesionales y aficionados"@es,
+        "Redes de observación"@es,
+        "Observatorios"@es,
+        "Instrumentación astronómica"@es,
+        "Protección del cielo nocturno"@es,
+        "Contaminación lumínica"@es,
+        "Ontología"@es,
+        "Web semántica"@es,
+        "Datos enlazados"@es,
+        "Grafos de conocimiento"@es,
+        "Principios FAIR"@es,
+        "Interoperabilidad semántica"@es,
+        "Federación de grafos de conocimiento"@es,
+        "Procedencia"@es,
+        "Modelado temporal"@es,
+        "علم الفلك"@ar,
+        "علم الفلك الاحترافي"@ar,
+        "علم الفلك للهواة"@ar,
+        "علم المواطن"@ar,
+        "التعاون بين المحترفين والهواة"@ar,
+        "شبكات الرصد"@ar,
+        "المراصد"@ar,
+        "الأجهزة الفلكية"@ar,
+        "حماية السماء المظلمة"@ar,
+        "التلوث الضوئي"@ar,
+        "أنطولوجيا"@ar,
+        "الويب الدلالي"@ar,
+        "البيانات المترابطة"@ar,
+        "الرسوم البيانية المعرفية"@ar,
+        "مبادئ FAIR"@ar,
+        "التشغيل البيني الدلالي"@ar,
+        "اتحاد الرسوم البيانية المعرفية"@ar,
+        "تتبع المصدر"@ar,
+        "النمذجة الزمنية"@ar,
+        "天文学"@zh-Hans,
+        "专业天文学"@zh-Hans,
+        "业余天文学"@zh-Hans,
+        "公民科学"@zh-Hans,
+        "专业与业余合作"@zh-Hans,
+        "观测网络"@zh-Hans,
+        "天文台"@zh-Hans,
+        "天文仪器"@zh-Hans,
+        "暗夜天空保护"@zh-Hans,
+        "光污染"@zh-Hans,
+        "本体"@zh-Hans,
+        "语义网"@zh-Hans,
+        "关联数据"@zh-Hans,
+        "知识图谱"@zh-Hans,
+        "FAIR 原则"@zh-Hans,
+        "语义互操作性"@zh-Hans,
+        "知识图谱联邦"@zh-Hans,
+        "来源追溯"@zh-Hans,
+        "时间建模"@zh-Hans,
+        "Астрономия"@ru,
+        "Профессиональная астрономия"@ru,
+        "Любительская астрономия"@ru,
+        "Гражданская наука"@ru,
+        "Сотрудничество профессионалов и любителей"@ru,
+        "Наблюдательные сети"@ru,
+        "Обсерватории"@ru,
+        "Астрономические инструменты"@ru,
+        "Защита тёмного неба"@ru,
+        "Световое загрязнение"@ru,
+        "Онтология"@ru,
+        "Семантическая паутина"@ru,
+        "Связанные данные"@ru,
+        "Графы знаний"@ru,
+        "Принципы FAIR"@ru,
+        "Семантическая интероперабельность"@ru,
+        "Федерация графов знаний"@ru,
+        "Происхождение данных"@ru,
+        "Временное моделирование"@ru,
+        "Astronomie"@de,
+        "Professionelle Astronomie"@de,
+        "Amateurastronomie"@de,
+        "Bürgerwissenschaft"@de,
+        "Zusammenarbeit von Profis und Amateuren"@de,
+        "Beobachtungsnetzwerke"@de,
+        "Observatorien"@de,
+        "Astronomische Instrumentierung"@de,
+        "Schutz des dunklen Nachthimmels"@de,
+        "Lichtverschmutzung"@de,
+        "Ontologie"@de,
+        "Semantisches Web"@de,
+        "Verknüpfte Daten"@de,
+        "Wissensgraphen"@de,
+        "FAIR-Prinzipien"@de,
+        "Semantische Interoperabilität"@de,
+        "Föderation von Wissensgraphen"@de,
+        "Provenienz"@de,
+        "Zeitliche Modellierung"@de,
+        "Astronomia"@it,
+        "Astronomia professionale"@it,
+        "Astronomia amatoriale"@it,
+        "Scienza dei cittadini"@it,
+        "Collaborazione tra professionisti e amatori"@it,
+        "Reti di osservazione"@it,
+        "Osservatori"@it,
+        "Strumentazione astronomica"@it,
+        "Protezione del cielo buio"@it,
+        "Inquinamento luminoso"@it,
+        "Ontologia"@it,
+        "Web semantico"@it,
+        "Dati collegati"@it,
+        "Grafi di conoscenza"@it,
+        "Principi FAIR"@it,
+        "Interoperabilità semantica"@it,
+        "Federazione di grafi di conoscenza"@it,
+        "Provenienza"@it,
+        "Modellazione temporale"@it,
+        "Astronomia"@pt,
+        "Astronomia profissional"@pt,
+        "Astronomia amadora"@pt,
+        "Ciência cidadã"@pt,
+        "Colaboração entre profissionais e amadores"@pt,
+        "Redes de observação"@pt,
+        "Observatórios"@pt,
+        "Instrumentação astronómica"@pt,
+        "Proteção do céu escuro"@pt,
+        "Poluição luminosa"@pt,
+        "Ontologia"@pt,
+        "Web semântica"@pt,
+        "Dados ligados"@pt,
+        "Grafos de conhecimento"@pt,
+        "Princípios FAIR"@pt,
+        "Interoperabilidade semântica"@pt,
+        "Federação de grafos de conhecimento"@pt,
+        "Proveniência"@pt,
+        "Modelação temporal"@pt,
+        "天文学"@ja,
+        "専門家による天文学"@ja,
+        "アマチュア天文学"@ja,
+        "市民科学"@ja,
+        "専門家とアマチュアの協力"@ja,
+        "観測ネットワーク"@ja,
+        "天文台"@ja,
+        "天文観測機器"@ja,
+        "暗い夜空の保護"@ja,
+        "光害"@ja,
+        "オントロジー"@ja,
+        "セマンティックウェブ"@ja,
+        "リンクトデータ"@ja,
+        "知識グラフ"@ja,
+        "FAIR 原則"@ja,
+        "意味的相互運用性"@ja,
+        "知識グラフの連携"@ja,
+        "来歴情報"@ja,
+        "時間モデリング"@ja,
+        "खगोल विज्ञान"@hi,
+        "पेशेवर खगोल विज्ञान"@hi,
+        "शौकिया खगोल विज्ञान"@hi,
+        "नागरिक विज्ञान"@hi,
+        "पेशेवरों और शौकिया खगोलविदों का सहयोग"@hi,
+        "प्रेक्षण नेटवर्क"@hi,
+        "वेधशालाएँ"@hi,
+        "खगोलीय उपकरण"@hi,
+        "अंधेरे रात्रि आकाश का संरक्षण"@hi,
+        "प्रकाश प्रदूषण"@hi,
+        "ऑन्टोलॉजी"@hi,
+        "सिमेंटिक वेब"@hi,
+        "संबद्ध डेटा"@hi,
+        "ज्ञान ग्राफ"@hi,
+        "FAIR सिद्धांत"@hi,
+        "अर्थगत अंतरसंचालनीयता"@hi,
+        "ज्ञान ग्राफों का संघटन"@hi,
+        "स्रोत और उत्पत्ति की जानकारी"@hi,
+        "कालगत मॉडलिंग"@hi ;
+
+    # Languages — BCP 47 tags preserve the Simplified Chinese script
+    dc:language "en",
+        "fr",
+        "es",
+        "ar",
+        "zh-Hans",
+        "ru",
+        "de",
+        "it",
+        "pt",
+        "ja",
+        "hi" ;
+    omv:naturalLanguage "en",
+        "fr",
+        "es",
+        "ar",
+        "zh-Hans",
+        "ru",
+        "de",
+        "it",
+        "pt",
+        "ja",
+        "hi" ;
+    dcterms:language <http://id.loc.gov/vocabulary/iso639-1/en>,
+        <http://id.loc.gov/vocabulary/iso639-1/fr>,
+        <http://id.loc.gov/vocabulary/iso639-1/es>,
+        <http://id.loc.gov/vocabulary/iso639-1/ar>,
+        <http://id.loc.gov/vocabulary/iso639-1/zh>,
+        <http://id.loc.gov/vocabulary/iso639-1/ru>,
+        <http://id.loc.gov/vocabulary/iso639-1/de>,
+        <http://id.loc.gov/vocabulary/iso639-1/it>,
+        <http://id.loc.gov/vocabulary/iso639-1/pt>,
+        <http://id.loc.gov/vocabulary/iso639-1/ja>,
+        <http://id.loc.gov/vocabulary/iso639-1/hi> ;
+
+    # Authorship, rights, dates and project provenance
+    dcterms:creator <https://orcid.org/0009-0008-1759-5254> ;
+    dcterms:publisher <https://orcid.org/0009-0008-1759-5254> ;
+    dcterms:rightsHolder <https://orcid.org/0009-0008-1759-5254> ;
+    pav:authoredBy <https://orcid.org/0009-0008-1759-5254> ;
+    pav:createdBy <https://orcid.org/0009-0008-1759-5254> ;
+    pav:curatedBy <https://orcid.org/0009-0008-1759-5254> ;
+    prov:wasAttributedTo <https://orcid.org/0009-0008-1759-5254> ;
+    schema:copyrightHolder <https://orcid.org/0009-0008-1759-5254> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    cc:license <https://creativecommons.org/licenses/by/4.0/> ;
+    dcterms:created "2026-07-31"^^xsd:date ;
+    pav:createdOn "2026-07-31T06:59:14Z"^^xsd:dateTime ;
+    omv:creationDate "2026-07-31" ;
+    dcterms:source <https://github.com/astrosemantics/oake> ;
+    schema:codeRepository <https://github.com/astrosemantics/oake> ;
+    dcat:landingPage <https://github.com/astrosemantics/oake> ;
+    foaf:page <https://github.com/astrosemantics/oake> ;
+    rdfs:seeAlso <https://github.com/astrosemantics/oake/blob/main/docs/competency-questions.md>,
+        <https://github.com/astrosemantics/oake/blob/main/CITATION.cff>,
+        <https://api.github.com/repos/astrosemantics/oake> ;
+    voaf:toDoList <https://github.com/astrosemantics/oake/issues> ;
+    dcterms:bibliographicCitation "Piel, Steven. Ontology for the Astronomical Knowledge Ecosystem (OAKE), version 0.1.0 (draft). https://github.com/astrosemantics/oake"@en ;
+
+    # Editorial provenance and release gates
+    skos:editorialNote "The English descriptive text was approved by the author. The French descriptive translation was judged correct by the author. The nine other language versions were generated with AI assistance and have not undergone human linguistic review. No human review is required for the initial release. The domain term annotations cover eleven languages. Their English reference definitions are candidate definitions; their non-English translations are AI-assisted and have not undergone formal human review."@en,
+        "The project creation date is conventionally based on the GitHub repository creation timestamp (created_at), as supplied by the author; it does not assert the date when conceptual work began."@en,
+        "This draft describes the intended scope of OAKE, not the demonstrated coverage of its current TBox or pilot graphs. The competency questions are design requirements, not claims of successful evaluation."@en,
+        "Version IRI retained from the PR 5 candidate; resolution, release date, distributions, OWL profile, ontology metrics, alignments and dependency declarations must be verified before publication."@en ;
+
+    # Technical metadata — only verified properties of this candidate
+    dcterms:format <http://www.w3.org/ns/formats/Turtle> ;
+    omv:usedOntologyEngineeringTool <https://github.com/RDFLib/rdflib/> ;
+    voaf:metadataVoc <http://www.w3.org/2002/07/owl#>,
+        <http://www.w3.org/2000/01/rdf-schema#>,
+        <http://purl.org/dc/terms/>,
+        <http://purl.org/dc/elements/1.1/>,
+        <http://www.w3.org/2004/02/skos/core#>,
+        <https://w3id.org/mod#>,
+        <http://omv.ontoware.org/2005/05/ontology#>,
+        <http://purl.org/pav/>,
+        <http://www.w3.org/ns/prov#>,
+        <http://purl.org/vocab/vann/>,
+        <http://purl.org/vocommons/voaf#>,
+        <http://creativecommons.org/ns#>,
+        <https://schema.org/>,
+        <http://www.w3.org/ns/dcat#>,
+        <http://www.w3.org/ns/adms#>,
+        <http://xmlns.com/foaf/0.1/> ;
+
+    # Competency questions — source text, stable CQ identifiers, English only
+    mod:competencyQuestion "CQ1: Which agents participate in a given activity?",
+        "CQ2: Where does a given activity take place?",
+        "CQ3: When does a given activity take place?",
+        "CQ4: Which agents participate in a given activity, where does it take place, and when does it occur?",
+        "CQ5: What astronomical object or phenomenon is the target of a given observation?",
+        "CQ6: Which instrument was used to perform a given observation?",
+        "CQ7: From which observing site was a given observation performed?",
+        "CQ8: Which agent is responsible for a given observation?",
+        "CQ9: When was a given observation performed?",
+        "CQ10: What result was produced by a given observation?",
+        "CQ11: What type of instrument is a given instrument?",
+        "CQ12: Which agent operates a given instrument?",
+        "CQ13: Where is a given instrument located?",
+        "CQ14: What is the operational status of a given instrument?",
+        "CQ15: What observational or measurement capabilities does a given instrument provide?",
+        "CQ16: What type of organisation is a given organisation?",
+        "CQ17: Which activities does a given organisation participate in?",
+        "CQ18: Where is a given organisation located?",
+        "CQ19: How is a given organisation related to another organisation?",
+        "CQ20: Which instruments or observing facilities are operated by a given organisation?",
+        "CQ21: What measurement of the night sky was performed at a given place and time?",
+        "CQ22: Which instrument was used to perform a given night-sky measurement?",
+        "CQ23: What result was produced by a given night-sky measurement?",
+        "CQ24: What dark-sky label or recognition has been awarded to a given place or territory?",
+        "CQ25: Which organisation awarded a given dark-sky label or recognition?",
+        "CQ26: During which period is a given dark-sky label or recognition valid?",
+        "CQ27: Which criteria are associated with a given dark-sky label or recognition?",
+        "CQ28: Which astronomical resources are associated with a given organisation?",
+        "CQ29: Which organisations are associated with a given place?",
+        "CQ30: Which instruments, observing facilities or other astronomical resources are located at a given place?",
+        "CQ31: Which organisations, instruments or facilities participate in a given astronomical network?",
+        "CQ32: Which organisations, places, instruments, facilities, activities and networks are related to a given entity?",
+        "CQ33: Which organisations, places, facilities, instruments, networks, educational resources and other astronomical entities are associated with a given geographical area?",
+        "CQ34: Which organisations, places, facilities, instruments, networks, activities and other astronomical entities existed or were active at a given time or during a given period?",
+        "CQ35: Which astronomical entities and relationships were associated with a given geographical area at a given time or during a given period?",
+        "CQ36: On which platforms and at which sites was a given instrument deployed, and during which periods?",
+        "CQ37: Which components and device models make up a given observing installation during a specified period?",
+        "CQ38: Which datasets, images or services are available for a given instrument, observing facility or network, and how can they be accessed?",
+        "CQ39: What is the source of a given statement about an astronomical entity or relationship, and when was that statement last updated?",
+        "CQ40: Which astronomical actors associated with a given network, territory or activity are described in existing directories or knowledge graphs, and in which sources?",
+        "CQ41: Which records in different sources refer to the same astronomical actor, and what identifiers and evidence support that correspondence?",
+        "CQ42: Which documented roles and affiliations does a given astronomical actor hold across networks and organisations, and during which periods?",
+        "CQ43: Which amateur, professional and citizen-science actors collaborate through a documented activity, project or network, and what are their respective contributions?",
+        "CQ44: Which sources describe a given astronomical actor, which attributes do they provide, and where do their documented statements differ?",
+        "CQ45: When was a recognition programme established?",
+        "CQ46: Which organisations administer or award which recognition types?",
+        "CQ47: Which recognitions were valid for a territory at a given date?",
+        "CQ48: How have the awards, levels and validity of a territory’s recognitions changed over time?",
+        "CQ49: Which sources support programme dates, awards and their changes, and when were the records retrieved?",
+        "CQ50: Which instruments were deployed within recognised territories during overlapping validity periods?" .
+
+
+# Author identity metadata (not an astronomy-domain ABox individual).
+<https://orcid.org/0009-0008-1759-5254> foaf:name "Steven Piel" .
+
+
+# Lots 5B–5C — candidate domain TBox (not release-ready)
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+
+oake:ObservingNetwork a owl:Class ;
+    rdfs:isDefinedBy oake: ;
+    rdfs:label "Observing network"@en,
+        "Réseau d’observation"@fr,
+        "Red de observación"@es,
+        "شبكة رصد"@ar,
+        "观测网络"@zh-Hans,
+        "Наблюдательная сеть"@ru,
+        "Beobachtungsnetzwerk"@de,
+        "Rete di osservazione"@it,
+        "Rede de observação"@pt,
+        "観測ネットワーク"@ja,
+        "प्रेक्षण नेटवर्क"@hi ;
+    skos:definition "A coordinated network of resources supporting astronomical observing activities."@en,
+        "Réseau coordonné de ressources soutenant des activités d’observation astronomique."@fr,
+        "Red coordinada de recursos que apoyan actividades de observación astronómica."@es,
+        "شبكة منسقة من الموارد تدعم أنشطة الرصد الفلكي."@ar,
+        "支持天文观测活动的协调资源网络。"@zh-Hans,
+        "Скоординированная сеть ресурсов, поддерживающих астрономические наблюдения."@ru,
+        "Ein koordiniertes Netzwerk von Ressourcen zur Unterstützung astronomischer Beobachtungsaktivitäten."@de,
+        "Una rete coordinata di risorse a sostegno delle attività di osservazione astronomica."@it,
+        "Uma rede coordenada de recursos que apoia atividades de observação astronómica."@pt,
+        "天文観測活動を支援する、連携した資源のネットワーク。"@ja,
+        "खगोलीय प्रेक्षण गतिविधियों का समर्थन करने वाले संसाधनों का समन्वित नेटवर्क।"@hi .
+
+oake:NetworkParticipation a owl:Class ;
+    rdfs:isDefinedBy oake: ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "Network participation record"@en,
+        "Enregistrement de participation à un réseau"@fr,
+        "Registro de participación en una red"@es,
+        "سجل المشاركة في شبكة"@ar,
+        "网络参与记录"@zh-Hans,
+        "Запись об участии в сети"@ru,
+        "Datensatz zur Netzwerkteilnahme"@de,
+        "Registrazione della partecipazione a una rete"@it,
+        "Registo de participação numa rede"@pt,
+        "ネットワーク参加記録"@ja,
+        "नेटवर्क सहभागिता अभिलेख"@hi ;
+    skos:definition "A record describing the participation of an identified entity in an observing network, including its role and validity when documented."@en,
+        "Enregistrement décrivant la participation d’une entité identifiée à un réseau d’observation, avec son rôle et sa période de validité lorsqu’ils sont documentés."@fr,
+        "Registro que describe la participación de una entidad identificada en una red de observación, con su función y su período de validez cuando están documentados."@es,
+        "سجل يصف مشاركة كيان محدد الهوية في شبكة رصد، بما في ذلك دوره وفترة سريان مشاركته عند توثيقهما."@ar,
+        "描述已识别实体参与观测网络的记录，包括有据可查的角色和有效期。"@zh-Hans,
+        "Запись, описывающая участие идентифицированной сущности в наблюдательной сети, включая её роль и период действия участия, если они документированы."@ru,
+        "Ein Datensatz, der die Teilnahme einer identifizierten Entität an einem Beobachtungsnetzwerk beschreibt, einschließlich ihrer Rolle und der Gültigkeitsdauer, sofern diese dokumentiert sind."@de,
+        "Una registrazione che descrive la partecipazione di un'entità identificata a una rete di osservazione, incluso il suo ruolo e il periodo di validità, se documentati."@it,
+        "Um registo que descreve a participação de uma entidade identificada numa rede de observação, incluindo o seu papel e o período de validade, quando documentados."@pt,
+        "特定された実体の観測ネットワークへの参加を記述する記録であり、文書化されている場合はその役割と有効期間を含む。"@ja,
+        "किसी पहचानी गई इकाई की प्रेक्षण नेटवर्क में सहभागिता का वर्णन करने वाला अभिलेख, जिसमें दस्तावेज़ित होने पर उसकी भूमिका और वैधता अवधि शामिल होती है।"@hi .
+
+oake:RecognitionProgramme a owl:Class ;
+    rdfs:isDefinedBy oake: ;
+    rdfs:label "Recognition programme"@en,
+        "Programme de labellisation"@fr,
+        "Programa de reconocimiento"@es,
+        "برنامج منح التقدير"@ar,
+        "认可计划"@zh-Hans,
+        "Программа признания заслуг"@ru,
+        "Auszeichnungsprogramm"@de,
+        "Programma di riconoscimento"@it,
+        "Programa de reconhecimento"@pt,
+        "認定・表彰プログラム"@ja,
+        "मान्यता कार्यक्रम"@hi ;
+    skos:definition "An organised scheme for granting distinctions according to defined criteria."@en,
+        "Dispositif organisé d’attribution de distinctions selon des critères définis."@fr,
+        "Sistema organizado para otorgar distinciones según criterios definidos."@es,
+        "نظام منظم لمنح أوجه التميّز وفق معايير محددة."@ar,
+        "依据明确标准授予称号或荣誉的有组织计划。"@zh-Hans,
+        "Организованная система присуждения знаков отличия в соответствии с установленными критериями."@ru,
+        "Ein organisiertes Verfahren zur Vergabe von Auszeichnungen nach festgelegten Kriterien."@de,
+        "Un sistema organizzato per conferire riconoscimenti secondo criteri definiti."@it,
+        "Um sistema organizado para atribuir distinções segundo critérios definidos."@pt,
+        "定められた基準に従って認定や表彰を行う組織的な制度。"@ja,
+        "निर्धारित मानदंडों के अनुसार सम्मान या मान्यता प्रदान करने की एक संगठित व्यवस्था।"@hi .
+
+oake:RecognitionAward a owl:Class ;
+    rdfs:isDefinedBy oake: ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "Recognition award record"@en,
+        "Enregistrement de distinction"@fr,
+        "Registro de distinción otorgada"@es,
+        "سجل منح تقدير"@ar,
+        "认可授予记录"@zh-Hans,
+        "Запись о присуждении знака отличия"@ru,
+        "Datensatz zur Auszeichnung"@de,
+        "Registrazione di un riconoscimento conferito"@it,
+        "Registo de distinção atribuída"@pt,
+        "認定・表彰の授与記録"@ja,
+        "प्रदत्त मान्यता का अभिलेख"@hi ;
+    skos:definition "A record of a specific distinction granted to an identified recipient under a recognition programme."@en,
+        "Enregistrement d’une distinction particulière attribuée à un bénéficiaire identifié dans le cadre d’un programme de labellisation."@fr,
+        "Registro de una distinción específica otorgada a un beneficiario identificado en el marco de un programa de reconocimiento."@es,
+        "سجل لتقدير محدد مُنح لمستفيد محدد الهوية في إطار برنامج لمنح التقدير."@ar,
+        "在认可计划下向已识别的获授对象授予某项特定称号或荣誉的记录。"@zh-Hans,
+        "Запись о конкретном знаке отличия, присуждённом идентифицированному получателю в рамках программы признания заслуг."@ru,
+        "Ein Datensatz über eine bestimmte Auszeichnung, die einem identifizierten Empfänger im Rahmen eines Auszeichnungsprogramms verliehen wurde."@de,
+        "Una registrazione di uno specifico riconoscimento conferito a un destinatario identificato nell'ambito di un programma di riconoscimento."@it,
+        "Um registo de uma distinção específica atribuída a um destinatário identificado no âmbito de um programa de reconhecimento."@pt,
+        "認定・表彰プログラムの下で、特定された対象に授与された個別の認定や表彰の記録。"@ja,
+        "किसी मान्यता कार्यक्रम के अंतर्गत पहचाने गए प्राप्तकर्ता को प्रदान किए गए विशिष्ट सम्मान या मान्यता का अभिलेख।"@hi .
+
+oake:participatingEntity a owl:ObjectProperty ;
+    rdfs:isDefinedBy oake: ;
+    rdfs:domain oake:NetworkParticipation ;
+    rdfs:label "participating entity"@en,
+        "entité participante"@fr,
+        "entidad participante"@es,
+        "الكيان المشارك"@ar,
+        "参与实体"@zh-Hans,
+        "Участвующая сущность"@ru,
+        "Teilnehmende Entität"@de,
+        "Entità partecipante"@it,
+        "Entidade participante"@pt,
+        "参加実体"@ja,
+        "सहभागी इकाई"@hi ;
+    skos:definition "Identifies the entity whose participation in an observing network is documented by the record."@en,
+        "Identifie l’entité dont la participation à un réseau d’observation est documentée par l’enregistrement."@fr,
+        "Identifica la entidad cuya participación en una red de observación está documentada por el registro."@es,
+        "يحدد الكيان الذي يوثق السجل مشاركته في شبكة رصد."@ar,
+        "标识其参与观测网络的情况由记录所记载的实体。"@zh-Hans,
+        "Указывает сущность, участие которой в наблюдательной сети документировано записью."@ru,
+        "Identifiziert die Entität, deren Teilnahme an einem Beobachtungsnetzwerk durch den Datensatz dokumentiert ist."@de,
+        "Identifica l'entità la cui partecipazione a una rete di osservazione è documentata dalla registrazione."@it,
+        "Identifica a entidade cuja participação numa rede de observação é documentada pelo registo."@pt,
+        "観測ネットワークへの参加が記録により文書化されている実体を特定する。"@ja,
+        "उस इकाई को पहचानता है जिसकी प्रेक्षण नेटवर्क में सहभागिता अभिलेख में दर्ज है।"@hi .
+
+oake:inObservingNetwork a owl:ObjectProperty ;
+    rdfs:isDefinedBy oake: ;
+    rdfs:domain oake:NetworkParticipation ;
+    rdfs:range oake:ObservingNetwork ;
+    rdfs:label "in observing network"@en,
+        "dans le réseau d’observation"@fr,
+        "en la red de observación"@es,
+        "في شبكة الرصد"@ar,
+        "所在观测网络"@zh-Hans,
+        "В наблюдательной сети"@ru,
+        "Im Beobachtungsnetzwerk"@de,
+        "Nella rete di osservazione"@it,
+        "Na rede de observação"@pt,
+        "観測ネットワークへの所属"@ja,
+        "प्रेक्षण नेटवर्क में"@hi ;
+    skos:definition "Identifies the observing network to which a participation record refers."@en,
+        "Identifie le réseau d’observation auquel se rapporte un enregistrement de participation."@fr,
+        "Identifica la red de observación a la que se refiere un registro de participación."@es,
+        "يحدد شبكة الرصد التي يشير إليها سجل المشاركة."@ar,
+        "标识参与记录所指的观测网络。"@zh-Hans,
+        "Указывает наблюдательную сеть, к которой относится запись об участии."@ru,
+        "Identifiziert das Beobachtungsnetzwerk, auf das sich ein Teilnahmedatensatz bezieht."@de,
+        "Identifica la rete di osservazione a cui si riferisce una registrazione di partecipazione."@it,
+        "Identifica a rede de observação a que se refere um registo de participação."@pt,
+        "参加記録が参照する観測ネットワークを特定する。"@ja,
+        "उस प्रेक्षण नेटवर्क को पहचानता है जिससे सहभागिता अभिलेख संबंधित है।"@hi .
+
+oake:participationRole a owl:ObjectProperty ;
+    rdfs:isDefinedBy oake: ;
+    rdfs:domain oake:NetworkParticipation ;
+    rdfs:range skos:Concept ;
+    rdfs:label "participation role"@en,
+        "rôle de participation"@fr,
+        "función de participación"@es,
+        "دور المشاركة"@ar,
+        "参与角色"@zh-Hans,
+        "Роль участия"@ru,
+        "Teilnahmerolle"@de,
+        "Ruolo di partecipazione"@it,
+        "Papel de participação"@pt,
+        "参加の役割"@ja,
+        "सहभागिता की भूमिका"@hi ;
+    skos:definition "Identifies a controlled role describing how an entity participates in a network."@en,
+        "Identifie un rôle contrôlé décrivant la manière dont une entité participe à un réseau."@fr,
+        "Identifica una función controlada que describe cómo participa una entidad en una red."@es,
+        "يحدد دوراً من مفردات مضبوطة يصف كيفية مشاركة كيان في شبكة."@ar,
+        "标识受控词表中的角色，用以描述实体参与网络的方式。"@zh-Hans,
+        "Указывает роль из контролируемого словаря, описывающую способ участия сущности в сети."@ru,
+        "Identifiziert eine Rolle aus einem kontrollierten Vokabular, die beschreibt, wie eine Entität an einem Netzwerk teilnimmt."@de,
+        "Identifica un ruolo da un vocabolario controllato che descrive come un'entità partecipa a una rete."@it,
+        "Identifica um papel de um vocabulário controlado que descreve como uma entidade participa numa rede."@pt,
+        "実体がネットワークにどのように参加するかを記述する統制語彙の役割を特定する。"@ja,
+        "नियंत्रित शब्दावली की उस भूमिका को पहचानता है जो बताती है कि कोई इकाई नेटवर्क में कैसे भाग लेती है।"@hi .
+
+oake:validDuring a owl:ObjectProperty ;
+    rdfs:isDefinedBy oake: ;
+    rdfs:range time:Interval ;
+    rdfs:subPropertyOf time:hasTime ;
+    rdfs:label "valid during"@en,
+        "valide pendant"@fr,
+        "válido durante"@es,
+        "ساري خلال"@ar,
+        "有效期间"@zh-Hans,
+        "Действительно в течение"@ru,
+        "Gültig während"@de,
+        "Valido durante"@it,
+        "Válido durante"@pt,
+        "有効期間"@ja,
+        "के दौरान वैध"@hi ;
+    skos:definition "Relates a resource or relationship record to an interval during which the described fact is valid."@en,
+        "Relie une ressource ou un enregistrement de relation à un intervalle pendant lequel le fait décrit est valide."@fr,
+        "Relaciona un recurso o un registro de relación con un intervalo durante el cual el hecho descrito es válido."@es,
+        "يربط مورداً أو سجل علاقة بفترة زمنية تكون فيها الواقعة الموصوفة سارية."@ar,
+        "将资源或关系记录与所述事实有效的时间区间关联起来。"@zh-Hans,
+        "Связывает ресурс или запись об отношении с интервалом, в течение которого описанный факт действителен."@ru,
+        "Verknüpft eine Ressource oder einen Beziehungsdatensatz mit einem Zeitintervall, in dem der beschriebene Sachverhalt gültig ist."@de,
+        "Collega una risorsa o una registrazione di una relazione a un intervallo durante il quale il fatto descritto è valido."@it,
+        "Relaciona um recurso ou um registo de uma relação com um intervalo durante o qual o facto descrito é válido."@pt,
+        "資源または関係の記録を、記述された事実が有効である時間区間に関連付ける。"@ja,
+        "किसी संसाधन या संबंध अभिलेख को उस समय अंतराल से जोड़ता है जिसमें वर्णित तथ्य वैध है।"@hi .
+
+oake:recognitionProgramme a owl:ObjectProperty ;
+    rdfs:isDefinedBy oake: ;
+    rdfs:domain oake:RecognitionAward ;
+    rdfs:range oake:RecognitionProgramme ;
+    rdfs:label "recognition programme"@en,
+        "programme de labellisation"@fr,
+        "programa de reconocimiento"@es,
+        "برنامج منح التقدير"@ar,
+        "认可计划"@zh-Hans,
+        "Программа признания заслуг"@ru,
+        "Auszeichnungsprogramm"@de,
+        "Programma di riconoscimento"@it,
+        "Programa de reconhecimento"@pt,
+        "認定・表彰プログラム"@ja,
+        "मान्यता कार्यक्रम"@hi ;
+    skos:definition "Identifies the programme under which a distinction was granted."@en,
+        "Identifie le programme dans le cadre duquel une distinction a été attribuée."@fr,
+        "Identifica el programa en cuyo marco se otorgó una distinción."@es,
+        "يحدد البرنامج الذي مُنح التقدير في إطاره."@ar,
+        "标识授予称号或荣誉所依据的计划。"@zh-Hans,
+        "Указывает программу, в рамках которой был присуждён знак отличия."@ru,
+        "Identifiziert das Programm, in dessen Rahmen eine Auszeichnung verliehen wurde."@de,
+        "Identifica il programma nell'ambito del quale è stato conferito un riconoscimento."@it,
+        "Identifica o programa no âmbito do qual foi atribuída uma distinção."@pt,
+        "認定や表彰が授与された制度を特定する。"@ja,
+        "उस कार्यक्रम को पहचानता है जिसके अंतर्गत सम्मान या मान्यता प्रदान की गई।"@hi .
+
+oake:recognitionType a owl:ObjectProperty ;
+    rdfs:isDefinedBy oake: ;
+    rdfs:range skos:Concept ;
+    rdfs:label "recognition type"@en,
+        "type de distinction"@fr,
+        "tipo de distinción"@es,
+        "نوع التقدير"@ar,
+        "认可类型"@zh-Hans,
+        "Тип знака отличия"@ru,
+        "Auszeichnungsart"@de,
+        "Tipo di riconoscimento"@it,
+        "Tipo de distinção"@pt,
+        "認定・表彰の種類"@ja,
+        "मान्यता का प्रकार"@hi ;
+    skos:definition "Identifies a controlled type of distinction granted in an award or offered by a recognition programme."@en,
+        "Identifie un type contrôlé de distinction attribuée ou proposée par un programme de labellisation."@fr,
+        "Identifica un tipo controlado de distinción otorgada u ofrecida por un programa de reconocimiento."@es,
+        "يحدد نوعاً من التقدير في مفردات مضبوطة، مُنح في إطار جائزة أو يتيحه برنامج لمنح التقدير."@ar,
+        "标识受控词表中的称号或荣誉类型，该类型可以是已授予的或由认可计划提供的。"@zh-Hans,
+        "Указывает тип знака отличия из контролируемого словаря, присуждённого при награждении или предусмотренного программой признания заслуг."@ru,
+        "Identifiziert eine kontrollierte Art von Auszeichnung, die bei einer Verleihung vergeben oder durch ein Auszeichnungsprogramm angeboten wird."@de,
+        "Identifica un tipo controllato di riconoscimento conferito o previsto da un programma di riconoscimento."@it,
+        "Identifica um tipo controlado de distinção atribuído numa concessão ou disponibilizado por um programa de reconhecimento."@pt,
+        "個別に授与された、または認定・表彰プログラムで提供される認定や表彰の統制語彙上の種類を特定する。"@ja,
+        "नियंत्रित शब्दावली में सम्मान या मान्यता के उस प्रकार को पहचानता है जो किसी पुरस्कार के रूप में प्रदान किया गया है या किसी मान्यता कार्यक्रम में उपलब्ध है।"@hi .
+
+oake:recognitionRecipient a owl:ObjectProperty ;
+    rdfs:isDefinedBy oake: ;
+    rdfs:domain oake:RecognitionAward ;
+    rdfs:label "recognition recipient"@en,
+        "bénéficiaire de la distinction"@fr,
+        "beneficiario de la distinción"@es,
+        "المستفيد من التقدير"@ar,
+        "认可获授对象"@zh-Hans,
+        "Получатель знака отличия"@ru,
+        "Empfänger der Auszeichnung"@de,
+        "Destinatario del riconoscimento"@it,
+        "Destinatário da distinção"@pt,
+        "認定・表彰の授与対象"@ja,
+        "मान्यता प्राप्तकर्ता"@hi ;
+    skos:definition "Identifies the entity to which the distinction documented by the award record was granted."@en,
+        "Identifie l’entité à laquelle la distinction documentée par l’enregistrement a été attribuée."@fr,
+        "Identifica la entidad a la que se otorgó la distinción documentada por el registro."@es,
+        "يحدد الكيان الذي مُنح التقدير الموثق في سجل المنح."@ar,
+        "标识授予记录所记载的称号或荣誉的获授实体。"@zh-Hans,
+        "Указывает сущность, которой присуждён знак отличия, документированный записью о присуждении."@ru,
+        "Identifiziert die Entität, der die im Auszeichnungsdatensatz dokumentierte Auszeichnung verliehen wurde."@de,
+        "Identifica l'entità a cui è stato conferito il riconoscimento documentato dalla registrazione."@it,
+        "Identifica a entidade à qual foi atribuída a distinção documentada pelo registo de atribuição."@pt,
+        "授与記録に文書化された認定や表彰を受けた実体を特定する。"@ja,
+        "उस इकाई को पहचानता है जिसे अभिलेख में दर्ज सम्मान या मान्यता प्रदान की गई।"@hi .
+
+oake:awardingOrganisation a owl:ObjectProperty ;
+    rdfs:isDefinedBy oake: ;
+    rdfs:domain oake:RecognitionAward ;
+    rdfs:range org:Organization ;
+    rdfs:label "awarding organisation"@en,
+        "organisme d’attribution"@fr,
+        "organización otorgante"@es,
+        "الجهة المانحة للتقدير"@ar,
+        "授予机构"@zh-Hans,
+        "Присуждающая организация"@ru,
+        "Verleihende Organisation"@de,
+        "Organizzazione conferente"@it,
+        "Organização atribuidora"@pt,
+        "認定・表彰の授与組織"@ja,
+        "मान्यता प्रदान करने वाला संगठन"@hi ;
+    skos:definition "Identifies the organisation that granted the distinction documented by the award record."@en,
+        "Identifie l’organisme ayant attribué la distinction documentée par l’enregistrement."@fr,
+        "Identifica la organización que otorgó la distinción documentada por el registro."@es,
+        "يحدد المنظمة التي منحت التقدير الموثق في سجل المنح."@ar,
+        "标识授予记录所记载的称号或荣誉的授予机构。"@zh-Hans,
+        "Указывает организацию, присудившую знак отличия, документированный записью о присуждении."@ru,
+        "Identifiziert die Organisation, die die im Auszeichnungsdatensatz dokumentierte Auszeichnung verliehen hat."@de,
+        "Identifica l'organizzazione che ha conferito il riconoscimento documentato dalla registrazione."@it,
+        "Identifica a organização que atribuiu a distinção documentada pelo registo de atribuição."@pt,
+        "授与記録に文書化された認定や表彰を授与した組織を特定する。"@ja,
+        "उस संगठन को पहचानता है जिसने अभिलेख में दर्ज सम्मान या मान्यता प्रदान की।"@hi .
+
+oake:recognitionLevel a owl:ObjectProperty ;
+    rdfs:isDefinedBy oake: ;
+    rdfs:domain oake:RecognitionAward ;
+    rdfs:range skos:Concept ;
+    rdfs:label "recognition level"@en,
+        "niveau de distinction"@fr,
+        "nivel de distinción"@es,
+        "مستوى التقدير"@ar,
+        "认可等级"@zh-Hans,
+        "Уровень знака отличия"@ru,
+        "Auszeichnungsstufe"@de,
+        "Livello di riconoscimento"@it,
+        "Nível de distinção"@pt,
+        "認定・表彰の等級"@ja,
+        "मान्यता का स्तर"@hi ;
+    skos:definition "Identifies a scheme-specific controlled level of a distinction, such as a star category."@en,
+        "Identifie un niveau contrôlé de distinction propre à un dispositif, tel qu’une catégorie d’étoiles."@fr,
+        "Identifica un nivel controlado de distinción propio de un sistema, como una categoría de estrellas."@es,
+        "يحدد مستوى مضبوطاً للتقدير خاصاً بنظام معين، مثل فئة النجوم."@ar,
+        "标识特定计划所规定的受控认可等级，例如星级类别。"@zh-Hans,
+        "Указывает предусмотренный конкретной системой уровень знака отличия из контролируемого словаря, например категорию по числу звёзд."@ru,
+        "Identifiziert eine programmspezifische kontrollierte Stufe einer Auszeichnung, etwa eine Sternekategorie."@de,
+        "Identifica un livello controllato di riconoscimento specifico di un sistema, come una categoria di stelle."@it,
+        "Identifica um nível controlado de distinção específico de um sistema, como uma categoria de estrelas."@pt,
+        "星の数による区分など、制度固有の統制された認定・表彰の等級を特定する。"@ja,
+        "किसी विशिष्ट योजना के सम्मान या मान्यता के नियंत्रित स्तर को पहचानता है, जैसे तारों की श्रेणी।"@hi .
+
+oake:administeredBy a owl:ObjectProperty ;
+    rdfs:isDefinedBy oake: ;
+    rdfs:domain oake:RecognitionProgramme ;
+    rdfs:range org:Organization ;
+    rdfs:label "administered by"@en,
+        "administré par"@fr,
+        "administrado por"@es,
+        "تديره"@ar,
+        "管理机构"@zh-Hans,
+        "Администрируется"@ru,
+        "Verwaltet durch"@de,
+        "Amministrato da"@it,
+        "Administrado por"@pt,
+        "運営組織"@ja,
+        "द्वारा प्रशासित"@hi ;
+    skos:definition "Identifies an organisation documented as administering a recognition programme."@en,
+        "Identifie un organisme dont l’administration d’un programme de labellisation est documentée."@fr,
+        "Identifica una organización que consta como administradora de un programa de reconocimiento."@es,
+        "يحدد المنظمة الموثق أنها تدير برنامجاً لمنح التقدير."@ar,
+        "标识有记录表明负责管理认可计划的组织。"@zh-Hans,
+        "Указывает организацию, документированную в качестве администратора программы признания заслуг."@ru,
+        "Identifiziert eine Organisation, die laut Dokumentation ein Auszeichnungsprogramm verwaltet."@de,
+        "Identifica un'organizzazione documentata come responsabile dell'amministrazione di un programma di riconoscimento."@it,
+        "Identifica uma organização que consta como responsável pela administração de um programa de reconhecimento."@pt,
+        "認定・表彰プログラムを運営していると文書化されている組織を特定する。"@ja,
+        "उस संगठन को पहचानता है जिसे मान्यता कार्यक्रम का प्रशासन करने वाला बताया गया है।"@hi .
+
+oake:awardActivity a owl:ObjectProperty ;
+    rdfs:isDefinedBy oake: ;
+    rdfs:domain oake:RecognitionAward ;
+    rdfs:range prov:Activity ;
+    rdfs:label "award activity"@en,
+        "activité d’attribution"@fr,
+        "actividad de otorgamiento"@es,
+        "نشاط منح التقدير"@ar,
+        "授予活动"@zh-Hans,
+        "Деятельность по присуждению"@ru,
+        "Verleihungsaktivität"@de,
+        "Attività di conferimento"@it,
+        "Atividade de atribuição"@pt,
+        "授与活動"@ja,
+        "मान्यता प्रदान करने की गतिविधि"@hi ;
+    skos:definition "Identifies the granting or renewal activity documented by a recognition award record, rather than the activity that created the record."@en,
+        "Identifie l’activité d’attribution ou de renouvellement documentée par un enregistrement de distinction, et non l’activité ayant créé cet enregistrement."@fr,
+        "Identifica la actividad de otorgamiento o renovación documentada por un registro de distinción, y no la actividad que creó dicho registro."@es,
+        "يحدد نشاط المنح أو التجديد الموثق في سجل منح التقدير، لا النشاط الذي أنشأ السجل."@ar,
+        "标识认可授予记录所记载的授予或续期活动，而非创建该记录的活动。"@zh-Hans,
+        "Указывает деятельность по присуждению или продлению, документированную записью о присуждении, а не деятельность по созданию самой записи."@ru,
+        "Identifiziert die im Auszeichnungsdatensatz dokumentierte Verleihungs- oder Verlängerungsaktivität, nicht die Aktivität, durch die der Datensatz erstellt wurde."@de,
+        "Identifica l'attività di conferimento o rinnovo documentata da una registrazione di riconoscimento, anziché l'attività che ha creato la registrazione."@it,
+        "Identifica a atividade de atribuição ou renovação documentada por um registo de distinção, e não a atividade que criou o registo."@pt,
+        "授与記録に文書化された認定・表彰の授与または更新の活動を特定する。記録自体を作成した活動ではない。"@ja,
+        "मान्यता अभिलेख में दर्ज सम्मान या मान्यता प्रदान करने अथवा नवीनीकरण की गतिविधि को पहचानता है, न कि अभिलेख बनाने की गतिविधि को।"@hi .
+

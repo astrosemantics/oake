@@ -1,0 +1,45 @@
+# Synthetic fixture only: these are NOT actual Allsky or TESS-W records.
+@prefix ex: <https://example.org/oake/participation-pilot/> .
+@prefix oake: <https://w3id.org/astrosemantics/oake/> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:network-a a oake:ObservingNetwork .
+ex:network-b a oake:ObservingNetwork .
+ex:camera a sosa:Sensor .
+ex:photometer a sosa:Sensor .
+ex:club a org:Organization .
+ex:facility a sosa:Platform .
+ex:contributor a skos:Concept ; skos:prefLabel "Instrument contributor"@en .
+ex:coordinator a skos:Concept ; skos:prefLabel "Coordinator"@en .
+ex:source-a a prov:Entity ; dcterms:modified "2026-03-01"^^xsd:date .
+ex:source-b a prov:Entity .
+
+ex:period-a a time:Interval ; time:hasBeginning [ a time:Instant ; time:inXSDDateTimeStamp "2025-01-01T00:00:00Z"^^xsd:dateTimeStamp ] ;
+    time:hasEnd [ a time:Instant ; time:inXSDDateTimeStamp "2026-01-01T00:00:00Z"^^xsd:dateTimeStamp ] .
+ex:period-b a time:Interval ; time:hasBeginning [ a time:Instant ; time:inXSDDateTimeStamp "2026-03-01T00:00:00Z"^^xsd:dateTimeStamp ] ;
+    time:hasEnd [ a time:Instant ; time:inXSDDateTimeStamp "2027-01-01T00:00:00Z"^^xsd:dateTimeStamp ] .
+
+ex:participation-a a oake:NetworkParticipation, prov:Entity ;
+    oake:participatingEntity ex:camera ; oake:inObservingNetwork ex:network-a ;
+    oake:participationRole ex:contributor ; oake:validDuring ex:period-a ;
+    prov:wasDerivedFrom ex:source-a .
+ex:participation-b a oake:NetworkParticipation, prov:Entity ;
+    oake:participatingEntity ex:camera ; oake:inObservingNetwork ex:network-b ;
+    oake:participationRole ex:contributor ; oake:validDuring ex:period-b ;
+    prov:wasDerivedFrom ex:source-b .
+ex:club-participation a oake:NetworkParticipation, prov:Entity ;
+    oake:participatingEntity ex:club ; oake:inObservingNetwork ex:network-a ;
+    oake:participationRole ex:coordinator ; prov:wasDerivedFrom ex:source-a .
+ex:facility-participation a oake:NetworkParticipation, prov:Entity ;
+    oake:participatingEntity ex:facility ; oake:inObservingNetwork ex:network-a ;
+    prov:wasDerivedFrom ex:source-a .
+# Deliberately no validity dates: not evidence of participation at a specified date.
+ex:undated a oake:NetworkParticipation, prov:Entity ;
+    oake:participatingEntity ex:photometer ; oake:inObservingNetwork ex:network-b ;
+    prov:wasDerivedFrom ex:source-b .
