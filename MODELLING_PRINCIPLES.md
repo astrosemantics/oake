@@ -24,6 +24,10 @@ Every new modelling decision should be evaluated against these principles.
 | MP8 | Prefer semantic stability |
 | MP9 | Justify every new concept |
 | MP10 | Build an ecosystem, not an ontology |
+| MP11 | Stable IRIs and multilingual annotations |
+| MP12 | Connect rather than replace existing resources |
+| MP13 | Prioritise actors and cross-community relationships |
+| MP14 | Preserve provenance and validate integrated knowledge |
 
 ---
 
@@ -31,16 +35,16 @@ Every new modelling decision should be evaluated against these principles.
 
 ## Statement
 
-Reuse existing semantic artefacts whenever possible.
+Reuse existing semantic artefacts, identifiers and knowledge resources whenever possible.
 
 ## Rationale
 
-Widely adopted ontologies and standards should be preferred over creating new concepts.
+Widely adopted ontologies and standards should be preferred over creating new concepts. Assess existing directories, registries and knowledge graphs before minting identifiers or creating instance descriptions. Document reuse conditions and semantic gaps.
 
 ## Examples
 
 - PROV-O
-- SOSA / SSN
+- SOSA / SSN (use the namespace of the vocabulary defining each term; verify the selected specification version and address issue #10)
 - W3C ORG
 - GeoSPARQL
 - OWL-Time
@@ -176,20 +180,6 @@ The objective is to enable ontologies, controlled vocabularies and knowledge gra
 
 ---
 
-# Using these principles
-
-The Modelling Principles are intended to guide every design decision.
-
-Future documentation, discussions and pull requests may therefore refer to individual principles using their identifiers.
-
-Examples:
-
-- "This proposal follows MP1 and MP5."
-- "Introducing this class would conflict with MP2."
-- "The proposed property should be reconsidered according to MP4."
-
----
-
 # MP11 — Stable IRIs and multilingual annotations
 
 ## Statement
@@ -211,6 +201,62 @@ An IRI identifies one concept regardless of the language used to display it. Do 
 
 ## Identifier policy
 
-The proposed canonical namespace is `https://w3id.org/astrosemantics/oake#`, subject to registration and resolution testing. The source repository is `https://github.com/astrosemantics/oake`. Version IRIs and redirect rules must be agreed before publication; this policy does not claim that w3id redirects are already active.
+The registered project namespace is `https://w3id.org/astrosemantics/oake/`, as documented in the project vision. The source repository is `https://github.com/astrosemantics/oake`. Confirm term IRI conventions, version IRIs and redirect behaviour before publication. Do not silently change existing identifiers.
 
 This principle complements MP1 (reuse), MP6 (separation of layers) and MP8 (stability).
+
+
+---
+
+# MP12 — Connect rather than replace existing resources
+
+## Statement
+
+Federate existing knowledge resources and provide semantic representations where needed, rather than replacing their maintainers or duplicating authoritative descriptions.
+
+## Rationale
+
+Directories, registries and databases may contain valuable knowledge without RDF representations. Integration should use documented mappings and transformations, respect licences and preserve links to original records. Reuse persistent identifiers where appropriate; mint OAKE identifiers only when justified. Establish identity before asserting equivalence; do not use `owl:sameAs` for uncertain matches.
+
+---
+
+# MP13 — Prioritise actors and cross-community relationships
+
+## Statement
+
+Provide a minimal shared model for actors, organisations, networks, programmes and their relationships across professional, amateur and participatory astronomy.
+
+## Rationale
+
+Actors provide the foundation for connecting sites, instruments, activities and observations. Represent participation and roles in context rather than treating amateur and professional astronomy as disjoint domains. Reuse existing agent and organisation models where suitable. Test the model with TESS-W and Allsky in v0.1.0; extend it only when competency questions and additional use cases justify changes.
+
+---
+
+# MP14 — Preserve provenance and validate integrated knowledge
+
+## Statement
+
+Make integrated knowledge traceable, maintainable and fit for reuse.
+
+## Rationale
+
+Federation must not obscure the origin, quality or limitations of source records. Preserve source identifiers, attribution, relevant dates, licensing and temporal validity where available. Distinguish source assertions from inferred or manually curated relationships. Document uncertain matches, conflicting claims, coverage gaps and update procedures. Include personal information only where appropriate and lawful.
+
+Use explicit validation rules (such as SHACL where appropriate) to test graph quality independently of OWL inference. Missing information must not be interpreted as evidence that an entity or relationship does not exist. Completeness should be assessed against a documented scope rather than assumed globally.
+
+---
+
+# Using these principles
+
+The Modelling Principles are intended to guide every design decision.
+
+Future documentation, discussions and pull requests may therefore refer to individual principles using their identifiers.
+
+Examples:
+
+- "This proposal follows MP1 and MP5."
+- "Introducing this class would conflict with MP2."
+- "The proposed property should be reconsidered according to MP4."
+
+---
+
