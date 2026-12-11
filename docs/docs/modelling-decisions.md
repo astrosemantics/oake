@@ -17,7 +17,7 @@
 ### Alternatives and limitations
 
 - `ssn:hasSubSystem` is not assumed suitable for a passive lens.
-- `sosa:Platform` and `ssn:Deployment` remain candidates for station/deployment modelling; their exact properties and versions must be checked independently before extending this fixture to CQ36.
+- `sosa:Platform` and `sosa:Deployment` remain candidates for station/deployment modelling; their exact properties and versions must be checked independently before extending this fixture to CQ36.
 - The example answers the **component-history portion of CQ37**, not CQ36. It does not assert completeness of the historical record or continuity between intervals.
 - For production use, replace demonstration `example.org` IRIs with persistent instance identifiers and attach provenance for each configuration assertion.
 

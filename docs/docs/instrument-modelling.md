@@ -22,7 +22,7 @@ A configuration record describes components valid in `[start, end)`. The query a
 ## Boundaries
 
 - A configuration record is **not** asserted to be identical to the physical imaging system.
-- A `ssn:Deployment` concerns installation on a platform; changing a lens need not imply a new deployment.
+- A `sosa:Deployment` concerns installation on a platform; changing a lens need not imply a new deployment.
 - This fixture does not yet implement station relocation, platform hosting, operational status, network membership, or statement-level provenance.
 - Before normative adoption, check whether `saref:consistsOf` can legitimately connect the selected configuration record to physical components. If not, use an existing suitable part–whole vocabulary or a qualified component-association pattern.
 

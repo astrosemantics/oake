@@ -1,5 +1,5 @@
 PREFIX ex: <https://example.org/oake/allsky/>
-PREFIX ssn: <http://www.w3.org/ns/ssn/>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
 PREFIX prov: <http://www.w3.org/ns/prov#>
 PREFIX time: <http://www.w3.org/2006/time#>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
@@ -7,9 +7,9 @@ PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 SELECT ?deployment ?platform ?site ?start ?end
 WHERE {
   VALUES ?date { "2026-06-01T12:00:00Z"^^xsd:dateTimeStamp }
-  ?deployment a ssn:Deployment ;
-      ssn:deployedSystem ex:camera ;
-      ssn:deployedOnPlatform ?platform ;
+  ?deployment a sosa:Deployment ;
+      sosa:deployedSystem ex:camera ;
+      sosa:deployedOnPlatform ?platform ;
       prov:atLocation ?site ;
       time:hasTime ?period .
   ?period time:hasBeginning/time:inXSDDateTimeStamp ?start ;

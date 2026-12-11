@@ -9,13 +9,13 @@ Describe where the **same physical instrument** was deployed at a given date, wi
 | Purpose | Term | Notes |
 | --- | --- | --- |
 | Physical observing instrument | `sosa:Sensor` | Reuse the same IRI in both deployment records. |
-| Deployment | `ssn:Deployment` | SOSA/SSN 2017 candidate. |
-| Deployed instrument | `ssn:deployedSystem` | Check domain/range and release before normative adoption. |
-| Hosting platform | `sosa:Platform`, `ssn:deployedOnPlatform` | Platform may differ between deployments. |
+| Deployment | `sosa:Deployment` | SOSA/SSN 2023 candidate. |
+| Deployed instrument | `sosa:deployedSystem` | Check domain/range and release before normative adoption. |
+| Hosting platform | `sosa:Platform`, `sosa:deployedOnPlatform` | Platform may differ between deployments. |
 | Site | `geo:Feature` | A location/area resource, not necessarily identical to a platform. |
 | Deployment location | `prov:atLocation` | Location of the deployment activity/context; not an eternal station location. |
 | Validity interval | `time:Interval`, `time:hasBeginning`, `time:hasEnd` | Half-open intervals `[start, end)` in example queries. |
-| Interval attachment | `time:hasTime` | **Provisional** use on `ssn:Deployment`; validate OWL-Time semantics before approval. |
+| Interval attachment | `time:hasTime` | **Provisional** use on `sosa:Deployment`; validate OWL-Time semantics before approval. |
 
 ## Interpretation
 
@@ -32,4 +32,4 @@ Load `examples/allsky-deployments.ttl`, then run `queries/instrument-deployment-
 
 ## Remaining semantic review
 
-Before moving LOT-002 from **Proposed** to **Accepted**, review the precise normative definitions of `ssn:deployedSystem`, `ssn:deployedOnPlatform`, `time:hasTime` and `prov:atLocation` against the selected ontology versions. Decide how to represent open-ended intervals and mobile trajectories; add a SHACL check for required date boundaries if needed.
+Before moving LOT-002 from **Proposed** to **Accepted**, review the precise normative definitions of `sosa:deployedSystem`, `sosa:deployedOnPlatform`, `time:hasTime` and `prov:atLocation` against the selected ontology versions. Decide how to represent open-ended intervals and mobile trajectories; add a SHACL check for required date boundaries if needed.
