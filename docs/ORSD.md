@@ -6,11 +6,11 @@
 
 ## 1. Purpose and intended users
 
-OAKE provides a shared semantic foundation for **independently maintained knowledge graphs**, connecting amateur astronomy, professional astronomy, citizen science and related organisations. The initial demonstrator targets instrument discovery, observations, space/time context, network participation, data access and provenance. Stakeholders include observers, observatory/network operators, data managers and semantic-web developers. Specific user validation remains to be obtained.
+OAKE provides a shared semantic foundation for **independently maintained knowledge graphs**, connecting amateur astronomy, professional astronomy, citizen science and related organisations. The foundational priority is the identification and semantic connection of astronomical actors across existing sources, including organisations, individuals and networks. The initial demonstrator targets instrument discovery, observations, space/time context, network participation, data access and provenance. Stakeholders include observers, observatory/network operators, data managers and semantic-web developers. Specific user validation remains to be obtained.
 
 ## 2. Scope for v0.1.0
 
-**In scope:** instruments, observations and results; observing sites and time; operational status; instrument operators; networks and participation; associated datasets/services; information provenance. Use AllSky, TESS/STARS4ALL and FRIPON as **candidate demonstration scenarios**, without assuming their source coverage or institutional agreements.
+**In scope:** instruments, observations and results; observing sites and time; operational status; instrument operators; networks and participation; associated datasets/services; information provenance. Include a minimal actor model (identity, organisation type, roles, affiliations and documented relationships), source discovery, identifier alignment and reproducible integration. Use Allsky and TESS-W / STARS4ALL as the two initial pilot scenarios, without assuming source coverage or institutional agreements. FRIPON is a proposed v0.2.0 extension.
 
 **Deferred:** comprehensive instrument specifications (spectral range, sensitivity, field of view), full astronomical phenomenon taxonomy, detailed quality scoring, dark-sky recognition schemes, exhaustive regional ecosystem, full historical reconciliation and large-scale ingestion. These remain possible future requirements, not rejected requirements.
 
@@ -20,6 +20,8 @@ OAKE provides a shared semantic foundation for **independently maintained knowle
 
 | Requirement | Requirement statement | Source CQs | Priority |
 |---|---|---|---|
+| FR-09 | Identify astronomical actors, their documented roles, affiliations and relationships across sources. | CQ1, CQ4, CQ16–CQ20, CQ29, CQ31 | Must (minimal model) |
+| FR-10 | Connect records from existing directories and knowledge graphs while preserving source identifiers, attribution and mapping evidence. | New CQs to be specified | Must (pilot scope) |
 | FR-01 | Identify observation target, instrument, observing site, time and result. | CQ5–CQ10 | Must |
 | FR-02 | Identify instrument type, operator, location, operational status and documented capabilities. | CQ11–CQ15 | Must |
 | FR-03 | Identify network participation without conflating membership, coordination, operation and instrument contribution. | CQ31 | Must |
@@ -30,6 +32,8 @@ OAKE provides a shared semantic foundation for **independently maintained knowle
 | FR-08 | Relate observations and instrument configurations to relevant amateur/professional scenarios. | CQ6, CQ15, CQ37 | Should (CQ37 partial) |
 
 The existing CQ1–CQ39 remain authoritative in `docs/competency-questions.md`. This ORSD does not renumber or replace them. Selection here is a **proposed release scope**, not a claim that all requirements are implemented.
+
+New competency questions for actor identity reconciliation, cross-source discovery and cross-community relationships should be added with stable identifiers in the CQ document before acceptance testing.
 
 ## 4. Non-functional requirements
 
@@ -48,11 +52,18 @@ The existing CQ1–CQ39 remain authoritative in `docs/competency-questions.md`. 
 
 OAKE targets eleven languages: `en`, `fr`, `es`, `ar`, `zh-Hans`, `ru`, `de`, `it`, `pt`, `ja`, `hi`. English, French and Spanish labels and definitions are release requirements for OAKE-defined classes and properties. Labels in the remaining eight languages are targets, not release blockers; definitions in those languages may be added incrementally. Coverage must be reported explicitly. These choices combine the six official UN languages (Chinese represented here by Simplified Chinese) and additional languages relevant to international astronomy communities; deployment maps alone do not establish users' languages.
 
-Use one stable IRI per concept, independent of language. The proposed namespace is `https://w3id.org/astrosemantics/oake#` (pending registration and resolution verification). Language-tagged RDF literals, not translated IRIs, carry multilingual labels and definitions. Preserve source attribution and review status for translations of external vocabularies.
+Use one stable IRI per concept, independent of language. The registered project namespace is `https://w3id.org/astrosemantics/oake/`; term IRI conventions, version IRIs and resolution behaviour remain to be verified. Language-tagged RDF literals, not translated IRIs, carry multilingual labels and definitions. Preserve source attribution and review status for translations of external vocabularies.
+
+| ID | Additional requirement | Acceptance evidence |
+|---|---|---|
+| NFR-09 | Federation without mandatory centralisation (MP12–MP14). | Two independently identifiable pilot graphs, documented mappings, source licences, provenance and a reproducible cross-graph query. |
+| NFR-10 | Responsible actor data integration. | Public or appropriately authorised data only; uncertain identity matches remain distinct; documented update and correction process. |
 
 ## 5. Candidate external resources — evaluation, not automatic adoption
 
-- **SOSA/SSN:** sensors, observations, observed properties, results, systems.
+- **SOSA/SSN:** sensors, observations, observed properties, results, systems. Verify the namespace of each reused term against the targeted SOSA/SSN edition, taking account of issue #10.
+- **FOAF:** candidate vocabulary for people and agents.
+- **ROR, ORCID and Wikidata:** candidate external identifiers and reconciliation sources, subject to coverage, licensing and identity verification.
 - **PROV-O:** agents, activities, entities and derivation/attribution.
 - **W3C ORG:** organisations and organisational relations.
 - **GeoSPARQL:** places, features and geometry; explicit coordinate reference system and vertical reference for 3D positions.
@@ -63,16 +74,21 @@ Use one stable IRI per concept, independent of language. The proposed namespace 
 
 ## 6. Evaluation scenarios and acceptance criteria
 
-1. **AllSky:** a real installation with verified operator, location, instrument, observation/result or data access; avoid treating illustrative data as measured facts.
-2. **TESS:** a verified photometer and its deployment/status/measurements or services, with provenance and source timestamps when known.
-3. **FRIPON:** a verified station/network relationship and, if available, an actual observation or data access path.
+1. **Allsky:** a real installation with verified operator, location, instrument, observation/result or data access; avoid treating illustrative data as measured facts.
+2. **TESS-W / STARS4ALL:** a verified photometer and its deployment/status/measurements or services, with provenance and source timestamps when known.
+3. **Actor federation:** connect documented actors from the two pilots to external records where reliable identifiers or evidence exist; preserve unmatched records and provenance.
+
+FRIPON is a subsequent evaluation scenario for v0.2.0, not a v0.1.0 acceptance requirement.
 4. **Cross-network scenario:** distinguish *could observe* from *did observe*; query only operational instruments where status history exists.
 
 For each selected CQ: prepare one positive and one negative test case; document expected query results; validate relevant RDF shapes; record `supported`, `partially supported` or `unresolved` and distinguish modelling gaps from missing data. Avoid inferring historical state from a current snapshot.
 
 ## 7. Open decisions
 
-- Register and test the proposed w3id namespace, settle version IRIs, and review whether the current draft Turtle terms should be retained.
+- Inventory existing actor directories and semantic resources; establish their coverage and reuse conditions before claiming a federation gap.
+- Define the minimal actor identity and affiliation patterns and the acceptance queries for the two pilot graphs.
+
+- Test the registered w3id namespace, settle version IRIs, and review whether the current draft Turtle terms should be retained.
 - Determine which operational-status vocabulary and responsibility model can be reused.
 - Verify actual network and instrument identifiers, source licences and access conditions.
 - Agree which phenomenon types are necessary for the first demonstrator and verify reference vocabulary mappings.
