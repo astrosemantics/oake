@@ -2,8 +2,8 @@ cff-version: 1.2.0
 title: "OAKE - Ontology for the Astronomical Knowledge Ecosystem"
 message: "If you use OAKE in your work, please cite this ontology."
 type: software
-version: "0.1.0"
-date-released: 2026-12-12
+version: "0.1.1"
+date-released: 2026-12-13
 
 authors:
   - family-names: Piel
