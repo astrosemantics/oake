@@ -43,10 +43,14 @@ An initial priority is to identify and connect existing descriptions of astronom
 
 ## Project status and roadmap
 
-**Current status:** initial public release (v0.1.0), published
-in December 2026. OAKE remains under active development.
+**Current status:** OAKE is under active development.
 
-The initial release provides:
+- [Latest release](https://github.com/astrosemantics/oake/releases/latest)
+- [Release history](CHANGELOG.md)
+- [FAIRness assessment and improvement](FAIRNESS.md)
+- [Usage and reuse guidelines](USAGE.md)
+
+OAKE currently provides:
 
 - A lightweight, modular and reuse-first OWL ontology.
 - Multilingual labels and definitions in 11 languages.
