@@ -59,6 +59,7 @@ oake: rdfs:label "OAKE"@ar,
     cc:license <https://creativecommons.org/licenses/by/4.0/> ;
     cc:useGuidelines <https://github.com/astrosemantics/oake/blob/main/USAGE.md> ;
     omv:acronym "OAKE" ;
+    omv:hasFormalityLevel <http://w3id.org/nkos/nkostype#ontology> ;
     omv:creationDate "2026-07-31" ;
     omv:description "OAKE is a lightweight, modular and reuse-first ontology designed to connect the worldwide astronomy ecosystem. It provides a shared semantic foundation for describing and interlinking actors, organisations, observing networks, infrastructures, instruments, activities, observations and dark sky protection initiatives. It supports semantic interoperability, knowledge graph federation, provenance and temporal traceability across professional, amateur and participatory astronomy." ;
     omv:keywords "Astronomy, Professional astronomy, Amateur astronomy, Citizen science, Pro-am collaboration, Observing networks, Observatories, Astronomical instrumentation, Dark sky protection, Light pollution, Ontology, Semantic Web, Linked Data, Knowledge graphs, FAIR principles, Semantic interoperability, Knowledge graph federation, Provenance, Temporal modelling" ;
