@@ -14,14 +14,15 @@ The ontology schema and knowledge graph instances will be maintained separately.
 
 ## Release strategy
 
-**Current status:** conceptual design; no ontology release has yet been published.
+**Current status:** initial public release (v0.1.0); v0.1.1 is in preparation, focusing on FAIRness, documentation and reproducible publication.
 
 Each minor release should have one primary objective. Later milestones are indicative, not commitments or delivery dates. Community feedback may change their order or scope.
 
 | Release | Primary objective | Expected outcome | Contributions sought |
 | --- | --- | --- | --- |
 | **0.1.0 — initial foundation** | Connect astronomical actors and demonstrate the shared model with TESS-W and Allsky | Minimal ontology, documented mappings, two network pilot graphs, a minimal dark-sky recognition demonstrator and representative queries | Network maintainers, amateur and professional astronomers, semantic modelling reviewers |
-| **0.1.x — consolidation** | Correct and stabilise the initial foundation | Corrections, documentation, validation and alignment improvements | Feedback, issue reports and review |
+| **0.1.1 — FAIRness and publication foundations** | Consolidate the initial foundation without changing the core conceptual model | Improved FAIR metadata, multilingual competency questions, documentation, automated checks, versioned distributions and first Zenodo archival | Feedback, issue reports and review |
+| **0.1.x — consolidation** | Continue stabilising the initial foundation and develop practical network use cases | Metadata and alignment improvements, community discussions and reproducible knowledge graph workflows | Network maintainers, data providers and semantic modelling reviewers |
 | **0.2.0 — FRIPON** | Test extensibility with a third observation network | FRIPON pilot reusing the shared model; documented gaps | FRIPON community and meteor observation specialists |
 | **0.3.0 — actors and collaborations** | Enrich the initial actor model and its relationships | Broader representation of affiliations, roles and collaborations; potential territorial pilot | Associations, federations, laboratories and directory maintainers |
 | **0.4.0 — professional interoperability** | Strengthen connections with professional astronomy infrastructures | Demonstrated cross-community links and queries using relevant existing standards | Professional infrastructures, IVOA and semantic resource maintainers |
@@ -69,8 +70,9 @@ Completion marks reflect the confirmed project milestones. Unchecked items inclu
 - [x] Publish the README
 - [x] Add the project licence (CC BY 4.0)
 - [x] Add citation metadata (CITATION.cff)
-- [ ] Create the first GitHub release
-- [ ] Connect Zenodo
+- [x] Create the first GitHub release
+- [x] Enable GitHub–Zenodo integration
+- [ ] Archive the first release on Zenodo and obtain DOI identifiers
 
 ---
 
@@ -81,10 +83,13 @@ Completion marks reflect the confirmed project milestones. Unchecked items inclu
 - [ ] Vision Paper
 - [x] Vision document
 - [x] Governance model
-- [ ] Contributing guidelines
+- [x] Contributing guidelines
+- [x] Usage and reuse guidelines
+- [x] Release changelog
+- [x] FAIRness assessment and improvement documentation
 - [ ] Code of conduct
 - [ ] Frequently Asked Questions (FAQ)
-- [ ] Document the separation between the shared ontology, optional extensions and knowledge graphs
+- [x] Document the separation between the shared ontology, optional extensions and knowledge graphs
 - [ ] Document the intended use cases and the rationale behind modelling decisions
 
 ---
@@ -101,7 +106,7 @@ Particular attention will be given to use cases that cross traditional community
 - [ ] Identify concrete information needs from professional astronomy
 - [ ] Identify shared needs involving citizen science, education, outreach and dark-sky initiatives
 - [ ] Identify cross-community scenarios connecting amateur and professional astronomy
-- [ ] Translate representative information needs into competency questions
+- [x] Translate representative information needs into competency questions
 - [ ] Identify which questions can already be answered using existing semantic resources
 - [ ] Identify which questions require semantic connections currently missing between resources
 - [ ] Demonstrate the added value of OAKE through representative knowledge graphs and queries
@@ -146,14 +151,32 @@ The resources listed here are candidates for evaluation, not commitments to impo
 ## Core ontology
 
 - [ ] Document and stabilise the registered W3ID namespace and identifier policy
-- [ ] Define ontology metadata
+- [x] Define ontology metadata
 - [ ] Formalise the shared model using existing classes and properties wherever appropriate
 - [ ] Define additional OAKE classes, object properties and datatype properties only where justified by identified gaps
 - [ ] Maintain a clear separation between ontology schema and instance data
-- [ ] Provide representative RDF examples
-- [ ] Define SHACL validation shapes where useful
+- [x] Provide representative RDF examples
+- [x] Define SHACL validation shapes where useful
 - [ ] Test the model with competency questions and example queries
-- [ ] Publish OAKE v0.1.0 with documentation and versioned artefacts
+- [x] Publish the initial OAKE v0.1.0 release with documentation
+- [ ] Verify and publish versioned RDF distributions as release assets
+
+---
+
+## FAIRness and publication
+
+FAIRness is a continuous improvement objective. See [FAIRNESS.md](FAIRNESS.md) for the assessment history, criteria and priorities. The initial O'FAIRe assessment of v0.1.0 yielded 282.39 points (59% as displayed by OntoPortal-Astro). The target is to improve FAIRness without introducing unjustified imports, mappings or metadata.
+
+- [x] Establish the initial O'FAIRe baseline and improvement roadmap
+- [x] Enrich FAIR metadata and document vocabulary reuse
+- [x] Translate the 50 competency questions into all 11 supported languages
+- [x] Add automated multilingual coverage checks
+- [ ] Complete version harmonisation and final release validation
+- [ ] Verify persistent W3ID version identifiers
+- [ ] Publish versioned RDF distributions and archive the release on Zenodo
+- [ ] Integrate DOI information into citation and RDF metadata with appropriate version scope
+- [ ] Submit the updated ontology to OntoPortal-Astro and record the new O'FAIRe assessment
+- [ ] Explore additional relevant ontology catalogues
 
 ---
 
@@ -161,13 +184,13 @@ The resources listed here are candidates for evaluation, not commitments to impo
 
 OAKE will be tested through complementary real-world knowledge graph use cases. Each application explores different parts and relationships of the astronomical knowledge ecosystem. TESS-W and Allsky are the initial release priorities; FRIPON is the next proposed network integration.
 
-The initial use cases are TESS-W / STARS4ALL and Allsky. FRIPON and the territorial astronomy ecosystem in Brittany are subsequent candidates. Additional knowledge graphs should progressively be contributed by other communities and projects.
+The initial use cases are TESS-W / STARS4ALL and Allsky, complemented by a dark-sky recognition demonstrator. The immediate priority is to engage the Allsky and STARS4ALL maintainers, explore sustainable metadata harvesting and independently maintained knowledge graphs, and then engage relevant dark-sky communities. FRIPON and the territorial astronomy ecosystem in Brittany remain subsequent candidates. Additional knowledge graphs should progressively be contributed by other communities and projects.
 
 These are proposed applications, not established partnerships or commitments by the networks concerned. Their purpose is both to demonstrate useful applications of OAKE and to expose requirements that can improve the shared semantic model. Ingestion of observation streams or image archives is not assumed as an initial requirement.
 
 ### 1. TESS-W / STARS4ALL — international photometer network
 
-⏳ Planned — v0.1.0
+Initial pilot available — broader knowledge graph development planned
 
 - [ ] Initiate discussions with the STARS4ALL teams about a dedicated knowledge graph for the international TESS-W network
 - [ ] Jointly clarify needs, scope, available metadata, reuse conditions and possible maintenance arrangements
@@ -177,7 +200,7 @@ These are proposed applications, not established partnerships or commitments by 
 
 ### 2. Allsky — Thomas Jacquin / Allsky community
 
-⏳ Planned — v0.1.0
+Initial pilot available — broader knowledge graph development planned
 
 - [ ] Explore a dedicated knowledge graph for the international Allsky camera network
 - [ ] Discuss the approach with the relevant maintainers and contributors
@@ -226,7 +249,7 @@ These are proposed applications, not established partnerships or commitments by 
 
 - [ ] Engage potential contributors around the conceptual model and use cases
 - [ ] Discuss proposed applications with the relevant network teams before treating them as collaborative deliverables
-- [ ] Publish OAKE on OntoPortal-Astro, subject to its submission requirements
+- [x] Publish OAKE on OntoPortal-Astro
 - [ ] Publish versioned releases on Zenodo
 - [ ] Create the project website
 - [ ] Present OAKE at conferences
