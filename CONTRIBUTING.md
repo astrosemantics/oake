@@ -20,11 +20,22 @@ python -m unittest discover -s tests -v
 cffconvert --validate
 ```
 
-GitHub Actions runs these checks on pull requests and pushes to main.
-The tests cover Turtle parsing, SPARQL syntax and three example regressions,
-deprecated SSN terms in RDF and queries, and basic relative Markdown paths.
-External URLs, Markdown anchors and OWL reasoning are not checked.
-SHACL semantic validation is pending explicit shape-to-fixture mappings.
+GitHub Actions runs automated quality and validation checks
+on pull requests and pushes to main.
+
+These checks include:
+
+- RDF syntax validation.
+- SPARQL syntax and regression tests.
+- SHACL validation of pilot datasets.
+- Detection of deprecated SSN terms.
+- Basic relative Markdown link validation.
+- Citation metadata validation.
+- Generation of RDF distributions in Turtle, RDF/XML and JSON-LD.
+- OWL 2 DL profile validation using ROBOT.
+- OWL core ontology consistency checking using HermiT.
+
+External URLs and Markdown anchors are not automatically validated.
 
 Do not publish personal information without an appropriate basis.
 Document sources, licensing and uncertainty when integrating external data.
