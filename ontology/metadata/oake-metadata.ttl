@@ -391,6 +391,11 @@ oake: rdfs:label "OAKE"@ar,
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     dcterms:publisher <https://orcid.org/0009-0008-1759-5254> ;
     dcterms:rightsHolder <https://orcid.org/0009-0008-1759-5254> ;
+    dcterms:relation
+        <http://www.w3.org/ns/prov#>,
+        <http://www.w3.org/ns/org#>,
+        <http://www.w3.org/2004/02/skos/core#>,
+        <http://www.w3.org/2006/time#> ;
     dcterms:source <https://github.com/astrosemantics/oake> ;
     dcterms:title "أنطولوجيا لمنظومة المعرفة الفلكية"@ar,
         "Ontologie für das astronomische Wissensökosystem"@de,
