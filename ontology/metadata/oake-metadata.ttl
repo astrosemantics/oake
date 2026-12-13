@@ -431,6 +431,9 @@ oake: rdfs:label "OAKE"@ar,
         foaf:,
         schema:,
         mod: ;
+    voaf:specializes
+        <http://www.w3.org/ns/prov#>,
+        <http://www.w3.org/2006/time#> ;
     voaf:toDoList <https://github.com/astrosemantics/oake/issues> ;
     rdfs:comment "تيسير اكتشاف المعرفة الفلكية ودمجها وتشغيلها البيني وإعادة استخدامها من خلال ربط الموارد القائمة والتقريب بين مجتمعات علم الفلك ودعم تطوير رسوم بيانية معرفية اتحادية."@ar,
         "Die Auffindbarkeit, Integration, Interoperabilität und Wiederverwendung astronomischen Wissens durch die Verknüpfung bestehender Ressourcen, die Vernetzung astronomischer Gemeinschaften und die Förderung föderierter Wissensgraphen erleichtern."@de,
