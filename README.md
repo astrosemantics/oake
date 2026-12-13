@@ -43,16 +43,37 @@ An initial priority is to identify and connect existing descriptions of astronom
 
 ## Project status and roadmap
 
-**Current status:** early conceptual design; first ontology release (v0.1.0) in preparation.
+**Current status:** initial public release (v0.1.0), published
+in December 2026. OAKE remains under active development.
 
-The initial release will focus on a minimal shared model of actors, organisations, networks, sites and instruments, illustrated through two concrete use cases:
+The initial release provides:
 
-- **TESS-W / STARS4ALL:** light pollution monitoring through a distributed photometer network.
-- **Allsky (Thomas Jacquin):** distributed all-sky camera installations and their associated actors and resources.
+- A lightweight, modular and reuse-first OWL ontology.
+- Multilingual labels and definitions in 11 languages.
+- 50 competency questions.
+- Automated OWL and SHACL validation.
+- RDF distributions in Turtle, RDF/XML and JSON-LD.
+- Initial FAIR-oriented metadata.
 
-Subsequent releases are expected to consolidate this foundation and progressively extend its coverage, with **FRIPON** envisaged as the next network use case. Further integrations will depend on demonstrated needs, existing semantic resources and community contributions.
+Three pilot use cases support its development:
 
-See [ROADMAP.md](ROADMAP.md) for the development roadmap and [VISION.md](VISION.md) for the long-term vision.
+- **Allsky:** distributed all-sky camera networks.
+- **TESS-W / STARS4ALL:** sky brightness monitoring.
+- **Dark Sky:** dark sky recognition programmes and designated places.
+
+Current development priorities include FAIRness improvement,
+persistent identification, semantic interoperability,
+community engagement and the development of thematic
+knowledge graphs.
+
+## Access and discovery
+
+- Persistent ontology URI: https://w3id.org/astrosemantics/oake/
+- [OntoPortal-Astro](https://ontoportal-astro.eu/ontologies/OAKE)
+- [Versioned releases](https://github.com/astrosemantics/oake/releases)
+- [Scientific and technical documentation](docs/README.md)
+- [Development roadmap](ROADMAP.md)
+- [Long-term vision](VISION.md)
 
 ## Contributing
 
