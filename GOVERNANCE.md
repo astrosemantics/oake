@@ -87,7 +87,10 @@ Future contributors may participate by:
 - developing software tools;
 - contributing knowledge graph content.
 
-Contribution guidelines will be published in a future version of the project.
+Contribution guidelines are available in [CONTRIBUTING.md](CONTRIBUTING.md).
+
+All proposed changes are reviewed through GitHub pull requests
+and supported by automated quality and validation checks.
 
 ---
 
