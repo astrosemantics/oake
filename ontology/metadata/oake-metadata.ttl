@@ -346,6 +346,9 @@ oake: rdfs:label "OAKE"@ar,
         "Семантическая основа для объединения мировой астрономической экосистемы."@ru,
         "连接全球天文学生态系统的语义基础。"@zh-Hans ;
     dcterms:bibliographicCitation "Piel, Steven. Ontology for the Astronomical Knowledge Ecosystem (OAKE), version 0.1.0. https://w3id.org/astrosemantics/oake/0.1.0"@en ;
+    dcterms:accrualPolicy <http://purl.org/cld/accpol/active> ;
+    dcterms:accrualMethod <http://purl.org/cld/accmeth/itemcreation> ;
+    dcterms:accrualPeriodicity <http://purl.org/cld/freq/irregular> ;
     dcterms:created "2026-07-31"^^xsd:date ;
     dcterms:issued "2026-12-12"^^xsd:date ;
     dcterms:creator <https://orcid.org/0009-0008-1759-5254> ;
