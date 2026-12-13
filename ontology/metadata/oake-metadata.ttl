@@ -387,6 +387,7 @@ oake: rdfs:label "OAKE"@ar,
         <http://id.loc.gov/vocabulary/iso639-1/pt>,
         <http://id.loc.gov/vocabulary/iso639-1/ru>,
         <http://id.loc.gov/vocabulary/iso639-1/zh> ;
+    dcterms:accessRights <http://purl.org/coar/access_right/c_abf2> ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     dcterms:publisher <https://orcid.org/0009-0008-1759-5254> ;
     dcterms:rightsHolder <https://orcid.org/0009-0008-1759-5254> ;
