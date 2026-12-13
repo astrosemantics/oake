@@ -1,25 +1,35 @@
 cff-version: 1.2.0
-title: "Ontology for the Astronomical Knowledge Ecosystem"
-message: "If you use OAKE in your work, please cite this repository."
+title: "OAKE - Ontology for the Astronomical Knowledge Ecosystem"
+message: "If you use OAKE in your work, please cite this ontology."
 type: software
+version: "0.1.0"
+date-released: 2026-12-12
 
 authors:
   - family-names: Piel
     given-names: Steven
     orcid: "https://orcid.org/0009-0008-1759-5254"
 
+url: "https://w3id.org/astrosemantics/oake/"
 repository-code: "https://github.com/astrosemantics/oake"
 
 license: "CC-BY-4.0"
 
 abstract: >
   OAKE (Ontology for the Astronomical Knowledge Ecosystem)
-  is an ontology initiative preparing its first official release (v0.1.0).
-  It aims to provide a lightweight, reuse-first semantic foundation for describing, integrating
-  and connecting actors and knowledge graphs across the worldwide astronomy ecosystem, including
-  professional astronomy, amateur astronomy, citizen science,
-  observing infrastructures, organisations, instruments,
-  services, knowledge resources and scientific activities.
+  provides a lightweight, modular and reuse-first semantic
+  foundation for describing, integrating and connecting
+  actors, resources, activities and knowledge graphs across
+  the worldwide astronomy ecosystem.
+
+  It aims to bridge professional astronomy, amateur astronomy
+  and citizen science through semantic interoperability,
+  FAIR principles and the reuse of existing standards and
+  vocabularies.
+
+  Its scope includes observing infrastructures, organisations,
+  instruments, services, knowledge resources and scientific
+  activities.
 
 keywords:
   - astronomy
@@ -27,8 +37,12 @@ keywords:
   - semantic web
   - knowledge graph
   - linked data
+  - semantic interoperability
   - FAIR
   - open science
   - RDF
   - OWL
   - astronomy ontology
+  - amateur astronomy
+  - professional astronomy
+  - citizen science
