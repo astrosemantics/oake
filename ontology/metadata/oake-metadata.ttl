@@ -76,6 +76,10 @@ oake: rdfs:label "OAKE"@ar,
         "ru",
         "zh-Hans" ;
     omv:status "alpha" ;
+    omv:designedForOntologyTask
+        omv:AnnotationTask,
+        omv:QueryFormulationTask,
+        omv:IndexingTask ;
     omv:usedOntologyEngineeringTool
         <https://github.com/RDFLib/rdflib/>,
         <https://robot.obolibrary.org/> ;
