@@ -3,7 +3,7 @@
 </p>
 
 # OAKE
-
+[![DOI](https://zenodo.org/badge/github/1318040680.svg)](https://doi.org/10.5281/zenodo.25158233)
 [![Quality checks](https://github.com/astrosemantics/oake/actions/workflows/quality-checks.yml/badge.svg)](https://github.com/astrosemantics/oake/actions/workflows/quality-checks.yml)
 
 **Ontology for the Astronomical Knowledge Ecosystem**
