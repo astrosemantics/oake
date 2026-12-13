@@ -686,6 +686,7 @@ oake: rdfs:label "OAKE"@ar,
     foaf:page <https://github.com/astrosemantics/oake> ;
     schema:codeRepository <https://github.com/astrosemantics/oake> ;
     schema:copyrightHolder <https://orcid.org/0009-0008-1759-5254> ;
+    schema:maintainer <https://orcid.org/0009-0008-1759-5254> ;
     mod:acronym "OAKE" ;
     mod:competencyQuestion "CQ10: What result was produced by a given observation?",
         "CQ11: What type of instrument is a given instrument?",
