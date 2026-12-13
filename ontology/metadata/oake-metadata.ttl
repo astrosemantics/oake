@@ -76,7 +76,11 @@ oake: rdfs:label "OAKE"@ar,
         "ru",
         "zh-Hans" ;
     omv:status "alpha" ;
-    omv:usedOntologyEngineeringTool <https://github.com/RDFLib/rdflib/> ;
+    omv:usedOntologyEngineeringTool
+        <https://github.com/RDFLib/rdflib/>,
+        <https://robot.obolibrary.org/> ;
+    omv:usedOntologyEngineeringMethodology <https://github.com/astrosemantics/oake/blob/main/MODELLING_PRINCIPLES.md> ;
+    omv:conformsToKnowledgeRepresentationParadigm <https://www.w3.org/TR/owl2-direct-semantics/> ;
     omv:version "0.1.0" ;
     dc:coverage "تغطية عالمية لمنظومة علم الفلك."@ar,
         "Weltweite Abdeckung des Astronomie-Ökosystems."@de,
