@@ -94,6 +94,57 @@ and supported by automated quality and validation checks.
 
 ---
 
+## Versioning and release policy
+
+OAKE follows a versioning scheme based on Semantic Versioning
+(MAJOR.MINOR.PATCH).
+
+- MAJOR: significant or potentially breaking changes.
+- MINOR: functional and semantic extensions.
+- PATCH: corrections, documentation and metadata improvements.
+
+During the initial 0.x development phase, backward
+compatibility is assessed individually for each release.
+
+### Persistent identification
+
+Each published release must provide:
+
+- A version-specific persistent W3ID identifier.
+- A corresponding GitHub release and version tag.
+- An archived version with a DOI through Zenodo.
+- Version-specific RDF distributions.
+- Documented changes in CHANGELOG.md.
+
+### Version relationships
+
+Ontology version metadata uses:
+
+- `owl:versionIRI` to identify a specific version.
+- `owl:versionInfo` to declare its version number.
+- `owl:priorVersion` to identify the preceding version.
+- `owl:backwardCompatibleWith` when compatibility is verified.
+- `owl:incompatibleWith` when incompatibility is established.
+
+Previously published releases and their identifiers
+must remain accessible and unchanged.
+
+### Release quality and FAIRness
+
+Each release should undergo:
+
+- RDF syntax validation.
+- OWL profile and consistency validation.
+- SHACL and SPARQL regression testing.
+- Multilingual coverage validation.
+- FAIR metadata verification.
+- Persistent identifier resolution checks.
+
+FAIRness assessments are documented in
+[FAIRNESS.md](FAIRNESS.md).
+
+---
+
 ## Future governance
 
 OAKE is intended to evolve from a maintainer-led project into a community-driven initiative.
