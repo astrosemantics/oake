@@ -376,7 +376,7 @@ oake: rdfs:label "OAKE"@ar,
     dcterms:hasFormat
         <https://github.com/astrosemantics/oake/releases/download/v0.1.1/oake.rdf>,
         <https://github.com/astrosemantics/oake/releases/download/v0.1.1/oake.jsonld> ;
-    dcterms:identifier "https://w3id.org/astrosemantics/oake/" ;
+    dcterms:identifier "https://doi.org/10.5281/zenodo.25158233" ;
     dcterms:language <http://id.loc.gov/vocabulary/iso639-1/ar>,
         <http://id.loc.gov/vocabulary/iso639-1/de>,
         <http://id.loc.gov/vocabulary/iso639-1/en>,
