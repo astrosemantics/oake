@@ -5,6 +5,13 @@ type: software
 version: "0.1.1"
 date-released: 2026-12-13
 
+doi: "10.5281/zenodo.25158234"
+
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25158233"
+    description: "Concept DOI covering all versions of OAKE."
+
 authors:
   - family-names: Piel
     given-names: Steven
