@@ -163,8 +163,22 @@ def main():
             shutil.copyfile(src, assets / name)
         # Use the exact tagged Turtle, and serialize the canonical graph for other download formats.
         (doc / 'ontology.ttl').write_bytes(official)
-        for filename, fmt in [('ontology.owl', 'xml'), ('ontology.nt', 'nt'), ('ontology.jsonld', 'json-ld')]:
-            graph.serialize(destination=str(doc / filename), format=fmt, encoding='utf-8')
+        for filename, fmt in [
+            ('ontology.owl', 'xml'),
+            ('ontology.nt', 'nt'),
+            ('ontology.jsonld', 'json-ld'),
+            ('ontology.n3', 'n3'),
+        ]:
+            graph.serialize(
+                destination=str(doc / filename),
+                format=fmt,
+                encoding='utf-8'
+            )
+
+        # Additional representations for generic HTTP media types
+        shutil.copyfile(doc / 'ontology.owl', doc / 'ontology.xml')
+        shutil.copyfile(doc / 'ontology.jsonld', doc / 'ontology.json')
+        shutil.copyfile(doc / 'ontology.nt', doc / 'ontology.txt')
         (doc / 'index.html').write_text('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=index-en.html"><title>OAKE documentation</title></head><body><a href="index-en.html">OAKE documentation</a></body></html>\n', encoding='utf-8')
         (doc / '.nojekyll').touch()
         for lang in LANGS:
