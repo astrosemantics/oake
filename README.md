@@ -5,6 +5,7 @@
 # OAKE
 [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25158233-blue.svg)](https://doi.org/10.5281/zenodo.25158233)
 [![Quality checks](https://github.com/astrosemantics/oake/actions/workflows/quality-checks.yml/badge.svg)](https://github.com/astrosemantics/oake/actions/workflows/quality-checks.yml)
+[![Documentation](https://img.shields.io/badge/Documentation-WIDOCO-0B2455)](https://astrosemantics.github.io/oake/)
 
 **Ontology for the Astronomical Knowledge Ecosystem**
 
