@@ -1,0 +1,55 @@
+name: Publish OAKE documentation
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: oake-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Python dependencies
+        run: python -m pip install PyYAML==6.0.2 rdflib==7.1.4
+      - name: Download WIDOCO and add OAKE language resources
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --location --retry 3 'https://github.com/dgarijo/Widoco/releases/download/v1.4.26/widoco-1.4.26-jar-with-dependencies_JDK-17.jar' -o "$RUNNER_TEMP/widoco.jar"
+          jar uf "$RUNNER_TEMP/widoco.jar" -C scripts/widoco/i18n lode -C scripts/widoco/i18n widoco
+          java -jar "$RUNNER_TEMP/widoco.jar" --version
+      - name: Build and verify the multilingual documentation
+        run: python scripts/widoco/build-widoco.py --jar "$RUNNER_TEMP/widoco.jar" --output _site
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
