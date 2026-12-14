@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- OAKE localization additions, 2026-12-14. Translated from English resources in WIDOCO 1.4.26; not an upstream release. Review pending. -->
+<labels>
+    <ontology>أنطولوجيا</ontology>
+    <ontologysource>مصدر الأنطولوجيا</ontologysource>
+    <visualisation>تمثيل مرئي آخر</visualisation>
+    <visualiseitwith>عرضها باستخدام</visualiseitwith>
+    <date>التاريخ</date>
+    <currentversion>الإصدار الحالي</currentversion>
+    <previousversion>الإصدار السابق</previousversion>
+    <backwardcompatiblewith>متوافق مع الإصدارات السابقة من</backwardcompatiblewith>
+    <incompatibleWith>غير متوافق مع</incompatibleWith>
+    <abstract>الملخص</abstract>
+    <introduction>المقدمة</introduction>
+    <disjointclasses>جميع الفئات المتنافية</disjointclasses>
+    <subclassdefinition>تعريف الفئة الفرعية العام</subclassdefinition>
+    <equivalentdefinition>تعريف التكافؤ العام</equivalentdefinition>
+    <issubclassof>فئة فرعية من</issubclassof>
+    <isequivalentto>مكافئ لـ</isequivalentto>
+    <functional>وظيفية</functional>
+    <inversefunctional>وظيفية عكسية</inversefunctional>
+    <reflexive>انعكاسية</reflexive>
+    <irreflexive>لا انعكاسية</irreflexive>
+    <symmetric>تماثلية</symmetric>
+    <asymmetric>لا تماثلية</asymmetric>
+    <transitive>متعدية</transitive>
+    <isdefinedby>يُعرَّف بواسطة</isdefinedby>
+    <belongsto>ينتمي إلى</belongsto>
+    <issameas>مطابق لـ</issameas>
+    <isalsodefinedas>يُعرَّف أيضًا على أنه</isalsodefinedas>
+    <isdisjointwith>متنافٍ مع</isdisjointwith>
+    <haskeys>له مفاتيح</haskeys>
+    <hassuperclasses>له فئات عليا</hassuperclasses>
+    <hassubclasses>له فئات فرعية</hassubclasses>
+    <isindomainof>يقع في مجال</isindomainof>
+    <isinrangeof>يقع في مدى</isinrangeof>
+    <hasmembers>له أعضاء</hasmembers>
+    <isinverseof>معكوس لـ</isinverseof>
+    <hassubpropertychains>له سلاسل خصائص فرعية</hassubpropertychains>
+    <hasequivalentproperties>له خصائص مكافئة</hasequivalentproperties>
+    <hassuperproperties>له خصائص عليا</hassuperproperties>
+    <hassubproperties>له خصائص فرعية</hassubproperties>
+    <hasdomain>له مجال</hasdomain>
+    <hasrange>له مدى</hasrange>
+    <importedontologies>الأنطولوجيات المستوردة</importedontologies>
+    <individualassertions>له حقائق</individualassertions>
+    <authors>المؤلفون</authors>
+    <contributors>المساهمون</contributors>
+    <publisher>الناشر</publisher>
+    <toc>جدول المحتويات</toc>
+    <tocabbr>المحتويات</tocabbr>
+    <backto>العودة إلى</backto>
+    <class>فئة</class>
+    <classes>الفئات</classes>
+    <objectproperty>خاصية كائنية</objectproperty>
+    <objectproperties>الخصائص الكائنية</objectproperties>
+    <dataproperty>خاصية بيانات</dataproperty>
+    <dataproperties>خصائص البيانات</dataproperties>
+    <namedindividual>فرد مُسمّى</namedindividual>
+    <namedindividuals>الأفراد المُسمّون</namedindividuals>
+    <annotationproperty>خاصية تعليق توضيحي</annotationproperty>
+    <annotationproperties>خصائص التعليقات التوضيحية</annotationproperties>
+    <datarange>نطاق بيانات</datarange>
+    <dataranges>نطاقات البيانات</dataranges>
+    <generalaxioms>المسلّمات العامة</generalaxioms>
+    <rule>قاعدة</rule>
+    <rules>قواعد SWRL</rules>
+    <otherRules>القواعد</otherRules>
+    <namespace>فضاء الأسماء الافتراضي</namespace>
+    <namespaces>تصريحات فضاءات الأسماء</namespaces>
+    <endnote>أُنشئ مستند HTML هذا بمعالجة الشيفرة المصدرية لأنطولوجيا OWL باستخدام</endnote>
+    <developedby>طوّره</developedby>
+    <or>أو</or>
+    <classtoc>فهرس الفئات</classtoc>
+    <swrltoc>فهرس قواعد SWRL</swrltoc>
+    <objectpropertytoc>فهرس الخصائص الكائنية</objectpropertytoc>
+    <datapropertytoc>فهرس خصائص البيانات</datapropertytoc>
+    <annotationpropertytoc>فهرس خصائص التعليقات التوضيحية</annotationpropertytoc>
+    <namedindividualtoc>فهرس الأفراد المُسمّين</namedindividualtoc>
+    <hascharacteristics>له سمات</hascharacteristics>
+	<rationale>مسوّغ المصطلح</rationale>
+	<example>مثال</example>
+	<propertyannotation>تعليق توضيحي للخاصية</propertyannotation>
+	<category>الفئة التصنيفية</category>
+	<isrequired>مطلوب</isrequired>
+	<source>المصدر</source>
+	<termStatus>حالة المصطلح</termStatus>
+	<deprecated>مهمل</deprecated>
+    <domainIncludes>يشمل المجال</domainIncludes>
+    <rangeIncludes>يشمل المدى</rangeIncludes>
+    <editorialNote>ملاحظة تحريرية</editorialNote>
+    <altLabel>تسمية بديلة</altLabel>
+    <scopeNote>ملاحظة النطاق</scopeNote>
+    <usedByRuleInAntecedent>تستخدمه قاعدة (في المقدّمة)</usedByRuleInAntecedent>
+    <usedByRuleInConsequent>تستخدمه قاعدة (في النتيجة)</usedByRuleInConsequent>
+    <externalproperty>خاصية خارجية</externalproperty>
+</labels>

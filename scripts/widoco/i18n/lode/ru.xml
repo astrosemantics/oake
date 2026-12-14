@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- OAKE localization additions, 2026-12-14. Translated from English resources in WIDOCO 1.4.26; not an upstream release. Review pending. -->
+<labels>
+    <ontology>Онтология</ontology>
+    <ontologysource>Исходный файл онтологии</ontologysource>
+    <visualisation>Другая визуализация</visualisation>
+    <visualiseitwith>визуализировать с помощью</visualiseitwith>
+    <date>Дата</date>
+    <currentversion>Текущая версия</currentversion>
+    <previousversion>Предыдущая версия</previousversion>
+    <backwardcompatiblewith>Обратно совместима с</backwardcompatiblewith>
+    <incompatibleWith>Несовместима с</incompatibleWith>
+    <abstract>Аннотация</abstract>
+    <introduction>Введение</introduction>
+    <disjointclasses>Все непересекающиеся классы</disjointclasses>
+    <subclassdefinition>Общее определение подкласса</subclassdefinition>
+    <equivalentdefinition>Общее определение эквивалентности</equivalentdefinition>
+    <issubclassof>является подклассом</issubclassof>
+    <isequivalentto>эквивалентен</isequivalentto>
+    <functional>функциональное</functional>
+    <inversefunctional>обратно-функциональное</inversefunctional>
+    <reflexive>рефлексивное</reflexive>
+    <irreflexive>иррефлексивное</irreflexive>
+    <symmetric>симметричное</symmetric>
+    <asymmetric>асимметричное</asymmetric>
+    <transitive>транзитивное</transitive>
+    <isdefinedby>Определяется посредством</isdefinedby>
+    <belongsto>принадлежит</belongsto>
+    <issameas>тождественен</issameas>
+    <isalsodefinedas>также определяется как</isalsodefinedas>
+    <isdisjointwith>не пересекается с</isdisjointwith>
+    <haskeys>имеет ключи</haskeys>
+    <hassuperclasses>имеет надклассы</hassuperclasses>
+    <hassubclasses>имеет подклассы</hassubclasses>
+    <isindomainof>входит в область определения</isindomainof>
+    <isinrangeof>входит в область значений</isinrangeof>
+    <hasmembers>имеет элементы</hasmembers>
+    <isinverseof>является обратным к</isinverseof>
+    <hassubpropertychains>имеет цепочки подсвойств</hassubpropertychains>
+    <hasequivalentproperties>имеет эквивалентные свойства</hasequivalentproperties>
+    <hassuperproperties>имеет надсвойства</hassuperproperties>
+    <hassubproperties>имеет подсвойства</hassubproperties>
+    <hasdomain>имеет область определения</hasdomain>
+    <hasrange>имеет область значений</hasrange>
+    <importedontologies>Импортированные онтологии</importedontologies>
+    <individualassertions>имеет факты</individualassertions>
+    <authors>Авторы</authors>
+    <contributors>Участники</contributors>
+    <publisher>Издатель</publisher>
+    <toc>Оглавление</toc>
+    <tocabbr>Оглавление</tocabbr>
+    <backto>вернуться к</backto>
+    <class>класс</class>
+    <classes>Классы</classes>
+    <objectproperty>объектное свойство</objectproperty>
+    <objectproperties>Объектные свойства</objectproperties>
+    <dataproperty>свойство данных</dataproperty>
+    <dataproperties>Свойства данных</dataproperties>
+    <namedindividual>именованный индивид</namedindividual>
+    <namedindividuals>Именованные индивиды</namedindividuals>
+    <annotationproperty>свойство аннотации</annotationproperty>
+    <annotationproperties>Свойства аннотаций</annotationproperties>
+    <datarange>диапазон данных</datarange>
+    <dataranges>Диапазоны данных</dataranges>
+    <generalaxioms>Общие аксиомы</generalaxioms>
+    <rule>правило</rule>
+    <rules>Правила SWRL</rules>
+    <otherRules>Правила</otherRules>
+    <namespace>пространство имён по умолчанию</namespace>
+    <namespaces>Объявления пространств имён</namespaces>
+    <endnote>Этот HTML-документ получен путём обработки исходного кода OWL-онтологии с помощью</endnote>
+    <developedby>разработано</developedby>
+    <or>или</or>
+    <classtoc>Оглавление классов</classtoc>
+    <swrltoc>Оглавление правил SWRL</swrltoc>
+    <objectpropertytoc>Оглавление объектных свойств</objectpropertytoc>
+    <datapropertytoc>Оглавление свойств данных</datapropertytoc>
+    <annotationpropertytoc>Оглавление свойств аннотаций</annotationpropertytoc>
+    <namedindividualtoc>Оглавление именованных индивидов</namedindividualtoc>
+    <hascharacteristics>имеет характеристики</hascharacteristics>
+	<rationale>Обоснование термина</rationale>
+	<example>Пример</example>
+	<propertyannotation>Аннотация свойства</propertyannotation>
+	<category>Категория</category>
+	<isrequired>Обязательно</isrequired>
+	<source>Источник</source>
+	<termStatus>Статус термина</termStatus>
+	<deprecated>Устарело</deprecated>
+    <domainIncludes>область определения включает</domainIncludes>
+    <rangeIncludes>область значений включает</rangeIncludes>
+    <editorialNote>редакционное примечание</editorialNote>
+    <altLabel>Альтернативная метка</altLabel>
+    <scopeNote>примечание об области применения</scopeNote>
+    <usedByRuleInAntecedent>используется правилом (в антецеденте)</usedByRuleInAntecedent>
+    <usedByRuleInConsequent>используется правилом (в консеквенте)</usedByRuleInConsequent>
+    <externalproperty>внешнее свойство</externalproperty>
+</labels>
