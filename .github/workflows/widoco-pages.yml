@@ -43,6 +43,8 @@ jobs:
           java -jar "$RUNNER_TEMP/widoco.jar" --version
       - name: Build and verify the multilingual documentation
         run: python scripts/widoco/build-widoco.py --jar "$RUNNER_TEMP/widoco.jar" --output _site
+      - name: Build and verify versioned RDF distributions
+        run: python scripts/widoco/publish-rdf-versions.py
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
