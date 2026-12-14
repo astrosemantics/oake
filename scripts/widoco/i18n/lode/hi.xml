@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- OAKE localization additions, 2026-12-14. Translated from English resources in WIDOCO 1.4.26; not an upstream release. Review pending. -->
+<labels>
+    <ontology>ऑन्टोलॉजी</ontology>
+    <ontologysource>ऑन्टोलॉजी का स्रोत</ontologysource>
+    <visualisation>अन्य दृश्यांकन</visualisation>
+    <visualiseitwith>इसके द्वारा दृश्यांकित करें</visualiseitwith>
+    <date>तिथि</date>
+    <currentversion>वर्तमान संस्करण</currentversion>
+    <previousversion>पिछला संस्करण</previousversion>
+    <backwardcompatiblewith>इसके साथ पश्च-संगत</backwardcompatiblewith>
+    <incompatibleWith>इसके साथ असंगत</incompatibleWith>
+    <abstract>सारांश</abstract>
+    <introduction>परिचय</introduction>
+    <disjointclasses>सभी परस्पर असंयुक्त वर्ग</disjointclasses>
+    <subclassdefinition>सामान्य उपवर्ग परिभाषा</subclassdefinition>
+    <equivalentdefinition>सामान्य तुल्यता परिभाषा</equivalentdefinition>
+    <issubclassof>इसका उपवर्ग है</issubclassof>
+    <isequivalentto>इसके तुल्य है</isequivalentto>
+    <functional>फलनीय</functional>
+    <inversefunctional>प्रतिलोम फलनीय</inversefunctional>
+    <reflexive>स्वपरावर्ती</reflexive>
+    <irreflexive>अस्वपरावर्ती</irreflexive>
+    <symmetric>सममित</symmetric>
+    <asymmetric>असममित</asymmetric>
+    <transitive>संक्रामी</transitive>
+    <isdefinedby>इसके द्वारा परिभाषित है</isdefinedby>
+    <belongsto>इससे संबंधित है</belongsto>
+    <issameas>इसके समान है</issameas>
+    <isalsodefinedas>इसके रूप में भी परिभाषित है</isalsodefinedas>
+    <isdisjointwith>इससे असंयुक्त है</isdisjointwith>
+    <haskeys>कुंजियाँ हैं</haskeys>
+    <hassuperclasses>अधिवर्ग हैं</hassuperclasses>
+    <hassubclasses>उपवर्ग हैं</hassubclasses>
+    <isindomainof>इसके परिभाषा-क्षेत्र में है</isindomainof>
+    <isinrangeof>इसके मान-क्षेत्र में है</isinrangeof>
+    <hasmembers>सदस्य हैं</hasmembers>
+    <isinverseof>इसका प्रतिलोम है</isinverseof>
+    <hassubpropertychains>उपगुण शृंखलाएँ हैं</hassubpropertychains>
+    <hasequivalentproperties>तुल्य गुण हैं</hasequivalentproperties>
+    <hassuperproperties>अधिगुण हैं</hassuperproperties>
+    <hassubproperties>उपगुण हैं</hassubproperties>
+    <hasdomain>परिभाषा-क्षेत्र है</hasdomain>
+    <hasrange>मान-क्षेत्र है</hasrange>
+    <importedontologies>आयातित ऑन्टोलॉजियाँ</importedontologies>
+    <individualassertions>तथ्य हैं</individualassertions>
+    <authors>लेखक</authors>
+    <contributors>योगदानकर्ता</contributors>
+    <publisher>प्रकाशक</publisher>
+    <toc>विषय-सूची</toc>
+    <tocabbr>विषय-सूची</tocabbr>
+    <backto>वापस जाएँ</backto>
+    <class>वर्ग</class>
+    <classes>वर्ग</classes>
+    <objectproperty>वस्तु गुण</objectproperty>
+    <objectproperties>वस्तु गुण</objectproperties>
+    <dataproperty>डेटा गुण</dataproperty>
+    <dataproperties>डेटा गुण</dataproperties>
+    <namedindividual>नामित व्यष्टि</namedindividual>
+    <namedindividuals>नामित व्यष्टि</namedindividuals>
+    <annotationproperty>टिप्पणी गुण</annotationproperty>
+    <annotationproperties>टिप्पणी गुण</annotationproperties>
+    <datarange>डेटा परास</datarange>
+    <dataranges>डेटा परास</dataranges>
+    <generalaxioms>सामान्य अभिगृहीत</generalaxioms>
+    <rule>नियम</rule>
+    <rules>SWRL नियम</rules>
+    <otherRules>नियम</otherRules>
+    <namespace>डिफ़ॉल्ट नामस्थान</namespace>
+    <namespaces>नामस्थान घोषणाएँ</namespaces>
+    <endnote>यह HTML दस्तावेज़ OWL ऑन्टोलॉजी के स्रोत कोड को निम्न उपकरण से संसाधित करके बनाया गया है:</endnote>
+    <developedby>विकसित करने वाले</developedby>
+    <or>या</or>
+    <classtoc>वर्गों की विषय-सूची</classtoc>
+    <swrltoc>SWRL नियमों की विषय-सूची</swrltoc>
+    <objectpropertytoc>वस्तु गुणों की विषय-सूची</objectpropertytoc>
+    <datapropertytoc>डेटा गुणों की विषय-सूची</datapropertytoc>
+    <annotationpropertytoc>टिप्पणी गुणों की विषय-सूची</annotationpropertytoc>
+    <namedindividualtoc>नामित व्यष्टियों की विषय-सूची</namedindividualtoc>
+    <hascharacteristics>विशेषताएँ हैं</hascharacteristics>
+	<rationale>पद का औचित्य</rationale>
+	<example>उदाहरण</example>
+	<propertyannotation>गुण की टिप्पणी</propertyannotation>
+	<category>श्रेणी</category>
+	<isrequired>आवश्यक है</isrequired>
+	<source>स्रोत</source>
+	<termStatus>पद की स्थिति</termStatus>
+	<deprecated>अप्रचलित है</deprecated>
+    <domainIncludes>परिभाषा-क्षेत्र में शामिल है</domainIncludes>
+    <rangeIncludes>मान-क्षेत्र में शामिल है</rangeIncludes>
+    <editorialNote>संपादकीय टिप्पणी</editorialNote>
+    <altLabel>वैकल्पिक लेबल</altLabel>
+    <scopeNote>प्रयोग-क्षेत्र की टिप्पणी</scopeNote>
+    <usedByRuleInAntecedent>नियम में प्रयुक्त (पूर्वपक्ष में)</usedByRuleInAntecedent>
+    <usedByRuleInConsequent>नियम में प्रयुक्त (उत्तरपक्ष में)</usedByRuleInConsequent>
+    <externalproperty>बाहरी गुण</externalproperty>
+</labels>
