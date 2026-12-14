@@ -709,7 +709,7 @@ oake: rdfs:label "OAKE"@ar,
     foaf:depiction
     <https://raw.githubusercontent.com/astrosemantics/oake/main/docs/images/architecture/oake-semantic-architecture.svg>,
     <https://raw.githubusercontent.com/astrosemantics/oake/main/docs/images/architecture/oake-overall-architecture.svg> ;
-    foaf:page <https://github.com/astrosemantics/oake> ;
+    foaf:page <https://astrosemantics.github.io/oake/> ;
     schema:codeRepository <https://github.com/astrosemantics/oake> ;
     schema:copyrightHolder <https://orcid.org/0009-0008-1759-5254> ;
     schema:maintainer <https://orcid.org/0009-0008-1759-5254> ;
