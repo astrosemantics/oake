@@ -1,0 +1,236 @@
+name: Sync OAKE Zenodo DOI
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Preview only (uncheck to prepare a review branch if the DOI is missing)'
+        type: boolean
+        default: true
+        required: true
+  workflow_run:
+    workflows: ['Publish OAKE release']
+    types: [completed]
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: oake-zenodo-sync
+  cancel-in-progress: false
+
+jobs:
+  lookup:
+    if: >-
+      github.repository == 'astrosemantics/oake' && github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' ||
+       (github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.event == 'workflow_dispatch' &&
+        github.event.workflow_run.head_repository.full_name == github.repository &&
+        github.event.workflow_run.path == '.github/workflows/publish-release.yml'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      actions: read
+      contents: read
+    outputs:
+      change: ${{ steps.find.outputs.change }}
+      version: ${{ steps.find.outputs.version }}
+      doi: ${{ steps.find.outputs.doi }}
+      checksum: ${{ steps.find.outputs.checksum }}
+    steps:
+      - name: Ignore publication previews
+        id: source
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == workflow_run ]]; then
+            result=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN_ID/jobs?per_page=100" --jq '[.jobs[] | select(.name=="publish" and .conclusion=="success")] | length')
+            if [[ "$result" != 1 ]]; then
+              echo "No successful publish job. Skipping DOI synchronization." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+          fi
+          echo "proceed=true" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@v6
+        if: steps.source.outputs.proceed == 'true'
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        if: steps.source.outputs.proceed == 'true'
+        with:
+          python-version: '3.11'
+      - name: Install validation tools
+        if: steps.source.outputs.proceed == 'true'
+        run: python -m pip install -r requirements-dev.txt
+      - name: Match the published release and verify the Zenodo record
+        if: steps.source.outputs.proceed == 'true'
+        id: find
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_SHA: ${{ github.event.workflow_run.head_sha }}
+          PREVIEW: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run }}
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, re, subprocess, sys, time
+          from pathlib import Path
+          from urllib.error import HTTPError, URLError
+          from urllib.request import Request, urlopen
+          from ruamel.yaml import YAML
+
+          def note(text):
+              print(text, flush=True)
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
+                  print(text + "\n", file=out)
+
+          def require(condition, reason):
+              if not condition:
+                  note("**Stopped** — " + reason)
+                  raise SystemExit(1)
+
+          def fetch(path):
+              req = Request("https://zenodo.org/api/records" + (path if path.startswith("?") else "/" + path),
+                            headers={"Accept": "application/json", "User-Agent": "OAKE-DOI-sync/1.0"})
+              with urlopen(req, timeout=20) as response:
+                  return json.load(response)
+
+          def read(text):
+              return YAML(typ="safe").load(text)
+
+          file = Path("CITATION.cff")
+          original = file.read_bytes()
+          text = original.decode("utf-8")
+          cff = read(text)
+          v = cff["version"]
+          require(re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", v), "Invalid version.")
+          tag = "v" + v
+          concept = "10.5281/zenodo.25158233"
+          preview = os.environ["PREVIEW"] == "true"
+          note(f"### OAKE {tag} — Zenodo DOI")
+          note("Preview only." if preview else "Review branch mode.")
+          concepts = [i["value"] for i in cff.get("identifiers", []) if i.get("type") == "doi"
+                      and "concept" in i.get("description", "").lower()]
+          require(concepts == [concept], "Unexpected OAKE concept DOI.")
+          repo = os.environ["GITHUB_REPOSITORY"]
+          release = json.loads(subprocess.check_output(["gh", "api", f"repos/{repo}/releases/tags/{tag}"]))
+          require(release["tag_name"] == tag and release["published_at"] and not release["draft"]
+                  and not release["prerelease"], "A matching stable GitHub release is required.")
+          ref = "refs/tags/" + tag
+          sha = subprocess.check_output(["git", "rev-parse", ref + "^{commit}"], text=True).strip()
+          require(subprocess.run(["git", "merge-base", "--is-ancestor", sha, "HEAD"]).returncode == 0,
+                  "Tag is not in main history.")
+          if os.environ["GITHUB_EVENT_NAME"] == "workflow_run":
+              require(sha == os.environ["SOURCE_SHA"], "Triggering commit does not match the published tag.")
+          note(f"Published GitHub release {tag} at {sha[:12]}.")
+          # Search independently of the current DOI to catch stale or conflicting values.
+          def matches(record):
+              return str(record.get("metadata", {}).get("version", "")).strip() in (v, tag)
+
+          def validate(record, rid):
+              doi = record.get("doi") or record.get("pids", {}).get("doi", {}).get("identifier")
+              parent = record.get("conceptdoi") or record.get("parent", {}).get("pids", {}).get("doi", {}).get("identifier")
+              if not parent and record.get("conceptrecid"):
+                  parent = "10.5281/zenodo." + str(record["conceptrecid"])
+              require(parent == concept and doi != concept, "Zenodo concept mismatch.")
+              require(str(record["id"]) == rid and doi == "10.5281/zenodo." + rid, "Unexpected record DOI.")
+              require(matches(record) and record.get("is_published") is not False, "Unpublished or incorrect version.")
+              return doi
+
+          delays = [0, 10] if preview else [0, 15, 30, 60, 90, 120]
+          for delay in delays:
+              time.sleep(delay)
+              try:
+                  result = fetch("?q=conceptrecid%3A25158233&all_versions=true&size=100")
+                  hits = result["hits"]
+                  total = hits["total"]
+                  if isinstance(total, dict):
+                      require(total.get("relation", "eq") == "eq", "Incomplete search result.")
+                      total = total["value"]
+                  require(int(total) == len(hits["hits"]), "Incomplete Zenodo search. Check pagination.")
+                  records = [r for r in hits["hits"] if matches(r)]
+                  require(len(records) <= 1, "Multiple Zenodo records match this version.")
+                  if records:
+                      rid = str(records[0]["id"])
+                      require(re.fullmatch(r"[0-9]+", rid), "Invalid record ID.")
+                      doi = validate(fetch(rid), rid)
+                      break
+                  print("Version not yet indexed.", flush=True)
+              except HTTPError as exc:
+                  if exc.code not in (404, 429, 500, 502, 503, 504):
+                      raise
+                  print(f"Zenodo HTTP {exc.code}", flush=True)
+              except (URLError, TimeoutError) as exc:
+                  print(f"Zenodo unavailable: {exc}", flush=True)
+          else:
+              require(False, "No verified Zenodo record yet. Check Zenodo and retry manually. No branch created.")
+
+          note(f"Verified [{doi}](https://doi.org/{doi}) for {tag}, concept {concept}.")
+          if "doi" in cff:
+              require(cff["doi"] == doi, "CITATION.cff already contains a different DOI. No overwrite.")
+              note("**Already synchronized.** No changes.")
+              raise SystemExit(0)
+
+          updated, count = re.subn(r"^identifiers:", f'doi: "{doi}"\n\nidentifiers:', text, flags=re.M)
+          require(count == 1 and read(updated) == {**cff, "doi": doi}, "Expected only the new DOI field.")
+          file.write_bytes(updated.encode("utf-8"))
+          try:
+              subprocess.run(["cffconvert", "--validate"], check=True)
+              subprocess.run([sys.executable, "tests/test_version_consistency.py"], check=True)
+          finally:
+              file.write_bytes(original)
+          note(f'Proposed addition to CITATION.cff: `doi: "{doi}"`')
+          if not preview:
+              checksum = hashlib.sha256(updated.encode("utf-8")).hexdigest()
+              with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+                  print(f"change=true\nversion={v}\ndoi={doi}\nchecksum={checksum}", file=out)
+          PY
+
+  review-branch:
+    needs: lookup
+    if: >-
+      needs.lookup.outputs.change == 'true' &&
+      (github.event_name == 'workflow_run' || inputs.dry_run == false)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+      - name: Commit only the verified citation on a fresh branch
+        env:
+          VERSION: ${{ needs.lookup.outputs.version }}
+          DOI: ${{ needs.lookup.outputs.doi }}
+          EXPECTED: ${{ needs.lookup.outputs.checksum }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          [[ "$DOI" =~ ^10\.5281/zenodo\.[0-9]+$ ]]
+          branch="ci/zenodo-doi-v$VERSION"
+          python3 -I - <<'PY'
+          import hashlib, os, re
+          from pathlib import Path
+          file = Path("CITATION.cff")
+          if file.is_symlink():
+              raise SystemExit("Unexpected symlink")
+          text = file.read_bytes().decode("utf-8")
+          updated, count = re.subn(r"^identifiers:", f'doi: "{os.environ["DOI"]}"\n\nidentifiers:', text, flags=re.M)
+          if count != 1 or hashlib.sha256(updated.encode()).hexdigest() != os.environ["EXPECTED"]:
+              raise SystemExit("Citation differs from the verified candidate.")
+          file.write_bytes(updated.encode())
+          PY
+          git add -- CITATION.cff
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "docs: record Zenodo DOI for OAKE v$VERSION" -- CITATION.cff
+          head=$(git ls-remote origin refs/heads/main | cut -f1)
+          [[ "$head" == "$GITHUB_SHA" ]] || { echo "main changed. Start a new run."; exit 1; }
+          # Empty expected ref: create only, never replace an existing branch.
+          git push --force-with-lease="refs/heads/$branch:" origin "HEAD:refs/heads/$branch"
+          echo "[Review the DOI and open a pull request]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch?expand=1)" >> "$GITHUB_STEP_SUMMARY"
