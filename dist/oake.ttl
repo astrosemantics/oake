@@ -785,7 +785,7 @@ oake: a owl:Ontology ;
     dcterms:format <http://www.w3.org/ns/formats/Turtle> ;
     dcterms:hasFormat <https://github.com/astrosemantics/oake/releases/download/v0.1.1/oake.jsonld>,
         <https://github.com/astrosemantics/oake/releases/download/v0.1.1/oake.rdf> ;
-    dcterms:identifier "https://w3id.org/astrosemantics/oake/" ;
+    dcterms:identifier "https://doi.org/10.5281/zenodo.25158233" ;
     dcterms:issued "2026-12-12"^^xsd:date ;
     dcterms:language <http://id.loc.gov/vocabulary/iso639-1/ar>,
         <http://id.loc.gov/vocabulary/iso639-1/de>,
@@ -1116,9 +1116,10 @@ oake: a owl:Ontology ;
             rdfs:label "OAKE ontology development and release preparation"@en ;
             rdfs:seeAlso <https://github.com/astrosemantics/oake/blob/main/GOVERNANCE.md> ;
             prov:wasAssociatedWith <https://orcid.org/0009-0008-1759-5254> ] ;
-    foaf:depiction <https://raw.githubusercontent.com/astrosemantics/oake/main/docs/images/architecture/oake-overall-architecture.svg> ;
+    foaf:depiction <https://raw.githubusercontent.com/astrosemantics/oake/main/docs/images/architecture/oake-overall-architecture.svg>,
+        <https://raw.githubusercontent.com/astrosemantics/oake/main/docs/images/architecture/oake-semantic-architecture.svg> ;
     foaf:logo <https://raw.githubusercontent.com/astrosemantics/oake/main/docs/images/favicon/favicon-256x256.png> ;
-    foaf:page <https://github.com/astrosemantics/oake> ;
+    foaf:page <https://astrosemantics.github.io/oake/> ;
     schema:codeRepository <https://github.com/astrosemantics/oake> ;
     schema:copyrightHolder <https://orcid.org/0009-0008-1759-5254> ;
     schema:maintainer <https://orcid.org/0009-0008-1759-5254> ;
