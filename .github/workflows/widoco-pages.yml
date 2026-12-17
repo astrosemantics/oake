@@ -2,29 +2,159 @@ name: Publish OAKE documentation
 
 on:
   workflow_dispatch:
+    inputs:
+      check_only:
+        description: 'Check release readiness only (no build or deployment)'
+        type: boolean
+        default: true
+        required: true
   push:
-    branches:
-      - main
-    paths:
-      - 'CITATION.cff'
+    branches: [main]
+    paths: ['CITATION.cff']
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: oake-pages
   cancel-in-progress: false
 
 jobs:
-  build:
+  readiness:
     if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      ready: ${{ steps.gate.outputs.ready }}
+      tag_sha: ${{ steps.gate.outputs.tag_sha }}
+      tag: ${{ steps.gate.outputs.tag }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - name: Validate citation, metadata and distributions
+        run: |
+          python -m pip install -r requirements-dev.txt
+          cffconvert --validate
+          python tests/test_version_consistency.py -v
+          python tests/test_distribution_sync.py -v
+          python -m unittest -v shapes/test_metadata_shacl.py
+      - name: Verify the tag, published GitHub release and Zenodo record
+        id: gate
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CHECK_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.check_only }}
+        run: |
+          python - <<'PY'
+          import json, os, re, subprocess
+          from pathlib import Path
+          from urllib.error import HTTPError
+          from urllib.request import Request, urlopen
+          from rdflib import Graph, OWL, URIRef
+          from ruamel.yaml import YAML
+
+          def note(message):
+              print(message)
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+                  print(message + "\n", file=summary)
+
+          def stop(reason, error=False):
+              note(("**Failed** — " if error else "**Waiting** — ") + reason)
+              note("No deployment. Start a new run from main after resolving this condition.")
+              raise SystemExit(1 if error else 0)
+
+          def fetch(url, github=False):
+              headers = {"Accept": "application/json", "User-Agent": "OAKE-release-check"}
+              if github:
+                  headers["Authorization"] = "Bearer " + os.environ["GH_TOKEN"]
+              try:
+                  with urlopen(Request(url, headers=headers), timeout=30) as response:
+                      return json.load(response)
+              except HTTPError as exc:
+                  if exc.code == 404:
+                      return None
+                  stop(f"HTTP {exc.code} from {url}", True)
+              except (OSError, ValueError) as exc:
+                  stop(f"Cannot verify {url}: {exc}", True)
+
+          def git(*args):
+              return subprocess.check_output(["git", *args]).strip()
+
+          cff = YAML(typ="safe").load(Path("CITATION.cff").read_text("utf-8"))
+          version = cff["version"]
+          if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", version):
+              stop("Expected a stable version.", True)
+          tag = "v" + version
+          note(f"### OAKE {tag} — publication checks")
+          if os.environ["CHECK_ONLY"] == "true":
+              note("Check only. Build and deployment disabled.")
+          doi = cff.get("doi")
+          if not doi:
+              stop("Version DOI missing from CITATION.cff.")
+          match = re.fullmatch(r"10\.5281/zenodo\.([0-9]+)", str(doi))
+          if not match:
+              stop("Expected a Zenodo version DOI.", True)
+          concept, = [item["value"] for item in cff["identifiers"]
+                      if item.get("type") == "doi" and "concept" in item.get("description", "").lower()]
+          if concept == doi or concept != "10.5281/zenodo.25158233":
+              stop("Check the OAKE concept and version DOIs.", True)
+          ref = "refs/tags/" + tag
+          if not git("tag", "--list", tag):
+              stop(f"Missing tag {tag}.")
+          sha = git("rev-parse", ref + "^{commit}").decode()
+          if subprocess.run(["git", "merge-base", "--is-ancestor", sha, "HEAD"]).returncode:
+              stop("Release commit is not in the current main history.", True)
+          graph = Graph().parse(data=git("show", ref + ":dist/oake.ttl"), format="turtle")
+          base = "https://w3id.org/astrosemantics/oake/"
+          if (set(graph.objects(URIRef(base), OWL.versionIRI)) != {URIRef(base + version)}
+                  or {str(v) for v in graph.objects(URIRef(base), OWL.versionInfo)} != {version}):
+              stop("Tagged RDF version does not match CITATION.cff.", True)
+          api = os.environ["GITHUB_API_URL"] + "/repos/" + os.environ["GITHUB_REPOSITORY"]
+          release = fetch(api + "/releases/tags/" + tag, github=True)
+          if not release or release.get("draft") or release.get("prerelease") or not release.get("published_at"):
+              stop(f"No stable GitHub release published for {tag}.")
+          if release.get("tag_name") != tag:
+              stop("Incorrect GitHub release tag.", True)
+          note(f"Published GitHub release {tag}, commit {sha[:12]}.")
+          record = fetch("https://zenodo.org/api/records/" + match[1])
+          if record is None:
+              stop("The Zenodo record is not publicly available yet.")
+          meta = record.get("metadata", {})
+          actual = record.get("doi") or record.get("pids", {}).get("doi", {}).get("identifier")
+          parent = record.get("conceptdoi") or record.get("parent", {}).get("pids", {}).get("doi", {}).get("identifier")
+          if not parent and record.get("conceptrecid"):
+              parent = "10.5281/zenodo." + str(record["conceptrecid"])
+          if (actual != doi or parent != concept or str(meta.get("version", "")).strip() not in (version, tag)
+                  or record.get("is_published") is False):
+              stop("Zenodo DOI, concept, publication status or version mismatch.", True)
+          note(f"**Ready** — Zenodo {doi} matches {tag}.")
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              print(f"tag={tag}\ntag_sha={sha}\nready=true", file=out)
+          PY
+
+  build:
+    needs: readiness
+    if: needs.readiness.outputs.ready == 'true' && (github.event_name == 'push' || inputs.check_only == false)
+    permissions:
+      contents: read
+      pages: read
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
         with:
           fetch-depth: 0
+          persist-credentials: false
+      - name: Reject a moved release tag
+        env:
+          TAG: ${{ needs.readiness.outputs.tag }}
+          EXPECTED: ${{ needs.readiness.outputs.tag_sha }}
+        run: test "$(git rev-parse "refs/tags/$TAG^{commit}")" = "$EXPECTED"
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
@@ -52,11 +182,21 @@ jobs:
 
   deploy:
     needs: build
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
+      - name: Prevent deployment from an outdated main commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          head_sha=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
+          test "$head_sha" = "$GITHUB_SHA"
       - name: Deploy GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
