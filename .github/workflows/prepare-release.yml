@@ -62,10 +62,10 @@ jobs:
           esac
           [[ "$MODE" == true || "$MODE" == false ]] || exit 1
           echo "DAY=${RELEASE_DATE:-$(TZ=Europe/Paris date +%F)}" >> "$GITHUB_ENV"
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
           cache: pip
@@ -103,7 +103,7 @@ jobs:
             python -m unittest discover -s tests -v
             cffconvert --validate
           fi
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: inputs.dry_run == false
         with:
           name: candidate-${{ github.run_id }}-${{ github.run_attempt }}
@@ -126,10 +126,10 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           ref: ${{ github.sha }}
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@v8
         with:
           name: candidate-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/candidate

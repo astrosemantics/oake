@@ -28,11 +28,11 @@ jobs:
     outputs:
       changed: ${{ steps.sync.outputs.changed }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           ref: ${{ env.SOURCE_SHA }}
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
       - run: python -m pip install -r requirements-dev.txt
@@ -74,7 +74,7 @@ jobs:
         run: |
           python tests/test_distribution_sync.py -v
           python -m unittest -v shapes/test_metadata_shacl.py
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: steps.sync.outputs.changed == 'true'
         with:
           name: rdf-${{ github.run_id }}-${{ github.run_attempt }}
@@ -90,7 +90,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/download-artifact@v5
+      - uses: actions/download-artifact@v8
         with:
           name: rdf-${{ github.run_id }}-${{ github.run_attempt }}
           path: ${{ runner.temp }}/updates
