@@ -702,12 +702,7 @@ oake: rdfs:label "OAKE"@ar,
         "语义网"@zh-Hans ;
     dcat:landingPage <https://github.com/astrosemantics/oake> ;
     prov:wasAttributedTo <https://orcid.org/0009-0008-1759-5254> ;
-    prov:wasGeneratedBy [
-        a prov:Activity ;
-        rdfs:label "OAKE ontology development and release preparation"@en ;
-        prov:wasAssociatedWith <https://orcid.org/0009-0008-1759-5254> ;
-        rdfs:seeAlso <https://github.com/astrosemantics/oake/blob/main/GOVERNANCE.md>
-    ] ;
+    prov:wasGeneratedBy oake:developmentActivity ;
     foaf:logo <https://raw.githubusercontent.com/astrosemantics/oake/main/docs/images/favicon/favicon-256x256.png> ;
     foaf:depiction
     <https://raw.githubusercontent.com/astrosemantics/oake/main/docs/images/architecture/oake-semantic-architecture.svg>,
@@ -1272,3 +1267,7 @@ oake: rdfs:label "OAKE"@ar,
 
 <https://orcid.org/0009-0008-1759-5254> foaf:name "Steven Piel" .
 
+oake:developmentActivity a prov:Activity ;
+    rdfs:label "OAKE ontology development and release preparation"@en ;
+    prov:wasAssociatedWith <https://orcid.org/0009-0008-1759-5254> ;
+    rdfs:seeAlso <https://github.com/astrosemantics/oake/blob/main/GOVERNANCE.md> .
