@@ -419,7 +419,7 @@ oake:RecognitionAward a owl:Class ;
         "在认可计划下向已识别的获授对象授予某项特定称号或荣誉的记录。"@zh-Hans .
 
 oake: a owl:Ontology ;
-    owl:imports <http://www.w3.org/2006/time> ;
+    owl:imports <http://www.w3.org/2004/02/skos/core> ;
     rdfs:seeAlso <https://github.com/astrosemantics/oake/blob/main/ontology/metadata/oake-metadata.ttl> ;
     owl:versionIRI <https://w3id.org/astrosemantics/oake/0.1.1> ;
     owl:priorVersion <https://w3id.org/astrosemantics/oake/0.1.0> ;
