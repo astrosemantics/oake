@@ -1,0 +1,155 @@
+name: Prepare OAKE release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'New version (X.Y.Z, without v)'
+        type: string
+        required: true
+      release_date:
+        description: 'Release date (YYYY-MM-DD, blank = today in Paris)'
+        type: string
+        required: false
+      compatibility:
+        description: 'Backward compatibility with the preceding version'
+        type: choice
+        required: true
+        default: undecided
+        options:
+          - undecided
+          - compatible
+          - omit-assertion
+      doi:
+        description: 'Optional new Zenodo version DOI (10.5281/zenodo.NNN, never the concept DOI)'
+        type: string
+        required: false
+      dry_run:
+        description: 'Preview only (uncheck to create a new release branch)'
+        type: boolean
+        required: true
+        default: true
+
+permissions:
+  contents: read
+
+env:
+  VERSION: ${{ inputs.version }}
+  PYTHONDONTWRITEBYTECODE: '1'
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Validate request
+        shell: bash
+        env:
+          RELEASE_DATE: ${{ inputs.release_date }}
+          DOI: ${{ inputs.doi }}
+          COMPAT: ${{ inputs.compatibility }}
+          MODE: ${{ inputs.dry_run }}
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF" == refs/heads/main ]] || { echo "Select main in Run workflow"; exit 1; }
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Expected X.Y.Z"; exit 1; }
+          [[ -z "$RELEASE_DATE" || "$RELEASE_DATE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { echo "Expected YYYY-MM-DD"; exit 1; }
+          [[ -z "$DOI" || "$DOI" =~ ^10\.5281/zenodo\.[0-9]+$ ]] || { echo "Invalid Zenodo DOI format"; exit 1; }
+          case "$COMPAT" in
+            compatible|omit-assertion) ;;
+            undecided) [[ "$MODE" == true ]] || { echo "Decide compatibility before creating a branch"; exit 1; } ;;
+            *) exit 1 ;;
+          esac
+          [[ "$MODE" == true || "$MODE" == false ]] || exit 1
+          echo "DAY=${RELEASE_DATE:-$(TZ=Europe/Paris date +%F)}" >> "$GITHUB_ENV"
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - run: python -m pip install -r requirements-dev.txt
+      - name: Preview and validate release
+        env:
+          DOI: ${{ inputs.doi }}
+          COMPAT: ${{ inputs.compatibility }}
+          MODE: ${{ inputs.dry_run }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=("$VERSION" --date "$DAY")
+          if [[ -n "$DOI" ]]; then args+=(--doi "$DOI"); fi
+          case "$COMPAT" in
+            compatible) args+=(--compatible) ;;
+            omit-assertion) args+=(--omit-compatibility) ;;
+          esac
+          python scripts/prepare_release.py "${args[@]}" --dry-run | tee "$RUNNER_TEMP/preview.txt"
+          git diff --exit-code HEAD
+          [[ -z "$(git ls-files --others --exclude-standard)" ]]
+          {
+            echo "## OAKE $VERSION — $DAY"
+            echo "Preview only: $MODE. Compatibility: $COMPAT."
+            echo
+            if [[ -z "$DOI" ]]; then echo "**Version DOI pending. Complete CITATION.cff before WIDOCO publication.**"; fi
+            echo "Review the changelog before merging. No tag or release is published."
+            echo '```diff'
+            cat "$RUNNER_TEMP/preview.txt"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          if [[ "$MODE" == false ]]; then
+            python scripts/prepare_release.py "${args[@]}" --apply
+            python -m unittest discover -s tests -v
+            cffconvert --validate
+          fi
+      - uses: actions/upload-artifact@v4
+        if: inputs.dry_run == false
+        with:
+          name: candidate-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 1
+          if-no-files-found: error
+          path: |
+            CITATION.cff
+            CHANGELOG.md
+            ontology/core/oake.ttl
+            ontology/metadata/oake-metadata.ttl
+            dist/oake.ttl
+            dist/oake.rdf
+            dist/oake.jsonld
+
+  create-branch:
+    needs: prepare
+    if: inputs.dry_run == false && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+      - uses: actions/download-artifact@v5
+        with:
+          name: candidate-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/candidate
+      - name: Create a new branch for manual review
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          branch="release/v$VERSION"
+          [[ "$(git ls-remote origin refs/heads/main | cut -f1)" == "$GITHUB_SHA" ]] || { echo "main changed; rerun from main"; exit 1; }
+          refs=$(git ls-remote origin "refs/heads/$branch" "refs/tags/v$VERSION")
+          [[ -z "$refs" ]] || { echo "Branch or tag already exists"; exit 1; }
+          files=(CITATION.cff CHANGELOG.md ontology/core/oake.ttl ontology/metadata/oake-metadata.ttl dist/oake.ttl dist/oake.rdf dist/oake.jsonld)
+          for file in "${files[@]}"; do
+            src="$RUNNER_TEMP/candidate/$file"
+            [[ -f "$src" && -s "$src" && ! -L "$src" && ! -L "$file" ]]
+            cp -- "$src" "$file"
+          done
+          git add -- "${files[@]}"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "build: prepare OAKE v$VERSION"
+          # Empty expected ref means the branch must still be absent.
+          git push --force-with-lease="refs/heads/$branch:" origin "HEAD:refs/heads/$branch"
+          echo "[Review $branch and open a PR]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch?expand=1)" >> "$GITHUB_STEP_SUMMARY"
