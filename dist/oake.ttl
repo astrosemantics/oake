@@ -860,6 +860,8 @@ oake: a owl:Ontology ;
         <https://github.com/astrosemantics/oake/blob/main/docs/competency-questions.md>,
         <https://github.com/astrosemantics/oake/blob/main/ontology/metadata/oake-metadata.ttl> ;
     owl:backwardCompatibleWith oake:0.1.0 ;
+    owl:imports <http://www.w3.org/2006/time>,
+        <http://www.w3.org/ns/prov-o> ;
     owl:priorVersion oake:0.1.0 ;
     owl:versionIRI oake:0.1.1 ;
     owl:versionInfo "0.1.1" ;
