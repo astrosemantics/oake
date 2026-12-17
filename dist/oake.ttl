@@ -370,6 +370,11 @@ oake:ObservingNetwork a owl:Class ;
         "Скоординированная сеть ресурсов, поддерживающих астрономические наблюдения."@ru,
         "支持天文观测活动的协调资源网络。"@zh-Hans .
 
+oake:developmentActivity a prov:Activity ;
+    rdfs:label "OAKE ontology development and release preparation"@en ;
+    rdfs:seeAlso <https://github.com/astrosemantics/oake/blob/main/GOVERNANCE.md> ;
+    prov:wasAssociatedWith <https://orcid.org/0009-0008-1759-5254> .
+
 org:Organization a owl:Class .
 
 prov:Activity a owl:Class .
@@ -1114,10 +1119,7 @@ oake: a owl:Ontology ;
         "语义网"@zh-Hans ;
     dcat:landingPage <https://github.com/astrosemantics/oake> ;
     prov:wasAttributedTo <https://orcid.org/0009-0008-1759-5254> ;
-    prov:wasGeneratedBy [ a prov:Activity ;
-            rdfs:label "OAKE ontology development and release preparation"@en ;
-            rdfs:seeAlso <https://github.com/astrosemantics/oake/blob/main/GOVERNANCE.md> ;
-            prov:wasAssociatedWith <https://orcid.org/0009-0008-1759-5254> ] ;
+    prov:wasGeneratedBy oake:developmentActivity ;
     foaf:depiction <https://raw.githubusercontent.com/astrosemantics/oake/main/docs/images/architecture/oake-overall-architecture.svg>,
         <https://raw.githubusercontent.com/astrosemantics/oake/main/docs/images/architecture/oake-semantic-architecture.svg> ;
     foaf:logo <https://raw.githubusercontent.com/astrosemantics/oake/main/docs/images/favicon/favicon-256x256.png> ;
