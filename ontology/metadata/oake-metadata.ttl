@@ -56,6 +56,7 @@ oake: rdfs:label "OAKE"@ar,
         "OAKE"@pt,
         "OAKE"@ru,
         "OAKE"@zh-Hans ;
+    mod:hierarchyProperty rdfs:subClassOf ;
     cc:license <https://creativecommons.org/licenses/by/4.0/> ;
     cc:useGuidelines <https://github.com/astrosemantics/oake/blob/main/USAGE.md> ;
     omv:acronym "OAKE" ;

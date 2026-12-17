@@ -1673,5 +1673,6 @@ oake: a owl:Ontology ;
         "CQ6: 某次观测使用了哪种仪器？"@zh-Hans,
         "CQ7: 某次观测是从哪个观测站点进行的？"@zh-Hans,
         "CQ8: 哪个参与主体负责某次观测？"@zh-Hans,
-        "CQ9: 某次观测是在什么时候进行的？"@zh-Hans .
+        "CQ9: 某次观测是在什么时候进行的？"@zh-Hans ;
+    mod:hierarchyProperty rdfs:subClassOf .
 
