@@ -48,6 +48,7 @@ An initial priority is to identify and connect existing descriptions of astronom
 
 - [Latest release](https://github.com/astrosemantics/oake/releases/latest)
 - [Release history](CHANGELOG.md)
+- [Release and publication procedure](RELEASING.md)
 - [FAIRness assessment and improvement](FAIRNESS.md)
 - [Usage and reuse guidelines](USAGE.md)
 
