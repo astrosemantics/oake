@@ -58,6 +58,7 @@ oake: rdfs:label "OAKE"@ar,
         "OAKE"@zh-Hans ;
     mod:hierarchyProperty rdfs:subClassOf ;
     cc:license <https://creativecommons.org/licenses/by/4.0/> ;
+    cc:morePermissions <https://github.com/astrosemantics/oake/blob/main/LICENCE> ;
     cc:useGuidelines <https://github.com/astrosemantics/oake/blob/main/USAGE.md> ;
     omv:acronym "OAKE" ;
     omv:hasFormalityLevel <http://w3id.org/nkos/nkostype#ontology> ;
