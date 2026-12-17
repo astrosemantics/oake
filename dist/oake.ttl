@@ -470,6 +470,7 @@ oake: a owl:Ontology ;
         "OAKE"@ru,
         "OAKE"@zh-Hans ;
     cc:license <https://creativecommons.org/licenses/by/4.0/> ;
+    cc:morePermissions <https://github.com/astrosemantics/oake/blob/main/LICENCE> ;
     cc:useGuidelines <https://github.com/astrosemantics/oake/blob/main/USAGE.md> ;
     omv:acronym "OAKE" ;
     omv:conformsToKnowledgeRepresentationParadigm <https://www.w3.org/TR/owl2-direct-semantics/> ;
