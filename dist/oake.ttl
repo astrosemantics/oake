@@ -770,6 +770,7 @@ oake: a owl:Ontology ;
     dcterms:accrualPeriodicity <http://purl.org/cld/freq/irregular> ;
     dcterms:accrualPolicy <http://purl.org/cld/accpol/active> ;
     dcterms:bibliographicCitation "Piel, Steven. Ontology for the Astronomical Knowledge Ecosystem (OAKE), version 0.1.1. https://w3id.org/astrosemantics/oake/0.1.1"@en ;
+    dcterms:contributor <https://orcid.org/0009-0008-1759-5254> ;
     dcterms:created "2026-07-31"^^xsd:date ;
     dcterms:creator <https://orcid.org/0009-0008-1759-5254> ;
     dcterms:description "OAKE هي أنطولوجيا خفيفة ومكونة من وحدات وتعطي الأولوية لإعادة الاستخدام، صُممت لربط منظومة علم الفلك العالمية. وتوفر أساسًا دلاليًا مشتركًا لوصف الجهات الفاعلة والمنظمات وشبكات الرصد والبنى التحتية والأجهزة والأنشطة والأرصاد ومبادرات حماية السماء المظلمة والربط بينها. وتدعم التشغيل البيني الدلالي واتحاد الرسوم البيانية المعرفية وتتبع المصدر والتتبع الزمني في علم الفلك الاحترافي والهواة والتشاركي."@ar,
