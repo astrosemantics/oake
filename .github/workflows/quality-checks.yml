@@ -27,6 +27,9 @@ jobs:
       - name: Run unit and SHACL tests
         run: python -m unittest discover -s tests -v
 
+      - name: Validate consolidated metadata with SHACL
+        run: python -m unittest -v shapes/test_metadata_shacl.py
+
       - name: Validate citation metadata
         run: cffconvert --validate
 
