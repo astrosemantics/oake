@@ -1,0 +1,198 @@
+name: Publish OAKE release
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version already prepared on main (X.Y.Z, without v)'
+        type: string
+        required: true
+      dry_run:
+        description: 'Preview only (no tag, release or Zenodo archive)'
+        type: boolean
+        default: true
+        required: true
+      confirmation:
+        description: 'Leave blank for preview. To publish, type PUBLISH vX.Y.Z'
+        type: string
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: oake-publish-release
+  cancel-in-progress: false
+
+env:
+  VERSION: ${{ inputs.version }}
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Validate request
+        shell: bash
+        env:
+          PREVIEW: ${{ inputs.dry_run }}
+          CONFIRM: ${{ inputs.confirmation }}
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REPOSITORY" == astrosemantics/oake && "$GITHUB_REF" == refs/heads/main ]] || { echo "Select main in astrosemantics/oake"; exit 1; }
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Expected X.Y.Z"; exit 1; }
+          if [[ "$PREVIEW" == false ]]; then
+            [[ "$CONFIRM" == "PUBLISH v$VERSION" && "$GITHUB_RUN_ATTEMPT" == 1 ]] || { echo "Use a fresh dispatch and exact confirmation"; exit 1; }
+          else
+            [[ "$PREVIEW" == true ]] || exit 1
+          fi
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - run: python -m pip install -r requirements-dev.txt
+      - name: Check release metadata and extract changelog
+        env:
+          PREVIEW: ${{ inputs.dry_run }}
+        run: |
+          python - <<'PY'
+          import os, re, subprocess
+          from pathlib import Path
+          from ruamel.yaml import YAML
+          v = os.environ["VERSION"]
+          tag = "v" + v
+          data = YAML(typ="safe").load(Path("CITATION.cff").read_text("utf-8"))
+          if data["version"] != v:
+              raise SystemExit("Version must match CITATION.cff on main. Prepare the version first.")
+          existing = subprocess.check_output(["git", "tag", "--list", tag], text=True).strip()
+          preview = os.environ["PREVIEW"] == "true"
+          if not preview and existing:
+              raise SystemExit("Tag already exists. No changes.")
+          if not preview and data.get("doi"):
+              raise SystemExit("Zenodo-managed publication expects no version DOI before archiving. Check CITATION.cff.")
+          log = Path("CHANGELOG.md").read_text("utf-8")
+          heading = f"## [{v}] - {data['date-released']}"
+          hits = list(re.finditer("^" + re.escape(heading) + r"[ \t]*$", log, re.M))
+          if len(hits) != 1:
+              raise SystemExit("Expected one matching dated changelog heading")
+          notes = re.split(r"^##\s|^\[[^\n]+\]:\s", log[hits[0].end():], maxsplit=1, flags=re.M)[0].strip()
+          if not any(line.strip() and not line.lstrip().startswith("#") for line in notes.splitlines()):
+              raise SystemExit("Complete the changelog before publishing.")
+          Path(os.environ["RUNNER_TEMP"], "notes.md").write_text(notes + "\n", "utf-8")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
+              print(f"## OAKE {tag} — {'preview only' if preview else 'release candidate'}", file=out)
+              print(f"Source: main at {os.environ['GITHUB_SHA']}", file=out)
+              if existing:
+                  print("\n**Existing tag. Preview of current main only. Publication blocked.**", file=out)
+              print("\n### Release notes\n\n" + notes, file=out)
+          PY
+      - name: Run unit, distribution, SHACL and CFF checks
+        run: |
+          python -m unittest discover -s tests -v
+          python -m unittest -v shapes/test_metadata_shacl.py
+          cffconvert --validate
+          python scripts/build_distributions.py --output "$RUNNER_TEMP/rebuilt"
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Verify the OWL 2 DL profile and consistency with HermiT
+        shell: bash
+        run: |
+          set -euo pipefail
+          jar="$RUNNER_TEMP/robot.jar"
+          curl --fail --location --retry 3 https://github.com/ontodev/robot/releases/download/v1.9.8/robot.jar -o "$jar"
+          java -jar "$jar" validate-profile --input ontology/core/oake.ttl --profile DL
+          java -Xmx4G -jar "$jar" reason --input ontology/core/oake.ttl --reasoner hermit --output "$RUNNER_TEMP/reasoned.owl"
+      - name: Verify files against the selected commit
+        shell: bash
+        run: |
+          set -euo pipefail
+          git diff --exit-code HEAD
+          files=(dist/oake.ttl dist/oake.rdf dist/oake.jsonld)
+          for file in "${files[@]}"; do
+            git ls-files --error-unmatch "$file"
+            [[ -f "$file" && -s "$file" && ! -L "$file" ]]
+          done
+          echo '### Verified release files (SHA-256)' >> "$GITHUB_STEP_SUMMARY"
+          sha256sum "${files[@]}" | sed 's/^/    /' >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        if: inputs.dry_run == false
+        with:
+          name: release-notes-${{ github.run_id }}
+          path: ${{ runner.temp }}/notes.md
+          retention-days: 1
+          if-no-files-found: error
+
+  publish:
+    needs: verify
+    if: >-
+      github.repository == 'astrosemantics/oake' &&
+      github.ref == 'refs/heads/main' && github.run_attempt == '1' &&
+      inputs.dry_run == false && inputs.confirmation == format('PUBLISH v{0}', inputs.version)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: actions/download-artifact@v8
+        with:
+          name: release-notes-${{ github.run_id }}
+          path: ${{ runner.temp }}/release-notes
+      - name: Create a new tag and publish the three verified files
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CONFIRM: ${{ inputs.confirmation }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          tag="v$VERSION"
+          [[ "$CONFIRM" == "PUBLISH $tag" && "$GITHUB_RUN_ATTEMPT" == 1 ]]
+          [[ "$(git rev-parse HEAD)" == "$GITHUB_SHA" ]]
+          repo="repos/$GITHUB_REPOSITORY"
+          notes="$RUNNER_TEMP/release-notes/notes.md"
+          [[ -s "$notes" && ! -L "$notes" ]]
+          assets=(dist/oake.ttl dist/oake.rdf dist/oake.jsonld)
+          for asset in "${assets[@]}"; do
+            [[ -f "$asset" && -s "$asset" && ! -L "$asset" ]]
+          done
+          releases=$(gh api --paginate "$repo/releases?per_page=100" --jq '.[].tag_name')
+          tags=$(gh api --paginate "$repo/tags?per_page=100" --jq '.[].name')
+          if grep -Fxq "$tag" <<< "$releases" || grep -Fxq "$tag" <<< "$tags"; then
+            echo "Tag, draft or release already exists. Nothing changed."; exit 1
+          fi
+          head=$(gh api "$repo/git/ref/heads/main" --jq '.object.sha')
+          [[ "$head" == "$GITHUB_SHA" ]] || { echo "main has advanced. Start a fresh run."; exit 1; }
+          # POST only. Never move or delete an existing tag.
+          gh api --method POST "$repo/git/refs" -f ref="refs/tags/$tag" -f sha="$GITHUB_SHA" >/dev/null
+          echo "Created $tag. If publication fails, inspect the tag and any draft before recovery." >> "$GITHUB_STEP_SUMMARY"
+          gh release create "$tag" --verify-tag --title "OAKE $tag - Ontology for the Astronomical Knowledge Ecosystem" \
+            --notes-file "$notes" "${assets[@]}"
+          gh api "$repo/releases/tags/$tag" > "$RUNNER_TEMP/release.json"
+          python3 -I - <<'PY'
+          import hashlib, json, os
+          from pathlib import Path
+          release = json.loads(Path(os.environ["RUNNER_TEMP"], "release.json").read_text())
+          if release["draft"] or release["prerelease"] or not release["published_at"] or release["tag_name"] != "v" + os.environ["VERSION"]:
+              raise SystemExit("Unexpected release status. Inspect GitHub before proceeding.")
+          assets = {a["name"]: a for a in release["assets"]}
+          for name in ("oake.ttl", "oake.rdf", "oake.jsonld"):
+              asset = assets[name]
+              data = Path("dist", name).read_bytes()
+              if asset["state"] != "uploaded" or asset["size"] != len(data) or (
+                  asset.get("digest") and asset["digest"] != "sha256:" + hashlib.sha256(data).hexdigest()
+              ):
+                  raise SystemExit("Inspect the published asset: " + name)
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
+              print("\nPublished:", release["html_url"], "\n\nZenodo archiving and DOI still need verification.", file=out)
+          PY
