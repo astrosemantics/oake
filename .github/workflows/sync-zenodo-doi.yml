@@ -95,7 +95,7 @@ jobs:
                   raise SystemExit(1)
 
           def fetch(path):
-              req = Request("https://zenodo.org/api/records" + (path if path.startswith("?") else "/" + path),
+              req = Request("https://zenodo.org/api/records/" + path,
                             headers={"Accept": "application/json", "User-Agent": "OAKE-DOI-sync/1.0"})
               with urlopen(req, timeout=20) as response:
                   return json.load(response)
@@ -128,7 +128,12 @@ jobs:
           if os.environ["GITHUB_EVENT_NAME"] == "workflow_run":
               require(sha == os.environ["SOURCE_SHA"], "Triggering commit does not match the published tag.")
           note(f"Published GitHub release {tag} at {sha[:12]}.")
-          # Search independently of the current DOI to catch stale or conflicting values.
+          # A recorded DOI must resolve to the requested release and the OAKE concept.
+          known = None
+          if "doi" in cff:
+              known = re.fullmatch(r"10\.5281/zenodo\.([0-9]+)", str(cff["doi"]))
+              require(known and cff["doi"] != concept, "Invalid version DOI in CITATION.cff. No overwrite.")
+
           def matches(record):
               return str(record.get("metadata", {}).get("version", "")).strip() in (v, tag)
 
@@ -146,7 +151,12 @@ jobs:
           for delay in delays:
               time.sleep(delay)
               try:
-                  result = fetch("?q=conceptrecid%3A25158233&all_versions=true&size=100")
+                  if known:
+                      rid = known.group(1)
+                      doi = validate(fetch(rid), rid)
+                      break
+                  # Use the first archived OAKE release as a stable anchor for the version family.
+                  result = fetch("25158234/versions?size=100")
                   hits = result["hits"]
                   total = hits["total"]
                   if isinstance(total, dict):
@@ -163,7 +173,7 @@ jobs:
                   print("Version not yet indexed.", flush=True)
               except HTTPError as exc:
                   if exc.code not in (404, 429, 500, 502, 503, 504):
-                      raise
+                      require(False, f"Zenodo HTTP {exc.code} on {exc.url}. No changes.")
                   print(f"Zenodo HTTP {exc.code}", flush=True)
               except (URLError, TimeoutError) as exc:
                   print(f"Zenodo unavailable: {exc}", flush=True)
