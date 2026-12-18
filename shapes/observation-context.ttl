@@ -1,0 +1,18 @@
+# Supplemental OAKE checks for observations with explicit context.
+# Load together with observation-pilot.ttl for the full local profile.
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://w3id.org/astrosemantics/oake/shapes/> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+
+shape:ObservationContextShape a sh:NodeShape ;
+    sh:targetClass sosa:Observation ;
+    sh:property [
+        sh:path sosa:hasFeatureOfInterest ;
+        sh:minCount 1 ;
+        sh:message "Identify the feature being observed."@en
+    ] ;
+    sh:property [
+        sh:path sosa:observedProperty ;
+        sh:minCount 1 ;
+        sh:message "Identify the property observed on the feature."@en
+    ] .

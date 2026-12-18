@@ -64,7 +64,11 @@ class TemporalPilotTests(unittest.TestCase):
 class SHACLPilotTests(unittest.TestCase):
     def validate(self, g, profile):
         from pyshacl import validate
-        return validate(g, shacl_graph=str(ROOT / 'shapes' / (profile + '.ttl')),
+        profiles = (profile,) if isinstance(profile, str) else profile
+        shapes = Graph()
+        for name in profiles:
+            shapes.parse(ROOT / 'shapes' / (name + '.ttl'), format='turtle')
+        return validate(g, shacl_graph=shapes,
                         inference='none', meta_shacl=True, do_owl_imports=False,
                         abort_on_first=False)
 
@@ -90,6 +94,26 @@ class SHACLPilotTests(unittest.TestCase):
         for name in OBS:
             with self.subTest(name=name):
                 self.assert_conforms(load(name), 'observation-pilot')
+
+    def test_explicit_observation_context(self):
+        for name in ('allsky-kersaint-plabennec', 'tess-stars1523', 'wmo-phenomenon-pilot'):
+            with self.subTest(name=name):
+                graph = load(name)
+                self.assertTrue(any(graph.subjects(RDF.type, S.Observation)))
+                self.assert_conforms(graph, ('observation-pilot', 'observation-context'))
+
+    def test_partial_context_remains_valid_in_minimal_profile(self):
+        for name in ('allsky-kersaint-plabennec', 'tess-stars1523', 'wmo-phenomenon-pilot'):
+            graph = load(name)
+            for focus in set(graph.subjects(RDF.type, S.Observation)):
+                for path in (S.hasFeatureOfInterest, S.observedProperty):
+                    with self.subTest(name=name, focus=focus, path=path):
+                        partial = Graph()
+                        partial += graph
+                        partial.remove((focus, path, None))
+                        self.assert_conforms(partial, 'observation-pilot')
+                        self.assert_violation(partial, ('observation-pilot', 'observation-context'),
+                                              focus, path, SH.MinCountConstraintComponent)
 
     def test_combined_graphs(self):
         self.assert_conforms(load(*CORE, *OBS), 'core-pilot')
