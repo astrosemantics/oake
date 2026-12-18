@@ -1,0 +1,65 @@
+# Review candidates for one system. Compare distinct deployment IRIs once.
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+
+SELECT DISTINCT ?system ?left ?right ?overlapStart ?overlapEnd
+WHERE {
+  {
+    ?left a sosa:Deployment ; sosa:deployedSystem ?system .
+    {
+      ?left time:hasTime ?leftPeriod .
+      ?leftPeriod a time:Interval ;
+          time:hasBeginning/time:inXSDDateTimeStamp ?leftStart ;
+          time:hasEnd/time:inXSDDateTimeStamp ?leftEnd .
+    }
+    UNION
+    {
+      ?left a sosa:Deployment ;
+          sosa:startTime ?leftStart ; sosa:endTime ?leftEnd .
+      FILTER NOT EXISTS {
+        ?left time:hasTime ?leftInterval .
+        ?leftInterval a time:Interval .
+      }
+    }
+    FILTER(isIRI(?left))
+    FILTER(datatype(?leftStart) IN (xsd:dateTimeStamp, xsd:dateTime) &&
+           datatype(?leftEnd) IN (xsd:dateTimeStamp, xsd:dateTime))
+    FILTER(REGEX(STR(?leftStart), "(Z|[+-][0-9]{2}:[0-9]{2})$") &&
+           REGEX(STR(?leftEnd), "(Z|[+-][0-9]{2}:[0-9]{2})$"))
+    BIND(xsd:dateTime(STR(?leftStart)) AS ?leftFrom)
+    BIND(xsd:dateTime(STR(?leftEnd)) AS ?leftTo)
+    FILTER(?leftFrom < ?leftTo)
+  }
+  {
+    ?right a sosa:Deployment ; sosa:deployedSystem ?system .
+    {
+      ?right time:hasTime ?rightPeriod .
+      ?rightPeriod a time:Interval ;
+          time:hasBeginning/time:inXSDDateTimeStamp ?rightStart ;
+          time:hasEnd/time:inXSDDateTimeStamp ?rightEnd .
+    }
+    UNION
+    {
+      ?right a sosa:Deployment ;
+          sosa:startTime ?rightStart ; sosa:endTime ?rightEnd .
+      FILTER NOT EXISTS {
+        ?right time:hasTime ?rightInterval .
+        ?rightInterval a time:Interval .
+      }
+    }
+    FILTER(isIRI(?right))
+    FILTER(datatype(?rightStart) IN (xsd:dateTimeStamp, xsd:dateTime) &&
+           datatype(?rightEnd) IN (xsd:dateTimeStamp, xsd:dateTime))
+    FILTER(REGEX(STR(?rightStart), "(Z|[+-][0-9]{2}:[0-9]{2})$") &&
+           REGEX(STR(?rightEnd), "(Z|[+-][0-9]{2}:[0-9]{2})$"))
+    BIND(xsd:dateTime(STR(?rightStart)) AS ?rightFrom)
+    BIND(xsd:dateTime(STR(?rightEnd)) AS ?rightTo)
+    FILTER(?rightFrom < ?rightTo)
+  }
+  FILTER(STR(?left) < STR(?right))
+  BIND(IF(?leftFrom > ?rightFrom, ?leftFrom, ?rightFrom) AS ?overlapStart)
+  BIND(IF(?leftTo < ?rightTo, ?leftTo, ?rightTo) AS ?overlapEnd)
+  FILTER(?overlapStart < ?overlapEnd)
+}
+ORDER BY ?system ?left ?right ?overlapStart
