@@ -34,6 +34,33 @@ class TessEcosystemTests(unittest.TestCase):
                 results.add(result)
         self.assertEqual(len(results), 3)
 
+    def test_csv_record_provenance(self):
+        from decimal import Decimal
+        prov = Namespace('http://www.w3.org/ns/prov#')
+        qudt = Namespace('http://qudt.org/schema/qudt/')
+        g = self.combined
+        record = EX['stars1523-rdf-record-20260913T000132']
+        row = g.value(record, prov.wasDerivedFrom, any=False)
+        self.assertIsNotNone(row)
+        source = g.value(row, DCTERMS.isPartOf, any=False)
+        self.assertIsNotNone(source)
+        self.assertEqual(str(g.value(source, DCTERMS.identifier, any=False)),
+                         'sha256:3ccecd642763408b0099189948618e04ec51b24baa9f8aefe6639aa411e31b74')
+        self.assertEqual(str(g.value(row, DCTERMS.identifier, any=False)), 'row=141')
+        line = str(g.value(row, prov.value, any=False))
+        self.assertEqual(line, '2026-09-13 00:01:32,21.05,15.33,-1.35')
+        stamp, *values = line.split(',')
+        observations = [EX['obs-stars1523-20260913T000132-' + key]
+                        for key in ('mag', 'tamb', 'tsky')]
+        self.assertEqual(set(g.objects(record, DCTERMS.references)), set(observations))
+        for obs, value in zip(observations, values):
+            result = g.value(obs, SOSA.hasResult, any=False)
+            self.assertIsNotNone(result)
+            self.assertEqual(g.value(result, qudt.value, any=False).toPython(), Decimal(value))
+            self.assertEqual(str(g.value(obs, SOSA.resultTime, any=False)), stamp.replace(' ', 'T'))
+            for node in (obs, result):
+                self.assertNotIn((node, prov.wasDerivedFrom, row), g)
+
     def test_four_models(self):
         for model in ('w','p','tas','c4'):
             self.assertIn((EX['tess-model-'+model], RDF.type, SAREF.DeviceKind), self.pilot)

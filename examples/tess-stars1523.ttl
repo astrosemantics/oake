@@ -165,3 +165,23 @@ ex:obs-stars1523-20260913T000132-tsky
         qudt:hasUnit unit:DEG_C
     ] ;
     sosa:resultTime "2026-09-13T00:01:32"^^xsd:dateTime .
+
+# Source of the RDF description. The observations precede the CSV export.
+ex:stars1523-csv-export-20260913
+    a prov:Entity ;
+    dcterms:format "text/csv" ;
+    dcterms:identifier "sha256:3ccecd642763408b0099189948618e04ec51b24baa9f8aefe6639aa411e31b74" .
+
+ex:stars1523-csv-row-141
+    a prov:Entity ;
+    dcterms:isPartOf ex:stars1523-csv-export-20260913 ;
+    dcterms:identifier "row=141" ;
+    prov:value "2026-09-13 00:01:32,21.05,15.33,-1.35" .
+
+ex:stars1523-rdf-record-20260913T000132
+    a prov:Entity ;
+    rdfs:label "RDF description of three stars1523 measurements"@en ;
+    prov:wasDerivedFrom ex:stars1523-csv-row-141 ;
+    dcterms:references ex:obs-stars1523-20260913T000132-mag ,
+        ex:obs-stars1523-20260913T000132-tamb ,
+        ex:obs-stars1523-20260913T000132-tsky .

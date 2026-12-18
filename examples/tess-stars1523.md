@@ -415,6 +415,23 @@ it as supplied. The generation links describe the measurements only.
 They make no claims about CSV export, calibration or later processing.
 
 
+### CSV source of the RDF description
+
+The RDF record references three observations and derives from a single
+CSV row. The sensor produced the measurements. The CSV supplied the values
+for their RDF description.
+
+- SHA-256 of the original CSV bytes: `3ccecd642763408b0099189948618e04ec51b24baa9f8aefe6639aa411e31b74`.
+- Physical line 141, counting the header as line 1 (data record 140).
+- Columns in file order: `Time,mag,tamb,tsky`.
+- Row without its line ending: `2026-09-13 00:01:32,21.05,15.33,-1.35`.
+
+The CSV has no sensor ID column or explicit time zone. The device identity
+comes from the example context. The checksum identifies the exact file
+and will change if line endings are converted. The example includes only
+the selected row. No export time, processing software or public download
+URL is assumed.
+
 ## Network participation
 
 The worldwide TESS photometer network should not automatically be reduced
