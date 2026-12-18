@@ -1,0 +1,23 @@
+# Non-normative OWL-Time companion to tess-stars1523.ttl and
+# allsky-kersaint-plabennec.ttl. Load all three into the same graph.
+@prefix tess: <https://w3id.org/astrosemantics/oake/examples/tess/> .
+@prefix sky: <https://w3id.org/astrosemantics/oake/examples/allsky/> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+# Dates mirror sosa:startTime. Neither source specifies an end.
+tess:stars1523-deployment-2025 time:hasTime tess:stars1523-period-2025 .
+
+tess:stars1523-period-2025 a time:Interval ;
+    time:hasBeginning tess:stars1523-start-2025 .
+
+tess:stars1523-start-2025 a time:Instant ;
+    time:inXSDDate "2025-12-01"^^xsd:date .
+
+sky:allsky-deployment-2026 time:hasTime sky:allsky-period-2026 .
+
+sky:allsky-period-2026 a time:Interval ;
+    time:hasBeginning sky:allsky-start-2026 .
+
+sky:allsky-start-2026 a time:Instant ;
+    time:inXSDDate "2026-09-05"^^xsd:date .

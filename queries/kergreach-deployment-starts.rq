@@ -1,0 +1,15 @@
+# Load tess-stars1523.ttl, allsky-kersaint-plabennec.ttl and
+# kergreach-deployment-periods.ttl into one default graph.
+PREFIX place: <https://w3id.org/astrosemantics/oake/examples/place/>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX time: <http://www.w3.org/2006/time#>
+
+SELECT ?system ?deployment ?startDate
+WHERE {
+  ?deployment a sosa:Deployment ;
+              dct:spatial place:kergreach-observing-place ;
+              sosa:deployedSystem ?system ;
+              time:hasTime/time:hasBeginning/time:inXSDDate ?startDate .
+}
+ORDER BY STR(?startDate) ?deployment
