@@ -138,15 +138,42 @@ licences, privacy and data minimisation, especially for individuals.
 
 ## SOSA/SSN namespace policy
 
-SOSA/SSN denotes the ontology family, not a single RDF namespace. In
-response to OAKE issue #10, review the exact IRIs of reused terms against
-the targeted SOSA/SSN edition and its published vocabulary. Prefer the
-SOSA namespace for terms defined there in that edition, including the
-relevant system and deployment terms where confirmed. Do not globally
-replace `ssn:` with `sosa:`: SSN-specific terms must retain their correct
-IRIs. Record edition-specific compatibility and check ontology files,
-examples, queries and SHACL shapes together. This document records the
-policy; it does not establish that the migration has been implemented.
+OAKE targets the **2023 edition of SOSA/SSN** for its Allsky and TESS-W
+examples. The reference for this review is the
+[W3C Working Draft of 4 December 2026](https://www.w3.org/TR/2026/WD-vocab-ssn-2023-20261204/).
+The [2017 Recommendation](https://www.w3.org/TR/2017/REC-vocab-ssn-20171019/)
+remains relevant when interpreting older data.
+
+The [Allsky](../examples/allsky-kersaint-plabennec.ttl) and
+[TESS-W](../examples/tess-stars1523.ttl) examples use SOSA terms directly
+to describe systems, sensors, deployments and observations. The OAKE
+v0.1.1 core does not import SOSA/SSN or require the examples to be loaded.
+
+### Deployment terms
+
+Following [issue #10](https://github.com/astrosemantics/oake/issues/10),
+[PR #21](https://github.com/astrosemantics/oake/pull/21) updated the
+examples, queries and documentation for these three terms.
+
+| Legacy IRI in compact form | IRI used in the OAKE examples |
+| --- | --- |
+| `ssn:Deployment` | `sosa:Deployment` |
+| `ssn:deployedSystem` | `sosa:deployedSystem` |
+| `ssn:deployedOnPlatform` | `sosa:deployedOnPlatform` |
+
+Here `sosa:` denotes `http://www.w3.org/ns/sosa/` and `ssn:` denotes
+`http://www.w3.org/ns/ssn/`. Resolve each term against the target edition.
+Keep the SSN namespace for terms defined there. A global prefix replacement
+could change the meaning of unrelated terms.
+
+The pilots also use `sosa:System` and `sosa:hasDeployment`. They use
+`sosa:startTime` for start dates known to day precision. This term is
+non-normative in the cited draft. Review its status when updating the
+reference edition.
+
+When changing a term, check the RDF examples, SPARQL queries, SHACL shapes,
+tests and documentation together. Review vocabulary changes separately
+from any proposal to add imports or axioms to the OAKE core.
 
 ## Physical Resource / Equipment
 
@@ -785,9 +812,9 @@ semantic resources identified by OAKE.
 
 Current priorities are:
 
-**Foundational work for version 0.1.0:** inventory actor sources, validate
-identity and affiliation patterns against CQ40–CQ44, and audit SOSA/SSN
-term IRIs against issue #10. Use TESS-W and Allsky as pilot cases. The
+Inventory actor sources and validate identity and affiliation patterns
+against CQ40–CQ44. Use TESS-W and Allsky to check future vocabulary changes
+against the [SOSA/SSN namespace policy](#sosassn-namespace-policy). The
 following existing investigations remain relevant; their numbering does
 not imply a release commitment.
 
