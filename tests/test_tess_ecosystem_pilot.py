@@ -18,6 +18,22 @@ class TessEcosystemTests(unittest.TestCase):
         cls.combined = Graph().parse(ROOT / 'examples/tess-ecosystem-pilot.ttl')
         cls.combined.parse(ROOT / 'examples/tess-stars1523.ttl')
 
+    def test_measurement_provenance(self):
+        prov = Namespace('http://www.w3.org/ns/prov#')
+        qudt = Namespace('http://qudt.org/schema/qudt/')
+        results = set()
+        for suffix in ('mag', 'tamb', 'tsky'):
+            obs = EX['obs-stars1523-20260913T000132-' + suffix]
+            with self.subTest(measurement=suffix):
+                self.assertIn((obs, RDF.type, prov.Activity), self.combined)
+                result = self.combined.value(obs, SOSA.hasResult, any=False)
+                self.assertIsNotNone(result)
+                self.assertIn((result, RDF.type, qudt.QuantityValue), self.combined)
+                self.assertIn((result, RDF.type, prov.Entity), self.combined)
+                self.assertEqual(set(self.combined.objects(result, prov.wasGeneratedBy)), {obs})
+                results.add(result)
+        self.assertEqual(len(results), 3)
+
     def test_four_models(self):
         for model in ('w','p','tas','c4'):
             self.assertIn((EX['tess-model-'+model], RDF.type, SAREF.DeviceKind), self.pilot)

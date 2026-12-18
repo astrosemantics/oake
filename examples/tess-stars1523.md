@@ -379,9 +379,40 @@ relations themselves. A literal result may use `sosa:hasSimpleResult`;
 a structured result may use `sosa:hasResult` with an appropriate
 information object.
 
-For measurements where the unit must be explicit, the first RDF example
-should use a structured value pattern rather than silently assuming a
-unit from context.
+### Provenance of the three stars1523 measurements
+
+The [RDF example](tess-stars1523.ttl) represents sky brightness, ambient
+temperature and sky temperature as three observations from one CSV row.
+Each observation is also a `prov:Activity`. Its `sosa:hasResult` link points
+to a distinct `qudt:QuantityValue` typed as a `prov:Entity`. Each result
+links back to its own observation via `prov:wasGeneratedBy`.
+
+The following query retrieves the observation that produced each value
+without requiring an inference engine.
+
+```sparql
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX qudt: <http://qudt.org/schema/qudt/>
+PREFIX ex: <https://w3id.org/astrosemantics/oake/examples/tess/>
+
+SELECT ?obs ?property ?value ?unit ?time WHERE {
+  ?obs a sosa:Observation, prov:Activity ;
+       sosa:madeBySensor ex:stars1523 ;
+       sosa:observedProperty ?property ;
+       sosa:hasResult ?result ;
+       sosa:resultTime ?time .
+  ?result a qudt:QuantityValue, prov:Entity ;
+          prov:wasGeneratedBy ?obs ;
+          qudt:value ?value ;
+          qudt:hasUnit ?unit .
+}
+ORDER BY ?obs
+```
+
+The source timestamp has no recorded time zone. The example preserves
+it as supplied. The generation links describe the measurements only.
+They make no claims about CSV export, calibration or later processing.
 
 
 ## Network participation

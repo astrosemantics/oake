@@ -25,6 +25,7 @@
 @prefix place:  <https://w3id.org/astrosemantics/oake/examples/place/> .
 @prefix dcterms:<http://purl.org/dc/terms/> .
 @prefix geo:    <http://www.opengis.net/ont/geosparql#> .
+@prefix prov:   <http://www.w3.org/ns/prov#> .
 @prefix qk:     <http://qudt.org/vocab/quantitykind/> .
 @prefix qudt:   <http://qudt.org/schema/qudt/> .
 @prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
@@ -124,39 +125,42 @@ ex:MAG-PER-ARCSEC2
 # ---------------------------------------------------------------------------
 
 ex:obs-stars1523-20260913T000132-mag
-    a sosa:Observation ;
+    a sosa:Observation , prov:Activity ;
     rdfs:label "stars1523 sky-brightness observation at 2026-09-13 00:01:32"@en ;
     sosa:madeBySensor ex:stars1523 ;
     sosa:hasFeatureOfInterest ex:sky-at-kergreach ;
     sosa:observedProperty s4envi:LightMagnitude ;
     sosa:hasResult [
-        a qudt:QuantityValue ;
+        a qudt:QuantityValue , prov:Entity ;
+        prov:wasGeneratedBy ex:obs-stars1523-20260913T000132-mag ;
         qudt:value 21.05 ;
         qudt:hasUnit ex:MAG-PER-ARCSEC2
     ] ;
     sosa:resultTime "2026-09-13T00:01:32"^^xsd:dateTime .
 
 ex:obs-stars1523-20260913T000132-tamb
-    a sosa:Observation ;
+    a sosa:Observation , prov:Activity ;
     rdfs:label "stars1523 ambient-temperature observation at 2026-09-13 00:01:32"@en ;
     sosa:madeBySensor ex:stars1523 ;
     sosa:hasFeatureOfInterest ex:ambient-air-at-kergreach ;
     sosa:observedProperty ex:ambient-air-at-kergreach-temperature ;
     sosa:hasResult [
-        a qudt:QuantityValue ;
+        a qudt:QuantityValue , prov:Entity ;
+        prov:wasGeneratedBy ex:obs-stars1523-20260913T000132-tamb ;
         qudt:value 15.33 ;
         qudt:hasUnit unit:DEG_C
     ] ;
     sosa:resultTime "2026-09-13T00:01:32"^^xsd:dateTime .
 
 ex:obs-stars1523-20260913T000132-tsky
-    a sosa:Observation ;
+    a sosa:Observation , prov:Activity ;
     rdfs:label "stars1523 sky-temperature observation at 2026-09-13 00:01:32"@en ;
     sosa:madeBySensor ex:stars1523 ;
     sosa:hasFeatureOfInterest ex:sky-at-kergreach ;
     sosa:observedProperty ex:sky-at-kergreach-temperature ;
     sosa:hasResult [
-        a qudt:QuantityValue ;
+        a qudt:QuantityValue , prov:Entity ;
+        prov:wasGeneratedBy ex:obs-stars1523-20260913T000132-tsky ;
         qudt:value -1.35 ;
         qudt:hasUnit unit:DEG_C
     ] ;
