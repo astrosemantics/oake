@@ -127,6 +127,7 @@ ex:obs-stars1523-20260913T000132-mag
     a sosa:Observation ;
     rdfs:label "stars1523 sky-brightness observation at 2026-09-13 00:01:32"@en ;
     sosa:madeBySensor ex:stars1523 ;
+    sosa:hasFeatureOfInterest ex:sky-at-kergreach ;
     sosa:observedProperty s4envi:LightMagnitude ;
     sosa:hasResult [
         a qudt:QuantityValue ;

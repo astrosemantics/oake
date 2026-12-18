@@ -16,7 +16,7 @@ This is an evidence review, not a claim of full ontology validation. T = selecte
 | CQ2 | Location of an activity | P | Deployment place is tested; arbitrary activity location is not. |
 | CQ3 | Time of an activity | P | Observation resultTime and intervals tested, not arbitrary activity time. |
 | CQ4 | Context of an activity | N | No combined agent-place-time acceptance test. |
-| CQ5 | Target of an observation | T | test_cq5_explicit_target; explicit sky target and missing photometric target distinguished. |
+| CQ5 | Target of an observation | T | test_cq5_explicit_target; sky brightness and sky temperature target the sky, ambient temperature targets the air. A graph copy tests the missing-target case. |
 | CQ6 | Instrument used for an observation | T | test_cq6_9_10_22_23_observation; sensor identifier checked. |
 | CQ7 | Observing site | P | test_named_graph_join_cq13_30_32 tests deployment place; observation-to-deployment temporal selection not tested. |
 | CQ8 | Agent responsible for an observation | N | Responsible agent for observation not queried. |

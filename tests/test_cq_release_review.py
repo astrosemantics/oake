@@ -27,8 +27,24 @@ class CQReleaseReviewTests(unittest.TestCase):
 
     def test_cq5_explicit_target(self):
         q = PREFIX + 'SELECT ?target WHERE { ?obs sosa:hasFeatureOfInterest ?target }'
-        self.assertEqual([r.target for r in self.tess.query(q, initBindings={'obs':T['obs-stars1523-20260913T000132-tsky']})], [T['sky-at-kergreach']])
-        self.assertEqual(list(self.tess.query(q, initBindings={'obs':T['obs-stars1523-20260913T000132-mag']})), [])
+        targets = {
+            'mag': T['sky-at-kergreach'],
+            'tsky': T['sky-at-kergreach'],
+            'tamb': T['ambient-air-at-kergreach'],
+        }
+        for suffix, target in targets.items():
+            with self.subTest(measurement=suffix):
+                obs = T['obs-stars1523-20260913T000132-' + suffix]
+                rows = self.tess.query(q, initBindings={'obs': obs})
+                self.assertEqual([row.target for row in rows], [target])
+                self.assertIn((target, RDF.type, SOSA.FeatureOfInterest), self.tess)
+
+        # A missing explicit target must still yield no answer.
+        partial = Graph()
+        partial += self.tess
+        mag = T['obs-stars1523-20260913T000132-mag']
+        partial.remove((mag, SOSA.hasFeatureOfInterest, None))
+        self.assertFalse(list(partial.query(q, initBindings={'obs': mag})))
 
     def test_cq6_9_10_22_23_observation(self):
         q = PREFIX + '''SELECT ?sensor ?when ?value ?unit WHERE {
