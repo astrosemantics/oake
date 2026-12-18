@@ -1,0 +1,30 @@
+# Inventory of available bounds, not a determination of activity.
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX time: <http://www.w3.org/2006/time#>
+
+SELECT ?deployment ?period ?start ?end ?coverage
+WHERE {
+  ?deployment a sosa:Deployment .
+  {
+    ?deployment time:hasTime ?period .
+    ?period a time:Interval .
+    OPTIONAL {
+      ?period time:hasBeginning/(time:inXSDDate|time:inXSDDateTimeStamp) ?start .
+    }
+    OPTIONAL {
+      ?period time:hasEnd/(time:inXSDDate|time:inXSDDateTimeStamp) ?end .
+    }
+  }
+  UNION
+  {
+    # Bind the deployment inside this branch before evaluating NOT EXISTS.
+    ?deployment a sosa:Deployment .
+    FILTER NOT EXISTS { ?deployment time:hasTime ?candidate . ?candidate a time:Interval }
+    OPTIONAL { ?deployment sosa:startTime ?start }
+    OPTIONAL { ?deployment sosa:endTime ?end }
+  }
+  BIND(IF(BOUND(?start),
+          IF(BOUND(?end), "both", "start-only"),
+          IF(BOUND(?end), "end-only", "neither")) AS ?coverage)
+}
+ORDER BY ?deployment ?period
