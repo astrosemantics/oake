@@ -40,6 +40,19 @@ class AllskyEcosystemTests(unittest.TestCase):
         }'''))
         self.assertEqual([r.repo for r in rows], [URIRef('https://github.com/AllskyTeam/allsky')])
 
+    def test_image_observation(self):
+        obs = EX['allsky-observation-20260914T065056Z']
+        self.assertIn((obs, RDF.type, SOSA.Observation), self.combined)
+        for predicate, expected in (
+            (SOSA.madeBySensor, 'zwo-asi678mc'),
+            (SOSA.hasFeatureOfInterest, 'sky-observed-from-kergreach'),
+            (SOSA.observedProperty, 'sky-appearance'),
+            (SOSA.hasResult, 'allsky-image-20260914T065056Z'),
+        ):
+            with self.subTest(predicate=predicate):
+                self.assertEqual(set(self.combined.objects(obs, predicate)), {EX[expected]})
+        self.assertIn((EX['sky-appearance'], RDF.type, SOSA.Property), self.combined)
+
     def test_shared_location(self):
         rows = list(self.combined.query('''PREFIX a: <https://w3id.org/astrosemantics/oake/examples/allsky/>
         PREFIX t: <https://w3id.org/astrosemantics/oake/examples/tess/>

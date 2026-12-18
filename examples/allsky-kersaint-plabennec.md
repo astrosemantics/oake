@@ -535,6 +535,12 @@ introduce an OAKE-specific field-of-view property prematurely.
 The principal observational product of the AllSky installation is a sky
 image.
 
+The feature of interest is the sky observed from Kergreach. The observed
+property is its appearance across the camera field of view
+(`ex:sky-appearance`, an example-local instance of `sosa:Property`).
+The image is the observation result. This description makes no claim
+about calibrated sky brightness, cloud cover or detected phenomena.
+
 The first RDF implementation distinguishes:
 
 ```text

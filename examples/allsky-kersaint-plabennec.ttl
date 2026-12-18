@@ -163,6 +163,12 @@ ex:sky-observed-from-kergreach
     rdfs:label "Sky observed from Kergreach"@en .
 
 
+ex:sky-appearance
+    a sosa:Property ;
+    rdfs:label "Sky appearance"@en , "Aspect du ciel"@fr ;
+    rdfs:comment "Appearance of the sky across the camera field of view, as recorded during the exposure. No photometric calibration is implied."@en .
+
+
 # ---------------------------------------------------------------------------
 # Acquisition configuration values
 # ---------------------------------------------------------------------------
@@ -198,6 +204,7 @@ ex:allsky-observation-20260914T065056Z
     # SOSA identifies the actual observational sensor: the ASI678MC camera.
     sosa:madeBySensor ex:zwo-asi678mc ;
     sosa:hasFeatureOfInterest ex:sky-observed-from-kergreach ;
+    sosa:observedProperty ex:sky-appearance ;
     sosa:hasResult ex:allsky-image-20260914T065056Z ;
     sosa:resultTime "2026-09-14T06:50:56Z"^^xsd:dateTime ;
 
