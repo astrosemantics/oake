@@ -1,0 +1,63 @@
+# Optional, fixture-specific checks. Load all three graphs listed in docs/provenance-pilot.md.
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix shape: <https://w3id.org/astrosemantics/oake/shapes/> .
+@prefix a: <https://w3id.org/astrosemantics/oake/examples/allsky/> .
+@prefix t: <https://w3id.org/astrosemantics/oake/examples/tess/> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+shape:ObservationGeneration a sh:NodeShape ;
+    sh:targetNode a:allsky-observation-20260914T065056Z ,
+        t:obs-stars1523-20260913T000132-mag ,
+        t:obs-stars1523-20260913T000132-tamb ,
+        t:obs-stars1523-20260913T000132-tsky ;
+    sh:class sosa:Observation, prov:Activity ;
+    sh:property [ sh:path sosa:hasResult ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class prov:Entity ;
+        sh:node [ sh:property [ sh:path prov:wasGeneratedBy ; sh:maxCount 1 ] ] ] ;
+    sh:property [ sh:path [ sh:inversePath prov:wasGeneratedBy ] ;
+        sh:equals sosa:hasResult ;
+        sh:message "The generated entity must match the observation result."@en ] .
+
+shape:ImageInputs a sh:NodeShape ;
+    sh:targetNode a:allsky-observation-20260914T065056Z ;
+    sh:property [ sh:path prov:used ; sh:minCount 3 ; sh:class prov:Entity ] ;
+    sh:property [ sh:path prov:qualifiedUsage ;
+        sh:node [ sh:class prov:Usage ;
+            sh:property [ sh:path prov:entity ; sh:minCount 1 ; sh:maxCount 1 ] ;
+            sh:property [ sh:path prov:hadRole ; sh:minCount 1 ; sh:class prov:Role ] ] ] ;
+    sh:property [ sh:path ( prov:qualifiedUsage prov:entity ) ; sh:equals prov:used ;
+        sh:message "Each acquisition input must have a matching qualified usage."@en ] .
+
+shape:SourceRecord a sh:NodeShape ;
+    sh:targetNode t:stars1523-rdf-record-20260913T000132 ;
+    sh:class prov:Entity ;
+    sh:property [ sh:path dct:references ; sh:minCount 3 ; sh:maxCount 3 ;
+        sh:in ( t:obs-stars1523-20260913T000132-mag t:obs-stars1523-20260913T000132-tamb
+                t:obs-stars1523-20260913T000132-tsky ) ] ;
+    sh:property [ sh:path prov:wasDerivedFrom ; sh:maxCount 1 ; sh:hasValue t:stars1523-csv-row-141 ] .
+
+shape:SourceRow a sh:NodeShape ;
+    sh:targetNode t:stars1523-csv-row-141 ;
+    sh:class prov:Entity ;
+    sh:property [ sh:path dct:identifier ; sh:hasValue "row=141" ] ;
+    sh:property [ sh:path prov:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+    sh:property [ sh:path dct:isPartOf ; sh:maxCount 1 ; sh:hasValue t:stars1523-csv-export-20260913 ] .
+
+shape:SourceFile a sh:NodeShape ;
+    sh:targetNode t:stars1523-csv-export-20260913 ;
+    sh:class prov:Entity ;
+    sh:property [ sh:path dct:format ; sh:hasValue "text/csv" ] ;
+    sh:property [ sh:path dct:identifier ; sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype xsd:string ; sh:pattern "^sha256:[0-9a-f]{64}$" ] .
+
+shape:DerivedTemperature a sh:NodeShape ;
+    sh:targetNode t:temperature-difference-20260913T000132 ;
+    sh:class prov:Entity ;
+    sh:property [ sh:path prov:wasGeneratedBy ; sh:maxCount 1 ; sh:class prov:Activity ;
+        sh:hasValue t:subtract-temperatures-20260913T000132 ] ;
+    sh:property [ sh:path prov:wasDerivedFrom ; sh:maxCount 1 ; sh:hasValue t:stars1523-csv-row-141 ] ;
+    sh:property [ sh:path ( prov:wasGeneratedBy prov:used ) ; sh:equals prov:wasDerivedFrom ;
+        sh:message "The calculation must use the same CSV row as the derived result."@en ] .
