@@ -13,9 +13,10 @@ ex:demoObservation a sosa:Observation ;
     sosa:hasResult ex:demoClassification .
 ex:demoSensor a sosa:Sensor .
 ex:demoSkyRegion a sosa:FeatureOfInterest .
-ex:phenomenonType a sosa:ObservableProperty ;
+ex:phenomenonType a sosa:Property ;
     rdfs:label "Detected phenomenon type"@en .
-ex:demoClassification a sosa:Result ;
+# The classification record is an information entity in this synthetic example.
+ex:demoClassification a prov:Entity ;
     dcterms:subject <http://codes.wmo.int/bufr4/codeflag/0-20-063/82> ;
     dcterms:source <https://cloudatlas.wmo.int/en/photometeors.html> ;
     rdfs:comment "Synthetic reporting result; not a measured occurrence."@en .

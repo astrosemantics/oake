@@ -1,7 +1,7 @@
 """Offline, non-normative integration smoke tests for OAKE pilot graphs."""
 import unittest
 from pathlib import Path
-from rdflib import Graph, OWL
+from rdflib import Graph, Namespace, OWL, RDF
 
 ROOT = Path(__file__).resolve().parents[1]
 EXAMPLES = ROOT / "examples"
@@ -58,6 +58,17 @@ class AlignmentPilotTests(unittest.TestCase):
         for label, query in CHECKS.items():
             with self.subTest(check=label):
                 self.assertTrue(bool(self.graph.query(PREFIX + query)))
+
+    def test_wmo_classification_model(self):
+        ex = Namespace("https://example.org/oake-demo/")
+        sosa = Namespace("http://www.w3.org/ns/sosa/")
+        prov = Namespace("http://www.w3.org/ns/prov#")
+        self.assertIn((ex.demoObservation, sosa.observedProperty, ex.phenomenonType), self.wmo)
+        self.assertIn((ex.phenomenonType, RDF.type, sosa.Property), self.wmo)
+        self.assertIn((ex.demoObservation, sosa.hasResult, ex.demoClassification), self.wmo)
+        self.assertIn((ex.demoClassification, RDF.type, prov.Entity), self.wmo)
+        for legacy in (sosa.ObservableProperty, sosa.Result):
+            self.assertFalse(any(self.wmo.subjects(RDF.type, legacy)))
 
     def test_wmo_queries(self):
         for index, query in enumerate(WMO_QUERIES, start=1):
