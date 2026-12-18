@@ -1,0 +1,24 @@
+# Non-normative processing example. Load alongside tess-stars1523.ttl.
+# The shared row IRI connects this graph to the source file and its checksum.
+# Only tamb and tsky enter the subtraction. Both are reported in degrees Celsius.
+@prefix ex: <https://w3id.org/astrosemantics/oake/examples/tess/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+ex:subtract-temperatures-20260913T000132
+    a prov:Activity ;
+    rdfs:label "Subtract reported sky temperature from ambient temperature"@en ;
+    rdfs:comment "Compute tamb minus tsky from the two Celsius values in the source row. The identifier refers to the source timestamp. The processing time is unknown."@en ;
+    prov:used ex:stars1523-csv-row-141 .
+
+ex:temperature-difference-20260913T000132
+    a prov:Entity , qudt:QuantityValue ;
+    rdfs:label "Ambient minus reported sky temperature"@en ,
+               "Écart entre la température ambiante et la température du ciel rapportée"@fr ;
+    rdfs:comment "Illustrative derived temperature difference. No cloud classification or additional sensor reading is asserted."@en ;
+    qudt:numericValue 16.68 ;
+    qudt:unit unit:K ;
+    prov:wasGeneratedBy ex:subtract-temperatures-20260913T000132 ;
+    prov:wasDerivedFrom ex:stars1523-csv-row-141 .
