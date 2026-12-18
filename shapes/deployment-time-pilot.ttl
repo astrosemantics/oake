@@ -1,0 +1,62 @@
+# Optional OAKE deployment profile. Load with the example data, without inference.
+@prefix dt: <https://w3id.org/astrosemantics/oake/shapes/deployment-time/> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+dt:Deployment a sh:NodeShape ;
+    sh:targetClass sosa:Deployment ;
+    sh:property [ sh:path sosa:startTime ; sh:maxCount 1 ; sh:node dt:Value ] ;
+    sh:property [ sh:path sosa:endTime ; sh:maxCount 1 ; sh:node dt:Value ] ;
+    sh:property [ sh:path time:hasTime ; sh:node dt:Period ] ;
+    sh:sparql dt:Order .
+
+# The pilot accepts calendar days or explicitly zoned timestamps.
+dt:Value a sh:NodeShape ;
+    sh:or (
+        [ sh:datatype xsd:date ; sh:pattern "^[0-9]{4}-[0-9]{2}-[0-9]{2}$" ]
+        [ sh:or ( [ sh:datatype xsd:dateTime ] [ sh:datatype xsd:dateTimeStamp ] ) ;
+          sh:pattern "(Z|[+-][0-9]{2}:[0-9]{2})$" ]
+    ) .
+
+dt:Period a sh:NodeShape ;
+    sh:class time:Interval ;
+    sh:property [ sh:path time:hasBeginning ; sh:maxCount 1 ; sh:node dt:Endpoint ] ;
+    sh:property [ sh:path time:hasEnd ; sh:maxCount 1 ; sh:node dt:Endpoint ] .
+
+dt:Endpoint a sh:NodeShape ;
+    sh:class time:Instant ;
+    sh:property [ sh:path time:inXSDDate ; sh:maxCount 1 ;
+                  sh:datatype xsd:date ; sh:node dt:Value ] ;
+    sh:property [ sh:path time:inXSDDateTimeStamp ; sh:maxCount 1 ;
+                  sh:datatype xsd:dateTimeStamp ; sh:node dt:Value ] ;
+    sh:property [ sh:path [ sh:alternativePath ( time:inXSDDate time:inXSDDateTimeStamp ) ] ;
+                  sh:minCount 1 ; sh:maxCount 1 ] .
+
+# Compare each representation independently. A day alone cannot establish
+# the order of two events on that day. Never fill gaps from another period.
+dt:Order a sh:SPARQLConstraint ;
+    sh:message "Deployment dates are reversed or timestamps have non-positive duration." ;
+    sh:select """
+        PREFIX sosa: <http://www.w3.org/ns/sosa/>
+        PREFIX time: <http://www.w3.org/2006/time#>
+        PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+        SELECT DISTINCT $this ?value WHERE {
+          {
+            $this sosa:startTime ?start ; sosa:endTime ?value .
+          }
+          UNION
+          {
+            $this time:hasTime ?period .
+            ?period time:hasBeginning/(time:inXSDDate|time:inXSDDateTimeStamp) ?start ;
+                    time:hasEnd/(time:inXSDDate|time:inXSDDateTimeStamp) ?value .
+          }
+          FILTER(
+            (datatype(?start) = xsd:date && datatype(?value) = xsd:date &&
+             STR(?start) > STR(?value)) ||
+            (datatype(?start) != xsd:date && datatype(?value) != xsd:date &&
+             xsd:dateTime(STR(?start)) >= xsd:dateTime(STR(?value)))
+          )
+        }
+    """ .
