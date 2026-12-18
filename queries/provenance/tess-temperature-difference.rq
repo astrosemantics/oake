@@ -1,0 +1,24 @@
+# Check the signed difference against the two measurements documented by the same row.
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX qudt: <http://qudt.org/schema/qudt/>
+PREFIX unit: <http://qudt.org/vocab/unit/>
+PREFIX ex: <https://w3id.org/astrosemantics/oake/examples/tess/>
+SELECT ?derived ?activity ?sensor ?time ?ambientC ?skyC ?storedK ?computedK ?matches ?rowId ?checksum WHERE {
+  VALUES ?derived { ex:temperature-difference-20260913T000132 }
+  ?derived prov:wasGeneratedBy ?activity ; prov:wasDerivedFrom ?row ;
+           qudt:numericValue ?storedK ; qudt:unit unit:K .
+  ?activity a prov:Activity ; prov:used ?row .
+  ?row dct:identifier ?rowId ; dct:isPartOf ?file .
+  ?file dct:format "text/csv" ; dct:identifier ?checksum .
+  ?record prov:wasDerivedFrom ?row ; dct:references ?airObs, ?skyObs .
+  ?airObs sosa:observedProperty ex:ambient-air-at-kergreach-temperature ;
+          sosa:madeBySensor ?sensor ; sosa:resultTime ?time ;
+          sosa:hasResult [ prov:wasGeneratedBy ?airObs ; qudt:value ?ambientC ; qudt:hasUnit unit:DEG_C ] .
+  ?skyObs sosa:observedProperty ex:sky-at-kergreach-temperature ;
+          sosa:madeBySensor ?sensor ; sosa:resultTime ?time ;
+          sosa:hasResult [ prov:wasGeneratedBy ?skyObs ; qudt:value ?skyC ; qudt:hasUnit unit:DEG_C ] .
+  BIND((?ambientC - ?skyC) AS ?computedK)
+  BIND((?computedK = ?storedK) AS ?matches)
+}
