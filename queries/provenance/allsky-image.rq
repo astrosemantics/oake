@@ -1,0 +1,15 @@
+# Which inputs were used to acquire the image? One row per qualified use.
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX qudt: <http://qudt.org/schema/qudt/>
+PREFIX schema: <https://schema.org/>
+SELECT ?image ?activity ?camera ?time ?input ?role ?value ?unit WHERE {
+  ?image a schema:ImageObject ; prov:wasGeneratedBy ?activity .
+  ?activity a prov:Activity, sosa:Observation ;
+            sosa:hasResult ?image ; sosa:madeBySensor ?camera ;
+            sosa:resultTime ?time ; prov:used ?input ;
+            prov:qualifiedUsage [ prov:entity ?input ; prov:hadRole ?role ] .
+  OPTIONAL { ?input (qudt:numericValue|prov:value) ?value }
+  OPTIONAL { ?input qudt:unit ?unit }
+}
+ORDER BY ?image ?input
