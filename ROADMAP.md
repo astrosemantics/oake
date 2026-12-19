@@ -1,62 +1,73 @@
 # OAKE Roadmap
 
-This roadmap tracks the progressive development of the Ontology for the Astronomical Knowledge Ecosystem (OAKE).
+**Current release** [v0.1.1](https://doi.org/10.5281/zenodo.25158234) · **Next target** v0.1.2 — FAIR consolidation
 
-The project follows an incremental, reuse-first approach. Each milestone is intended to produce reusable semantic artefacts that benefit both the astronomy community and the broader Semantic Web ecosystem.
+The Ontology for the Astronomical Knowledge Ecosystem (OAKE) connects professional astronomy, amateur astronomy and citizen science. The first pilots use TESS-W photometers and Allsky cameras. The next step is to make the published ontology easier to find, verify and reuse.
 
-OAKE is intended to provide a shared semantic foundation for multiple knowledge graphs, rather than a single centralised dataset. Its development distinguishes three complementary layers:
+**Goal for 1.0.0** — A stable ontology with open decision-making and documented contributions from people involved in both amateur and professional astronomy.
 
-- **Shared ontology:** reusable concepts, relationships and alignments describing the astronomical knowledge ecosystem.
-- **Optional extensions:** domain- or network-specific requirements that cannot be adequately addressed through the shared model and existing vocabularies.
-- **Knowledge graphs:** independently maintained data using OAKE, with their own sources, provenance, governance and update processes.
-
-The ontology schema and knowledge graph instances will be maintained separately. Feedback from practical applications will inform the evolution of the shared model.
+[Semantic architecture in WIDOCO](https://astrosemantics.github.io/oake/assets/oake-semantic-architecture.svg) · [FAIR assessment history](FAIRNESS.md) · [OntoPortal-Astro](https://ontoportal-astro.eu/ontologies/OAKE)
 
 ## Release strategy
 
-**Current status:** initial public release (v0.1.0); v0.1.1 is in preparation, focusing on FAIRness, documentation and reproducible publication.
+The table describes objectives for the ontology. Each knowledge graph can publish its own data releases independently. A new station or a corrected deployment date should normally require only a graph update.
 
-Each minor release should have one primary objective. Later milestones are indicative, not commitments or delivery dates. Community feedback may change their order or scope.
+| Version | Focus | Evidence of progress |
+| --- | --- | --- |
+| **0.1.0** · Published | Shared foundation | Lightweight OWL core, TESS-W and Allsky examples, a dark-sky recognition demonstrator and representative queries |
+| **0.1.1** · Published | FAIRness and publication | Improved metadata, multilingual competency questions, automated checks and a version DOI |
+| **0.1.2** · Next | FAIR consolidation | Documented reassessment, reproducible release checks and a record of unresolved external dependencies |
+| **0.2.x** | STARS4ALL / TESS-W | First sourced instance graph in 0.2.0, followed by reproducible updates and validation across more stations |
+| **0.3.x** | Allsky | One graph designed for worldwide coverage, tested first on two installations and expanded as sources permit |
+| **0.4.x** | Dark-sky designations | A time-aware territorial pilot linking certified areas to observing sites, subject to source availability and reuse rights |
+| **0.5.x** | Federation | A reproducible query across independently versioned graphs, with evidence for each match |
+| **0.6.x** | FRIPON and Global Meteor Network (GMN) | Compare station and camera metadata across meteor networks using a common deployment model |
+| **0.7.x** | AAVSO and variable-star observing | Trace a documented contribution from an observer or programme to an observation and its data source |
+| **0.8.x** | Professional networks and archives | Test the model on a professional observing network and demonstrate discovery of an archival data product |
+| **0.9.x** | Release candidates | Run a public release review with amateur and professional contributors. Test compatibility and migration paths, and publish the decisions |
+| **1.0.0** | Stable core and open governance | Publish the reviewed model, evidence of reuse, decision records and contributor credits across both astronomy communities |
 
-| Release | Primary objective | Expected outcome | Contributions sought |
-| --- | --- | --- | --- |
-| **0.1.0 — initial foundation** | Connect astronomical actors and demonstrate the shared model with TESS-W and Allsky | Minimal ontology, documented mappings, two network pilot graphs, a minimal dark-sky recognition demonstrator and representative queries | Network maintainers, amateur and professional astronomers, semantic modelling reviewers |
-| **0.1.1 — FAIRness and publication foundations** | Consolidate the initial foundation without changing the core conceptual model | Improved FAIR metadata, multilingual competency questions, documentation, automated checks, versioned distributions and first Zenodo archival | Feedback, issue reports and review |
-| **0.1.x — consolidation** | Continue stabilising the initial foundation and develop practical network use cases | Metadata and alignment improvements, community discussions and reproducible knowledge graph workflows | Network maintainers, data providers and semantic modelling reviewers |
-| **0.2.0 — FRIPON** | Test extensibility with a third observation network | FRIPON pilot reusing the shared model; documented gaps | FRIPON community and meteor observation specialists |
-| **0.3.0 — actors and collaborations** | Enrich the initial actor model and its relationships | Broader representation of affiliations, roles and collaborations; potential territorial pilot | Associations, federations, laboratories and directory maintainers |
-| **0.4.0 — professional interoperability** | Strengthen connections with professional astronomy infrastructures | Demonstrated cross-community links and queries using relevant existing standards | Professional infrastructures, IVOA and semantic resource maintainers |
+The proposed sequence is indicative. Community feedback, access conditions and demonstrated needs may change the order. Mentioning a network does not imply participation or endorsement. Professional interoperability informs the design from the first pilots.
 
-Cross-community interoperability and reuse of professional resources are guiding principles from 0.1.0, not work deferred entirely to 0.4.0. No external participation is assumed.
+### Architecture and scope
 
-## Initial dark-sky recognition demonstrator
+- **Shared ontology (TBox).** Reuse SOSA/SSN, PROV-O, ORG, OWL-Time and SKOS. Check astronomy-specific resources such as IVOA vocabularies and the Unified Astronomy Thesaurus (UAT), and WMO resources where relevant.
+- **Optional extensions.** Use SKOS for controlled terms, SHACL for validation and an optional OWL module when a demonstrated modelling gap requires additional semantics.
+- **Independent knowledge graphs (ABoxes).** Each maintainer controls identifiers, provenance, licences, access, versioning and updates. Graphs declare which OAKE version they use. A shared need demonstrated by multiple applications is a candidate for the core.
 
-- [ ] Assess official sources for DarkSky International, DarkSky France and ANPCEN, including their documented relationships and distinct recognition programmes.
-- [ ] Define a minimal recognition-type vocabulary and represent programme creation dates, awarding events, validity and changes with source evidence.
-- [ ] Demonstrate a sourced recognition record and its connection to a territory; test instrument discovery where spatial and temporal evidence permits.
-- [ ] Preserve historical records and distinguish source updates from real-world changes.
+### What makes OAKE ready for 1.0.0?
 
-Comprehensive territorial inventories, geometries and historical backfills are deferred.
+#### Open governance and participation
 
-## Foundational priority — astronomical actors and semantic federation
+- [ ] **Open decisions.** Publish how people can propose changes, join reviews, take on responsibilities and resolve disagreements. Document who decides and how contributors can request reconsideration.
+- [ ] **Contributions beyond the founder.** Document substantive contributions from multiple people beyond the founding maintainer, including participants from amateur astronomy clubs or networks and from professional observatories, research organisations or networks. Link each contribution to a public record of its outcome.
+- [ ] **Shared responsibility.** Demonstrate that contributors beyond the founder have taken part in reviewing and deciding a substantive change to the shared model. Publish the rationale, including how differing views were handled.
 
-Before expanding the instrument and observation model, identify existing descriptions of organisations, people, communities, networks, programmes and their relationships. Reuse authoritative identifiers and descriptions, transform non-semantic resources where permitted, and fill only demonstrated gaps.
+#### Technical and scientific readiness
 
-- [ ] Inventory existing directories, registries, ontologies and knowledge graphs, with particular attention to amateur and participatory astronomy and their links to professional research
-- [ ] Assess candidate sources such as the AFA directory, NASA Night Sky Network, IAU pro-am initiatives, Wikidata, ROR, ORCID and IVOA registries; verify coverage, access, licensing, identifiers and update mechanisms
-- [ ] Document existing semantic coverage and gaps; distinguish directories, structured datasets and RDF knowledge graphs
-- [ ] Evaluate reuse of ORG, FOAF, PROV-O and other relevant vocabularies for the minimal actor model
-- [ ] Define source attribution, identity reconciliation, temporal validity and privacy requirements
-- [ ] Demonstrate the actor model with selected TESS-W and Allsky entities, without attempting a worldwide census
-- [ ] Document reproducible mappings and transformations and demonstrate cross-source discovery through representative queries
+- [ ] Demonstrate a documented use case spanning professional and amateur astronomy or citizen science, with evidence from independently maintained sources.
+- [ ] Rebuild representative graphs from permitted inputs and run the published SHACL checks and SPARQL queries against versioned test data.
+- [ ] Trace each reported result to its source, applicable time interval and reuse conditions. Explain missing or uncertain matches.
+- [ ] Review stable identifiers, term definitions, supported alignments, deprecation rules and migration examples with users of the model.
+- [ ] Verify multilingual documentation, RDF distributions, persistent links, citation metadata and release reproducibility. Publish the review findings and outstanding limitations.
 
-The existence or absence of a comparable global semantic federation remains a question for the state-of-the-art review. The initial release does not require a production federation service or exhaustive coverage.
+Readiness depends on evidence of reuse and stability. Worldwide coverage and participation by every named network remain longer-term ambitions.
+
+## Cross-cutting priority — astronomical actors and semantic federation
+
+For each pilot, identify existing descriptions of organisations, people, communities, networks and programmes. Reuse authoritative identifiers and descriptions, transform resources where permitted and document unresolved identities.
+
+- [ ] Inventory directories, datasets, ontologies and knowledge graphs across amateur, participatory and professional astronomy.
+- [ ] Assess the AFA directory, NASA Night Sky Network, IAU pro-am initiatives, Wikidata, ROR, ORCID and IVOA registries for coverage, licensing, identifiers and update mechanisms.
+- [ ] Evaluate ORG, FOAF and PROV-O for affiliations, roles and collaborations. Record their temporal validity and protect private information.
+- [ ] Demonstrate actor and organisation links across selected TESS-W and Allsky entities, with reproducible mappings and representative queries.
+- [ ] Review existing federation services and document which discovery needs remain unmet.
 
 ## Legend
 
 - [x] Completed
 - [ ] Remaining work
-- [ ] 🚧 In progress
+- [ ] In progress
 - 💡 Long-term vision
 
 Completion marks reflect the confirmed project milestones. Unchecked items include planned or ongoing work and any milestones whose completion still needs to be confirmed.
@@ -72,7 +83,7 @@ Completion marks reflect the confirmed project milestones. Unchecked items inclu
 - [x] Add citation metadata (CITATION.cff)
 - [x] Create the first GitHub release
 - [x] Enable GitHub–Zenodo integration
-- [ ] Archive the first release on Zenodo and obtain DOI identifiers
+- [ ] Check that future Zenodo records resolve to the intended release and DOI
 
 ---
 
@@ -137,7 +148,7 @@ Particular attention will be given to use cases that cross traditional community
 - [ ] Review existing ontologies and controlled vocabularies
 - [ ] Prioritise reuse before introducing OAKE-specific terms
 - [ ] Evaluate reuse and alignments involving SOSA/SSN, SAREF and SAREF4ENVI
-- [ ] Review GitHub issue #10 and correct SOSA/SSN term namespaces in the draft examples according to the applicable specification; document the selected vocabulary version
+- [x] Review [issue #10](https://github.com/astrosemantics/oake/issues/10), migrate the deprecated SSN terms and document the [SOSA/SSN namespace policy](docs/semantic-alignments.md)
 - [ ] Evaluate reuse and alignments involving SKOS, PROV-O, ORG, GeoSPARQL, OWL-Time, DCAT and Schema.org
 - [ ] Review astronomy-specific resources, including relevant IVOA vocabularies and the Unified Astronomy Thesaurus (UAT)
 - [ ] Review citizen science resources, including PPSR Core and the Citizen Science Ontology (CSO)
@@ -159,68 +170,93 @@ The resources listed here are candidates for evaluation, not commitments to impo
 - [x] Define SHACL validation shapes where useful
 - [ ] Test the model with competency questions and example queries
 - [x] Publish the initial OAKE v0.1.0 release with documentation
-- [ ] Verify and publish versioned RDF distributions as release assets
+- [ ] Verify RDF distributions as release assets for each new version
 
 ---
 
 ## FAIRness and publication
 
-FAIRness is a continuous improvement objective. See [FAIRNESS.md](FAIRNESS.md) for the assessment history, criteria and priorities. The initial O'FAIRe assessment of v0.1.0 yielded 282.39 points (59% as displayed by OntoPortal-Astro). The target is to improve FAIRness without introducing unjustified imports, mappings or metadata.
+The O'FAIRe score displayed by OntoPortal-Astro rose from **282.39** for v0.1.0 to **327.39** for v0.1.1. The latter corresponds to 68.0% of the full 481-point scale as displayed by the portal. The assessment worksheet identifies 406 points as assessable at that time. Keep both denominators explicit when comparing evaluations.
 
-- [x] Establish the initial O'FAIRe baseline and improvement roadmap
-- [x] Enrich FAIR metadata and document vocabulary reuse
-- [x] Translate the 50 competency questions into all 11 supported languages
-- [x] Add automated multilingual coverage checks
-- [ ] Complete version harmonisation and final release validation
-- [ ] Verify persistent W3ID version identifiers
-- [ ] Publish versioned RDF distributions and archive the release on Zenodo
-- [ ] Integrate DOI information into citation and RDF metadata with appropriate version scope
-- [ ] Submit the updated ontology to OntoPortal-Astro and record the new O'FAIRe assessment
-- [ ] Explore additional relevant ontology catalogues
+### Published baseline
+
+- [x] Establish the initial assessment, enrich FAIR metadata and document vocabulary reuse.
+- [x] Translate 50 competency questions into 11 languages and automate coverage checks.
+- [x] Archive [v0.1.1](https://doi.org/10.5281/zenodo.25158234) and distinguish its DOI from the [concept DOI](https://doi.org/10.5281/zenodo.25158233).
+- [x] Record the v0.1.1 assessment on OntoPortal-Astro.
+
+### v0.1.2 checklist
+
+- [ ] Compare O'FAIRe, FOOPS! and SchemaScope findings by version and assessment date in [FAIRNESS.md](FAIRNESS.md). Record the input assessed and any unsupported criteria.
+- [ ] Test persistent W3ID identifiers, HTTP content negotiation and alternative format links separately. Verify that distributions describe the same RDF graph.
+- [ ] Review provenance, licence, access rights and vocabulary reuse. Add imports or equivalence axioms only when the semantics justify them.
+- [ ] Verify public catalogue records and identifiers for LOV, FAIRsharing, BARTOC and Bioregistry. Track pending requests separately from confirmed registrations.
+- [ ] Run publication checks in preview mode. Check version consistency, release notes, distribution assets and citation metadata.
+- [ ] After publication, verify the release DOI, documentation and archived files. Record the new assessment once the portal identifies v0.1.2.
+
+Repeat the relevant checks for each subsequent release. Record external delays separately so that maintainers can distinguish them from regressions in OAKE.
 
 ---
 
 ## Knowledge graph development
 
-OAKE will be tested through complementary real-world knowledge graph use cases. Each application explores different parts and relationships of the astronomical knowledge ecosystem. TESS-W and Allsky are the initial release priorities; FRIPON is the next proposed network integration.
+The initial examples test modelling choices. Each new sourced graph should document the difference between illustrative data and verified records. Start with metadata and links to services or datasets. Ingesting image archives or continuous observation streams is outside the initial scope.
 
-The initial use cases are TESS-W / STARS4ALL and Allsky, complemented by a dark-sky recognition demonstrator. The immediate priority is to engage the Allsky and STARS4ALL maintainers, explore sustainable metadata harvesting and independently maintained knowledge graphs, and then engage relevant dark-sky communities. FRIPON and the territorial astronomy ecosystem in Brittany remain subsequent candidates. Additional knowledge graphs should progressively be contributed by other communities and projects.
+### 0.2.x — STARS4ALL / TESS-W
 
-These are proposed applications, not established partnerships or commitments by the networks concerned. Their purpose is both to demonstrate useful applications of OAKE and to expose requirements that can improve the shared semantic model. Ingestion of observation streams or image archives is not assumed as an initial requirement.
+- [x] Initiate discussions with the STARS4ALL team.
+- [ ] For 0.2.0, use stars1523 to document a first real deployment with source evidence, a station, a photometer, a responsible actor where public, and a data access point where available.
+- [ ] Agree on permitted metadata reuse and maintenance responsibilities before extending coverage.
+- [ ] Test replacement and relocation of instruments, including incomplete dates. Publish SHACL checks and a query identifying the instrument deployed at a site on a given date.
+- [ ] Repeat the transformation on additional stations and document gaps in the shared model.
 
-### 1. TESS-W / STARS4ALL — international photometer network
+### 0.3.x — Allsky
 
-Initial pilot available — broader knowledge graph development planned
+- [x] Open a [community discussion](https://github.com/AllskyTeam/allsky/discussions/5828).
+- [ ] Design one worldwide Allsky graph. Start with Kersaint-Plabennec and, subject to the contributor's agreement, Chelmsford Skies.
+- [ ] Assess the camera map and other sources for stable identifiers, update mechanisms, reuse rights and location privacy.
+- [ ] Separate station identity, camera and lens, host computer, software, deployment history and public services. Distinguish an unavailable image from a confirmed equipment outage.
+- [ ] Validate a minimal public record and richer contributor-supplied descriptions with the same model. Document coverage gaps before scaling up.
 
-- [ ] Initiate discussions with the STARS4ALL teams about a dedicated knowledge graph for the international TESS-W network
-- [ ] Jointly clarify needs, scope, available metadata, reuse conditions and possible maintenance arrangements
-- [ ] Map relevant instruments, sites, deployments, actors and services to OAKE
-- [ ] Develop and review a pilot before considering broader international coverage
-- [ ] Feed reusable modelling requirements back into OAKE
+### 0.4.x — Dark-sky designations
 
-### 2. Allsky — Thomas Jacquin / Allsky community
+- [x] Contact DarkSky International about existing resources and possible vocabulary governance.
+- [ ] Review feedback before deciding whether to reuse an existing vocabulary or create a dedicated SKOS scheme or OWL module. Publication and governance arrangements remain open.
+- [ ] Compare official sources for DarkSky International, DarkSky France and ANPCEN. Keep programme identities and awarding organisations distinct.
+- [ ] Separate the territory, responsible organisations, designation, historical tier and status. Retain the source and effective dates of each documented change.
+- [ ] Test successive boundaries using Alpes Azur Mercantour. Link each reserve extent to its documented core and peripheral areas. Check geometry and date coverage before asserting spatial membership.
 
-Initial pilot available — broader knowledge graph development planned
+### 0.5.x — Federation
 
-- [ ] Explore a dedicated knowledge graph for the international Allsky camera network
-- [ ] Discuss the approach with the relevant maintainers and contributors
-- [ ] Assess metadata available through the camera map and other documented sources
-- [ ] Describe camera installations, camera–lens configurations, sites, contributors and accessible services
-- [ ] Reuse the shared model and identify requirements not covered by the TESS-W use case
-- [ ] Define provenance, validation and update processes
+- [ ] Ask which photometers and all-sky cameras operated inside a certified reserve during a given period. Test with versioned graph snapshots and report unresolved cases.
+- [ ] Compare results with those available from each source alone. Publish the query, input versions and expected results.
+- [ ] Test a station replacement and a boundary change to detect false historical matches.
 
-### 3. FRIPON — meteor detection network
+### 0.6.x — Meteor networks
 
-⏳ Proposed — v0.2.0
+- [ ] Explore [FRIPON](https://www.fripon.org/) and [Global Meteor Network](https://globalmeteornetwork.org/) as separate candidate sources. Compare station identifiers, camera deployments, participating organisations and services.
+- [ ] Test which stations could have observed the same event, given time and coverage evidence. Require independent evidence before linking detections to a single event.
 
-- [ ] Explore the relevance of an OAKE-based knowledge graph with the FRIPON teams
-- [ ] Identify accessible metadata, reuse conditions and network-specific requirements
-- [ ] Describe stations, instruments, sites, participating organisations and services
-- [ ] Evaluate which patterns can be shared with TESS-W and Allsky and which require additional modelling
+### 0.7.x — Variable stars
 
-### 4. Astronomy in Brittany — territorial knowledge graph
+- [ ] Assess [AAVSO](https://www.aavso.org/) resources for permitted links between observing programmes, contributors, targets, photometric observations and datasets.
+- [ ] Test discovery of observations of one target across programmes. Preserve source identifiers, attribution and access conditions.
 
-⏳ Proposed — v0.3.0 or later
+### 0.8.x — Professional networks and archives
+
+| Candidate | Question to test |
+| --- | --- |
+| [Las Cumbres Observatory](https://lco.global/observatory/) | Which telescope, instrument and site supported a given robotic observation? |
+| [Global Oscillation Network Group (GONG)](https://nso.edu/telescopes/nisp/gong/) | Which sites contributed solar observations during a specified interval, and what gaps remain? |
+| [ESO Science Archive](https://www.eso.org/public/science/archive/) | Can a user follow a link from an instrument and observing programme to an archived data product and its access conditions? |
+
+- [ ] Select a network and an archive based on accessible metadata and reuse conditions. Test each independently before attempting cross-source links.
+- [ ] Evaluate IVOA identifiers, Registry records, ObsCore and UAT terms. Document mappings, unsupported fields and ambiguous matches.
+- [ ] Compare the professional deployment model against the TESS-W and Allsky pilots. Publish a query showing which relationships can be reused across communities.
+
+### Astronomy in Brittany — territorial knowledge graph
+
+This regional use case can test links across network graphs as data become available.
 
 - [ ] Use the collaborative uMap of astronomy in Brittany as an initial data source
 - [ ] Review, structure and map its metadata to OAKE
@@ -245,12 +281,24 @@ Initial pilot available — broader knowledge graph development planned
 
 ---
 
+## Building open governance
+
+The [governance document](GOVERNANCE.md) describes the current single-maintainer model. The steps below describe how OAKE aims to share responsibility by 1.0.0. The [contribution guide](CONTRIBUTING.md) is the starting point for anyone who wants to participate.
+
+| Stage | Action | Public evidence |
+| --- | --- | --- |
+| 0.2.x–0.4.x | Invite station operators, clubs, network teams and domain specialists to check pilot descriptions and propose corrections. Accept written feedback outside GitHub. | Issues or agreed summaries linking feedback to a corrected example, competency question or modelling decision |
+| 0.5.x–0.8.x | Invite contributors from amateur and professional organisations to review the same cross-network use case. Agree on review and decision roles and update the governance document. | Named responsibilities, with consent, and a joint review of a proposed change |
+| 0.9.x | Apply the published process to the release candidate. Invite public comments and explain which proposals were accepted, deferred or declined. | Release review, contributor credits, decision log and outstanding concerns |
+
+Scientific review, corrected metadata, translations, documentation, tests and code all count when their outcome is documented. An invitation alone does not count as a contribution. Ask permission before publishing personal details or correspondence. Record an organisation as a formal participant only when it has confirmed that role.
+
 ## Community and dissemination
 
 - [ ] Engage potential contributors around the conceptual model and use cases
 - [ ] Discuss proposed applications with the relevant network teams before treating them as collaborative deliverables
 - [x] Publish OAKE on OntoPortal-Astro
-- [ ] Publish versioned releases on Zenodo
+- [x] Publish v0.1.1 on Zenodo
 - [ ] Create the project website
 - [ ] Present OAKE at conferences
 - [ ] Build an international community
@@ -260,7 +308,7 @@ Initial pilot available — broader knowledge graph development planned
 
 ## Future integration and collaboration opportunities
 
-The following candidates illustrate the intended breadth of OAKE. They are invitations to explore reuse and co-development, not confirmed partnerships, assigned releases or commitments to ingest data. Each candidate should be assessed against existing semantic resources, concrete use cases, reuse conditions and community interest.
+The following candidates illustrate the intended breadth of OAKE. Participation, timing and data access remain open. Assess each candidate against existing semantic resources, concrete use cases, reuse conditions and community interest.
 
 | Domain | Candidate initiatives | Potential connections |
 | --- | --- | --- |
@@ -274,7 +322,7 @@ The following candidates illustrate the intended breadth of OAKE. They are invit
 | Participatory observing | Unistellar science programmes | Distributed instruments and research collaborations |
 | Comets | Sungrazer Project | Citizen scientists, space-based observations and discoveries |
 
-Additional candidates may be proposed by their communities. ExoClock and AAVSO are particularly promising exploratory candidates for broadening the initial use cases into astrophysical research; no release is assigned to them.
+Communities may propose further use cases. ExoClock could complement the variable-star pilot by testing how observing campaigns link to professional missions.
 
 ---
 
@@ -290,7 +338,7 @@ Additional candidates may be proposed by their communities. ExoClock and AAVSO a
 - Astronomical heritage
 - Other specialised requirements identified through community knowledge graphs
 
-These areas do not automatically require separate ontology modules. Amateur and professional astronomy are considered interconnected parts of the same astronomical knowledge ecosystem rather than separate modelling silos. Extensions will be introduced only when their scope and added value are demonstrated and cannot be adequately addressed through existing semantic resources.
+These areas do not automatically require separate ontology modules. Amateur and professional astronomy are considered interconnected parts of the same astronomical knowledge ecosystem rather than separate modelling silos. Extensions will be introduced only when their scope and added value are demonstrated and existing semantic resources leave a documented gap.
 
 ---
 
