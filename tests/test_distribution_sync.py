@@ -39,6 +39,12 @@ class DistributionSyncTests(unittest.TestCase):
     def test_json_ld(self):
         self.check_distribution("oake.jsonld", "json-ld")
 
+    def test_n_triples(self):
+        self.check_distribution("oake.nt", "nt")
+
+    def test_n3(self):
+        self.check_distribution("oake.n3", "n3")
+
 
 if __name__ == "__main__":
     unittest.main()
