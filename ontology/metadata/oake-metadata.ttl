@@ -98,8 +98,11 @@ oake: rdfs:label "OAKE"@ar,
 
     # omv:reference <FAIRSHARING_DOI> ;
     # omv:reference <BARTOC_URI> ;
-    # Related projects and initiatives
     dcterms:relation
+        <http://www.w3.org/ns/prov#>,
+        <http://www.w3.org/ns/org#>,
+        <http://www.w3.org/2004/02/skos/core#>,
+        <http://www.w3.org/2006/time#>,
         <https://stars4all.eu/>,
         <https://allskyteam.github.io/>,
         <https://darksky.org/> ;
