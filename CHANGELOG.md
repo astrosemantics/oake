@@ -7,6 +7,8 @@ aims to follow Semantic Versioning.
 
 ## [Unreleased]
 
+## [0.1.2] - 2026-12-20
+
 FAIRness consolidation, semantic interoperability and publication improvements.
 
 This release strengthens ontology metadata, discoverability,
@@ -113,6 +115,7 @@ Initial public release of OAKE.
 - Automated RDF distributions in Turtle, RDF/XML and JSON-LD.
 - Scientific and technical documentation.
 
-[Unreleased]: https://github.com/astrosemantics/oake/compare/v0.1.1...HEAD
+[Unreleased]: https://github.com/astrosemantics/oake/compare/v0.1.2...HEAD
+[0.1.2]: https://github.com/astrosemantics/oake/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/astrosemantics/oake/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/astrosemantics/oake/releases/tag/v0.1.0
