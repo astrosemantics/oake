@@ -6,6 +6,8 @@ version: "0.1.2"
 date-released: 2026-12-20
 
 
+doi: "10.5281/zenodo.25459018"
+
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25158233"
