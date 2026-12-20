@@ -117,6 +117,8 @@ jobs:
             dist/oake.ttl
             dist/oake.rdf
             dist/oake.jsonld
+            dist/oake.nt
+            dist/oake.n3
 
   create-branch:
     needs: prepare
@@ -142,7 +144,7 @@ jobs:
           [[ "$(git ls-remote origin refs/heads/main | cut -f1)" == "$GITHUB_SHA" ]] || { echo "main changed; rerun from main"; exit 1; }
           refs=$(git ls-remote origin "refs/heads/$branch" "refs/tags/v$VERSION")
           [[ -z "$refs" ]] || { echo "Branch or tag already exists"; exit 1; }
-          files=(CITATION.cff CHANGELOG.md ontology/core/oake.ttl ontology/metadata/oake-metadata.ttl dist/oake.ttl dist/oake.rdf dist/oake.jsonld)
+          files=(CITATION.cff CHANGELOG.md ontology/core/oake.ttl ontology/metadata/oake-metadata.ttl dist/oake.ttl dist/oake.rdf dist/oake.jsonld dist/oake.nt dist/oake.n3)
           for file in "${files[@]}"; do
             src="$RUNNER_TEMP/candidate/$file"
             [[ -f "$src" && -s "$src" && ! -L "$src" && ! -L "$file" ]]
