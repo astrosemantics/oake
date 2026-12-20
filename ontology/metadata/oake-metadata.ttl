@@ -6,6 +6,7 @@
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
 @prefix dcat: <http://www.w3.org/ns/dcat#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix door: <http://kannel.open.ac.uk/ontology#> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix mod: <https://w3id.org/mod#> .
 @prefix oake: <https://w3id.org/astrosemantics/oake/> .
@@ -460,8 +461,12 @@ oake: rdfs:label "OAKE"@ar,
         foaf:,
         schema:,
         mod:,
-        datacite: ;
+        datacite:,
+        door: ;
     voaf:specializes
+        <http://www.w3.org/ns/prov#>,
+        <http://www.w3.org/2006/time#> ;
+    door:isAlignedTo
         <http://www.w3.org/ns/prov#>,
         <http://www.w3.org/2006/time#> ;
     voaf:toDoList <https://github.com/astrosemantics/oake/issues> ;
