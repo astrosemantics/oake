@@ -347,6 +347,16 @@ time:Interval a owl:Class .
 
 time:hasTime a owl:ObjectProperty .
 
+<https://astrosemantics.github.io/oake/0.1.1/ontology.jsonld> dcterms:isFormatOf oake: .
+
+<https://astrosemantics.github.io/oake/0.1.1/ontology.n3> dcterms:isFormatOf oake: .
+
+<https://astrosemantics.github.io/oake/0.1.1/ontology.nt> dcterms:isFormatOf oake: .
+
+<https://astrosemantics.github.io/oake/0.1.1/ontology.owl> dcterms:isFormatOf oake: .
+
+<https://astrosemantics.github.io/oake/0.1.1/ontology.ttl> dcterms:isFormatOf oake: .
+
 oake:ObservingNetwork a owl:Class ;
     rdfs:label "شبكة رصد"@ar,
         "Beobachtungsnetzwerk"@de,
@@ -805,8 +815,11 @@ oake: a owl:Ontology ;
         <http://www.w3.org/ns/formats/N3>,
         <http://www.w3.org/ns/formats/RDF_XML>,
         <http://www.w3.org/ns/formats/Turtle> ;
-    dcterms:hasFormat <https://github.com/astrosemantics/oake/releases/download/v0.1.1/oake.jsonld>,
-        <https://github.com/astrosemantics/oake/releases/download/v0.1.1/oake.rdf> ;
+    dcterms:hasFormat <https://astrosemantics.github.io/oake/0.1.1/ontology.jsonld>,
+        <https://astrosemantics.github.io/oake/0.1.1/ontology.n3>,
+        <https://astrosemantics.github.io/oake/0.1.1/ontology.nt>,
+        <https://astrosemantics.github.io/oake/0.1.1/ontology.owl>,
+        <https://astrosemantics.github.io/oake/0.1.1/ontology.ttl> ;
     dcterms:identifier "https://doi.org/10.5281/zenodo.25158233" ;
     dcterms:isReferencedBy <https://fairsharing.org/9536>,
         <https://lov.linkeddata.es/dataset/vocabs/oake> ;
