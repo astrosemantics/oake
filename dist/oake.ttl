@@ -4,6 +4,7 @@
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
 @prefix dcat: <http://www.w3.org/ns/dcat#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix door: <http://kannel.open.ac.uk/ontology#> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix mod: <https://w3id.org/mod#> .
 @prefix oake: <https://w3id.org/astrosemantics/oake/> .
@@ -478,6 +479,8 @@ oake: a owl:Ontology ;
     cc:license <https://creativecommons.org/licenses/by/4.0/> ;
     cc:morePermissions <https://github.com/astrosemantics/oake/blob/main/LICENCE> ;
     cc:useGuidelines <https://github.com/astrosemantics/oake/blob/main/USAGE.md> ;
+    door:isAlignedTo time:,
+        prov: ;
     omv:acronym "OAKE" ;
     omv:conformsToKnowledgeRepresentationParadigm <https://www.w3.org/TR/owl2-direct-semantics/> ;
     omv:creationDate "2026-07-31" ;
@@ -841,6 +844,7 @@ oake: a owl:Ontology ;
     vann:preferredNamespacePrefix "oake" ;
     vann:preferredNamespaceUri "https://w3id.org/astrosemantics/oake/" ;
     voaf:metadataVoc cc:,
+        door:,
         omv:,
         dc:,
         dcterms:,
