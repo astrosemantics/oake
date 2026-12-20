@@ -536,7 +536,7 @@ oake: rdfs:label "OAKE"@ar,
     skos:editorialNote "The English descriptive text was approved by the author. The French descriptive translation was judged correct by the author. The nine other language versions were generated with AI assistance and have not undergone human linguistic review. No human review is required for the initial release. The domain term annotations cover eleven languages. Their English reference definitions are candidate definitions; their non-English translations are AI-assisted and have not undergone formal human review."@en,
         "The project creation date is conventionally based on the GitHub repository creation timestamp (created_at), as supplied by the author; it does not assert the date when conceptual work began."@en,
         "This initial release describes the intended scope of OAKE, not the demonstrated coverage of its current TBox or pilot graphs. The competency questions are design requirements, not claims of successful evaluation."@en,
-        "The OWL core is validated separately against OWL 2 DL. The consolidated RDF distribution includes richer metadata and is not asserted to conform to OWL 2 DL. Individual term resolution and RDF content negotiation at the persistent namespace remain future work."@en ;
+        "The OWL core is validated separately against OWL 2 DL. The consolidated RDF distribution includes richer metadata and is not asserted to conform to OWL 2 DL. RDF content negotiation is implemented at the persistent ontology namespace. Individual term resolution remains future work."@en ;
     skos:prefLabel "أنطولوجيا لمنظومة المعرفة الفلكية"@ar,
         "Ontologie für das astronomische Wissensökosystem"@de,
         "Ontology for the Astronomical Knowledge Ecosystem"@en,
