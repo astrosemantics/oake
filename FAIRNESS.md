@@ -76,20 +76,37 @@ Two results illustrate why the checks should be read separately.
 - **Discoverability.** FOOPS! FIND2 and FIND3 received full credit. O'FAIRe F4 still scored 0/16 assessable points. Check which catalogues and registration thresholds each evaluator recognises.
 - **Access.** FOOPS! CN1 received full credit for HTML and RDF negotiation. O'FAIRe A1Q3 credited six formats out of the eight needed for full points.
 
-## Improvement priorities for v0.1.2
+## FAIRness improvements implemented for v0.1.2
 
-The [release checklist](ROADMAP.md#v012-checklist) covers publication. The checks below address the remaining assessment gaps. Priorities reflect usefulness and feasibility. A gap does not predict the points an action will earn.
+The following improvements have been implemented since
+v0.1.1. Their impact on assessment scores remains to be
+measured after publication and indexing.
 
-| Priority | Criterion | Check and evidence to retain |
+| Criterion | Implemented improvements | Remaining verification |
 | --- | --- | --- |
-| P1 | F4 | Check LOV, FAIRsharing, BARTOC, Zenodo, OpenAIRE, OntoPortal-Astro and Bioregistry. Distinguish catalogue records from archived releases. Record public identifiers, resolution dates and whether O'FAIRe recognises each entry. Track pending requests separately. |
-| P1 | R1.3 | Cite documented uses and confirmed endorsements separately. Record criteria outside OAKE's scope, including OBO Foundry membership, without asserting unsupported affiliations. |
-| P2 | I2 | Check vocabulary reuse, provenance of alignments and metadata vocabularies against actual RDF usage. Justify any import or equivalence independently of its score. See [O'FAIRe issue #58](https://github.com/agroportal/fairness/issues/58). |
-| P2 | R1.2 | Verify contributor roles, provenance, maintenance policy, tools and methodology. Credit funding only where documented. |
-| P3 | A1Q3 | The v0.1.1 assessment credited six negotiation formats (18/24). Test the ontology IRI with explicit HTTP Accept headers. Record redirects, final media types and parse results. Check which representations the evaluator recognises. See [O'FAIRe issue #48](https://github.com/agroportal/fairness/issues/48). |
-| P3 | I1Q5 | The portal displayed dct:hasFormat values and a null dct:isFormatOf value but awarded 0/4. Verify distribution links and the direction of each relationship. Retest after indexing and retain evidence of any mismatch. |
-| P3 | R1.1 | Check that licence, rights holder, permissions and usage guidance are consistent across RDF, documentation and archived files. |
-| P4 | R1 | Check whether hierarchy and obsolete-term metadata apply to the model. Add them only when the corresponding structure exists. |
+| F4 | LOV and FAIRsharing registration metadata, catalogue references and Zenodo concept DOI. | External registration status and evaluator recognition. |
+| A1Q3 | Extended RDF content negotiation and explicit serialization format declarations. | HTTP negotiation and media type validation. |
+| I1Q5 | Five alternative RDF distributions with reciprocal format relationships. | Distribution availability and evaluator recognition. |
+| I2 | Explicit semantic alignments and extended metadata vocabulary declarations. | Alignment consistency and assessment results. |
+| R1 | Hierarchy property and maximum depth metadata. | MOD semantics and hierarchy assessment. |
+| R1.1 | Consolidated rights, licence and usage metadata. | Consistency across published distributions. |
+| R1.2 | Extended provenance, engineering tools and methodology metadata. | Metadata semantics and evaluator recognition. |
+| R1.3 | References to relevant astronomical community initiatives. | Documented third-party adoption and endorsements. |
+| FOOPS! OM3 | Refined DOI modelling and detailed ontology metadata. | New FOOPS! assessment. |
+
+### Publication and quality assurance
+
+- Automated ontology version consistency checks.
+- Extended version management for alternative RDF distributions.
+- Release preparation dry runs from feature branches.
+- Consolidated ontology metadata and editorial notes.
+- Preservation of the core conceptual model and backward compatibility.
+
+No additional ontology imports or equivalence axioms
+have been introduced solely to improve FAIRness scores.
+
+References to astronomical initiatives do not constitute
+evidence of adoption or institutional endorsement.
 
 ### Assessment procedure
 
