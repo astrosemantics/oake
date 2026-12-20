@@ -8,6 +8,7 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix door: <http://kannel.open.ac.uk/ontology#> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix literal: <http://www.essepuntato.it/2010/06/literalreification/> .
 @prefix mod: <https://w3id.org/mod#> .
 @prefix oake: <https://w3id.org/astrosemantics/oake/> .
 @prefix omv: <http://omv.ontoware.org/2005/05/ontology#> .
@@ -58,7 +59,9 @@ oake: rdfs:label "OAKE"@ar,
         "OAKE"@pt,
         "OAKE"@ru,
         "OAKE"@zh-Hans ;
-    mod:hierarchyProperty rdfs:subClassOf ;
+    mod:hierarchyProperty
+        rdfs:subClassOf,
+        rdfs:subPropertyOf ;
     mod:maxDepth 1 ;
     cc:license <https://creativecommons.org/licenses/by/4.0/> ;
     cc:morePermissions <https://github.com/astrosemantics/oake/blob/main/LICENCE> ;
@@ -66,8 +69,8 @@ oake: rdfs:label "OAKE"@ar,
 
     # Catalogue registrations
     schema:includedInDataCatalog
-        <https://lov.linkeddata.es/dataset/vocabs/oake>,
-        <https://fairsharing.org/9536> ;
+        <https://lov.linkeddata.es/dataset/lov/>,
+        <https://fairsharing.org/> ;
     # Pending additional registrations
     # schema:includedInDataCatalog <ONTOPORTAL_ASTRO_URI> ;
     # schema:includedInDataCatalog <BARTOC_URI> ;
@@ -98,8 +101,11 @@ oake: rdfs:label "OAKE"@ar,
 
     # omv:reference <FAIRSHARING_DOI> ;
     # omv:reference <BARTOC_URI> ;
-    # Related projects and initiatives
     dcterms:relation
+        <http://www.w3.org/ns/prov#>,
+        <http://www.w3.org/ns/org#>,
+        <http://www.w3.org/2004/02/skos/core#>,
+        <http://www.w3.org/2006/time#>,
         <https://stars4all.eu/>,
         <https://allskyteam.github.io/>,
         <https://darksky.org/> ;
@@ -124,9 +130,7 @@ oake: rdfs:label "OAKE"@ar,
         <https://robot.obolibrary.org/>,
         <https://github.com/dgarijo/Widoco> ;
     omv:usedOntologyEngineeringMethodology
-        <https://github.com/astrosemantics/oake/blob/main/MODELLING_PRINCIPLES.md>,
-        <https://w3id.org/okn/o/sd#OntologyEngineering>,
-        "Iterative ontology engineering methodology based on FAIR principles, competency questions, semantic alignments, and ontology reuse."@en ;
+        <https://github.com/astrosemantics/oake/blob/main/MODELLING_PRINCIPLES.md> ;
     omv:conformsToKnowledgeRepresentationParadigm <https://www.w3.org/TR/owl2-direct-semantics/> ;
     omv:version "0.1.1" ;
     dc:coverage "تغطية عالمية لمنظومة علم الفلك."@ar,
@@ -429,7 +433,11 @@ oake: rdfs:label "OAKE"@ar,
         <https://astrosemantics.github.io/oake/0.1.1/ontology.nt>,
         <https://astrosemantics.github.io/oake/0.1.1/ontology.n3> ;
     dcterms:identifier "https://doi.org/10.5281/zenodo.25158233" ;
-    datacite:doi "10.5281/zenodo.25158233" ;
+    datacite:hasIdentifier [
+        a datacite:ResourceIdentifier ;
+        datacite:usesIdentifierScheme datacite:doi ;
+        literal:hasLiteralValue "10.5281/zenodo.25158233"
+    ] ;
     dcterms:isReferencedBy
         <https://lov.linkeddata.es/dataset/vocabs/oake>,
         <https://fairsharing.org/9536> ;
@@ -450,11 +458,6 @@ oake: rdfs:label "OAKE"@ar,
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     dcterms:publisher <https://orcid.org/0009-0008-1759-5254> ;
     dcterms:rightsHolder <https://orcid.org/0009-0008-1759-5254> ;
-    dcterms:relation
-        <http://www.w3.org/ns/prov#>,
-        <http://www.w3.org/ns/org#>,
-        <http://www.w3.org/2004/02/skos/core#>,
-        <http://www.w3.org/2006/time#> ;
     dcterms:source <https://github.com/astrosemantics/oake> ;
     dcterms:title "أنطولوجيا لمنظومة المعرفة الفلكية"@ar,
         "Ontologie für das astronomische Wissensökosystem"@de,
@@ -496,6 +499,7 @@ oake: rdfs:label "OAKE"@ar,
         schema:,
         mod:,
         datacite:,
+        literal:,
         door: ;
     voaf:specializes
         <http://www.w3.org/ns/prov#>,
@@ -532,7 +536,7 @@ oake: rdfs:label "OAKE"@ar,
     skos:editorialNote "The English descriptive text was approved by the author. The French descriptive translation was judged correct by the author. The nine other language versions were generated with AI assistance and have not undergone human linguistic review. No human review is required for the initial release. The domain term annotations cover eleven languages. Their English reference definitions are candidate definitions; their non-English translations are AI-assisted and have not undergone formal human review."@en,
         "The project creation date is conventionally based on the GitHub repository creation timestamp (created_at), as supplied by the author; it does not assert the date when conceptual work began."@en,
         "This initial release describes the intended scope of OAKE, not the demonstrated coverage of its current TBox or pilot graphs. The competency questions are design requirements, not claims of successful evaluation."@en,
-        "The OWL core is validated separately against OWL 2 DL. The consolidated RDF distribution includes richer metadata and is not asserted to conform to OWL 2 DL. Individual term resolution and RDF content negotiation at the persistent namespace remain future work."@en ;
+        "The OWL core is validated separately against OWL 2 DL. The consolidated RDF distribution includes richer metadata and is not asserted to conform to OWL 2 DL. RDF content negotiation is implemented at the persistent ontology namespace. Individual term resolution remains future work."@en ;
     skos:prefLabel "أنطولوجيا لمنظومة المعرفة الفلكية"@ar,
         "Ontologie für das astronomische Wissensökosystem"@de,
         "Ontology for the Astronomical Knowledge Ecosystem"@en,

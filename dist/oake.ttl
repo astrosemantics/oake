@@ -6,6 +6,7 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix door: <http://kannel.open.ac.uk/ontology#> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix literal: <http://www.essepuntato.it/2010/06/literalreification/> .
 @prefix mod: <https://w3id.org/mod#> .
 @prefix oake: <https://w3id.org/astrosemantics/oake/> .
 @prefix omv: <http://omv.ontoware.org/2005/05/ontology#> .
@@ -517,9 +518,7 @@ oake: a owl:Ontology ;
         <https://github.com/astrosemantics/oake>,
         <https://lov.linkeddata.es/dataset/vocabs/oake> ;
     omv:status "alpha" ;
-    omv:usedOntologyEngineeringMethodology <https://github.com/astrosemantics/oake/blob/main/MODELLING_PRINCIPLES.md>,
-        <https://w3id.org/okn/o/sd#OntologyEngineering>,
-        "Iterative ontology engineering methodology based on FAIR principles, competency questions, semantic alignments, and ontology reuse."@en ;
+    omv:usedOntologyEngineeringMethodology <https://github.com/astrosemantics/oake/blob/main/MODELLING_PRINCIPLES.md> ;
     omv:usedOntologyEngineeringTool <https://github.com/RDFLib/rdflib/>,
         <https://github.com/dgarijo/Widoco>,
         <https://robot.obolibrary.org/> ;
@@ -867,7 +866,9 @@ oake: a owl:Ontology ;
         <https://protege.stanford.edu/> ;
     pav:curatedBy <https://orcid.org/0009-0008-1759-5254> ;
     pav:version "0.1.1" ;
-    datacite:doi "10.5281/zenodo.25158233" ;
+    datacite:hasIdentifier [ a datacite:ResourceIdentifier ;
+            datacite:usesIdentifierScheme datacite:doi ;
+            literal:hasLiteralValue "10.5281/zenodo.25158233" ] ;
     vann:preferredNamespacePrefix "oake" ;
     vann:preferredNamespaceUri "https://w3id.org/astrosemantics/oake/" ;
     voaf:metadataVoc cc:,
@@ -879,6 +880,7 @@ oake: a owl:Ontology ;
         datacite:,
         vann:,
         voaf:,
+        literal:,
         rdfs:,
         owl:,
         skos:,
@@ -922,7 +924,7 @@ oake: a owl:Ontology ;
         "OAKE — легковесная модульная онтология, ориентированная прежде всего на повторное использование и предназначенная для объединения мировой астрономической экосистемы. Она предоставляет общую семантическую основу для описания и связывания участников, организаций, наблюдательных сетей, инфраструктур, инструментов, видов деятельности, наблюдений и инициатив по защите тёмного неба. Она способствует семантической интероперабельности, федерации графов знаний, прослеживаемости происхождения данных и временной прослеживаемости в профессиональной, любительской и партисипативной астрономии."@ru,
         "OAKE 是一种轻量级、模块化且优先考虑复用的本体，旨在连接全球天文学生态系统。它为描述和关联参与主体、组织、观测网络、基础设施、仪器、活动、观测及暗夜天空保护倡议提供共同的语义基础。它支持专业天文学、业余天文学和参与式天文学之间的语义互操作、知识图谱联邦、来源追溯和时间可追溯性。"@zh-Hans ;
     skos:editorialNote "The English descriptive text was approved by the author. The French descriptive translation was judged correct by the author. The nine other language versions were generated with AI assistance and have not undergone human linguistic review. No human review is required for the initial release. The domain term annotations cover eleven languages. Their English reference definitions are candidate definitions; their non-English translations are AI-assisted and have not undergone formal human review."@en,
-        "The OWL core is validated separately against OWL 2 DL. The consolidated RDF distribution includes richer metadata and is not asserted to conform to OWL 2 DL. Individual term resolution and RDF content negotiation at the persistent namespace remain future work."@en,
+        "The OWL core is validated separately against OWL 2 DL. The consolidated RDF distribution includes richer metadata and is not asserted to conform to OWL 2 DL. RDF content negotiation is implemented at the persistent ontology namespace. Individual term resolution remains future work."@en,
         "The project creation date is conventionally based on the GitHub repository creation timestamp (created_at), as supplied by the author; it does not assert the date when conceptual work began."@en,
         "This initial release describes the intended scope of OAKE, not the demonstrated coverage of its current TBox or pilot graphs. The competency questions are design requirements, not claims of successful evaluation."@en ;
     skos:prefLabel "أنطولوجيا لمنظومة المعرفة الفلكية"@ar,
@@ -1166,8 +1168,8 @@ oake: a owl:Ontology ;
     foaf:page <https://astrosemantics.github.io/oake/> ;
     schema:codeRepository <https://github.com/astrosemantics/oake> ;
     schema:copyrightHolder <https://orcid.org/0009-0008-1759-5254> ;
-    schema:includedInDataCatalog <https://fairsharing.org/9536>,
-        <https://lov.linkeddata.es/dataset/vocabs/oake> ;
+    schema:includedInDataCatalog <https://fairsharing.org/>,
+        <https://lov.linkeddata.es/dataset/lov/> ;
     schema:maintainer <https://orcid.org/0009-0008-1759-5254> ;
     mod:acronym "OAKE" ;
     mod:competencyQuestion "CQ10: ما النتيجة التي نتجت عن رصد معين؟"@ar,
@@ -1720,6 +1722,7 @@ oake: a owl:Ontology ;
         "CQ7: 某次观测是从哪个观测站点进行的？"@zh-Hans,
         "CQ8: 哪个参与主体负责某次观测？"@zh-Hans,
         "CQ9: 某次观测是在什么时候进行的？"@zh-Hans ;
-    mod:hierarchyProperty rdfs:subClassOf ;
+    mod:hierarchyProperty rdfs:subClassOf,
+        rdfs:subPropertyOf ;
     mod:maxDepth 1 .
 
