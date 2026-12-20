@@ -104,8 +104,12 @@ oake: rdfs:label "OAKE"@ar,
         omv:IndexingTask ;
     omv:usedOntologyEngineeringTool
         <https://github.com/RDFLib/rdflib/>,
-        <https://robot.obolibrary.org/> ;
-    omv:usedOntologyEngineeringMethodology <https://github.com/astrosemantics/oake/blob/main/MODELLING_PRINCIPLES.md> ;
+        <https://robot.obolibrary.org/>,
+        <https://github.com/dgarijo/Widoco> ;
+    omv:usedOntologyEngineeringMethodology
+        <https://github.com/astrosemantics/oake/blob/main/MODELLING_PRINCIPLES.md>,
+        <https://w3id.org/okn/o/sd#OntologyEngineering>,
+        "Iterative ontology engineering methodology based on FAIR principles, competency questions, semantic alignments, and ontology reuse."@en ;
     omv:conformsToKnowledgeRepresentationParadigm <https://www.w3.org/TR/owl2-direct-semantics/> ;
     omv:version "0.1.1" ;
     dc:coverage "تغطية عالمية لمنظومة علم الفلك."@ar,
@@ -441,6 +445,11 @@ oake: rdfs:label "OAKE"@ar,
     pav:authoredBy <https://orcid.org/0009-0008-1759-5254> ;
     pav:createdBy <https://orcid.org/0009-0008-1759-5254> ;
     pav:createdOn "2026-07-31T06:59:14+00:00"^^xsd:dateTime ;
+    pav:createdWith
+        <https://github.com/RDFLib/rdflib/>,
+        <https://protege.stanford.edu/>,
+        <https://code.visualstudio.com/>,
+        <https://chatgpt.com/> ;
     pav:curatedBy <https://orcid.org/0009-0008-1759-5254> ;
     pav:version "0.1.1" ;
     vann:preferredNamespacePrefix "oake" ;
