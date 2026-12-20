@@ -1,5 +1,6 @@
 @prefix adms: <http://www.w3.org/ns/adms#> .
 @prefix cc: <http://creativecommons.org/ns#> .
+@prefix datacite: <http://purl.org/spar/datacite/> .
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
 @prefix dcat: <http://www.w3.org/ns/dcat#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
@@ -498,6 +499,10 @@ oake: a owl:Ontology ;
         "pt",
         "ru",
         "zh-Hans" ;
+    omv:reference <https://doi.org/10.5281/zenodo.25158233>,
+        <https://fairsharing.org/9536>,
+        <https://github.com/astrosemantics/oake>,
+        <https://lov.linkeddata.es/dataset/vocabs/oake> ;
     omv:status "alpha" ;
     omv:usedOntologyEngineeringMethodology <https://github.com/astrosemantics/oake/blob/main/MODELLING_PRINCIPLES.md> ;
     omv:usedOntologyEngineeringTool <https://github.com/RDFLib/rdflib/>,
@@ -793,6 +798,8 @@ oake: a owl:Ontology ;
     dcterms:hasFormat <https://github.com/astrosemantics/oake/releases/download/v0.1.1/oake.jsonld>,
         <https://github.com/astrosemantics/oake/releases/download/v0.1.1/oake.rdf> ;
     dcterms:identifier "https://doi.org/10.5281/zenodo.25158233" ;
+    dcterms:isReferencedBy <https://fairsharing.org/9536>,
+        <https://lov.linkeddata.es/dataset/vocabs/oake> ;
     dcterms:issued "2026-12-12"^^xsd:date ;
     dcterms:language <http://id.loc.gov/vocabulary/iso639-1/ar>,
         <http://id.loc.gov/vocabulary/iso639-1/de>,
@@ -830,6 +837,7 @@ oake: a owl:Ontology ;
     pav:createdOn "2026-07-31T06:59:14+00:00"^^xsd:dateTime ;
     pav:curatedBy <https://orcid.org/0009-0008-1759-5254> ;
     pav:version "0.1.1" ;
+    datacite:doi "10.5281/zenodo.25158233" ;
     vann:preferredNamespacePrefix "oake" ;
     vann:preferredNamespaceUri "https://w3id.org/astrosemantics/oake/" ;
     voaf:metadataVoc cc:,
@@ -837,6 +845,7 @@ oake: a owl:Ontology ;
         dc:,
         dcterms:,
         pav:,
+        datacite:,
         vann:,
         voaf:,
         rdfs:,
@@ -1126,6 +1135,8 @@ oake: a owl:Ontology ;
     foaf:page <https://astrosemantics.github.io/oake/> ;
     schema:codeRepository <https://github.com/astrosemantics/oake> ;
     schema:copyrightHolder <https://orcid.org/0009-0008-1759-5254> ;
+    schema:includedInDataCatalog <https://fairsharing.org/9536>,
+        <https://lov.linkeddata.es/dataset/vocabs/oake> ;
     schema:maintainer <https://orcid.org/0009-0008-1759-5254> ;
     mod:acronym "OAKE" ;
     mod:competencyQuestion "CQ10: ما النتيجة التي نتجت عن رصد معين؟"@ar,
