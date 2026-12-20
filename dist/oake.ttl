@@ -507,8 +507,11 @@ oake: a owl:Ontology ;
         <https://github.com/astrosemantics/oake>,
         <https://lov.linkeddata.es/dataset/vocabs/oake> ;
     omv:status "alpha" ;
-    omv:usedOntologyEngineeringMethodology <https://github.com/astrosemantics/oake/blob/main/MODELLING_PRINCIPLES.md> ;
+    omv:usedOntologyEngineeringMethodology <https://github.com/astrosemantics/oake/blob/main/MODELLING_PRINCIPLES.md>,
+        <https://w3id.org/okn/o/sd#OntologyEngineering>,
+        "Iterative ontology engineering methodology based on FAIR principles, competency questions, semantic alignments, and ontology reuse."@en ;
     omv:usedOntologyEngineeringTool <https://github.com/RDFLib/rdflib/>,
+        <https://github.com/dgarijo/Widoco>,
         <https://robot.obolibrary.org/> ;
     omv:version "0.1.1" ;
     dc:coverage "تغطية عالمية لمنظومة علم الفلك."@ar,
@@ -838,6 +841,10 @@ oake: a owl:Ontology ;
     pav:authoredBy <https://orcid.org/0009-0008-1759-5254> ;
     pav:createdBy <https://orcid.org/0009-0008-1759-5254> ;
     pav:createdOn "2026-07-31T06:59:14+00:00"^^xsd:dateTime ;
+    pav:createdWith <https://chatgpt.com/>,
+        <https://code.visualstudio.com/>,
+        <https://github.com/RDFLib/rdflib/>,
+        <https://protege.stanford.edu/> ;
     pav:curatedBy <https://orcid.org/0009-0008-1759-5254> ;
     pav:version "0.1.1" ;
     datacite:doi "10.5281/zenodo.25158233" ;
