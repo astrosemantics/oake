@@ -7,6 +7,47 @@ aims to follow Semantic Versioning.
 
 ## [Unreleased]
 
+FAIRness consolidation, semantic interoperability and publication improvements.
+
+This release strengthens ontology metadata, discoverability,
+persistent access and publication workflows without changing
+the core conceptual model.
+
+### Added
+
+- Catalogue registration metadata for LOV and FAIRsharing.
+- Zenodo concept DOI and structured DataCite identifier metadata.
+- Explicit semantic alignment declarations with PROV-O and OWL-Time.
+- Extended ontology engineering tool and provenance metadata.
+- RDF content negotiation at the persistent W3ID namespace.
+- Explicit declarations of five RDF serialization formats:
+  Turtle, RDF/XML, JSON-LD, N-Triples and N3.
+- Bidirectional relationships between alternative RDF distributions.
+- Ontology hierarchy property and depth metadata.
+- References to relevant astronomical community initiatives:
+  STARS4ALL, Allsky and DarkSky International.
+- Automated ontology version consistency checks.
+
+### Changed
+
+- Extended declarations of reused metadata vocabularies.
+- Refined ontology engineering methodology metadata.
+- Distinguished catalogue identifiers from registration records.
+- Consolidated ontology relationship declarations.
+- Improved DOI modelling using DataCite and Literal Reification.
+- Updated editorial notes concerning persistent access.
+- Extended automated version updates for RDF distributions.
+- Enabled release preparation dry runs from feature branches.
+- Updated the long-term development roadmap and governance objectives.
+
+### Compatibility
+
+- Backward compatibility with OAKE v0.1.1.
+- No changes to native class or property IRIs.
+- No changes to the core conceptual model.
+- No additional ontology imports.
+- No new equivalence axioms.
+
 ## [0.1.1] - 2026-12-13
 
 FAIRness and publication foundations.
