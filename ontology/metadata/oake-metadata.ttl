@@ -94,8 +94,24 @@ oake: rdfs:label "OAKE"@ar,
         <https://doi.org/10.5281/zenodo.25158233>,
         <https://fairsharing.org/9536>,
         <https://lov.linkeddata.es/dataset/vocabs/oake> ;
+
     # omv:reference <FAIRSHARING_DOI> ;
     # omv:reference <BARTOC_URI> ;
+    # Related projects and initiatives
+    dcterms:relation
+        <https://stars4all.eu/>,
+        <https://allskyteam.github.io/>,
+        <https://darksky.org/> ;
+    # Pending confirmation of actual reuse
+    # mod:ontologyInUse <https://stars4all.eu/> ;
+    # mod:ontologyInUse <https://allskyteam.github.io/> ;
+    # mod:ontologyInUse <https://darksky.org/> ;
+    # mod:ontologyInUse <https://www.fripon.org/> ;
+    # mod:ontologyInUse <https://globalmeteornetwork.org/> ;
+    # mod:ontologyInUse <https://www.aavso.org/> ;
+    # Pending institutional endorsement
+    # mod:endorsedBy <https://stars4all.eu/> ;
+    # omv:endorsedBy <https://stars4all.eu/> ;
 
     omv:status "alpha" ;
     omv:designedForOntologyTask
