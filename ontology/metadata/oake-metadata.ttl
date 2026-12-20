@@ -8,6 +8,7 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix door: <http://kannel.open.ac.uk/ontology#> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix literal: <http://www.essepuntato.it/2010/06/literalreification/> .
 @prefix mod: <https://w3id.org/mod#> .
 @prefix oake: <https://w3id.org/astrosemantics/oake/> .
 @prefix omv: <http://omv.ontoware.org/2005/05/ontology#> .
@@ -430,7 +431,11 @@ oake: rdfs:label "OAKE"@ar,
         <https://astrosemantics.github.io/oake/0.1.1/ontology.nt>,
         <https://astrosemantics.github.io/oake/0.1.1/ontology.n3> ;
     dcterms:identifier "https://doi.org/10.5281/zenodo.25158233" ;
-    datacite:doi "10.5281/zenodo.25158233" ;
+    datacite:hasIdentifier [
+        a datacite:ResourceIdentifier ;
+        datacite:usesIdentifierScheme datacite:doi ;
+        literal:hasLiteralValue "10.5281/zenodo.25158233"
+    ] ;
     dcterms:isReferencedBy
         <https://lov.linkeddata.es/dataset/vocabs/oake>,
         <https://fairsharing.org/9536> ;
@@ -451,11 +456,6 @@ oake: rdfs:label "OAKE"@ar,
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     dcterms:publisher <https://orcid.org/0009-0008-1759-5254> ;
     dcterms:rightsHolder <https://orcid.org/0009-0008-1759-5254> ;
-    dcterms:relation
-        <http://www.w3.org/ns/prov#>,
-        <http://www.w3.org/ns/org#>,
-        <http://www.w3.org/2004/02/skos/core#>,
-        <http://www.w3.org/2006/time#> ;
     dcterms:source <https://github.com/astrosemantics/oake> ;
     dcterms:title "أنطولوجيا لمنظومة المعرفة الفلكية"@ar,
         "Ontologie für das astronomische Wissensökosystem"@de,
@@ -497,6 +497,7 @@ oake: rdfs:label "OAKE"@ar,
         schema:,
         mod:,
         datacite:,
+        literal:,
         door: ;
     voaf:specializes
         <http://www.w3.org/ns/prov#>,
