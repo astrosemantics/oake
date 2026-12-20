@@ -156,7 +156,7 @@ jobs:
                       doi = validate(fetch(rid), rid)
                       break
                   # Use the first archived OAKE release as a stable anchor for the version family.
-                  result = fetch("25158234/versions?size=100")
+                  result = fetch("25158234/versions?size=25")
                   hits = result["hits"]
                   total = hits["total"]
                   if isinstance(total, dict):
