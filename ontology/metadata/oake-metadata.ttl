@@ -66,8 +66,8 @@ oake: rdfs:label "OAKE"@ar,
 
     # Catalogue registrations
     schema:includedInDataCatalog
-        <https://lov.linkeddata.es/dataset/vocabs/oake>,
-        <https://fairsharing.org/9536> ;
+        <https://lov.linkeddata.es/dataset/lov/>,
+        <https://fairsharing.org/> ;
     # Pending additional registrations
     # schema:includedInDataCatalog <ONTOPORTAL_ASTRO_URI> ;
     # schema:includedInDataCatalog <BARTOC_URI> ;
