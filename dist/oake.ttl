@@ -841,7 +841,10 @@ oake: a owl:Ontology ;
     dcterms:relation skos:,
         time:,
         org:,
-        prov: ;
+        prov:,
+        <https://allskyteam.github.io/>,
+        <https://darksky.org/>,
+        <https://stars4all.eu/> ;
     dcterms:rightsHolder <https://orcid.org/0009-0008-1759-5254> ;
     dcterms:source <https://github.com/astrosemantics/oake> ;
     dcterms:title "أنطولوجيا لمنظومة المعرفة الفلكية"@ar,
