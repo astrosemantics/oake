@@ -79,11 +79,17 @@ def prepare(files, args):
     meta = once(meta, r'dcterms:modified "[^"]+"', f'dcterms:modified "{args.date}"')
     citation = f"version {old}. {BASE}{old}"
     meta = once(meta, re.escape(citation), f"version {new}. {BASE}{new}")
-    for ext, page in (("rdf", "owl"), ("jsonld", "jsonld")):
-        legacy = f"https://github.com/astrosemantics/oake/releases/download/v{old}/oake.{ext}"
-        prior = f"{PAGES}{old}/ontology.{page}"
-        meta = once(meta, "<(?:" + re.escape(legacy) + "|" + re.escape(prior) + ")>",
-                    f"<{PAGES}{new}/ontology.{page}>")
+    # Update versioned RDF distribution URIs
+    for page in ("ttl", "owl", "jsonld", "nt", "n3"):
+        prior = f"<{PAGES}{old}/ontology.{page}>"
+        target = f"<{PAGES}{new}/ontology.{page}>"
+
+        meta, count = re.subn(re.escape(prior), target, meta)
+
+        if count != 2:
+            raise ValueError(
+                f"Expected two distribution references for {page}, found {count}"
+            )
     files.update({CORE: core, META: meta, CFF: cff, LOG: log})
 
 
