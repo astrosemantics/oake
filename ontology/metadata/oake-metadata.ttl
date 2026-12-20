@@ -399,7 +399,12 @@ oake: rdfs:label "OAKE"@ar,
         "OAKE é uma ontologia leve e modular que privilegia a reutilização, concebida para ligar o ecossistema mundial da astronomia. Fornece uma base semântica comum para descrever e interligar intervenientes, organizações, redes de observação, infraestruturas, instrumentos, atividades, observações e iniciativas de proteção do céu escuro. Apoia a interoperabilidade semântica, a federação de grafos de conhecimento, a proveniência e a rastreabilidade temporal na astronomia profissional, amadora e participativa."@pt,
         "OAKE — легковесная модульная онтология, ориентированная прежде всего на повторное использование и предназначенная для объединения мировой астрономической экосистемы. Она предоставляет общую семантическую основу для описания и связывания участников, организаций, наблюдательных сетей, инфраструктур, инструментов, видов деятельности, наблюдений и инициатив по защите тёмного неба. Она способствует семантической интероперабельности, федерации графов знаний, прослеживаемости происхождения данных и временной прослеживаемости в профессиональной, любительской и партисипативной астрономии."@ru,
         "OAKE 是一种轻量级、模块化且优先考虑复用的本体，旨在连接全球天文学生态系统。它为描述和关联参与主体、组织、观测网络、基础设施、仪器、活动、观测及暗夜天空保护倡议提供共同的语义基础。它支持专业天文学、业余天文学和参与式天文学之间的语义互操作、知识图谱联邦、来源追溯和时间可追溯性。"@zh-Hans ;
-    dcterms:format <http://www.w3.org/ns/formats/Turtle> ;
+    dcterms:format
+        <http://www.w3.org/ns/formats/Turtle>,
+        <http://www.w3.org/ns/formats/JSON-LD>,
+        <http://www.w3.org/ns/formats/RDF_XML>,
+        <http://www.w3.org/ns/formats/N-Triples>,
+        <http://www.w3.org/ns/formats/N3> ;
     dcterms:hasFormat
         <https://github.com/astrosemantics/oake/releases/download/v0.1.1/oake.rdf>,
         <https://github.com/astrosemantics/oake/releases/download/v0.1.1/oake.jsonld> ;
