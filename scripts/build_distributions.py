@@ -9,7 +9,13 @@ ROOT = Path(__file__).resolve().parents[1]
 ONTOLOGY = URIRef("https://w3id.org/astrosemantics/oake/")
 CORE = ROOT / "ontology/core/oake.ttl"
 METADATA = ROOT / "ontology/metadata/oake-metadata.ttl"
-FORMATS = {"ttl": "turtle", "rdf": "xml", "jsonld": "json-ld"}
+FORMATS = {
+    "ttl": "turtle",
+    "rdf": "xml",
+    "jsonld": "json-ld",
+    "nt": "nt",
+    "n3": "n3",
+}
 
 
 def selected_path(value, directory):
