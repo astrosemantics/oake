@@ -2,6 +2,7 @@
 # Not an independent ontology or OWL import.
 @prefix adms: <http://www.w3.org/ns/adms#> .
 @prefix cc: <http://creativecommons.org/ns#> .
+@prefix datacite: <http://purl.org/spar/datacite/> .
 @prefix dc: <http://purl.org/dc/elements/1.1/> .
 @prefix dcat: <http://www.w3.org/ns/dcat#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
@@ -60,6 +61,15 @@ oake: rdfs:label "OAKE"@ar,
     cc:license <https://creativecommons.org/licenses/by/4.0/> ;
     cc:morePermissions <https://github.com/astrosemantics/oake/blob/main/LICENCE> ;
     cc:useGuidelines <https://github.com/astrosemantics/oake/blob/main/USAGE.md> ;
+
+    # Catalogue registrations
+    schema:includedInDataCatalog
+        <https://lov.linkeddata.es/dataset/vocabs/oake>,
+        <https://fairsharing.org/9536> ;
+    # Pending additional registrations
+    # schema:includedInDataCatalog <ONTOPORTAL_ASTRO_URI> ;
+    # schema:includedInDataCatalog <BARTOC_URI> ;
+
     omv:acronym "OAKE" ;
     omv:hasFormalityLevel <http://w3id.org/nkos/nkostype#ontology> ;
     omv:creationDate "2026-07-31" ;
@@ -77,6 +87,15 @@ oake: rdfs:label "OAKE"@ar,
         "pt",
         "ru",
         "zh-Hans" ;
+
+    omv:reference
+        <https://github.com/astrosemantics/oake>,
+        <https://doi.org/10.5281/zenodo.25158233>,
+        <https://fairsharing.org/9536>,
+        <https://lov.linkeddata.es/dataset/vocabs/oake> ;
+    # omv:reference <FAIRSHARING_DOI> ;
+    # omv:reference <BARTOC_URI> ;
+
     omv:status "alpha" ;
     omv:designedForOntologyTask
         omv:AnnotationTask,
@@ -380,6 +399,12 @@ oake: rdfs:label "OAKE"@ar,
         <https://github.com/astrosemantics/oake/releases/download/v0.1.1/oake.rdf>,
         <https://github.com/astrosemantics/oake/releases/download/v0.1.1/oake.jsonld> ;
     dcterms:identifier "https://doi.org/10.5281/zenodo.25158233" ;
+    datacite:doi "10.5281/zenodo.25158233" ;
+    dcterms:isReferencedBy
+        <https://lov.linkeddata.es/dataset/vocabs/oake>,
+        <https://fairsharing.org/9536> ;
+    # dcterms:isReferencedBy <FAIRSHARING_DOI> ;
+    # dcterms:isReferencedBy <BARTOC_URI> ;
     dcterms:language <http://id.loc.gov/vocabulary/iso639-1/ar>,
         <http://id.loc.gov/vocabulary/iso639-1/de>,
         <http://id.loc.gov/vocabulary/iso639-1/en>,
@@ -434,7 +459,8 @@ oake: rdfs:label "OAKE"@ar,
         prov:,
         foaf:,
         schema:,
-        mod: ;
+        mod:,
+        datacite: ;
     voaf:specializes
         <http://www.w3.org/ns/prov#>,
         <http://www.w3.org/2006/time#> ;
