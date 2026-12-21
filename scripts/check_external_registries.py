@@ -1035,32 +1035,12 @@ def check_schemascope(config, release):
         report("PASS", "SchemaScope evaluated version identity",
                evaluated_iri_version)
 
-    if release is None:
-        report("UNAVAILABLE", "SchemaScope synchronization",
-               "GitHub release unavailable")
-
-    elif not isinstance(evaluated_version, str) or not re.fullmatch(
-        r"\d+\.\d+\.\d+", evaluated_version
-    ):
-        report("WARNING", "SchemaScope synchronization",
-               "Evaluated version unknown")
-
-    else:
-        published_version = normalize_version(release["tag_name"])
-
-        if evaluated_version == published_version:
-            report("PASS", "SchemaScope synchronization",
-                   "Up to date")
-
-        elif version_key(evaluated_version) < version_key(published_version):
-            report("WARNING", "SchemaScope synchronization",
-                   f"Outdated evaluation: {evaluated_version} | "
-                   f"Published: {published_version}")
-
-        else:
-            report("WARNING", "SchemaScope synchronization",
-                   f"Evaluated version is newer than release: "
-                   f"{evaluated_version} | Published: {published_version}")
+    check_version_synchronization(
+        registry="SchemaScope",
+        indexed_version=evaluated_version,
+        release=release,
+        grace_period_hours=config["monitoring"]["grace_period_hours"]
+    )
 
     provenance = as_dict(data.get("evaluationProvenance"))
     activity = as_dict(provenance.get("prov:wasGeneratedBy"))
