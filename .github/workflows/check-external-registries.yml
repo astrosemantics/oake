@@ -59,5 +59,7 @@ jobs:
         uses: actions/upload-artifact@v5
         with:
           name: external-registries-report
-          path: registry-monitoring-report.txt
+          path: |
+            registry-monitoring-report.txt
+            registry-monitoring-report.json
           retention-days: 30
