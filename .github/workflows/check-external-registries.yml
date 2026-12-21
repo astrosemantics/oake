@@ -37,6 +37,8 @@ jobs:
 
       - name: Run registry monitoring
         shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set -o pipefail
           python scripts/check_external_registries.py | tee registry-monitoring-report.txt
