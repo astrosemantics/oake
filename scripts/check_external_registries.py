@@ -693,35 +693,14 @@ def check_fair_report(config, release):
         else:
             report("WARNING", "O'FAIRe totals",
                    "Incomplete or unexpected criterion set")
+            
+            check_version_synchronization(
+            registry="O'FAIRe",
+            indexed_version=evaluated_version,
+            release=release,
+            grace_period_hours=config["monitoring"]["grace_period_hours"]
+        )
         
-        if release is None:
-            report("UNAVAILABLE", "O'FAIRe synchronization",
-                   "GitHub release unavailable")
-        else:
-            published_version = normalize_version(release["tag_name"])
-
-            published_at = datetime.fromisoformat(
-                release["published_at"].replace("Z", "+00:00")
-            )
-
-            elapsed = (
-                datetime.now(timezone.utc) - published_at
-            ).total_seconds() / 3600
-
-            if evaluated_version == published_version:
-                report("PASS", "O'FAIRe synchronization",
-                       "Up to date")
-
-            elif version_key(evaluated_version) < version_key(published_version):
-                if elapsed < config["monitoring"]["grace_period_hours"]:
-                    report("PENDING", "O'FAIRe synchronization",
-                           "Within grace period")
-                else:
-                    report("WARNING", "O'FAIRe synchronization",
-                           "Evaluated version is outdated")
-            else:
-                report("WARNING", "O'FAIRe synchronization",
-                       "Evaluated version is newer than GitHub release")
     else:
         report("WARNING", "O'FAIRe evaluated version",
                "Missing or ambiguous version IRI")
