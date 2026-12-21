@@ -102,6 +102,36 @@
         "data_license"
             ]
     },
+    "zenodo": {
+      "name": "Zenodo",
+      "enabled": true,
+      "concept_record_id": "25158233",
+      "concept_doi": "10.5281/zenodo.25158233",
+      "api_url": "https://zenodo.org/api/records?q=conceptrecid:{concept_record_id}&all_versions=false",
+      "expected_license": "cc-by-4.0",
+      "expected_resource_type": "software",
+      "checks": [
+        "availability",
+        "record_identity",
+        "concept_doi",
+        "version_doi",
+        "indexed_version",
+        "version_synchronization",
+        "latest_version",
+        "publication_date",
+        "publication_status",
+        "access_right",
+        "license",
+        "resource_type",
+        "repository",
+        "related_identifiers",
+        "creators",
+        "archived_files",
+        "file_checksums",
+        "software_heritage",
+        "usage_statistics"
+      ]
+    },
     "bioregistry": {
       "name": "Bioregistry",
       "enabled": true,
