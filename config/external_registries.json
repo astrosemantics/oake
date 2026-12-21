@@ -100,6 +100,28 @@
         "description",
         "publication_date",
         "data_license"
+            ]
+    },
+    "bioregistry": {
+      "name": "Bioregistry",
+      "enabled": true,
+      "record_url": "https://bioregistry.io/registry/{prefix}",
+      "api_url": "https://bioregistry.io/api/registry/{prefix}",
+      "resolver_url": "https://bioregistry.io/{prefix}:{identifier}",
+      "registration_issue_url": "https://github.com/biopragmatics/bioregistry/issues/2275",
+      "expected_license": "CC-BY-4.0",
+      "example_identifier": "ObservingNetwork",
+      "checks": [
+        "availability",
+        "registration",
+        "prefix",
+        "ontology_identity",
+        "uri_format",
+        "homepage",
+        "repository",
+        "license",
+        "deprecation_status",
+        "identifier_resolution"
       ]
     }
   }
