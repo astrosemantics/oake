@@ -799,7 +799,11 @@ def check_foops(config, release):
 
     checks = data.get("checks")
 
-    if not isinstance(checks, list) or not checks:
+    if (
+        not isinstance(checks, list)
+        or not checks
+        or not all(isinstance(check, dict) for check in checks)
+    ):
         report("WARNING", "FOOPS! checks",
                "Missing or invalid assessment checks")
         return
@@ -808,11 +812,15 @@ def check_foops(config, release):
 
     for check in checks:
         if check.get("abbreviation") == "VER1":
+            explanation = check.get("explanation")
+
+            if not isinstance(explanation, str):
+                continue
+
             match = re.search(
                 r"Version info found \((\d+\.\d+\.\d+)\)",
-                check.get("explanation") or ""
+                explanation
             )
-
             if match:
                 evaluated_version = match.group(1)
 
@@ -825,6 +833,26 @@ def check_foops(config, release):
         report("WARNING", "FOOPS! evaluated version",
                "Version could not be identified")
 
+    if release is None:
+        report("UNAVAILABLE", "FOOPS! synchronization",
+               "GitHub release unavailable")
+
+    elif evaluated_version is None:
+        report("WARNING", "FOOPS! synchronization",
+               "Evaluated version unknown")
+
+    else:
+        published_version = normalize_version(release["tag_name"])
+
+        if evaluated_version == published_version:
+            report("PASS", "FOOPS! synchronization",
+                   "Up to date")
+
+        else:
+            report("WARNING", "FOOPS! synchronization",
+                   f"Evaluated: {evaluated_version} | "
+                   f"Published: {published_version}")
+    
     report("INFO", "FOOPS! checks retrieved",
            str(len(checks)))
 
@@ -837,12 +865,14 @@ def check_foops(config, release):
         principle = check.get("principle_id", "")
 
         if (
-            not abbreviation
+            not isinstance(abbreviation, str)
+            or not abbreviation
             or abbreviation in scores
-            or not isinstance(passed, (int, float))
-            or not isinstance(maximum, (int, float))
+            or type(passed) not in (int, float)
+            or type(maximum) not in (int, float)
             or maximum <= 0
             or not 0 <= passed <= maximum
+            or not isinstance(principle, str)
             or not principle
             or principle[0] not in "FAIR"
         ):
