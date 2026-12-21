@@ -58,6 +58,28 @@
         "global_score",
         "score_consistency"
       ]
+    },
+    "schemascope": {
+      "name": "SchemaScope",
+      "enabled": false,
+      "record_url": "https://www.schemascope.org/o/{prefix}/",
+      "api_url": "https://www.schemascope.org/o/{prefix}/entry.json",
+      "checks": [
+        "availability",
+        "ontology_identity",
+        "discovered_version",
+        "evaluated_version",
+        "version_synchronization",
+        "evaluation_date",
+        "rubric_version",
+        "evaluator_version",
+        "individual_scores",
+        "fairness_score",
+        "global_score",
+        "score_consistency",
+        "evaluation_history",
+        "evaluation_provenance"
+      ]
     }
   }
 }
