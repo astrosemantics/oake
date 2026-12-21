@@ -287,36 +287,15 @@ def check_ontoportal_astro(config, release):
     if not re.fullmatch(r"\d+\.\d+\.\d+", indexed_version):
         report("WARNING", "OntoPortal-Astro synchronization",
                "No recognizable semantic version")
-
-    elif release is None:
-        report("UNAVAILABLE", "OntoPortal-Astro synchronization",
-               "GitHub release unavailable")
-
     else:
-        published_version = normalize_version(release["tag_name"])
-
-        published_at = datetime.fromisoformat(
-            release["published_at"].replace("Z", "+00:00")
+        check_version_synchronization(
+            registry="OntoPortal-Astro",
+            indexed_version=indexed_version,
+            release=release,
+            grace_period_hours=monitoring["grace_period_hours"]
         )
 
-        elapsed = (
-            datetime.now(timezone.utc) - published_at
-        ).total_seconds() / 3600
-
-        if indexed_version == published_version:
-            report("PASS", "OntoPortal-Astro synchronization",
-                   "Up to date")
-
-        elif version_key(indexed_version) < version_key(published_version):
-            if elapsed < monitoring["grace_period_hours"]:
-                report("PENDING", "OntoPortal-Astro synchronization",
-                       "Within grace period")
-            else:
-                report("WARNING", "OntoPortal-Astro synchronization",
-                       "Indexed version is outdated")
-        else:
-            report("WARNING", "OntoPortal-Astro synchronization",
-                   "Indexed version is newer than GitHub release")
+    statuses = data.get("submissionStatus") or []
 
     statuses = data.get("submissionStatus") or []
 
