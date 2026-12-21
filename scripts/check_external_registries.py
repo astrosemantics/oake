@@ -985,6 +985,412 @@ def check_foops(config, release):
         "raw_response": data
     }
 
+def check_schemascope(config, release):
+    ontology = config["ontology"]
+    registry = config["registries"]["schemascope"]
+    timeout = config["monitoring"]["request_timeout_seconds"]
+
+    url = registry["api_url"].format(
+        prefix=ontology["prefix"]
+    )
+
+    try:
+        data = fetch_json(url, timeout)
+    except (FetchError, ValueError) as error:
+        report("UNAVAILABLE", "SchemaScope availability",
+               str(error))
+        return
+
+    if not isinstance(data, dict):
+        report("WARNING", "SchemaScope response",
+               "Unexpected response format")
+        return
+
+    report("PASS", "SchemaScope availability",
+           "JSON report retrieved")
+
+    if data.get("id") != ontology["prefix"]:
+        report("ERROR", "SchemaScope record identity",
+               "Unexpected ontology identifier")
+        return
+
+    evaluation = data.get("evaluation")
+
+    if not isinstance(evaluation, dict) or not evaluation:
+        report("WARNING", "SchemaScope evaluation",
+               "Missing or invalid evaluation")
+        return
+
+    def as_dict(value):
+        return value if isinstance(value, dict) else {}
+
+    registry_stats = as_dict(data.get("registryStats"))
+    discovery = as_dict(registry_stats.get("discovery"))
+    artifact = as_dict(evaluation.get("artifact"))
+    evaluated = as_dict(evaluation.get("evaluatedVersion"))
+
+    discovered_version_iri = discovery.get("versionIri")
+    evaluated_version_iri = artifact.get("versionIri")
+    evaluated_version = evaluated.get("label")
+
+    discovered_version = None
+
+    if isinstance(discovered_version_iri, str):
+        match = re.search(
+            r"/(\d+\.\d+\.\d+)/?$",
+            discovered_version_iri
+        )
+        if match:
+            discovered_version = match.group(1)
+
+    report("INFO", "SchemaScope discovered version",
+           discovered_version or "Unknown")
+
+    report("INFO", "SchemaScope evaluated version",
+           evaluated_version or "Unknown")
+
+    report("INFO", "SchemaScope evaluated version IRI",
+           evaluated_version_iri or "Unknown")
+
+    report("INFO", "SchemaScope evaluated artifact",
+           artifact.get("source") or "Unknown")
+
+    namespace = ontology["uri"].rstrip("/#")
+
+    version_iris = [
+        iri for iri in (
+            discovered_version_iri,
+            evaluated_version_iri
+        )
+        if isinstance(iri, str) and iri
+    ]
+
+    if not version_iris:
+        report("WARNING", "SchemaScope ontology identity",
+               "No version IRI available")
+        return
+
+    if not all(
+        iri.startswith(namespace + "/")
+        for iri in version_iris
+    ):
+        report("ERROR", "SchemaScope ontology identity",
+               "Version IRI namespace mismatch")
+        return
+
+    report("PASS", "SchemaScope ontology identity",
+           ontology["uri"])
+
+    evaluated_iri_version = None
+
+    if isinstance(evaluated_version_iri, str):
+        match = re.fullmatch(
+            re.escape(namespace) + r"/(\d+\.\d+\.\d+)/?",
+            evaluated_version_iri
+        )
+
+        if match:
+            evaluated_iri_version = match.group(1)
+
+    if evaluated_iri_version is None:
+        report("WARNING", "SchemaScope evaluated version identity",
+               "Missing or invalid evaluated version IRI")
+        evaluated_version = None
+
+    elif evaluated_version != evaluated_iri_version:
+        report("WARNING", "SchemaScope evaluated version identity",
+               "Version label and artifact IRI mismatch")
+        evaluated_version = None
+
+    else:
+        report("PASS", "SchemaScope evaluated version identity",
+               evaluated_iri_version)
+
+    if release is None:
+        report("UNAVAILABLE", "SchemaScope synchronization",
+               "GitHub release unavailable")
+
+    elif not isinstance(evaluated_version, str) or not re.fullmatch(
+        r"\d+\.\d+\.\d+", evaluated_version
+    ):
+        report("WARNING", "SchemaScope synchronization",
+               "Evaluated version unknown")
+
+    else:
+        published_version = normalize_version(release["tag_name"])
+
+        if evaluated_version == published_version:
+            report("PASS", "SchemaScope synchronization",
+                   "Up to date")
+
+        elif version_key(evaluated_version) < version_key(published_version):
+            report("WARNING", "SchemaScope synchronization",
+                   f"Outdated evaluation: {evaluated_version} | "
+                   f"Published: {published_version}")
+
+        else:
+            report("WARNING", "SchemaScope synchronization",
+                   f"Evaluated version is newer than release: "
+                   f"{evaluated_version} | Published: {published_version}")
+
+    provenance = as_dict(data.get("evaluationProvenance"))
+    activity = as_dict(provenance.get("prov:wasGeneratedBy"))
+    evaluator = as_dict(activity.get("prov:wasAssociatedWith"))
+
+    evaluated_at = evaluation.get("evaluatedAt")
+    run_id = evaluation.get("runId")
+    evaluator_version = evaluator.get("schemascope:version")
+
+    history = data.get("history")
+
+    if not isinstance(history, list):
+        history = []
+
+    rubric_version = next(
+        (
+            item.get("rubric")
+            for item in history
+            if isinstance(item, dict)
+            and run_id
+            and item.get("runId") == run_id
+        ),
+        None
+    )
+
+    report("INFO", "SchemaScope evaluation date",
+           evaluated_at or "Unknown")
+
+    report("INFO", "SchemaScope evaluation run",
+           run_id or "Unknown")
+
+    report("INFO", "SchemaScope rubric version",
+           rubric_version or "Unknown")
+
+    report("INFO", "SchemaScope evaluator version",
+           evaluator_version or "Unknown")
+
+    report("INFO", "SchemaScope historical evaluations",
+           str(len(history)))
+
+    breakdown = evaluation.get("breakdown")
+
+    if not isinstance(breakdown, dict) or not breakdown:
+        report("WARNING", "SchemaScope scores",
+               "Missing or invalid score breakdown")
+        return
+
+    scores = {}
+
+    for criterion, result in breakdown.items():
+        if not isinstance(result, dict):
+            continue
+
+        obtained = result.get("score")
+        maximum = result.get("max")
+
+        if (
+            type(obtained) not in (int, float)
+            or type(maximum) not in (int, float)
+            or maximum <= 0
+            or not 0 <= obtained <= maximum
+        ):
+            report("WARNING", f"SchemaScope {criterion}",
+                   "Invalid score")
+            continue
+
+        scores[criterion] = {
+            "obtained": obtained,
+            "maximum": maximum,
+            "percentage": round(100 * obtained / maximum, 2),
+            "steps": result.get("steps", []),
+            "notes": result.get("notes", [])
+        }
+
+        report("INFO", f"SchemaScope {criterion}",
+               f"{obtained} / {maximum} "
+               f"({scores[criterion]['percentage']}%)")
+
+    fair_criteria = (
+        "findable", "accessible",
+        "interoperable", "reusable"
+    )
+
+    totals = {}
+
+    if all(criterion in scores for criterion in fair_criteria):
+        fair_obtained = sum(
+            scores[c]["obtained"] for c in fair_criteria
+        )
+        fair_maximum = sum(
+            scores[c]["maximum"] for c in fair_criteria
+        )
+
+        totals["FAIR"] = {
+            "obtained": fair_obtained,
+            "maximum": fair_maximum,
+            "percentage": round(
+                100 * fair_obtained / fair_maximum, 2
+            )
+        }
+
+        report("INFO", "SchemaScope FAIR",
+               f"{fair_obtained} / {fair_maximum} "
+               f"({totals['FAIR']['percentage']}%)")
+
+    else:
+        report("WARNING", "SchemaScope FAIR",
+               "Incomplete FAIR criteria")
+
+    if scores and set(scores) == set(breakdown):
+        gross_obtained = sum(
+            s["obtained"] for s in scores.values()
+        )
+        gross_maximum = sum(
+            s["maximum"] for s in scores.values()
+        )
+
+        totals["GROSS"] = {
+            "obtained": gross_obtained,
+            "maximum": gross_maximum,
+            "percentage": round(
+                100 * gross_obtained / gross_maximum, 2
+            )
+        }
+
+        report("INFO", "SchemaScope gross score",
+               f"{gross_obtained} / {gross_maximum} "
+               f"({totals['GROSS']['percentage']}%)")
+
+    else:
+        report("WARNING", "SchemaScope gross score",
+               "Incomplete score breakdown")
+
+    anomalies = 0
+
+    expected_criteria = {
+        "findable",
+        "accessible",
+        "interoperable",
+        "reusable",
+        "quality",
+        "maintenance",
+        "adoption"
+    }
+
+    missing_criteria = expected_criteria - set(scores)
+    unexpected_criteria = set(scores) - expected_criteria
+
+    if missing_criteria or unexpected_criteria:
+        anomalies += 1
+        report(
+            "WARNING", "SchemaScope completeness",
+            f"Missing: {sorted(missing_criteria)} | "
+            f"Unexpected: {sorted(unexpected_criteria)}"
+        )
+    else:
+        report("PASS", "SchemaScope completeness",
+               "All seven criteria extracted")
+
+    comparisons = []
+
+    if "FAIR" in totals:
+        comparisons.append((
+            "FAIR",
+            evaluation.get("fair"),
+            totals["FAIR"]["obtained"]
+        ))
+    else:
+        anomalies += 1
+
+    if "GROSS" in totals:
+        comparisons.extend([
+            (
+                "Earned points",
+                evaluation.get("earned"),
+                totals["GROSS"]["obtained"]
+            ),
+            (
+                "Possible points",
+                evaluation.get("possible"),
+                totals["GROSS"]["maximum"]
+            )
+        ])
+    else:
+        anomalies += 1
+
+    for label, published, calculated in comparisons:
+        if (
+            type(published) not in (int, float)
+            or not abs(published - calculated) <= 0.01
+        ):
+            anomalies += 1
+            report("WARNING", f"SchemaScope consistency {label}",
+                   f"Published: {published} | "
+                   f"Calculated: {calculated}")
+
+    if anomalies == 0:
+        report("PASS", "SchemaScope score consistency",
+               "FAIR and raw points match published values")
+    else:
+        report("WARNING", "SchemaScope score consistency",
+               f"{anomalies} anomalies detected")
+
+    final_score = evaluation.get("score")
+    gross_score = evaluation.get("gross")
+    grade = evaluation.get("grade")
+
+    penalty = as_dict(evaluation.get("penalty"))
+    penalty_score = penalty.get("score")
+    penalty_reason = penalty.get("reason")
+
+    report("INFO", "SchemaScope published gross score",
+           gross_score)
+
+    report("INFO", "SchemaScope penalty",
+           f"{penalty_score} | {penalty_reason}")
+
+    report("INFO", "SchemaScope final score",
+           final_score)
+
+    report("INFO", "SchemaScope grade",
+           grade or "Unknown")
+
+    totals["FINAL"] = {
+        "score": final_score,
+        "gross_score": gross_score,
+        "penalty": penalty_score,
+        "penalty_reason": penalty_reason,
+        "grade": grade
+    }
+
+    MONITORING_REPORT["fairness"]["schemascope"] = {
+        "source_url": url,
+        "ontology_uri": ontology["uri"],
+        "discovered_version": discovered_version,
+        "discovered_version_iri": discovered_version_iri,
+        "evaluated_version": evaluated_version,
+        "evaluated_version_iri": evaluated_version_iri,
+        "evaluated_artifact": artifact.get("source"),
+        "retrieved_at": datetime.now(timezone.utc).isoformat(),
+        "evaluated_at": evaluated_at,
+        "run_id": run_id,
+        "rubric_version": rubric_version,
+        "evaluator_version": evaluator_version,
+        "scores": scores,
+        "totals": totals,
+        "penalty": penalty,
+        "quality": evaluation.get("quality"),
+        "oops": evaluation.get("oops"),
+        "history": history,
+        "provenance": provenance,
+        "validation": {
+            "score_consistency_anomalies": anomalies
+        },
+        "raw_response": data
+    }
+
+
+
 def main():
     with CONFIG_PATH.open(encoding="utf-8") as file:
         config = json.load(file)
