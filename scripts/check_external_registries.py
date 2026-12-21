@@ -297,8 +297,6 @@ def check_ontoportal_astro(config, release):
 
     statuses = data.get("submissionStatus") or []
 
-    statuses = data.get("submissionStatus") or []
-
     report("INFO", "OntoPortal-Astro submission ID",
            data.get("submissionId", "Unknown"))
 
@@ -694,7 +692,7 @@ def check_fair_report(config, release):
             report("WARNING", "O'FAIRe totals",
                    "Incomplete or unexpected criterion set")
             
-            check_version_synchronization(
+        check_version_synchronization(
             registry="O'FAIRe",
             indexed_version=evaluated_version,
             release=release,
@@ -1531,7 +1529,7 @@ def check_bioregistry(config, ontology, timeout):
         "mappings": data.get("mappings", {})
     })
 
-def check_zenodo(config, ontology, release, timeout):
+def check_zenodo(config, ontology, release, timeout, grace_period_hours):
     registry = "Zenodo"
 
     url = config["api_url"].format(
@@ -1661,23 +1659,12 @@ def check_zenodo(config, ontology, release, timeout):
         "Confirmed" if is_latest else "Not confirmed"
     )
 
-    synchronization = "unknown"
-
-    if release and indexed_version:
-        published_version = normalize_version(
-            release.get("tag_name") or ""
-        )
-
-        if published_version and indexed_version == published_version:
-            synchronization = "up_to_date"
-            report("PASS", f"{registry} synchronization", "Up to date")
-        else:
-            synchronization = "mismatch"
-            report(
-                "WARNING",
-                f"{registry} synchronization",
-                f"GitHub: {published_version} | Zenodo: {indexed_version}"
-            )
+    synchronization = check_version_synchronization(
+        registry=registry,
+        indexed_version=indexed_version,
+        release=release,
+        grace_period_hours=grace_period_hours
+    )
 
     publication_date = metadata.get("publication_date")
 
@@ -2187,7 +2174,8 @@ def main():
             zenodo,
             config["ontology"],
             release,
-            timeout
+            timeout,
+            config["monitoring"]["grace_period_hours"]
         )
 
     w3id = config["registries"].get("w3id", {})
