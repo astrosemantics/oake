@@ -2095,6 +2095,18 @@ def summarize_checks():
         "status_counts": counts
     }
 
+def record_execution_context():
+    MONITORING_REPORT["execution"] = {
+        "event": os.environ.get("GITHUB_EVENT_NAME", "local"),
+        "workflow": os.environ.get("GITHUB_WORKFLOW"),
+        "run_id": os.environ.get("GITHUB_RUN_ID"),
+        "run_number": os.environ.get("GITHUB_RUN_NUMBER"),
+        "run_attempt": os.environ.get("GITHUB_RUN_ATTEMPT"),
+        "repository": os.environ.get("GITHUB_REPOSITORY"),
+        "branch": os.environ.get("GITHUB_REF_NAME"),
+        "commit_sha": os.environ.get("GITHUB_SHA")
+    }
+
 
 def main():
     with CONFIG_PATH.open(encoding="utf-8") as file:
@@ -2188,6 +2200,7 @@ if __name__ == "__main__":
         exit_code = 1
     finally:
         try:
+            record_execution_context()
             summarize_checks()
 
             with REPORT_PATH.open("w", encoding="utf-8") as file:
