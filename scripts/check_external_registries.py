@@ -2083,7 +2083,8 @@ def summarize_checks():
         "PENDING": 0,
         "SKIPPED": 0,
         "ERROR": 0,
-        "UNAVAILABLE": 0
+        "UNAVAILABLE": 0,
+        "RETRY": 0
     }
 
     for check in checks:
