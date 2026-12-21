@@ -1404,12 +1404,12 @@ def check_fairsharing(config, ontology, timeout):
             accept=config["accept"]
         )
     except (FetchError, ValueError):
-        report("WARN", f"{registry} availability",
+        report("WARNING", f"{registry} availability",
                "Unable to retrieve public JSON-LD metadata")
         return
 
     if not isinstance(data, dict):
-        report("WARN", f"{registry} availability",
+        report("WARNING", f"{registry} availability",
                "Unexpected response format")
         return
 
@@ -1420,7 +1420,7 @@ def check_fairsharing(config, ontology, timeout):
     expected_uri = config["record_url"]
 
     report(
-        "PASS" if record_uri == expected_uri else "WARN",
+        "PASS" if record_uri == expected_uri else "WARNING",
         f"{registry} record identity",
         str(record_uri)
     )
@@ -1428,7 +1428,7 @@ def check_fairsharing(config, ontology, timeout):
     acronym = data.get("alternateName")
 
     report(
-        "PASS" if acronym == ontology["name"] else "WARN",
+        "PASS" if acronym == ontology["name"] else "WARNING",
         f"{registry} ontology identity",
         str(acronym)
     )
@@ -1448,7 +1448,7 @@ def check_fairsharing(config, ontology, timeout):
     )
 
     report(
-        "PASS" if homepage == expected_homepage else "WARN",
+        "PASS" if homepage == expected_homepage else "WARNING",
         f"{registry} homepage",
         str(homepage)
     )
@@ -1456,7 +1456,7 @@ def check_fairsharing(config, ontology, timeout):
     description = data.get("description")
 
     report(
-        "PASS" if description else "WARN",
+        "PASS" if description else "WARNING",
         f"{registry} description",
         "Description available" if description
         else "Description missing"
@@ -1465,7 +1465,7 @@ def check_fairsharing(config, ontology, timeout):
     publication_date = data.get("datePublished")
 
     report(
-        "PASS" if publication_date else "WARN",
+        "PASS" if publication_date else "WARNING",
         f"{registry} publication date",
         str(publication_date)
     )
@@ -1478,7 +1478,7 @@ def check_fairsharing(config, ontology, timeout):
     )
 
     report(
-        "PASS" if license_valid else "WARN",
+        "PASS" if license_valid else "WARNING",
         f"{registry} data license",
         str(license_metadata)
     )
