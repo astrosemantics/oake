@@ -2132,6 +2132,15 @@ def initialize_services(config):
 
     MONITORING_REPORT["services"] = services
 
+def set_service_status(identifier, status, message=None):
+    service = MONITORING_REPORT["services"][identifier]
+
+    service["status"] = status
+    service["updated_at"] = datetime.now(timezone.utc).isoformat()
+
+    if message is not None:
+        service["message"] = message
+
 
 def main():
     with CONFIG_PATH.open(encoding="utf-8") as file:
