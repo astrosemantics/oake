@@ -1,6 +1,6 @@
 # OAKE Roadmap
 
-**Current release** [v0.1.1](https://doi.org/10.5281/zenodo.25158234) · **Next target** v0.1.2 — FAIR consolidation
+**Current release** [v0.1.2](https://doi.org/10.5281/zenodo.25459018) · **Next target** v0.1.3 — FAIRness and Semantic Engineering Foundations
 
 The Ontology for the Astronomical Knowledge Ecosystem (OAKE) connects professional astronomy, amateur astronomy and citizen science. The first pilots use TESS-W photometers and Allsky cameras. The next step is to make the published ontology easier to find, verify and reuse.
 
@@ -16,7 +16,8 @@ The table describes objectives for the ontology. Each knowledge graph can publis
 | --- | --- | --- |
 | **0.1.0** · Published | Shared foundation | Lightweight OWL core, TESS-W and Allsky examples, a dark-sky recognition demonstrator and representative queries |
 | **0.1.1** · Published | FAIRness and publication | Improved metadata, multilingual competency questions, automated checks and a version DOI |
-| **0.1.2** · Next | FAIR consolidation | Documented reassessment, reproducible release checks and a record of unresolved external dependencies |
+| **0.1.2** · Published | FAIR consolidation | Enhanced metadata, semantic alignments, content negotiation and reproducible release checks |
+| **0.1.3** · Next | FAIRness and Semantic Engineering Foundations | Continuous FAIRness monitoring, automated external registry checks, version-aware assessments and reusable FAIRness reporting |
 | **0.2.x** | STARS4ALL / TESS-W | First sourced instance graph in 0.2.0, followed by reproducible updates and validation across more stations |
 | **0.3.x** | Allsky | One graph designed for worldwide coverage, tested first on two installations and expanded as sources permit |
 | **0.4.x** | Dark-sky designations | A time-aware territorial pilot linking certified areas to observing sites, subject to source availability and reuse rights |
@@ -195,6 +196,38 @@ The O'FAIRe score displayed by OntoPortal-Astro rose from **282.39** for v0.1.0 
 - [ ] After publication, verify the release DOI, documentation and archived files. Record the new assessment once the portal identifies v0.1.2.
 
 Repeat the relevant checks for each subsequent release. Record external delays separately so that maintainers can distinguish them from regressions in OAKE.
+
+### v0.1.3 — Continuous FAIRness Monitoring
+
+Establish a continuous, automated and version-aware FAIRness
+monitoring framework, retrieving assessment results directly
+from external ontology registries and evaluation services.
+
+The objective is to minimise manual reporting, improve
+assessment reproducibility and establish FAIRness monitoring
+as a sustainable component of the ontology lifecycle.
+
+Tracked in [issue #142](https://github.com/astrosemantics/oake/issues/142).
+
+- [x] Implement a configurable external ontology registry monitoring framework.
+- [x] Automate LOV and OntoPortal-Astro monitoring through GitHub Actions.
+- [x] Detect discrepancies between published, indexed and evaluated ontology versions.
+- [x] Retrieve O'FAIRe assessment results directly from OntoPortal-Astro.
+- [x] Extract individual scores for all 61 assessment questions and 15 criteria.
+- [x] Dynamically extract assessable (MAX1) and theoretical (MAX2) maximum scores.
+- [x] Calculate scores and percentages for each FAIR principle and the global assessment.
+- [ ] Validate assessment completeness and consistency across ontology versions.
+- [ ] Generate structured JSON and CSV assessment reports.
+- [ ] Develop an automated FAIRness dashboard with historical comparisons.
+- [ ] Extend monitoring to FOOPS!, SchemaScope and additional ontology registries.
+- [ ] Detect persistent synchronisation discrepancies and FAIRness regressions.
+- [ ] Support automated registry updates where documented interfaces permit them.
+- [ ] Document assessment provenance, retrieval dates and methodological limitations.
+- [ ] Ensure the monitoring framework can be reused by other ontology projects.
+
+The monitoring framework must distinguish ontology quality
+issues from external indexing delays, assessment limitations
+and changes in evaluation methodologies.
 
 ---
 
