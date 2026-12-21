@@ -210,6 +210,107 @@ def check_lov(config, release):
            data.get("lastModifiedInLOVAt", "Unknown"))
 
 
+def check_ontoportal_astro(config, release):
+    ontology = config["ontology"]
+    monitoring = config["monitoring"]
+    registry = config["registries"]["ontoportal_astro"]
+    timeout = monitoring["request_timeout_seconds"]
+
+    api_key = os.environ.get(registry["api_key_env"])
+
+    if not api_key:
+        report("WARNING", "OntoPortal-Astro availability",
+               "API key missing")
+        return
+
+    api_url = registry["api_url"].format(
+        acronym=registry["acronym"]
+    )
+
+    try:
+        data = fetch(api_url, timeout, api_key=api_key)
+    except FetchError as error:
+        report("UNAVAILABLE" if error.temporary else "WARNING",
+               "OntoPortal-Astro availability", str(error))
+        return
+
+    report("PASS", "OntoPortal-Astro availability",
+           "API accessible")
+
+    if data.get("URI") == ontology["uri"]:
+        report("PASS", "OntoPortal-Astro identity", data["URI"])
+    else:
+        report("ERROR", "OntoPortal-Astro identity",
+               "URI mismatch")
+        return
+
+    indexed_version = normalize_version(data.get("version") or "")
+
+    report("INFO", "OntoPortal-Astro indexed version",
+           indexed_version or "Unknown")
+
+    if not re.fullmatch(r"\d+\.\d+\.\d+", indexed_version):
+        report("WARNING", "OntoPortal-Astro synchronization",
+               "No recognizable semantic version")
+
+    elif release is None:
+        report("UNAVAILABLE", "OntoPortal-Astro synchronization",
+               "GitHub release unavailable")
+
+    else:
+        published_version = normalize_version(release["tag_name"])
+
+        published_at = datetime.fromisoformat(
+            release["published_at"].replace("Z", "+00:00")
+        )
+
+        elapsed = (
+            datetime.now(timezone.utc) - published_at
+        ).total_seconds() / 3600
+
+        if indexed_version == published_version:
+            report("PASS", "OntoPortal-Astro synchronization",
+                   "Up to date")
+
+        elif version_key(indexed_version) < version_key(published_version):
+            if elapsed < monitoring["grace_period_hours"]:
+                report("PENDING", "OntoPortal-Astro synchronization",
+                       "Within grace period")
+            else:
+                report("WARNING", "OntoPortal-Astro synchronization",
+                       "Indexed version is outdated")
+        else:
+            report("WARNING", "OntoPortal-Astro synchronization",
+                   "Indexed version is newer than GitHub release")
+
+    statuses = data.get("submissionStatus") or []
+
+    report("INFO", "OntoPortal-Astro submission ID",
+           data.get("submissionId", "Unknown"))
+
+    report("INFO", "OntoPortal-Astro processing status",
+           ", ".join(statuses) or "Unknown")
+
+    if "INDEXED" in statuses:
+        report("PASS", "OntoPortal-Astro indexing",
+               "Ontology indexed")
+    else:
+        report("PENDING", "OntoPortal-Astro indexing",
+               "Indexing not confirmed")
+
+    if data.get("hasLicense"):
+        report("PASS", "OntoPortal-Astro license",
+               str(data["hasLicense"]))
+    else:
+        report("WARNING", "OntoPortal-Astro license",
+               "No license declared")
+
+    report("INFO", "OntoPortal-Astro modification date",
+           data.get("modificationDate", "Unknown"))
+
+    report("INFO", "OntoPortal-Astro source URL",
+           data.get("pullLocation", "Unknown"))
+
 def main():
     with CONFIG_PATH.open(encoding="utf-8") as file:
         config = json.load(file)
@@ -231,6 +332,8 @@ def main():
 
     if config["registries"]["lov"]["enabled"]:
         check_lov(config, release)
+    if config["registries"]["ontoportal_astro"]["enabled"]:
+        check_ontoportal_astro(config, release)
 
     return 0 if release is not None else 1
 
