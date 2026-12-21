@@ -39,6 +39,7 @@ jobs:
         shell: bash
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ONTOPORTAL_ASTRO_API_KEY: ${{ secrets.ONTOPORTAL_ASTRO_API_KEY }}
         run: |
           set -o pipefail
           python scripts/check_external_registries.py | tee registry-monitoring-report.txt
