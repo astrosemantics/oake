@@ -31,6 +31,7 @@ class FetchError(Exception):
     def __init__(self, url, error, temporary):
         super().__init__(f"{url}: {error}")
         self.temporary = temporary
+        self.status_code = getattr(error, "code", None)
 
 
 def retry_delay(error, attempt):
