@@ -1897,6 +1897,16 @@ def main():
             timeout
         )
 
+    zenodo = config["registries"].get("zenodo", {})
+
+    if zenodo.get("enabled"):
+        check_zenodo(
+            zenodo,
+            config["ontology"],
+            release,
+            timeout
+        )
+
     return 0 if release is not None else 1
 
 
