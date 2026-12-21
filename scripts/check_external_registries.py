@@ -774,27 +774,14 @@ def check_foops(config, release):
     else:
         report("WARNING", "FOOPS! evaluated version",
                "Version could not be identified")
-
-    if release is None:
-        report("UNAVAILABLE", "FOOPS! synchronization",
-               "GitHub release unavailable")
-
-    elif evaluated_version is None:
-        report("WARNING", "FOOPS! synchronization",
-               "Evaluated version unknown")
-
-    else:
-        published_version = normalize_version(release["tag_name"])
-
-        if evaluated_version == published_version:
-            report("PASS", "FOOPS! synchronization",
-                   "Up to date")
-
-        else:
-            report("WARNING", "FOOPS! synchronization",
-                   f"Evaluated: {evaluated_version} | "
-                   f"Published: {published_version}")
     
+    check_version_synchronization(
+        registry="FOOPS!",
+        indexed_version=evaluated_version,
+        release=release,
+        grace_period_hours=config["monitoring"]["grace_period_hours"]
+    )
+        
     report("INFO", "FOOPS! checks retrieved",
            str(len(checks)))
 
