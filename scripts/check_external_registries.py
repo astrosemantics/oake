@@ -1503,6 +1503,92 @@ def check_fairsharing(config, ontology, timeout):
         "raw_response": data
     }
 
+def check_bioregistry(config, ontology, timeout):
+    registry = "Bioregistry"
+    prefix = ontology["prefix"]
+    url = config["api_url"].format(prefix=prefix)
+
+    result = {
+        "source_url": url,
+        "prefix": prefix,
+        "retrieved_at": datetime.now(timezone.utc).isoformat(),
+        "registration_status": "unknown"
+    }
+
+    MONITORING_REPORT["registries"]["bioregistry"] = result
+
+    try:
+        data = fetch(url, timeout)
+
+    except FetchError as error:
+        result["http_status"] = error.status_code
+
+        if error.status_code == 404:
+            report("PASS", f"{registry} availability", "API accessible")
+            report("PENDING", f"{registry} registration",
+                   f"Prefix {prefix} not yet found")
+            result["registration_status"] = "pending"
+        else:
+            report("WARNING", f"{registry} availability", str(error))
+
+        return
+
+    except ValueError as error:
+        report("WARNING", f"{registry} response", str(error))
+        return
+
+    if not isinstance(data, dict):
+        report("WARNING", f"{registry} response", "Invalid JSON structure")
+        return
+
+    report("PASS", f"{registry} availability", "API accessible")
+
+    result["http_status"] = 200
+    result["raw_response"] = data
+
+    if data.get("prefix") != prefix:
+        report("WARNING", f"{registry} identity", "Unexpected prefix")
+        return
+
+    report("PASS", f"{registry} registration", "Prefix registered")
+    result["registration_status"] = "registered"
+
+    expected_repository = (
+        f"https://github.com/{ontology['github_repository']}"
+    )
+
+    checks = [
+        ("prefix", data.get("prefix"), prefix),
+        ("ontology identity", data.get("name"),
+         "Ontology for the Astronomical Knowledge Ecosystem"),
+        ("URI format", data.get("uri_format"),
+         ontology["uri"] + "$1"),
+        ("homepage", data.get("homepage"),
+         "https://astrosemantics.github.io/oake/"),
+        ("repository", data.get("repository"), expected_repository),
+        ("license", data.get("license"), config["expected_license"]),
+        ("deprecation status", data.get("deprecated"), False)
+    ]
+
+    for label, observed, expected in checks:
+        if observed == expected:
+            report("PASS", f"{registry} {label}", str(observed))
+        else:
+            report(
+                "WARNING",
+                f"{registry} {label}",
+                f"Observed: {observed} | Expected: {expected}"
+            )
+
+    result.update({
+        "name": data.get("name"),
+        "uri_format": data.get("uri_format"),
+        "homepage": data.get("homepage"),
+        "repository": data.get("repository"),
+        "license": data.get("license"),
+        "deprecated": data.get("deprecated"),
+        "mappings": data.get("mappings", {})
+    })
 
 def main():
     with CONFIG_PATH.open(encoding="utf-8") as file:
