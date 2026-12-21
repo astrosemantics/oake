@@ -389,6 +389,84 @@ def extract_fair_criterion_scores(html):
 
     return scores
 
+def load_fair_reference(config):
+    registry = config["registries"]["ontoportal_astro"]
+    timeout = config["monitoring"]["request_timeout_seconds"]
+    url = registry.get("fair_config_url")
+
+    if not url:
+        report("WARNING", "O'FAIRe reference",
+               "Configuration URL missing")
+        return None
+
+    try:
+        data = fetch_json(url, timeout)
+    except (FetchError, ValueError) as error:
+        report("UNAVAILABLE", "O'FAIRe reference", str(error))
+        return None
+
+    reference = {}
+
+    def extract_criteria(node):
+        if not isinstance(node, dict):
+            return
+
+        for key, value in node.items():
+            if not isinstance(value, dict):
+                continue
+
+            if (
+                re.fullmatch(r"[FAIR]\d+", key)
+                and "maxCredits" in value
+                and "portalMaxCredits" in value
+            ):
+                if key in reference:
+                    raise ValueError(f"Duplicate criterion: {key}")
+
+                reference[key] = {
+                    "max1": float(value["portalMaxCredits"]),
+                    "max2": float(value["maxCredits"])
+                }
+            else:
+                extract_criteria(value)
+
+    try:
+        extract_criteria(data)
+    except (ValueError, TypeError) as error:
+        report("WARNING", "O'FAIRe reference", str(error))
+        return None
+
+    expected = {
+        "F1", "F2", "F3", "F4",
+        "A1", "A11", "A12", "A2",
+        "I1", "I2", "I3",
+        "R1", "R11", "R12", "R13"
+    }
+
+    if set(reference) != expected:
+        report("WARNING", "O'FAIRe reference",
+               f"Unexpected criterion set: {sorted(reference)}")
+        return None
+
+    report("PASS", "O'FAIRe reference",
+           f"{len(reference)} criteria loaded")
+
+    report("INFO", "O'FAIRe reference source", url)
+
+    for criterion, score in reference.items():
+        report("INFO", f"O'FAIRe reference {criterion}",
+               f"MAX1: {score['max1']} | MAX2: {score['max2']}")
+
+    max1 = sum(s["max1"] for s in reference.values())
+    max2 = sum(s["max2"] for s in reference.values())
+
+    report("INFO", "O'FAIRe reference GLOBAL",
+           f"MAX1: {max1} | MAX2: {max2}")
+
+    return reference
+
+
+
 def validate_fair_scores(scores, criteria):
     anomalies = 0
     tolerance = 0.02
@@ -476,6 +554,7 @@ def check_fair_report(config, release):
 
         criteria = extract_fair_criterion_scores(html)
         validate_fair_scores(scores, criteria)
+        reference = load_fair_reference(config)
 
         report("INFO", "O'FAIRe criteria extracted",
                str(len(criteria)))
