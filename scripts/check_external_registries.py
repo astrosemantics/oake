@@ -9,7 +9,7 @@ from email.utils import parsedate_to_datetime
 from urllib.error import HTTPError, URLError
 from datetime import datetime, timezone
 from pathlib import Path
-from urllib.request import Request, urlopen
+from urllib.request import Request, urlopen, build_opener, HTTPRedirectHandler
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -1843,6 +1843,52 @@ def check_zenodo(config, ontology, release, timeout):
         "statistics": stats,
         "raw_response": record
     })
+
+def inspect_http_headers(url, timeout, accept=None, follow_redirects=True):
+
+    class NoRedirect(HTTPRedirectHandler):
+        def redirect_request(self, req, fp, code, msg, headers,
+                             newurl):
+            return None
+
+    headers = {
+        "User-Agent": "OAKE-Registry-Monitoring/1.0"
+    }
+
+    if accept:
+        headers["Accept"] = accept
+
+    request = Request(url, headers=headers, method="HEAD")
+
+    opener = (
+        build_opener()
+        if follow_redirects
+        else build_opener(NoRedirect())
+    )
+
+    try:
+        with opener.open(request, timeout=timeout) as response:
+            return {
+                "status": response.status,
+                "url": response.geturl(),
+                "headers": {
+                    key.lower(): value
+                    for key, value in response.headers.items()
+                }
+            }
+
+    except HTTPError as error:
+        return {
+            "status": error.code,
+            "url": error.geturl(),
+            "headers": {
+                key.lower(): value
+                for key, value in error.headers.items()
+            }
+        }
+
+    except (URLError, TimeoutError, ConnectionError) as error:
+        raise FetchError(url, error, temporary=True) from error
 
 
 def main():
