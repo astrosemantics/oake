@@ -266,6 +266,7 @@ def check_ontoportal_astro(config, release):
     api_key = os.environ.get(registry["api_key_env"])
 
     if not api_key:
+        set_service_status("ontoportal_astro", "SKIPPED", "API key missing")
         report("WARNING", "OntoPortal-Astro availability",
                "API key missing")
         return
@@ -277,10 +278,21 @@ def check_ontoportal_astro(config, release):
     try:
         data = fetch(api_url, timeout, api_key=api_key)
     except FetchError as error:
+        set_service_status("ontoportal_astro", "UNAVAILABLE", str(error))
         report("UNAVAILABLE" if error.temporary else "WARNING",
                "OntoPortal-Astro availability", str(error))
         return
+    except ValueError as error:
+        set_service_status("ontoportal_astro", "ERROR", str(error))
+        report("ERROR", "OntoPortal-Astro response", str(error))
+        return
 
+    if not isinstance(data, dict):
+        set_service_status("ontoportal_astro", "ERROR", "Invalid API response")
+        report("ERROR", "OntoPortal-Astro response", "Invalid API response")
+        return
+
+    set_service_status("ontoportal_astro", "AVAILABLE")
     report("PASS", "OntoPortal-Astro availability",
            "API accessible")
 
