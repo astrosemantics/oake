@@ -55,7 +55,8 @@ def retry_delay(error, attempt):
     return delay
 
 
-def fetch(url, timeout, as_json=True, api_key=None, as_text=False):
+def fetch(url, timeout, as_json=True, api_key=None, as_text=False,
+          method="GET", payload=None):
     headers = {"User-Agent": "Ontology-Registry-Monitor/1.1"}
     if as_json:
         headers["Accept"] = "application/json"
@@ -69,9 +70,20 @@ def fetch(url, timeout, as_json=True, api_key=None, as_text=False):
             raise ValueError("Invalid OntoPortal-Astro API URL")
         headers["Authorization"] = f"apikey token={api_key}"
     
+    body = None
+
+    if payload is not None:
+        body = json.dumps(payload).encode("utf-8")
+        headers["Content-Type"] = "application/json"
+        
     for attempt in range(3):
         try:
-            request = Request(url, headers=headers)
+            request = Request(
+                url,
+                data=body,
+                headers=headers,
+                method=method
+            )
             if api_key:
                 request.remove_header("Authorization")
                 request.add_unredirected_header(
@@ -96,7 +108,7 @@ def fetch(url, timeout, as_json=True, api_key=None, as_text=False):
                                  or "rate limit" in str(error.reason).lower())))
             else:
                 temporary = True
-            if not temporary or attempt == 2:
+            if not temporary or attempt == 2 or method.upper() == "POST":
                 raise FetchError(url, error, temporary) from error
             delay = retry_delay(error, attempt)
             if delay > 60:
