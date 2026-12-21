@@ -343,22 +343,52 @@ def extract_fair_criterion_scores(html):
     pattern = (
         r"<div\b[^>]*\bid=['\"]([FAIR]\d+)['\"][^>]*>"
         r"(?:(?!<div\b[^>]*\bid=['\"][FAIR]\d+['\"]).)*?"
-        r"<div\b[^>]*class=['\"]progress-bar bg-obtained_color['\"][^>]*>"
-        r"\s*(\d+(?:\.\d+)?)\s*\((\d+(?:\.\d+)?)%\)\s*</div>"
+        r"<h5\b[^>]*>(.*?)</h5>"
+    )
+
+    bar_pattern = (
+        r"<div\b[^>]*class=['\"]progress-bar "
+        r"bg-(obtained|not-obtained|non-applicable)_color"
+        r"['\"][^>]*>\s*(\d+(?:\.\d+)?)"
+        r"\s*\((\d+(?:\.\d+)?)%\)\s*</div>"
     )
 
     scores = {}
 
-    for criterion, obtained, percentage in re.findall(
-        pattern, html, re.DOTALL
-    ):
+    for criterion, block in re.findall(pattern, html, re.DOTALL):
+        bars = re.findall(bar_pattern, block)
+
+        if not bars:
+            continue
+
+        values = {
+            kind: float(value)
+            for kind, value, percentage in bars
+        }
+
+        obtained = values.get("obtained", 0.0)
+        not_obtained = values.get("not-obtained", 0.0)
+        non_applicable = values.get("non-applicable", 0.0)
+
+        max1 = round(obtained + not_obtained, 2)
+        max2 = round(max1 + non_applicable, 2)
+
         scores[criterion] = {
-            "obtained": float(obtained),
-            "percentage": float(percentage)
+            "obtained": obtained,
+            "not_obtained": not_obtained,
+            "non_applicable": non_applicable,
+            "max1": max1,
+            "max2": max2,
+            "percentage_max1": round(100 * obtained / max1, 2) if max1 else None,
+            "percentage_max2": round(100 * obtained / max2, 2) if max2 else None,
+            "percentage": next(
+                (float(p) for k, v, p in bars if k == "obtained"),
+                0.0
+            )
         }
 
     return scores
-
+    
 def check_fair_report(config, release):
     registry = config["registries"]["ontoportal_astro"]
     timeout = config["monitoring"]["request_timeout_seconds"]
@@ -412,7 +442,8 @@ def check_fair_report(config, release):
 
         for criterion, score in criteria.items():
             report("INFO", f"O'FAIRe {criterion}",
-                   f"{score['obtained']} ({score['percentage']}%)")
+                   f"{score['obtained']} / {score['max1']} (MAX1: {score['percentage_max1']}%) | "
+                   f"{score['obtained']} / {score['max2']} (MAX2: {score['percentage_max2']}%)")
         
         if release is None:
             report("UNAVAILABLE", "O'FAIRe synchronization",
