@@ -388,7 +388,46 @@ def extract_fair_criterion_scores(html):
         }
 
     return scores
-    
+
+def validate_fair_scores(scores, criteria):
+    anomalies = 0
+    tolerance = 0.02
+
+    for question, score in scores.items():
+        obtained = score["obtained"]
+        maximum = score["maximum"]
+
+        if obtained < 0 or obtained > maximum + tolerance:
+            anomalies += 1
+            report("WARNING", f"O'FAIRe consistency {question}",
+                   f"Invalid score: {obtained} / {maximum}")
+
+    for criterion, score in criteria.items():
+        obtained = score["obtained"]
+        max1 = score["max1"]
+        max2 = score["max2"]
+
+        if not 0 <= obtained <= max1 + tolerance:
+            anomalies += 1
+            report("WARNING", f"O'FAIRe consistency {criterion}",
+                   f"Obtained score exceeds MAX1: {obtained} / {max1}")
+
+        if max1 > max2 + tolerance:
+            anomalies += 1
+            report("WARNING", f"O'FAIRe consistency {criterion}",
+                   f"MAX1 exceeds MAX2: {max1} / {max2}")
+
+    if anomalies == 0:
+        report("PASS", "O'FAIRe internal score consistency",
+               "No internal score-bound anomalies detected")
+    else:
+        report("WARNING", "O'FAIRe internal score consistency",
+               f"{anomalies} anomalies detected")
+
+    return anomalies
+
+
+
 def check_fair_report(config, release):
     registry = config["registries"]["ontoportal_astro"]
     timeout = config["monitoring"]["request_timeout_seconds"]
@@ -436,6 +475,7 @@ def check_fair_report(config, release):
                    f"{score['obtained']} / {score['maximum']}")
 
         criteria = extract_fair_criterion_scores(html)
+        validate_fair_scores(scores, criteria)
 
         report("INFO", "O'FAIRe criteria extracted",
                str(len(criteria)))
