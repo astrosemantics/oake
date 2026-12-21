@@ -1633,6 +1633,15 @@ def main():
             timeout
         )
 
+    bioregistry = config["registries"].get("bioregistry", {})
+
+    if bioregistry.get("enabled"):
+        check_bioregistry(
+            bioregistry,
+            config["ontology"],
+            timeout
+        )
+
     return 0 if release is not None else 1
 
 
