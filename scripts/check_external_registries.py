@@ -1,0 +1,170 @@
+"""Monitor external ontology registries."""
+
+import json
+import re
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+from urllib.request import Request, urlopen
+
+
+ROOT = Path(__file__).resolve().parents[1]
+CONFIG_PATH = ROOT / "config" / "external_registries.json"
+
+
+def fetch_json(url, timeout):
+    request = Request(
+        url,
+        headers={
+            "Accept": "application/json",
+            "User-Agent": "Ontology-Registry-Monitor/1.0"
+        }
+    )
+    with urlopen(request, timeout=timeout) as response:
+        return json.load(response)
+
+
+def normalize_version(version):
+    return version.strip().lstrip("vV")
+
+
+def version_key(version):
+    return tuple(
+        int(part)
+        for part in normalize_version(version).split(".")
+    )
+
+
+def report(status, check, message):
+    print(f"[{status}] {check}: {message}")
+
+
+def check_lov(config, release):
+    ontology = config["ontology"]
+    monitoring = config["monitoring"]
+    lov = config["registries"]["lov"]
+    timeout = monitoring["request_timeout_seconds"]
+
+    api_url = lov["api_url"].format(
+        prefix=ontology["prefix"]
+    )
+
+    data = fetch_json(api_url, timeout)
+    report("PASS", "LOV availability", "API accessible")
+
+    if data.get("uri") == ontology["uri"]:
+        report("PASS", "Ontology identity", data["uri"])
+    else:
+        report("ERROR", "Ontology identity", "URI mismatch")
+
+    published_version = normalize_version(release["tag_name"])
+
+    versions = [
+        item for item in data.get("versions", [])
+        if re.fullmatch(
+            r"[vV]?\d+\.\d+\.\d+",
+            item.get("name") or ""
+        )
+    ]
+
+    if versions:
+        latest = max(
+            versions,
+            key=lambda item: version_key(item["name"])
+        )
+
+        indexed_version = normalize_version(latest["name"])
+
+        report("INFO", "Published version", published_version)
+        report("INFO", "LOV indexed version", indexed_version)
+
+        published_at = datetime.fromisoformat(
+            release["published_at"].replace("Z", "+00:00")
+        )
+
+        elapsed = (
+            datetime.now(timezone.utc) - published_at
+        ).total_seconds() / 3600
+
+        if indexed_version == published_version:
+            report("PASS", "Version synchronization", "Up to date")
+        elif version_key(indexed_version) < version_key(published_version):
+            if elapsed < monitoring["grace_period_hours"]:
+                report("PENDING", "Version synchronization",
+                       "Within grace period")
+            else:
+                report("WARNING", "Version synchronization",
+                       "LOV version is outdated")
+        else:
+            report("WARNING", "Version synchronization",
+                   "LOV version is newer than GitHub release")
+
+        archive_url = latest.get("fileURL")
+
+        if archive_url:
+            try:
+                request = Request(
+                    archive_url,
+                    headers={"User-Agent": "Ontology-Registry-Monitor/1.0"}
+                )
+                with urlopen(request, timeout=timeout) as response:
+                    response.read(1)
+
+                report("PASS", "Archived distribution", archive_url)
+
+            except Exception as error:
+                report("WARNING", "Archived distribution", str(error))
+        else:
+            report("WARNING", "Archived distribution", "Missing URL")
+
+    else:
+        report("WARNING", "Indexed version",
+               "No recognizable semantic version")
+
+    source_url = data.get("isDefinedBy", "")
+
+    if re.search(r"/v?\d+\.\d+\.\d+/", source_url):
+        report("WARNING", "Source URL",
+               f"Version-specific URL: {source_url}")
+    elif source_url:
+        report("INFO", "Source URL", source_url)
+    else:
+        report("WARNING", "Source URL", "Missing URL")
+
+    if data.get("license"):
+        report("PASS", "License metadata", str(data["license"]))
+    else:
+        report("WARNING", "License metadata",
+               "No license declared in LOV metadata")
+
+    report("INFO", "Last LOV update",
+           data.get("lastModifiedInLOVAt", "Unknown"))
+
+
+def main():
+    with CONFIG_PATH.open(encoding="utf-8") as file:
+        config = json.load(file)
+
+    repository = config["ontology"]["github_repository"]
+    timeout = config["monitoring"]["request_timeout_seconds"]
+
+    release = fetch_json(
+        f"https://api.github.com/repos/{repository}/releases/latest",
+        timeout
+    )
+
+    print("External ontology registries monitoring")
+    print("=" * 50)
+
+    if config["registries"]["lov"]["enabled"]:
+        check_lov(config, release)
+
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except Exception as error:
+        report("ERROR", "Monitoring", str(error))
+        sys.exit(1)
