@@ -3,6 +3,7 @@
 import json
 import re
 import sys
+import os
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
@@ -13,13 +14,18 @@ CONFIG_PATH = ROOT / "config" / "external_registries.json"
 
 
 def fetch_json(url, timeout):
-    request = Request(
-        url,
-        headers={
-            "Accept": "application/json",
-            "User-Agent": "Ontology-Registry-Monitor/1.0"
-        }
-    )
+    headers = {
+        "Accept": "application/json",
+        "User-Agent": "Ontology-Registry-Monitor/1.0"
+    }
+
+    if url.startswith("https://api.github.com/"):
+        token = os.environ.get("GITHUB_TOKEN")
+        if token:
+            headers["Authorization"] = f"Bearer {token}"
+
+    request = Request(url, headers=headers)
+
     with urlopen(request, timeout=timeout) as response:
         return json.load(response)
 
