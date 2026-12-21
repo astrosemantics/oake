@@ -339,6 +339,26 @@ def extract_fair_question_scores(html):
 
     return scores
 
+def extract_fair_criterion_scores(html):
+    pattern = (
+        r"<div\b[^>]*\bid=['\"]([FAIR]\d+)['\"][^>]*>"
+        r"(?:(?!<div\b[^>]*\bid=['\"][FAIR]\d+['\"]).)*?"
+        r"<div\b[^>]*class=['\"]progress-bar bg-obtained_color['\"][^>]*>"
+        r"\s*(\d+(?:\.\d+)?)\s*\((\d+(?:\.\d+)?)%\)\s*</div>"
+    )
+
+    scores = {}
+
+    for criterion, obtained, percentage in re.findall(
+        pattern, html, re.DOTALL
+    ):
+        scores[criterion] = {
+            "obtained": float(obtained),
+            "percentage": float(percentage)
+        }
+
+    return scores
+
 def check_fair_report(config, release):
     registry = config["registries"]["ontoportal_astro"]
     timeout = config["monitoring"]["request_timeout_seconds"]
@@ -384,6 +404,15 @@ def check_fair_report(config, release):
         for question, score in scores.items():
             report("INFO", f"O'FAIRe {question}",
                    f"{score['obtained']} / {score['maximum']}")
+
+        criteria = extract_fair_criterion_scores(html)
+
+        report("INFO", "O'FAIRe criteria extracted",
+               str(len(criteria)))
+
+        for criterion, score in criteria.items():
+            report("INFO", f"O'FAIRe {criterion}",
+                   f"{score['obtained']} ({score['percentage']}%)")
         
         if release is None:
             report("UNAVAILABLE", "O'FAIRe synchronization",
