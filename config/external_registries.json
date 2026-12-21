@@ -80,6 +80,27 @@
         "evaluation_history",
         "evaluation_provenance"
       ]
+    },
+    "fairsharing": {
+      "name": "FAIRsharing",
+      "enabled": true,
+      "record_id": "9536",
+      "record_url": "https://fairsharing.org/9536",
+      "api_url": "https://fairsharing.org/{record_id}",
+      "request_method": "GET",
+      "accept": "application/ld+json",
+      "data_license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution_url": "https://fairsharing.org",
+      "attribution_logo": "https://api.fairsharing.org/img/fairsharing-attribution.svg",
+      "checks": [
+        "availability",
+        "record_identity",
+        "ontology_identity",
+        "homepage",
+        "description",
+        "publication_date",
+        "data_license"
+      ]
     }
   }
 }
