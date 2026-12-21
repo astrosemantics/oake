@@ -4,6 +4,9 @@ import json
 import re
 import sys
 import os
+import time
+from email.utils import parsedate_to_datetime
+from urllib.error import HTTPError, URLError
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
@@ -13,21 +16,68 @@ ROOT = Path(__file__).resolve().parents[1]
 CONFIG_PATH = ROOT / "config" / "external_registries.json"
 
 
-def fetch_json(url, timeout):
-    headers = {
-        "Accept": "application/json",
-        "User-Agent": "Ontology-Registry-Monitor/1.0"
-    }
+class FetchError(Exception):
+    def __init__(self, url, error, temporary):
+        super().__init__(f"{url}: {error}")
+        self.temporary = temporary
 
+
+def retry_delay(error, attempt):
+    delay = 5 * 2 ** attempt
+    if isinstance(error, HTTPError):
+        headers = error.headers or {}
+        value = headers.get("Retry-After")
+        if value:
+            try:
+                delay = max(delay, float(value))
+            except ValueError:
+                try:
+                    delay = max(delay, (parsedate_to_datetime(value) -
+                                         datetime.now(timezone.utc)).total_seconds())
+                except (ValueError, TypeError, OverflowError):
+                    pass
+        if headers.get("X-RateLimit-Remaining") == "0":
+            try:
+                delay = max(delay, float(headers["X-RateLimit-Reset"]) - time.time())
+            except (KeyError, ValueError, TypeError):
+                pass
+    return delay
+
+
+def fetch(url, timeout, as_json=True):
+    headers = {"User-Agent": "Ontology-Registry-Monitor/1.1"}
+    if as_json:
+        headers["Accept"] = "application/json"
     if url.startswith("https://api.github.com/"):
         token = os.environ.get("GITHUB_TOKEN")
         if token:
             headers["Authorization"] = f"Bearer {token}"
 
-    request = Request(url, headers=headers)
+    for attempt in range(3):
+        try:
+            with urlopen(Request(url, headers=headers), timeout=timeout) as response:
+                return json.load(response) if as_json else response.read(1)
+        except (HTTPError, URLError, TimeoutError, ConnectionError) as error:
+            if isinstance(error, HTTPError):
+                h = error.headers or {}
+                temporary = (error.code in (408, 429) or 500 <= error.code < 600
+                             or (error.code == 403 and (
+                                 h.get("X-RateLimit-Remaining") == "0"
+                                 or h.get("Retry-After")
+                                 or "rate limit" in str(error.reason).lower())))
+            else:
+                temporary = True
+            if not temporary or attempt == 2:
+                raise FetchError(url, error, temporary) from error
+            delay = retry_delay(error, attempt)
+            if delay > 60:
+                raise FetchError(url, f"{error}; retry deferred ({delay:.0f}s)", True) from error
+            report("RETRY", "HTTP request", f"{url}: {error}; retry in {delay:.0f}s")
+            time.sleep(delay)
 
-    with urlopen(request, timeout=timeout) as response:
-        return json.load(response)
+
+def fetch_json(url, timeout):
+    return fetch(url, timeout)
 
 
 def normalize_version(version):
@@ -55,7 +105,11 @@ def check_lov(config, release):
         prefix=ontology["prefix"]
     )
 
-    data = fetch_json(api_url, timeout)
+    try:
+        data = fetch_json(api_url, timeout)
+    except FetchError as error:
+        report("UNAVAILABLE" if error.temporary else "WARNING", "LOV availability", str(error))
+        return
     report("PASS", "LOV availability", "API accessible")
 
     if data.get("uri") == ontology["uri"]:
@@ -63,7 +117,7 @@ def check_lov(config, release):
     else:
         report("ERROR", "Ontology identity", "URI mismatch")
 
-    published_version = normalize_version(release["tag_name"])
+    published_version = normalize_version(release["tag_name"]) if release else None
 
     versions = [
         item for item in data.get("versions", [])
@@ -84,42 +138,40 @@ def check_lov(config, release):
         report("INFO", "Published version", published_version)
         report("INFO", "LOV indexed version", indexed_version)
 
-        published_at = datetime.fromisoformat(
-            release["published_at"].replace("Z", "+00:00")
-        )
+        if release is None:
+            report("UNAVAILABLE", "Version synchronization", "GitHub release unavailable")
+        else:
+            published_at = datetime.fromisoformat(
+                release["published_at"].replace("Z", "+00:00")
+            )
 
-        elapsed = (
-            datetime.now(timezone.utc) - published_at
-        ).total_seconds() / 3600
+            elapsed = (
+                datetime.now(timezone.utc) - published_at
+            ).total_seconds() / 3600
 
-        if indexed_version == published_version:
-            report("PASS", "Version synchronization", "Up to date")
-        elif version_key(indexed_version) < version_key(published_version):
-            if elapsed < monitoring["grace_period_hours"]:
-                report("PENDING", "Version synchronization",
-                       "Within grace period")
+            if indexed_version == published_version:
+                report("PASS", "Version synchronization", "Up to date")
+            elif version_key(indexed_version) < version_key(published_version):
+                if elapsed < monitoring["grace_period_hours"]:
+                    report("PENDING", "Version synchronization",
+                           "Within grace period")
+                else:
+                    report("WARNING", "Version synchronization",
+                           "LOV version is outdated")
             else:
                 report("WARNING", "Version synchronization",
-                       "LOV version is outdated")
-        else:
-            report("WARNING", "Version synchronization",
-                   "LOV version is newer than GitHub release")
+                       "LOV version is newer than GitHub release")
 
         archive_url = latest.get("fileURL")
 
         if archive_url:
             try:
-                request = Request(
-                    archive_url,
-                    headers={"User-Agent": "Ontology-Registry-Monitor/1.0"}
-                )
-                with urlopen(request, timeout=timeout) as response:
-                    response.read(1)
+                fetch(archive_url, timeout, as_json=False)
 
                 report("PASS", "Archived distribution", archive_url)
 
-            except Exception as error:
-                report("WARNING", "Archived distribution", str(error))
+            except FetchError as error:
+                report("UNAVAILABLE" if error.temporary else "WARNING", "Archived distribution", str(error))
         else:
             report("WARNING", "Archived distribution", "Missing URL")
 
@@ -154,18 +206,22 @@ def main():
     repository = config["ontology"]["github_repository"]
     timeout = config["monitoring"]["request_timeout_seconds"]
 
-    release = fetch_json(
-        f"https://api.github.com/repos/{repository}/releases/latest",
-        timeout
-    )
-
     print("External ontology registries monitoring")
     print("=" * 50)
+
+    try:
+        release = fetch_json(
+            f"https://api.github.com/repos/{repository}/releases/latest",
+            timeout
+        )
+    except FetchError as error:
+        report("UNAVAILABLE" if error.temporary else "ERROR", "GitHub release", str(error))
+        release = None
 
     if config["registries"]["lov"]["enabled"]:
         check_lov(config, release)
 
-    return 0
+    return 0 if release is not None else 1
 
 
 if __name__ == "__main__":
