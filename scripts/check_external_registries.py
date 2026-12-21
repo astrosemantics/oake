@@ -318,6 +318,27 @@ def check_ontoportal_astro(config, release):
     report("INFO", "OntoPortal-Astro source URL",
            data.get("pullLocation", "Unknown"))
 
+def extract_fair_question_scores(html):
+    pattern = (
+        r"<div\b[^>]*\bid=['\"]([FAIR]\d+Q\d+)['\"][^>]*>"
+        r"(?:(?!<div\b[^>]*\bid=['\"][FAIR]\d+Q\d+['\"]).)*?"
+        r"<span\b[^>]*class=['\"]badge badge-pill badge-light['\"][^>]*>"
+        r"\s*(\d+(?:\.\d+)?)\s*/\s*(\d+(?:\.\d+)?)\s*</span>"
+    )
+
+    scores = {}
+
+    for question, obtained, maximum in re.findall(pattern, html, re.DOTALL):
+        if question in scores:
+            raise ValueError(f"Duplicate FAIR question: {question}")
+
+        scores[question] = {
+            "obtained": float(obtained),
+            "maximum": float(maximum)
+        }
+
+    return scores
+
 def check_fair_report(config, release):
     registry = config["registries"]["ontoportal_astro"]
     timeout = config["monitoring"]["request_timeout_seconds"]
@@ -354,6 +375,16 @@ def check_fair_report(config, release):
         evaluated_version = versions.pop()
         report("INFO", "O'FAIRe evaluated version",
                evaluated_version)
+
+        scores = extract_fair_question_scores(html)
+
+        report("INFO", "O'FAIRe questions extracted",
+               str(len(scores)))
+
+        for question, score in scores.items():
+            report("INFO", f"O'FAIRe {question}",
+                   f"{score['obtained']} / {score['maximum']}")
+        
         if release is None:
             report("UNAVAILABLE", "O'FAIRe synchronization",
                    "GitHub release unavailable")
