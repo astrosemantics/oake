@@ -415,15 +415,18 @@ def load_fair_reference(config):
             if not isinstance(value, dict):
                 continue
 
+            
             if (
-                re.fullmatch(r"[FAIR]\d+", key)
+                re.fullmatch(r"[FAIR]\d+(?:\.\d+)?", key)
                 and "maxCredits" in value
                 and "portalMaxCredits" in value
             ):
-                if key in reference:
-                    raise ValueError(f"Duplicate criterion: {key}")
+                criterion = key.replace(".", "")
 
-                reference[key] = {
+                if criterion in reference:
+                    raise ValueError(f"Duplicate criterion: {criterion}")
+
+                reference[criterion] = {
                     "max1": float(value["portalMaxCredits"]),
                     "max2": float(value["maxCredits"])
                 }
