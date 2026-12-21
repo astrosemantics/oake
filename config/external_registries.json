@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "ontology": {
+    "name": "OAKE",
+    "prefix": "oake",
+    "uri": "https://w3id.org/astrosemantics/oake/",
+    "github_repository": "astrosemantics/oake"
+  },
+  "monitoring": {
+    "grace_period_hours": 72,
+    "request_timeout_seconds": 30
+  },
+  "registries": {
+    "lov": {
+      "name": "Linked Open Vocabularies",
+      "enabled": true,
+      "record_url": "https://lov.linkeddata.es/dataset/vocabs/oake",
+      "checks": [
+        "availability",
+        "indexed_version"
+      ]
+    }
+  }
+}
