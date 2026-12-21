@@ -1553,14 +1553,22 @@ def check_zenodo(config, ontology, release, timeout, grace_period_hours):
     try:
         data = fetch(url, timeout)
 
-    except (FetchError, ValueError) as error:
+    except FetchError as error:
+        set_service_status("zenodo", "UNAVAILABLE", str(error))
         report("WARNING", f"{registry} availability", str(error))
         return
 
+    except ValueError as error:
+        set_service_status("zenodo", "ERROR", str(error))
+        report("WARNING", f"{registry} response", str(error))
+        return
+
     if not isinstance(data, dict):
+        set_service_status("zenodo", "ERROR", "Invalid JSON structure")
         report("WARNING", f"{registry} response", "Invalid JSON structure")
         return
 
+    set_service_status("zenodo", "AVAILABLE")
     report("PASS", f"{registry} availability", "API accessible")
 
     hits = data.get("hits", {})
@@ -2033,6 +2041,35 @@ def check_w3id(config, ontology, release, timeout):
             "UNAVAILABLE",
             f"{registry} default resolution",
             str(error)
+        )
+
+    all_formats = (
+        list(result["formats"].values())
+        + list(result["versioned_formats"].values())
+    )
+
+    successful_formats = sum(
+        1 for details in all_formats
+        if details.get("final_status") == 200
+    )
+
+    total_formats = len(all_formats)
+
+    default_available = (
+        result.get("default_resolution", {}).get("status") == 200
+    )
+
+    if successful_formats > 0 or default_available:
+        set_service_status(
+            "w3id",
+            "AVAILABLE",
+            f"{successful_formats}/{total_formats} formats accessible"
+        )
+    else:
+        set_service_status(
+            "w3id",
+            "UNAVAILABLE",
+            "No successful resolution"
         )
 
 def get_release_age_hours(release):
