@@ -132,6 +132,58 @@
         "usage_statistics"
       ]
     },
+        "w3id": {
+      "name": "W3ID",
+      "enabled": true,
+      "version_uri_template": "{ontology_uri}{version}",
+      "distribution_base_url": "https://astrosemantics.github.io/oake/",
+      "request_method": "HEAD",
+      "formats": {
+        "turtle": {
+          "accept": "text/turtle",
+          "filename": "ontology.ttl",
+          "expected_redirect": 303
+        },
+        "rdfxml": {
+          "accept": "application/rdf+xml",
+          "filename": "ontology.owl",
+          "expected_redirect": 303
+        },
+        "jsonld": {
+          "accept": "application/ld+json",
+          "filename": "ontology.jsonld",
+          "expected_redirect": 303
+        },
+        "ntriples": {
+          "accept": "application/n-triples",
+          "filename": "ontology.nt",
+          "expected_redirect": 303
+        },
+        "n3": {
+          "accept": "text/n3",
+          "filename": "ontology.n3",
+          "expected_redirect": 303
+        },
+        "html": {
+          "accept": "text/html",
+          "filename": "",
+          "expected_redirect": 302
+        }
+      },
+      "checks": [
+        "availability",
+        "persistent_uri",
+        "version_uri",
+        "content_negotiation",
+        "redirect_status",
+        "redirect_destination",
+        "final_http_status",
+        "content_type",
+        "content_length",
+        "vary_accept",
+        "default_resolution"
+      ]
+    },
     "bioregistry": {
       "name": "Bioregistry",
       "enabled": true,
