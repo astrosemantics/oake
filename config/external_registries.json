@@ -29,6 +29,8 @@
       "name": "OntoPortal-Astro",
       "enabled": false,
       "acronym": "OAKE",
+      "api_url": "https://data.ontoportal-astro.eu/ontologies/{acronym}/latest_submission?include=all",
+      "fair_report_url": "https://ontoportal-astro.eu/ajax/fair_score/html/?ontologies={acronym}",
       "api_key_env": "ONTOPORTAL_ASTRO_API_KEY",
       "checks": [
         "availability",
