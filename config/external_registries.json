@@ -24,6 +24,21 @@
         "archived_distribution",
         "license_metadata"
       ]
+    },
+    "ontoportal_astro": {
+      "name": "OntoPortal-Astro",
+      "enabled": false,
+      "acronym": "OAKE",
+      "api_key_env": "ONTOPORTAL_ASTRO_API_KEY",
+      "checks": [
+        "availability",
+        "ontology_identity",
+        "indexed_version",
+        "processing_status",
+        "fairness_score",
+        "last_submission_date",
+        "license_metadata"
+      ]
     }
   }
 }
