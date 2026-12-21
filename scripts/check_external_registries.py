@@ -444,6 +444,47 @@ def check_fair_report(config, release):
             report("INFO", f"O'FAIRe {criterion}",
                    f"{score['obtained']} / {score['max1']} (MAX1: {score['percentage_max1']}%) | "
                    f"{score['obtained']} / {score['max2']} (MAX2: {score['percentage_max2']}%)")
+
+        expected_criteria = {
+            "F1", "F2", "F3", "F4",
+            "A1", "A11", "A12", "A2",
+            "I1", "I2", "I3",
+            "R1", "R11", "R12", "R13"
+        }
+
+        if set(criteria) == expected_criteria:
+            totals = {}
+
+            for principle in ("F", "A", "I", "R"):
+                selected = [
+                    score for criterion, score in criteria.items()
+                    if criterion.startswith(principle)
+                ]
+
+                totals[principle] = {
+                    key: round(sum(s[key] for s in selected), 2)
+                    for key in ("obtained", "max1", "max2")
+                }
+
+            totals["GLOBAL"] = {
+                key: round(sum(s[key] for s in totals.values()), 2)
+                for key in ("obtained", "max1", "max2")
+            }
+
+            for principle, score in totals.items():
+                obtained = score["obtained"]
+                max1 = score["max1"]
+                max2 = score["max2"]
+
+                pct1 = round(100 * obtained / max1, 2) if max1 else 0
+                pct2 = round(100 * obtained / max2, 2) if max2 else 0
+
+                report("INFO", f"O'FAIRe {principle}",
+                       f"{obtained} / {max1} (MAX1: {pct1}%) | "
+                       f"{obtained} / {max2} (MAX2: {pct2}%)")
+        else:
+            report("WARNING", "O'FAIRe totals",
+                   "Incomplete or unexpected criterion set")
         
         if release is None:
             report("UNAVAILABLE", "O'FAIRe synchronization",
