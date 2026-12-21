@@ -606,16 +606,20 @@ def check_fair_report(config, release):
     try:
         html = fetch(url, timeout, as_json=False, as_text=True)
     except FetchError as error:
+        set_service_status("ofaire", "UNAVAILABLE", str(error))
         report("UNAVAILABLE", "O'FAIRe report", str(error))
         return
 
-    if not html.strip():
-        report("WARNING", "O'FAIRe report", "Empty report")
+    if not isinstance(html, str) or not html.strip():
+        set_service_status("ofaire", "ERROR", "Empty or invalid report")
+        report("WARNING", "O'FAIRe report", "Empty or invalid report")
         return
 
+    set_service_status("ofaire", "AVAILABLE")
     report("PASS", "O'FAIRe report", "HTML retrieved")
     report("INFO", "O'FAIRe report size",
            f"{len(html)} characters")
+
     # Identify the ontology version evaluated by O'FAIRe
     namespace = config["ontology"]["uri"].rstrip("/") + "/"
 
