@@ -1590,6 +1590,261 @@ def check_bioregistry(config, ontology, timeout):
         "mappings": data.get("mappings", {})
     })
 
+def check_zenodo(config, ontology, release, timeout):
+    registry = "Zenodo"
+
+    url = config["api_url"].format(
+        concept_record_id=config["concept_record_id"]
+    )
+
+    result = {
+        "source_url": url,
+        "retrieved_at": datetime.now(timezone.utc).isoformat()
+    }
+
+    MONITORING_REPORT["registries"]["zenodo"] = result
+
+    try:
+        data = fetch(url, timeout)
+
+    except (FetchError, ValueError) as error:
+        report("WARNING", f"{registry} availability", str(error))
+        return
+
+    if not isinstance(data, dict):
+        report("WARNING", f"{registry} response", "Invalid JSON structure")
+        return
+
+    report("PASS", f"{registry} availability", "API accessible")
+
+    hits = data.get("hits", {})
+
+    if not isinstance(hits, dict):
+        report("WARNING", f"{registry} response", "Invalid hits structure")
+        return
+
+    records = hits.get("hits", [])
+
+    if not isinstance(records, list) or len(records) != 1:
+        report(
+            "WARNING",
+            f"{registry} record identity",
+            "Expected exactly one latest record"
+        )
+        return
+
+    record = records[0]
+
+    if not isinstance(record, dict):
+        report("WARNING", f"{registry} response", "Invalid record")
+        return
+
+    if str(record.get("conceptrecid")) != config["concept_record_id"]:
+        report("WARNING", f"{registry} record identity", "Unexpected concept ID")
+        return
+
+    report("PASS", f"{registry} record identity",
+           str(record.get("conceptrecid")))
+
+    metadata = record.get("metadata", {})
+
+    if not isinstance(metadata, dict):
+        report("WARNING", f"{registry} metadata", "Invalid metadata")
+        return
+
+    def as_dict(value):
+        return value if isinstance(value, dict) else {}
+
+    concept_doi = record.get("conceptdoi")
+    version_doi = record.get("doi")
+    indexed_version = normalize_version(metadata.get("version") or "")
+
+    repository = as_dict(metadata.get("custom")).get(
+        "code:codeRepository"
+    )
+
+    expected_repository = (
+        f"https://github.com/{ontology['github_repository']}"
+    )
+
+    license_id = as_dict(metadata.get("license")).get("id")
+    resource_type = as_dict(metadata.get("resource_type")).get("type")
+
+    checks = [
+        ("concept DOI", concept_doi, config["concept_doi"]),
+        ("publication status", record.get("status"), "published"),
+        ("access right", metadata.get("access_right"), "open"),
+        ("license", license_id, config["expected_license"]),
+        ("resource type", resource_type, config["expected_resource_type"]),
+        ("repository", repository, expected_repository)
+    ]
+
+    for label, observed, expected in checks:
+        if observed == expected:
+            report("PASS", f"{registry} {label}", str(observed))
+        else:
+            report(
+                "WARNING",
+                f"{registry} {label}",
+                f"Observed: {observed} | Expected: {expected}"
+            )
+
+    valid_version_doi = (
+        isinstance(version_doi, str)
+        and version_doi.startswith("10.5281/zenodo.")
+        and version_doi != concept_doi
+        and metadata.get("doi") == version_doi
+    )
+
+    report(
+        "PASS" if valid_version_doi else "WARNING",
+        f"{registry} version DOI",
+        str(version_doi)
+    )
+
+    report("INFO", f"{registry} indexed version", indexed_version or "Unknown")
+
+    relations = as_dict(metadata.get("relations")).get("version", [])
+
+    is_latest = isinstance(relations, list) and any(
+        isinstance(item, dict)
+        and item.get("is_last") is True
+        and str(as_dict(item.get("parent")).get("pid_value"))
+        == config["concept_record_id"]
+        for item in relations
+    )
+
+    report(
+        "PASS" if is_latest else "WARNING",
+        f"{registry} latest version",
+        "Confirmed" if is_latest else "Not confirmed"
+    )
+
+    synchronization = "unknown"
+
+    if release and indexed_version:
+        published_version = normalize_version(
+            release.get("tag_name") or ""
+        )
+
+        if published_version and indexed_version == published_version:
+            synchronization = "up_to_date"
+            report("PASS", f"{registry} synchronization", "Up to date")
+        else:
+            synchronization = "mismatch"
+            report(
+                "WARNING",
+                f"{registry} synchronization",
+                f"GitHub: {published_version} | Zenodo: {indexed_version}"
+            )
+
+    publication_date = metadata.get("publication_date")
+
+    try:
+        datetime.strptime(publication_date, "%Y-%m-%d")
+        report("PASS", f"{registry} publication date", publication_date)
+    except (TypeError, ValueError):
+        report("WARNING", f"{registry} publication date", "Missing or invalid")
+
+    creators = metadata.get("creators", [])
+
+    valid_creators = isinstance(creators, list) and any(
+        isinstance(item, dict) and item.get("name")
+        for item in creators
+    )
+
+    report(
+        "PASS" if valid_creators else "WARNING",
+        f"{registry} creators",
+        "Creator metadata available" if valid_creators else "Missing creators"
+    )
+
+    related_identifiers = metadata.get("related_identifiers", [])
+
+    expected_release_url = (
+        f"{expected_repository}/tree/{metadata.get('version')}"
+    )
+
+    related_release = isinstance(related_identifiers, list) and any(
+        isinstance(item, dict)
+        and item.get("identifier") == expected_release_url
+        for item in related_identifiers
+    )
+
+    report(
+        "PASS" if related_release else "WARNING",
+        f"{registry} related identifiers",
+        "GitHub release linked" if related_release else "Release link missing"
+    )
+
+    files = record.get("files", [])
+
+    valid_files = isinstance(files, list) and bool(files) and all(
+        isinstance(item, dict)
+        and item.get("key")
+        and type(item.get("size")) is int
+        and item["size"] > 0
+        for item in files
+    )
+
+    report(
+        "PASS" if valid_files else "WARNING",
+        f"{registry} archived files",
+        f"{len(files)} file(s) declared" if valid_files else "Missing or invalid files"
+    )
+
+    checksums_available = valid_files and all(
+        isinstance(item.get("checksum"), str)
+        and bool(item["checksum"])
+        for item in files
+    )
+
+    report(
+        "PASS" if checksums_available else "WARNING",
+        f"{registry} file checksums",
+        "Checksums declared" if checksums_available else "Missing checksums"
+    )
+
+    swhid = as_dict(record.get("swh")).get("swhid")
+
+    report(
+        "PASS" if swhid else "WARNING",
+        f"{registry} Software Heritage",
+        swhid or "No SWHID available"
+    )
+
+    stats = as_dict(record.get("stats"))
+
+    if stats:
+        for key, value in stats.items():
+            report("INFO", f"{registry} statistics {key}", str(value))
+    else:
+        report("WARNING", f"{registry} statistics", "Statistics unavailable")
+
+    result.update({
+        "record_id": record.get("id"),
+        "concept_record_id": record.get("conceptrecid"),
+        "concept_doi": concept_doi,
+        "version_doi": version_doi,
+        "indexed_version": indexed_version,
+        "is_latest": is_latest,
+        "synchronization": synchronization,
+        "title": metadata.get("title"),
+        "publication_date": publication_date,
+        "publication_status": record.get("status"),
+        "access_right": metadata.get("access_right"),
+        "license": license_id,
+        "resource_type": resource_type,
+        "repository": repository,
+        "creators": creators,
+        "related_identifiers": related_identifiers,
+        "files": files,
+        "software_heritage_id": swhid,
+        "statistics": stats,
+        "raw_response": record
+    })
+
+
 def main():
     with CONFIG_PATH.open(encoding="utf-8") as file:
         config = json.load(file)
