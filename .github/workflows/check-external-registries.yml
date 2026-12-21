@@ -1,0 +1,60 @@
+name: External ontology registries monitoring
+
+on:
+  workflow_dispatch:
+
+  schedule:
+    - cron: '0 7 * * *'
+
+  release:
+    types: [published]
+
+  push:
+    branches:
+      - feature/142-external-registry-monitoring
+    paths:
+      - 'scripts/check_external_registries.py'
+      - 'config/external_registries.json'
+      - '.github/workflows/check-external-registries.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  monitor:
+    name: Check external ontology registries
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run registry monitoring
+        shell: bash
+        run: |
+          set -o pipefail
+          python scripts/check_external_registries.py | tee registry-monitoring-report.txt
+
+      - name: Publish monitoring summary
+        if: always()
+        run: |
+          if [ -f registry-monitoring-report.txt ]; then
+            echo "## External ontology registries monitoring" >> "$GITHUB_STEP_SUMMARY"
+            echo '```text' >> "$GITHUB_STEP_SUMMARY"
+            cat registry-monitoring-report.txt >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload monitoring report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: external-registries-report
+          path: registry-monitoring-report.txt
+          retention-days: 30
