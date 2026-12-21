@@ -31,6 +31,7 @@
       "acronym": "OAKE",
       "api_url": "https://data.ontoportal-astro.eu/ontologies/{acronym}/latest_submission?include=all",
       "fair_report_url": "https://ontoportal-astro.eu/ajax/fair_score/html/?ontologies={acronym}",
+      "fair_config_url": "https://raw.githubusercontent.com/agroportal/fairness/24def6b4b01fb7690e938adfc8477d6436c3cc1f/src/main/resources/config/common/questions.config.json",
       "api_key_env": "ONTOPORTAL_ASTRO_API_KEY",
       "checks": [
         "availability",
