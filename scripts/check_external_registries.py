@@ -761,6 +761,200 @@ def check_fair_report(config, release):
         report("WARNING", "O'FAIRe evaluated version",
                "Missing or ambiguous version IRI")
 
+def check_foops(config, release):
+    ontology = config["ontology"]
+    registry = config["registries"]["foops"]
+
+    url = registry["api_url"]
+    timeout = registry["request_timeout_seconds"]
+
+    try:
+        data = fetch(
+            url,
+            timeout,
+            method=registry["request_method"],
+            payload={
+                "ontologyUri": ontology["uri"]
+            }
+        )
+    except (FetchError, ValueError) as error:
+        report("UNAVAILABLE", "FOOPS! availability", str(error))
+        return
+
+    if not isinstance(data, dict):
+        report("WARNING", "FOOPS! response",
+               "Unexpected response format")
+        return
+
+    report("PASS", "FOOPS! availability",
+           "API response retrieved")
+    
+    if data.get("ontology_URI") != ontology["uri"]:
+        report("ERROR", "FOOPS! ontology identity",
+               "Missing or unexpected ontology URI")
+        return
+
+    report("PASS", "FOOPS! ontology identity",
+           data["ontology_URI"])
+
+    checks = data.get("checks")
+
+    if not isinstance(checks, list) or not checks:
+        report("WARNING", "FOOPS! checks",
+               "Missing or invalid assessment checks")
+        return
+
+    evaluated_version = None
+
+    for check in checks:
+        if check.get("abbreviation") == "VER1":
+            match = re.search(
+                r"Version info found \((\d+\.\d+\.\d+)\)",
+                check.get("explanation") or ""
+            )
+
+            if match:
+                evaluated_version = match.group(1)
+
+            break
+
+    if evaluated_version:
+        report("INFO", "FOOPS! evaluated version",
+               evaluated_version)
+    else:
+        report("WARNING", "FOOPS! evaluated version",
+               "Version could not be identified")
+
+    report("INFO", "FOOPS! checks retrieved",
+           str(len(checks)))
+
+    scores = {}
+
+    for check in checks:
+        abbreviation = check.get("abbreviation")
+        passed = check.get("total_passed_tests")
+        maximum = check.get("total_tests_run")
+        principle = check.get("principle_id", "")
+
+        if (
+            not abbreviation
+            or abbreviation in scores
+            or not isinstance(passed, (int, float))
+            or not isinstance(maximum, (int, float))
+            or maximum <= 0
+            or not 0 <= passed <= maximum
+            or not principle
+            or principle[0] not in "FAIR"
+        ):
+            report("WARNING", "FOOPS! individual score",
+                   f"Invalid or duplicate check: {abbreviation}")
+            continue
+
+        obtained = passed / maximum
+
+        scores[abbreviation] = {
+            "principle": principle,
+            "status": check.get("status"),
+            "title": check.get("title"),
+            "explanation": check.get("explanation"),
+            "passed_tests": passed,
+            "total_tests": maximum,
+            "obtained": obtained,
+            "maximum": 1.0,
+            "percentage": round(100 * obtained, 2)
+        }
+
+        report("INFO", f"FOOPS! {abbreviation}",
+               f"{passed} / {maximum} ({100 * obtained:.2f}%)")
+
+    totals = {}
+
+    for principle in ("F", "A", "I", "R"):
+        selected = [
+            score for score in scores.values()
+            if score["principle"].startswith(principle)
+        ]
+
+        obtained = sum(s["obtained"] for s in selected)
+        maximum = sum(s["maximum"] for s in selected)
+
+        totals[principle] = {
+            "obtained": obtained,
+            "maximum": maximum,
+            "percentage": round(100 * obtained / maximum, 2)
+            if maximum else None
+        }
+
+    obtained = sum(s["obtained"] for s in totals.values())
+    maximum = sum(s["maximum"] for s in totals.values())
+
+    totals["GLOBAL"] = {
+        "obtained": obtained,
+        "maximum": maximum,
+        "percentage": round(100 * obtained / maximum, 2)
+        if maximum else None
+    }
+
+    for principle, score in totals.items():
+        report("INFO", f"FOOPS! {principle}",
+               f"{score['obtained']:.4f} / "
+               f"{score['maximum']} ({score['percentage']}%)")
+    
+    report("INFO", "FOOPS! overall score",
+           data.get("overall_score", "Unknown"))
+
+    anomalies = 0
+
+    if len(scores) != len(checks) or len(scores) != 24:
+        anomalies += 1
+        report("WARNING", "FOOPS! completeness",
+               f"{len(scores)} valid checks / "
+               f"{len(checks)} received / 24 expected")
+    else:
+        report("PASS", "FOOPS! completeness",
+               "All 24 checks extracted")
+
+    api_score = data.get("overall_score")
+
+    if (
+        isinstance(api_score, (int, float))
+        and 0 <= api_score <= 1
+        and maximum > 0
+    ):
+        calculated_score = obtained / maximum
+        delta = abs(api_score - calculated_score)
+
+        if delta <= 0.0001:
+            report("PASS", "FOOPS! score consistency",
+                   "Calculated score matches API score")
+        else:
+            anomalies += 1
+            report("WARNING", "FOOPS! score consistency",
+                   f"API: {api_score:.6f} | "
+                   f"Calculated: {calculated_score:.6f}")
+    else:
+        anomalies += 1
+        report("WARNING", "FOOPS! score consistency",
+               "Unable to compare scores")
+
+    MONITORING_REPORT["fairness"]["foops"] = {
+        "source_url": url,
+        "requested_ontology_uri": ontology["uri"],
+        "ontology_uri": data.get("ontology_URI"),
+        "evaluated_version": evaluated_version,
+        "retrieved_at": datetime.now(timezone.utc).isoformat(),
+        "api_score": api_score,
+        "checks_count": len(checks),
+        "scores": scores,
+        "totals": totals,
+        "validation": {
+            "anomalies": anomalies,
+            "valid_checks": len(scores),
+            "expected_checks": 24
+        },
+        "raw_response": data
+    }
+
 def main():
     with CONFIG_PATH.open(encoding="utf-8") as file:
         config = json.load(file)
