@@ -2265,6 +2265,11 @@ def main():
                 timeout
             )
         else:
+            set_service_status(
+                "fairsharing",
+                "SKIPPED",
+                f"Skipped for event: {event_name}"
+            )
             report(
                 "SKIPPED",
                 "FAIRsharing monitoring",
