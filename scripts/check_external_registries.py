@@ -159,8 +159,20 @@ def check_lov(config, release):
     try:
         data = fetch_json(api_url, timeout)
     except FetchError as error:
+        set_service_status("lov", "UNAVAILABLE", str(error))
         report("UNAVAILABLE" if error.temporary else "WARNING", "LOV availability", str(error))
         return
+    except ValueError as error:
+        set_service_status("lov", "ERROR", str(error))
+        report("ERROR", "LOV response", str(error))
+        return
+
+    if not isinstance(data, dict):
+        set_service_status("lov", "ERROR", "Invalid API response")
+        report("ERROR", "LOV response", "Invalid API response")
+        return
+
+    set_service_status("lov", "AVAILABLE")
     report("PASS", "LOV availability", "API accessible")
 
     if data.get("uri") == ontology["uri"]:
