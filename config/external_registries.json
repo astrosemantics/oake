@@ -45,7 +45,7 @@
     },
     "foops": {
       "name": "FOOPS!",
-      "enabled": true,
+      "enabled": false,
       "api_url": "https://foops.linkeddata.es/assessOntology",
       "request_method": "POST",
       "request_timeout_seconds": 120,
