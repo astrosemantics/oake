@@ -2136,13 +2136,21 @@ def main():
         check_fair_report(config, release)
 
     fairsharing = config["registries"].get("fairsharing", {})
+    event_name = os.environ.get("GITHUB_EVENT_NAME", "local")
 
     if fairsharing.get("enabled"):
-        check_fairsharing(
-            fairsharing,
-            config["ontology"],
-            timeout
-        )
+        if event_name in ("schedule", "workflow_dispatch", "local"):
+            check_fairsharing(
+                fairsharing,
+                config["ontology"],
+                timeout
+            )
+        else:
+            report(
+                "SKIPPED",
+                "FAIRsharing monitoring",
+                f"Skipped for event: {event_name}"
+            )
 
     bioregistry = config["registries"].get("bioregistry", {})
 
