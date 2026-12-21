@@ -177,7 +177,11 @@ The resources listed here are candidates for evaluation, not commitments to impo
 
 ## FAIRness and publication
 
-The O'FAIRe score displayed by OntoPortal-Astro rose from **282.39** for v0.1.0 to **327.39** for v0.1.1. The latter corresponds to 68.0% of the full 481-point scale as displayed by the portal. The assessment worksheet identifies 406 points as assessable at that time. Keep both denominators explicit when comparing evaluations.
+The O'FAIRe score displayed by OntoPortal-Astro rose from **282.39** for v0.1.0 to **327.39** for v0.1.1.
+
+Automated monitoring now retrieves assessment scores and maximum credits directly from OntoPortal-Astro and compares them with the official O'FAIRe configuration.
+
+Discrepancies between observed and reference maximum scores are explicitly reported rather than silently corrected. Assessment results are associated with the evaluated ontology version, independently of the latest published or indexed version.
 
 ### Published baseline
 
@@ -216,10 +220,19 @@ Tracked in [issue #142](https://github.com/astrosemantics/oake/issues/142).
 - [x] Extract individual scores for all 61 assessment questions and 15 criteria.
 - [x] Dynamically extract assessable (MAX1) and theoretical (MAX2) maximum scores.
 - [x] Calculate scores and percentages for each FAIR principle and the global assessment.
+- [x] Implement internal score-bound consistency checks.
+- [x] Retrieve the official O'FAIRe scoring reference from a version-pinned source.
+- [x] Detect discrepancies between observed and reference maximum scores.
+- [x] Generate structured JSON and human-readable TXT monitoring reports.
+- [x] Publish and validate monitoring reports as GitHub Actions artifacts.
 - [ ] Validate assessment completeness and consistency across ontology versions.
-- [ ] Generate structured JSON and CSV assessment reports.
+- [ ] Strengthen error handling and test external service failures.
+- [ ] Integrate FOOPS! assessment monitoring.
+- [ ] Integrate SchemaScope assessment monitoring.
+- [ ] Extend monitoring to additional ontology registries.
+- [ ] Establish persistent assessment history across ontology versions.
+- [ ] Generate structured CSV assessment reports.
 - [ ] Develop an automated FAIRness dashboard with historical comparisons.
-- [ ] Extend monitoring to FOOPS!, SchemaScope and additional ontology registries.
 - [ ] Detect persistent synchronisation discrepancies and FAIRness regressions.
 - [ ] Support automated registry updates where documented interfaces permit them.
 - [ ] Document assessment provenance, retrieval dates and methodological limitations.
