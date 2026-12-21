@@ -14,6 +14,17 @@ from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG_PATH = ROOT / "config" / "external_registries.json"
+REPORT_PATH = ROOT / "registry-monitoring-report.json"
+
+MONITORING_REPORT = {
+    "schema_version": "1.0",
+    "generated_at": None,
+    "ontology": {},
+    "release": {},
+    "registries": {},
+    "fairness": {},
+    "checks": []
+}
 
 
 class FetchError(Exception):
@@ -112,6 +123,13 @@ def version_key(version):
 def report(status, check, message):
     print(f"[{status}] {check}: {message}")
 
+    MONITORING_REPORT["checks"].append({
+        "timestamp": datetime.now(timezone.utc).isoformat(),
+        "status": status,
+        "check": check,
+        "message": str(message)
+    })
+
 
 def check_lov(config, release):
     ontology = config["ontology"]
@@ -144,7 +162,7 @@ def check_lov(config, release):
             item.get("name") or ""
         )
     ]
-
+    indexed_version = None
     if versions:
         latest = max(
             versions,
@@ -215,6 +233,18 @@ def check_lov(config, release):
 
     report("INFO", "Last LOV update",
            data.get("lastModifiedInLOVAt", "Unknown"))
+
+    MONITORING_REPORT["registries"]["lov"] = {
+        "name": lov["name"],
+        "record_url": lov["record_url"],
+        "api_url": api_url,
+        "ontology_uri": data.get("uri"),
+        "indexed_version": indexed_version,
+        "last_modified": data.get("lastModifiedInLOVAt"),
+        "source_url": data.get("isDefinedBy"),
+        "license": data.get("license"),
+        "versions": data.get("versions", [])
+    }
 
 
 def check_ontoportal_astro(config, release):
@@ -317,6 +347,17 @@ def check_ontoportal_astro(config, release):
 
     report("INFO", "OntoPortal-Astro source URL",
            data.get("pullLocation", "Unknown"))
+    MONITORING_REPORT["registries"]["ontoportal_astro"] = {
+        "name": registry["name"],
+        "api_url": api_url,
+        "ontology_uri": data.get("URI"),
+        "indexed_version": indexed_version,
+        "submission_id": data.get("submissionId"),
+        "processing_status": statuses,
+        "license": data.get("hasLicense"),
+        "modification_date": data.get("modificationDate"),
+        "source_url": data.get("pullLocation")
+    }
 
 def extract_fair_question_scores(html):
     pattern = (
@@ -602,9 +643,25 @@ def check_fair_report(config, release):
                    f"{score['obtained']} / {score['maximum']}")
 
         criteria = extract_fair_criterion_scores(html)
-        validate_fair_scores(scores, criteria)
+        consistency_anomalies = validate_fair_scores(scores, criteria)
         reference = load_fair_reference(config)
-        compare_fair_reference(criteria, reference)
+        reference_anomalies = compare_fair_reference(criteria, reference)
+
+        MONITORING_REPORT["fairness"]["ofaire"] = {
+            "source_url": url,
+            "evaluated_version": evaluated_version,
+            "retrieved_at": datetime.now(timezone.utc).isoformat(),
+            "questions": scores,
+            "criteria": criteria,
+            "reference": {
+                "source_url": registry.get("fair_config_url"),
+                "criteria": reference
+            },
+            "validation": {
+                "consistency_anomalies": consistency_anomalies,
+                "reference_anomalies": reference_anomalies
+            }
+        }
 
         report("INFO", "O'FAIRe criteria extracted",
                str(len(criteria)))
@@ -647,10 +704,15 @@ def check_fair_report(config, release):
 
                 pct1 = round(100 * obtained / max1, 2) if max1 else 0
                 pct2 = round(100 * obtained / max2, 2) if max2 else 0
+                score["percentage_max1"] = pct1
+                score["percentage_max2"] = pct2
 
                 report("INFO", f"O'FAIRe {principle}",
                        f"{obtained} / {max1} (MAX1: {pct1}%) | "
                        f"{obtained} / {max2} (MAX2: {pct2}%)")
+                
+            MONITORING_REPORT["fairness"]["ofaire"]["totals"] = totals
+      
         else:
             report("WARNING", "O'FAIRe totals",
                    "Incomplete or unexpected criterion set")
@@ -690,6 +752,8 @@ def check_fair_report(config, release):
 def main():
     with CONFIG_PATH.open(encoding="utf-8") as file:
         config = json.load(file)
+    MONITORING_REPORT["generated_at"] = datetime.now(timezone.utc).isoformat()
+    MONITORING_REPORT["ontology"] = config["ontology"].copy()
 
     repository = config["ontology"]["github_repository"]
     timeout = config["monitoring"]["request_timeout_seconds"]
@@ -702,6 +766,12 @@ def main():
             f"https://api.github.com/repos/{repository}/releases/latest",
             timeout
         )
+        MONITORING_REPORT["release"] = {
+            "version": normalize_version(release.get("tag_name", "")),
+            "tag": release.get("tag_name"),
+            "published_at": release.get("published_at"),
+            "url": release.get("html_url")
+        }
     except FetchError as error:
         report("UNAVAILABLE" if error.temporary else "ERROR", "GitHub release", str(error))
         release = None
@@ -717,7 +787,22 @@ def main():
 
 if __name__ == "__main__":
     try:
-        sys.exit(main())
+        exit_code = main()
     except Exception as error:
         report("ERROR", "Monitoring", str(error))
-        sys.exit(1)
+        exit_code = 1
+    finally:
+        try:
+            with REPORT_PATH.open("w", encoding="utf-8") as file:
+                json.dump(
+                    MONITORING_REPORT,
+                    file,
+                    indent=2,
+                    ensure_ascii=False
+                )
+            print(f"JSON report generated: {REPORT_PATH.name}")
+        except Exception as error:
+            report("ERROR", "JSON export", str(error))
+            exit_code = 1
+
+    sys.exit(exit_code)
