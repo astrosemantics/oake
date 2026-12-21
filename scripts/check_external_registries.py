@@ -2073,6 +2073,28 @@ def check_version_synchronization(
     report("WARNING", label, message)
     return "WARNING"
 
+def summarize_checks():
+    checks = MONITORING_REPORT["checks"]
+
+    counts = {
+        "PASS": 0,
+        "INFO": 0,
+        "WARNING": 0,
+        "PENDING": 0,
+        "SKIPPED": 0,
+        "ERROR": 0,
+        "UNAVAILABLE": 0
+    }
+
+    for check in checks:
+        status = check["status"]
+        counts[status] = counts.get(status, 0) + 1
+
+    MONITORING_REPORT["summary"] = {
+        "total_checks": len(checks),
+        "status_counts": counts
+    }
+
 
 def main():
     with CONFIG_PATH.open(encoding="utf-8") as file:
@@ -2166,6 +2188,8 @@ if __name__ == "__main__":
         exit_code = 1
     finally:
         try:
+            summarize_checks()
+
             with REPORT_PATH.open("w", encoding="utf-8") as file:
                 json.dump(
                     MONITORING_REPORT,
