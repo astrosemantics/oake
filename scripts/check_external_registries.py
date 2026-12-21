@@ -1337,16 +1337,22 @@ def check_fairsharing(config, ontology, timeout):
             timeout,
             accept=config["accept"]
         )
-    except (FetchError, ValueError):
-        report("WARNING", f"{registry} availability",
-               "Unable to retrieve public JSON-LD metadata")
+    except FetchError as error:
+        set_service_status("fairsharing", "UNAVAILABLE", str(error))
+        report("WARNING", f"{registry} availability", str(error))
+        return
+    except ValueError as error:
+        set_service_status("fairsharing", "ERROR", str(error))
+        report("ERROR", f"{registry} response", str(error))
         return
 
     if not isinstance(data, dict):
+        set_service_status("fairsharing", "ERROR", "Unexpected response format")
         report("WARNING", f"{registry} availability",
                "Unexpected response format")
         return
 
+    set_service_status("fairsharing", "AVAILABLE")
     report("PASS", f"{registry} availability",
            "Public JSON-LD metadata retrieved")
 
@@ -1458,20 +1464,24 @@ def check_bioregistry(config, ontology, timeout):
         result["http_status"] = error.status_code
 
         if error.status_code == 404:
+            set_service_status("bioregistry", "PENDING", f"Prefix {prefix} not yet found")
             report("PASS", f"{registry} availability", "API accessible")
             report("PENDING", f"{registry} registration",
                    f"Prefix {prefix} not yet found")
             result["registration_status"] = "pending"
         else:
+            set_service_status("bioregistry", "UNAVAILABLE", str(error))
             report("WARNING", f"{registry} availability", str(error))
 
         return
 
     except ValueError as error:
+        set_service_status("bioregistry", "ERROR", str(error))
         report("WARNING", f"{registry} response", str(error))
         return
 
     if not isinstance(data, dict):
+        set_service_status("bioregistry", "ERROR", "Invalid JSON structure")
         report("WARNING", f"{registry} response", "Invalid JSON structure")
         return
 
@@ -1481,9 +1491,11 @@ def check_bioregistry(config, ontology, timeout):
     result["raw_response"] = data
 
     if data.get("prefix") != prefix:
+        set_service_status("bioregistry", "ERROR", "Unexpected prefix")
         report("WARNING", f"{registry} identity", "Unexpected prefix")
         return
 
+    set_service_status("bioregistry", "AVAILABLE")
     report("PASS", f"{registry} registration", "Prefix registered")
     result["registration_status"] = "registered"
 
