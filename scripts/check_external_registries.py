@@ -2163,6 +2163,16 @@ def main():
             timeout
         )
 
+    w3id = config["registries"].get("w3id", {})
+
+    if w3id.get("enabled"):
+        check_w3id(
+            w3id,
+            config["ontology"],
+            release,
+            timeout
+        )
+
     return 0 if release is not None else 1
 
 
