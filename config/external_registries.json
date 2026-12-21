@@ -15,9 +15,14 @@
       "name": "Linked Open Vocabularies",
       "enabled": true,
       "record_url": "https://lov.linkeddata.es/dataset/vocabs/oake",
+      "api_url": "https://lov.linkeddata.es/dataset/api/v2/vocabulary/info?vocab={prefix}",
       "checks": [
         "availability",
-        "indexed_version"
+        "ontology_identity",
+        "indexed_version",
+        "source_url",
+        "archived_distribution",
+        "license_metadata"
       ]
     }
   }
