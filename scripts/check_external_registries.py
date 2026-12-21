@@ -468,7 +468,53 @@ def load_fair_reference(config):
 
     return reference
 
+def compare_fair_reference(criteria, reference):
+    if reference is None:
+        report("WARNING", "O'FAIRe reference comparison",
+               "Reference unavailable")
+        return None
 
+    if set(criteria) != set(reference):
+        report("WARNING", "O'FAIRe reference comparison",
+               "Criterion sets do not match")
+        return None
+
+    anomalies = 0
+    tolerance = 0.02
+
+    for criterion, observed in criteria.items():
+        expected = reference[criterion]
+
+        for key in ("max1", "max2"):
+            delta = observed[key] - expected[key]
+
+            if abs(delta) > tolerance:
+                anomalies += 1
+                report(
+                    "WARNING",
+                    f"O'FAIRe reference {criterion} {key.upper()}",
+                    f"Observed: {observed[key]} | "
+                    f"Reference: {expected[key]} | "
+                    f"Delta: {delta:+.2f}"
+                )
+
+        if observed["obtained"] > expected["max1"] + tolerance:
+            anomalies += 1
+            report(
+                "WARNING",
+                f"O'FAIRe reference {criterion}",
+                f"Obtained score {observed['obtained']} "
+                f"exceeds reference MAX1 {expected['max1']}"
+            )
+
+    if anomalies == 0:
+        report("PASS", "O'FAIRe reference comparison",
+               "No discrepancies detected")
+    else:
+        report("WARNING", "O'FAIRe reference comparison",
+               f"{anomalies} discrepancies detected")
+
+    return anomalies
 
 def validate_fair_scores(scores, criteria):
     anomalies = 0
@@ -558,6 +604,7 @@ def check_fair_report(config, release):
         criteria = extract_fair_criterion_scores(html)
         validate_fair_scores(scores, criteria)
         reference = load_fair_reference(config)
+        compare_fair_reference(criteria, reference)
 
         report("INFO", "O'FAIRe criteria extracted",
                str(len(criteria)))
