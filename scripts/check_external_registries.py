@@ -44,7 +44,7 @@ def retry_delay(error, attempt):
     return delay
 
 
-def fetch(url, timeout, as_json=True, api_key=None):
+def fetch(url, timeout, as_json=True, api_key=None, as_text=False):
     headers = {"User-Agent": "Ontology-Registry-Monitor/1.1"}
     if as_json:
         headers["Accept"] = "application/json"
@@ -67,7 +67,14 @@ def fetch(url, timeout, as_json=True, api_key=None):
                     "Authorization", f"apikey token={api_key}"
                 )
             with urlopen(request, timeout=timeout) as response: 
-                return json.load(response) if as_json else response.read(1)
+                if as_text:
+                    charset = response.headers.get_content_charset() or "utf-8"
+                    return response.read().decode(charset)
+
+                if as_json:
+                    return json.load(response)
+
+                return response.read(1)
         except (HTTPError, URLError, TimeoutError, ConnectionError) as error:
             if isinstance(error, HTTPError):
                 h = error.headers or {}
