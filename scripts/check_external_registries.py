@@ -189,30 +189,13 @@ def check_lov(config, release):
         report("INFO", "Published version", published_version)
         report("INFO", "LOV indexed version", indexed_version)
 
-        if release is None:
-            report("UNAVAILABLE", "Version synchronization", "GitHub release unavailable")
-        else:
-            published_at = datetime.fromisoformat(
-                release["published_at"].replace("Z", "+00:00")
-            )
-
-            elapsed = (
-                datetime.now(timezone.utc) - published_at
-            ).total_seconds() / 3600
-
-            if indexed_version == published_version:
-                report("PASS", "Version synchronization", "Up to date")
-            elif version_key(indexed_version) < version_key(published_version):
-                if elapsed < monitoring["grace_period_hours"]:
-                    report("PENDING", "Version synchronization",
-                           "Within grace period")
-                else:
-                    report("WARNING", "Version synchronization",
-                           "LOV version is outdated")
-            else:
-                report("WARNING", "Version synchronization",
-                       "LOV version is newer than GitHub release")
-
+        check_version_synchronization(
+            registry="LOV",
+            indexed_version=indexed_version,
+            release=release,
+            grace_period_hours=monitoring["grace_period_hours"]
+        )
+      
         archive_url = latest.get("fileURL")
 
         if archive_url:
