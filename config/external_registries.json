@@ -42,6 +42,22 @@
         "last_submission_date",
         "license_metadata"
       ]
+    },
+    "foops": {
+      "name": "FOOPS!",
+      "enabled": true,
+      "api_url": "https://foops.linkeddata.es/assessOntology",
+      "request_method": "POST",
+      "request_timeout_seconds": 120,
+      "checks": [
+        "availability",
+        "ontology_identity",
+        "evaluated_version",
+        "individual_scores",
+        "principle_scores",
+        "global_score",
+        "score_consistency"
+      ]
     }
   }
 }
