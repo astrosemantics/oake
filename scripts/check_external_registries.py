@@ -1890,6 +1890,216 @@ def inspect_http_headers(url, timeout, accept=None, follow_redirects=True):
     except (URLError, TimeoutError, ConnectionError) as error:
         raise FetchError(url, error, temporary=True) from error
 
+def check_w3id(config, ontology, release, timeout):
+    registry = "W3ID"
+    ontology_uri = ontology["uri"]
+    base_url = config["distribution_base_url"].rstrip("/") + "/"
+
+    result = {
+        "ontology_uri": ontology_uri,
+        "retrieved_at": datetime.now(timezone.utc).isoformat(),
+        "formats": {},
+        "versioned_formats": {}
+    }
+
+    MONITORING_REPORT["registries"]["w3id"] = result
+
+    def check_format(uri, expected_url, name, settings):
+        accept = settings["accept"]
+        label = f"{registry} {name}"
+
+        details = {
+            "requested_uri": uri,
+            "accept": accept,
+            "expected_url": expected_url
+        }
+
+        try:
+            initial = inspect_http_headers(
+                uri,
+                timeout,
+                accept=accept,
+                follow_redirects=False
+            )
+
+            final = inspect_http_headers(
+                uri,
+                timeout,
+                accept=accept,
+                follow_redirects=True
+            )
+
+        except FetchError as error:
+            report("UNAVAILABLE", label, str(error))
+            details["error"] = str(error)
+            return details
+
+        initial_headers = initial["headers"]
+        final_headers = final["headers"]
+
+        content_type = final_headers.get(
+            "content-type", ""
+        ).split(";")[0].strip().lower()
+
+        vary = initial_headers.get("vary", "")
+        vary_accept = "accept" in {
+            item.strip().lower()
+            for item in vary.split(",")
+        }
+
+        content_length = final_headers.get("content-length")
+
+        try:
+            valid_length = int(content_length) > 0
+        except (TypeError, ValueError):
+            valid_length = False
+
+        checks = [
+            (
+                "redirect status",
+                initial["status"] == settings["expected_redirect"],
+                str(initial["status"])
+            ),
+            (
+                "redirect destination",
+                initial_headers.get("location") == expected_url,
+                str(initial_headers.get("location"))
+            ),
+            (
+                "final HTTP status",
+                final["status"] == 200,
+                str(final["status"])
+            ),
+            (
+                "final URL",
+                final["url"] == expected_url,
+                final["url"]
+            ),
+            (
+                "content type",
+                content_type == accept.lower(),
+                content_type
+            ),
+            (
+                "content length",
+                valid_length,
+                str(content_length)
+            ),
+            (
+                "Vary Accept",
+                vary_accept,
+                vary or "Header absent"
+            )
+        ]
+
+        for check, valid, message in checks:
+            report(
+                "PASS" if valid else "WARNING",
+                f"{label} {check}",
+                message
+            )
+
+        details.update({
+            "initial_status": initial["status"],
+            "redirect_location": initial_headers.get("location"),
+            "final_status": final["status"],
+            "final_url": final["url"],
+            "content_type": content_type,
+            "content_length": content_length,
+            "vary": vary,
+            "vary_accept": vary_accept,
+            "etag": final_headers.get("etag"),
+            "last_modified": final_headers.get("last-modified"),
+            "checks": {
+                check: valid
+                for check, valid, message in checks
+            }
+        })
+
+        return details
+
+    for name, settings in config["formats"].items():
+        result["formats"][name] = check_format(
+            ontology_uri,
+            base_url + settings["filename"],
+            name,
+            settings
+        )
+
+    if release:
+        version = normalize_version(
+            release.get("tag_name") or ""
+        )
+
+        if re.fullmatch(r"\d+\.\d+\.\d+", version):
+            version_uri = config["version_uri_template"].format(
+                ontology_uri=ontology_uri,
+                version=version
+            )
+
+            result["version"] = version
+            result["version_uri"] = version_uri
+
+            for name, settings in config["formats"].items():
+                if name == "html":
+                    continue
+
+                result["versioned_formats"][name] = check_format(
+                    version_uri,
+                    f"{base_url}{version}/{settings['filename']}",
+                    f"version {version} {name}",
+                    settings
+                )
+        else:
+            report(
+                "WARNING",
+                f"{registry} version URI",
+                "Unsupported or missing release version"
+            )
+    else:
+        report(
+            "WARNING",
+            f"{registry} version URI",
+            "GitHub release unavailable"
+        )
+
+    try:
+        default = inspect_http_headers(
+            ontology_uri,
+            timeout,
+            accept="*/*"
+        )
+
+        default_type = default["headers"].get(
+            "content-type", ""
+        ).split(";")[0].strip().lower()
+
+        valid_default = (
+            default["status"] == 200
+            and default["url"] == base_url
+            and default_type == "text/html"
+        )
+
+        report(
+            "PASS" if valid_default else "WARNING",
+            f"{registry} default resolution",
+            default["url"]
+        )
+
+        result["default_resolution"] = {
+            "status": default["status"],
+            "url": default["url"],
+            "content_type": default_type,
+            "valid": valid_default
+        }
+
+    except FetchError as error:
+        report(
+            "UNAVAILABLE",
+            f"{registry} default resolution",
+            str(error)
+        )
+
 
 def main():
     with CONFIG_PATH.open(encoding="utf-8") as file:
