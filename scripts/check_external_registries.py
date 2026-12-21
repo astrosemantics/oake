@@ -2108,10 +2108,35 @@ def record_execution_context():
         "commit_sha": os.environ.get("GITHUB_SHA")
     }
 
+def initialize_services(config):
+    services = {}
+
+    for identifier, registry in config["registries"].items():
+        services[identifier] = {
+            "name": registry["name"],
+            "enabled": registry.get("enabled", False),
+            "status": "NOT_RUN" if registry.get("enabled") else "DISABLED"
+        }
+
+    services["ofaire"] = {
+        "name": "O'FAIRe",
+        "enabled": services["ontoportal_astro"]["enabled"],
+        "status": "NOT_RUN" if services["ontoportal_astro"]["enabled"] else "DISABLED"
+    }
+
+    services["bartoc"] = {
+        "name": "BARTOC",
+        "enabled": False,
+        "status": "DEFERRED"
+    }
+
+    MONITORING_REPORT["services"] = services
+
 
 def main():
     with CONFIG_PATH.open(encoding="utf-8") as file:
         config = json.load(file)
+    initialize_services(config)
     MONITORING_REPORT["generated_at"] = datetime.now(timezone.utc).isoformat()
     MONITORING_REPORT["ontology"] = config["ontology"].copy()
 
