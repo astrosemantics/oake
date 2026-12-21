@@ -318,6 +318,28 @@ def check_ontoportal_astro(config, release):
     report("INFO", "OntoPortal-Astro source URL",
            data.get("pullLocation", "Unknown"))
 
+def check_fair_report(config):
+    registry = config["registries"]["ontoportal_astro"]
+    timeout = config["monitoring"]["request_timeout_seconds"]
+
+    url = registry["fair_report_url"].format(
+        acronym=registry["acronym"]
+    )
+
+    try:
+        html = fetch(url, timeout, as_json=False, as_text=True)
+    except FetchError as error:
+        report("UNAVAILABLE", "O'FAIRe report", str(error))
+        return
+
+    if not html.strip():
+        report("WARNING", "O'FAIRe report", "Empty report")
+        return
+
+    report("PASS", "O'FAIRe report", "HTML retrieved")
+    report("INFO", "O'FAIRe report size",
+           f"{len(html)} characters")
+
 def main():
     with CONFIG_PATH.open(encoding="utf-8") as file:
         config = json.load(file)
@@ -341,6 +363,7 @@ def main():
         check_lov(config, release)
     if config["registries"]["ontoportal_astro"]["enabled"]:
         check_ontoportal_astro(config, release)
+        check_fair_report(config)
 
     return 0 if release is not None else 1
 
