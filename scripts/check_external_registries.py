@@ -56,9 +56,11 @@ def retry_delay(error, attempt):
 
 
 def fetch(url, timeout, as_json=True, api_key=None, as_text=False,
-          method="GET", payload=None):
+          method="GET", payload=None, accept=None):
     headers = {"User-Agent": "Ontology-Registry-Monitor/1.1"}
-    if as_json:
+    if accept:
+        headers["Accept"] = accept
+    elif as_json:
         headers["Accept"] = "application/json"
     if url.startswith("https://api.github.com/"):
         token = os.environ.get("GITHUB_TOKEN")
@@ -1389,6 +1391,116 @@ def check_schemascope(config, release):
         "raw_response": data
     }
 
+def check_fairsharing(config, ontology, timeout):
+    registry = "FAIRsharing"
+    record_id = config["record_id"]
+    url = config["api_url"].format(record_id=record_id)
+
+    try:
+        data = fetch(
+            url,
+            timeout,
+            accept=config["accept"]
+        )
+    except (FetchError, ValueError):
+        report("WARN", f"{registry} availability",
+               "Unable to retrieve public JSON-LD metadata")
+        return
+
+    if not isinstance(data, dict):
+        report("WARN", f"{registry} availability",
+               "Unexpected response format")
+        return
+
+    report("PASS", f"{registry} availability",
+           "Public JSON-LD metadata retrieved")
+
+    record_uri = data.get("@id")
+    expected_uri = config["record_url"]
+
+    report(
+        "PASS" if record_uri == expected_uri else "WARN",
+        f"{registry} record identity",
+        str(record_uri)
+    )
+
+    acronym = data.get("alternateName")
+
+    report(
+        "PASS" if acronym == ontology["name"] else "WARN",
+        f"{registry} ontology identity",
+        str(acronym)
+    )
+
+    main_entity = data.get("mainEntity")
+    identifier = (
+        main_entity.get("identifier")
+        if isinstance(main_entity, dict) else None
+    )
+    homepage = (
+        identifier.get("value")
+        if isinstance(identifier, dict) else None
+    )
+
+    expected_homepage = (
+        f"https://github.com/{ontology['github_repository']}"
+    )
+
+    report(
+        "PASS" if homepage == expected_homepage else "WARN",
+        f"{registry} homepage",
+        str(homepage)
+    )
+
+    description = data.get("description")
+
+    report(
+        "PASS" if description else "WARN",
+        f"{registry} description",
+        "Description available" if description
+        else "Description missing"
+    )
+
+    publication_date = data.get("datePublished")
+
+    report(
+        "PASS" if publication_date else "WARN",
+        f"{registry} publication date",
+        str(publication_date)
+    )
+
+    license_metadata = data.get("license")
+
+    license_valid = (
+        isinstance(license_metadata, str)
+        and config["data_license"] in license_metadata
+    )
+
+    report(
+        "PASS" if license_valid else "WARN",
+        f"{registry} data license",
+        str(license_metadata)
+    )
+
+    MONITORING_REPORT["registries"]["fairsharing"] = {
+        "source_url": url,
+        "record_id": record_id,
+        "record_uri": record_uri,
+        "ontology_name": data.get("name"),
+        "acronym": acronym,
+        "homepage": homepage,
+        "description": description,
+        "publication_date": publication_date,
+        "data_license": config["data_license"],
+        "license_metadata": license_metadata,
+        "attribution_url": config["attribution_url"],
+        "attribution_logo": config["attribution_logo"],
+        "retrieved_at": datetime.now(timezone.utc).isoformat(),
+        "access_method": "public_jsonld",
+        "doi": None,
+        "doi_check": "not_assessable",
+        "raw_response": data
+    }
 
 
 def main():
@@ -1420,9 +1532,19 @@ def main():
 
     if config["registries"]["lov"]["enabled"]:
         check_lov(config, release)
+
     if config["registries"]["ontoportal_astro"]["enabled"]:
         check_ontoportal_astro(config, release)
         check_fair_report(config, release)
+
+    fairsharing = config["registries"].get("fairsharing", {})
+
+    if fairsharing.get("enabled"):
+        check_fairsharing(
+            fairsharing,
+            config["ontology"],
+            timeout
+        )
 
     return 0 if release is not None else 1
 
