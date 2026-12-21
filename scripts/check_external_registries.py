@@ -2100,6 +2100,29 @@ def check_w3id(config, ontology, release, timeout):
             str(error)
         )
 
+def get_release_age_hours(release):
+    if not release:
+        return None
+
+    published_at = release.get("published_at")
+
+    if not published_at:
+        return None
+
+    try:
+        published = datetime.fromisoformat(
+            published_at.replace("Z", "+00:00")
+        )
+
+        age_hours = (
+            datetime.now(timezone.utc) - published
+        ).total_seconds() / 3600
+
+        return max(0, age_hours)
+
+    except (ValueError, TypeError, AttributeError):
+        return None
+
 
 def main():
     with CONFIG_PATH.open(encoding="utf-8") as file:
