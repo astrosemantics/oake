@@ -44,7 +44,7 @@ def retry_delay(error, attempt):
     return delay
 
 
-def fetch(url, timeout, as_json=True):
+def fetch(url, timeout, as_json=True, api_key=None):
     headers = {"User-Agent": "Ontology-Registry-Monitor/1.1"}
     if as_json:
         headers["Accept"] = "application/json"
@@ -53,9 +53,20 @@ def fetch(url, timeout, as_json=True):
         if token:
             headers["Authorization"] = f"Bearer {token}"
 
+    if api_key:
+        if not url.startswith("https://data.ontoportal-astro.eu/"):
+            raise ValueError("Invalid OntoPortal-Astro API URL")
+        headers["Authorization"] = f"apikey token={api_key}"
+    
     for attempt in range(3):
         try:
-            with urlopen(Request(url, headers=headers), timeout=timeout) as response:
+            request = Request(url, headers=headers)
+            if api_key:
+                request.remove_header("Authorization")
+                request.add_unredirected_header(
+                    "Authorization", f"apikey token={api_key}"
+                )
+            with urlopen(request, timeout=timeout) as response: 
                 return json.load(response) if as_json else response.read(1)
         except (HTTPError, URLError, TimeoutError, ConnectionError) as error:
             if isinstance(error, HTTPError):
