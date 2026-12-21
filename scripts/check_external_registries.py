@@ -2123,6 +2123,61 @@ def get_release_age_hours(release):
     except (ValueError, TypeError, AttributeError):
         return None
 
+def check_version_synchronization(
+    registry,
+    indexed_version,
+    release,
+    grace_period_hours=72
+):
+    label = f"{registry} synchronization"
+
+    if not release or not indexed_version:
+        report("WARNING", label, "Version comparison unavailable")
+        return "WARNING"
+
+    expected_version = normalize_version(
+        release.get("tag_name") or ""
+    )
+
+    indexed_version = normalize_version(indexed_version)
+
+    if not expected_version or not indexed_version:
+        report("WARNING", label, "Missing version information")
+        return "WARNING"
+
+    if indexed_version == expected_version:
+        report("PASS", label, "Up to date")
+        return "PASS"
+
+    age_hours = get_release_age_hours(release)
+
+    message = (
+        f"Indexed: {indexed_version} | "
+        f"Expected: {expected_version}"
+    )
+
+    if age_hours is not None:
+        message += f" | Release age: {age_hours:.1f}h"
+
+    try:
+        older_version = (
+            version_key(indexed_version)
+            < version_key(expected_version)
+        )
+    except (ValueError, TypeError):
+        older_version = False
+
+    if (
+        older_version
+        and age_hours is not None
+        and age_hours < grace_period_hours
+    ):
+        report("PENDING", label, message)
+        return "PENDING"
+
+    report("WARNING", label, message)
+    return "WARNING"
+
 
 def main():
     with CONFIG_PATH.open(encoding="utf-8") as file:
