@@ -318,7 +318,7 @@ def check_ontoportal_astro(config, release):
     report("INFO", "OntoPortal-Astro source URL",
            data.get("pullLocation", "Unknown"))
 
-def check_fair_report(config):
+def check_fair_report(config, release):
     registry = config["registries"]["ontoportal_astro"]
     timeout = config["monitoring"]["request_timeout_seconds"]
 
@@ -339,6 +339,52 @@ def check_fair_report(config):
     report("PASS", "O'FAIRe report", "HTML retrieved")
     report("INFO", "O'FAIRe report size",
            f"{len(html)} characters")
+    # Identify the ontology version evaluated by O'FAIRe
+    namespace = config["ontology"]["uri"].rstrip("/") + "/"
+
+    pattern = (
+        r"owl:versionIRI\s*</span>\s*<span[^>]*>\s*"
+        + re.escape(namespace)
+        + r"(\d+\.\d+\.\d+)\s*</span>"
+    )
+
+    versions = set(re.findall(pattern, html))
+
+    if len(versions) == 1:
+        evaluated_version = versions.pop()
+        report("INFO", "O'FAIRe evaluated version",
+               evaluated_version)
+        if release is None:
+            report("UNAVAILABLE", "O'FAIRe synchronization",
+                   "GitHub release unavailable")
+        else:
+            published_version = normalize_version(release["tag_name"])
+
+            published_at = datetime.fromisoformat(
+                release["published_at"].replace("Z", "+00:00")
+            )
+
+            elapsed = (
+                datetime.now(timezone.utc) - published_at
+            ).total_seconds() / 3600
+
+            if evaluated_version == published_version:
+                report("PASS", "O'FAIRe synchronization",
+                       "Up to date")
+
+            elif version_key(evaluated_version) < version_key(published_version):
+                if elapsed < config["monitoring"]["grace_period_hours"]:
+                    report("PENDING", "O'FAIRe synchronization",
+                           "Within grace period")
+                else:
+                    report("WARNING", "O'FAIRe synchronization",
+                           "Evaluated version is outdated")
+            else:
+                report("WARNING", "O'FAIRe synchronization",
+                       "Evaluated version is newer than GitHub release")
+    else:
+        report("WARNING", "O'FAIRe evaluated version",
+               "Missing or ambiguous version IRI")
 
 def main():
     with CONFIG_PATH.open(encoding="utf-8") as file:
@@ -363,7 +409,7 @@ def main():
         check_lov(config, release)
     if config["registries"]["ontoportal_astro"]["enabled"]:
         check_ontoportal_astro(config, release)
-        check_fair_report(config)
+        check_fair_report(config, release)
 
     return 0 if release is not None else 1
 
