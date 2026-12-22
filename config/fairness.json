@@ -13,16 +13,18 @@
       "collection_method": "manual",
       "default_max_assessable": 406,
       "default_max_theoretical": 481
-    },
-    "foops": {
-      "name": "FOOPS!",
-      "enabled": true,
-      "homepage": "https://foops.linkeddata.es/",
-      "assessment_url": "https://lov.linkeddata.es/dataset/vocabs/oake",
-      "collection_method": "manual",
-      "default_max_assessable": 24,
-      "default_max_theoretical": 24
-    }
+  },
+  "foops": {
+  "name": "FOOPS!",
+  "enabled": true,
+  "homepage": "https://foops.linkeddata.es/",
+  "assessment_url": "https://lov.linkeddata.es/dataset/vocabs/oake",
+  "api_url": "https://foops.linkeddata.es/assessOntology",
+  "collection_method": "automatic",
+  "timeout_seconds": 180,
+  "default_max_assessable": 24,
+  "default_max_theoretical": 24
+  }
   },
   "collection": {
     "timeout_seconds": 60,
