@@ -109,7 +109,6 @@ oake: rdfs:label "OAKE"@ar,
         "pt",
         "ru",
         "zh-Hans" ;
-
         
     omv:reference
         <https://github.com/astrosemantics/oake>,
