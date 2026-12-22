@@ -51,6 +51,24 @@ Do not introduce imports or equivalence axioms solely to increase FAIRness score
 
 From the TESS-W pilot onwards, assess published knowledge graphs independently, recording maintainers, licences, access conditions, persistent identifiers, provenance, spatial and temporal coverage, validation results and compatible OAKE versions. Keep ontology FAIRness separate from graph-level assessments and data quality.
 
+## 6. Discoverability and semantic disambiguation
+
+Starting with OAKE v0.1.3, discoverability is supported by complementary ontology-level and documentation-level mechanisms:
+
+- Multilingual semantic disambiguation using `schema:disambiguatingDescription` in all 11 supported languages.
+- Explicit ontology naming and references to authoritative catalogue records.
+- Multilingual HTML titles, descriptions, canonical URLs and `hreflang` annotations.
+- Schema.org JSON-LD structured metadata distinguishing the ontology from its documentation.
+- Open Graph metadata for consistent social sharing.
+- Automatic generation of an XML sitemap.
+- Automated regression tests for multilingual discovery metadata and backward compatibility.
+
+These mechanisms complement FAIR Findability, particularly principles F2 and F4.
+
+Search engine indexing, semantic disambiguation and discoverability should be monitored independently of automated FAIRness scores. Google Search Console may support this monitoring after deployment.
+
+Improved discoverability does not necessarily imply higher FAIRness scores, increased search rankings, third-party adoption or scientific impact.
+
 ## References
 
 - Amdouni, E., Bouazzouni, S. & Jonquet, C. (2022). [O'FAIRe makes you an offer: metadata-based automatic FAIRness assessment for ontologies and semantic resources](https://doi.org/10.1504/IJMSO.2022.131133). *International Journal of Metadata, Semantics and Ontologies*, 16(1), 16–46.
