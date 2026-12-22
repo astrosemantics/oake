@@ -90,12 +90,12 @@ class TestFairness(unittest.TestCase):
 
     def test_version_ordering(self):
         self.assertLess(
-            update_fairness.version_key("0.1.2"),
-            update_fairness.version_key("0.1.3"),
+            update_fairness.version_key({"ontology_version": "0.1.2"}),
+            update_fairness.version_key({"ontology_version": "0.1.3"}),
         )
         self.assertLess(
-            update_fairness.version_key("0.1.9"),
-            update_fairness.version_key("0.1.10"),
+            update_fairness.version_key({"ontology_version": "0.1.9"}),
+            update_fairness.version_key({"ontology_version": "0.1.10"}),
         )
 
     def test_no_identical_assessments(self):
