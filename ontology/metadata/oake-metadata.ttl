@@ -48,6 +48,8 @@ skos:prefLabel a owl:AnnotationProperty .
 
 skos:scopeNote a owl:AnnotationProperty .
 
+schema:disambiguatingDescription a owl:AnnotationProperty .
+
 oake: rdfs:label "OAKE"@ar,
         "OAKE"@de,
         "OAKE"@en,
@@ -67,12 +69,27 @@ oake: rdfs:label "OAKE"@ar,
     cc:morePermissions <https://github.com/astrosemantics/oake/blob/main/LICENCE> ;
     cc:useGuidelines <https://github.com/astrosemantics/oake/blob/main/USAGE.md> ;
 
+    # Multilingual semantic disambiguation
+    schema:disambiguatingDescription
+        "OAKE هي أنطولوجيا مخصصة لربط منظومة علم الفلك الاحترافي والهواة والتشاركي."@ar,
+        "OAKE ist eine Ontologie zur Vernetzung der professionellen, Amateur- und partizipativen Astronomie."@de,
+        "OAKE is an astronomy-focused ontology connecting professional, amateur and participatory astronomy."@en,
+        "OAKE es una ontología dedicada a conectar la astronomía profesional, amateur y participativa."@es,
+        "OAKE est une ontologie dédiée à la mise en relation des acteurs et des ressources de l’astronomie professionnelle, amateur et participative."@fr,
+        "OAKE पेशेवर, शौकिया और सहभागी खगोल विज्ञान को जोड़ने के लिए समर्पित एक ऑन्टोलॉजी है।"@hi,
+        "OAKE è un’ontologia dedicata a connettere l’astronomia professionale, amatoriale e partecipativa."@it,
+        "OAKE は、専門家、アマチュア、参加型の天文学をつなぐためのオントロジーです。"@ja,
+        "OAKE é uma ontologia dedicada a conectar a astronomia profissional, amadora e participativa."@pt,
+        "OAKE — онтология, предназначенная для объединения профессиональной, любительской и партисипативной астрономии."@ru,
+        "OAKE 是一个旨在连接专业天文学、业余天文学和参与式天文学的本体。"@zh-Hans ;
+
     # Catalogue registrations
     schema:includedInDataCatalog
         <https://lov.linkeddata.es/dataset/lov/>,
-        <https://fairsharing.org/> ;
+        <https://fairsharing.org/>,
+        <https://ontoportal-astro.eu/> ;
+
     # Pending additional registrations
-    # schema:includedInDataCatalog <ONTOPORTAL_ASTRO_URI> ;
     # schema:includedInDataCatalog <BARTOC_URI> ;
 
     omv:acronym "OAKE" ;
@@ -93,11 +110,13 @@ oake: rdfs:label "OAKE"@ar,
         "ru",
         "zh-Hans" ;
 
+        
     omv:reference
         <https://github.com/astrosemantics/oake>,
         <https://doi.org/10.5281/zenodo.25158233>,
         <https://fairsharing.org/9536>,
-        <https://lov.linkeddata.es/dataset/vocabs/oake> ;
+        <https://lov.linkeddata.es/dataset/vocabs/oake>,
+        <https://ontoportal-astro.eu/ontologies/OAKE> ;
 
     # omv:reference <FAIRSHARING_DOI> ;
     # omv:reference <BARTOC_URI> ;
@@ -440,7 +459,8 @@ oake: rdfs:label "OAKE"@ar,
     ] ;
     dcterms:isReferencedBy
         <https://lov.linkeddata.es/dataset/vocabs/oake>,
-        <https://fairsharing.org/9536> ;
+        <https://fairsharing.org/9536>,
+        <https://ontoportal-astro.eu/ontologies/OAKE> ;
     # dcterms:isReferencedBy <FAIRSHARING_DOI> ;
     # dcterms:isReferencedBy <BARTOC_URI> ;
     dcterms:language <http://id.loc.gov/vocabulary/iso639-1/ar>,

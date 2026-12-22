@@ -50,6 +50,8 @@ skos:prefLabel a owl:AnnotationProperty .
 
 skos:scopeNote a owl:AnnotationProperty .
 
+schema:disambiguatingDescription a owl:AnnotationProperty .
+
 oake:administeredBy a owl:ObjectProperty ;
     rdfs:label "تديره"@ar,
         "Verwaltet durch"@de,
@@ -516,7 +518,8 @@ oake: a owl:Ontology ;
     omv:reference <https://doi.org/10.5281/zenodo.25158233>,
         <https://fairsharing.org/9536>,
         <https://github.com/astrosemantics/oake>,
-        <https://lov.linkeddata.es/dataset/vocabs/oake> ;
+        <https://lov.linkeddata.es/dataset/vocabs/oake>,
+        <https://ontoportal-astro.eu/ontologies/OAKE> ;
     omv:status "alpha" ;
     omv:usedOntologyEngineeringMethodology <https://github.com/astrosemantics/oake/blob/main/MODELLING_PRINCIPLES.md> ;
     omv:usedOntologyEngineeringTool <https://github.com/RDFLib/rdflib/>,
@@ -821,7 +824,8 @@ oake: a owl:Ontology ;
         <https://astrosemantics.github.io/oake/0.1.2/ontology.ttl> ;
     dcterms:identifier "https://doi.org/10.5281/zenodo.25158233" ;
     dcterms:isReferencedBy <https://fairsharing.org/9536>,
-        <https://lov.linkeddata.es/dataset/vocabs/oake> ;
+        <https://lov.linkeddata.es/dataset/vocabs/oake>,
+        <https://ontoportal-astro.eu/ontologies/OAKE> ;
     dcterms:issued "2026-12-12"^^xsd:date ;
     dcterms:language <http://id.loc.gov/vocabulary/iso639-1/ar>,
         <http://id.loc.gov/vocabulary/iso639-1/de>,
@@ -1167,8 +1171,20 @@ oake: a owl:Ontology ;
     foaf:page <https://astrosemantics.github.io/oake/> ;
     schema:codeRepository <https://github.com/astrosemantics/oake> ;
     schema:copyrightHolder <https://orcid.org/0009-0008-1759-5254> ;
+    schema:disambiguatingDescription "OAKE هي أنطولوجيا مخصصة لربط منظومة علم الفلك الاحترافي والهواة والتشاركي."@ar,
+        "OAKE ist eine Ontologie zur Vernetzung der professionellen, Amateur- und partizipativen Astronomie."@de,
+        "OAKE is an astronomy-focused ontology connecting professional, amateur and participatory astronomy."@en,
+        "OAKE es una ontología dedicada a conectar la astronomía profesional, amateur y participativa."@es,
+        "OAKE est une ontologie dédiée à la mise en relation des acteurs et des ressources de l’astronomie professionnelle, amateur et participative."@fr,
+        "OAKE पेशेवर, शौकिया और सहभागी खगोल विज्ञान को जोड़ने के लिए समर्पित एक ऑन्टोलॉजी है।"@hi,
+        "OAKE è un’ontologia dedicata a connettere l’astronomia professionale, amatoriale e partecipativa."@it,
+        "OAKE は、専門家、アマチュア、参加型の天文学をつなぐためのオントロジーです。"@ja,
+        "OAKE é uma ontologia dedicada a conectar a astronomia profissional, amadora e participativa."@pt,
+        "OAKE — онтология, предназначенная для объединения профессиональной, любительской и партисипативной астрономии."@ru,
+        "OAKE 是一个旨在连接专业天文学、业余天文学和参与式天文学的本体。"@zh-Hans ;
     schema:includedInDataCatalog <https://fairsharing.org/>,
-        <https://lov.linkeddata.es/dataset/lov/> ;
+        <https://lov.linkeddata.es/dataset/lov/>,
+        <https://ontoportal-astro.eu/> ;
     schema:maintainer <https://orcid.org/0009-0008-1759-5254> ;
     mod:acronym "OAKE" ;
     mod:competencyQuestion "CQ10: ما النتيجة التي نتجت عن رصد معين؟"@ar,

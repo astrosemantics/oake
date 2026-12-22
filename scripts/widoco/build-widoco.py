@@ -16,6 +16,7 @@ import zipfile
 import yaml
 from rdflib import Graph, Namespace, URIRef
 from rdflib.namespace import OWL, RDF
+from discovery_metadata import customize_discovery_metadata, write_sitemap
 
 ROOT = Path(__file__).resolve().parents[2]
 LANGS = dict(en='English', fr='Français', es='Español', de='Deutsch', it='Italiano',
@@ -166,11 +167,24 @@ def main():
         shutil.copyfile(zh, doc / 'index-zh.html')
         with zipfile.ZipFile(jar) as z:
             en = editor['properties'](z.read('widoco/en.properties'))
+
             for lang in LANGS:
                 props = editor['properties'](z.read(f'widoco/{lang}.properties'))
                 page = doc / f'index-{lang}.html'
-                page.write_text(customize(page.read_text(encoding='utf-8-sig'), lang, props, version, date[:4], doi, concept, editor, en), encoding='utf-8')
+
+                text = customize(
+                    page.read_text(encoding='utf-8-sig'),
+                    lang, props, version, date[:4],
+                    doi, concept, editor, en
+                )
+
+                text = customize_discovery_metadata(
+                    text, graph, lang, version, doi, concept
+                )
+
+                page.write_text(text, encoding='utf-8')
                 print(f'{lang}: OK', flush=True)
+
         assets = doc / 'assets'
         assets.mkdir(exist_ok=True)
         for name, src in [('oake.png', ROOT / 'docs/images/oake.png'), ('oake-semantic-architecture.svg', ROOT / 'docs/images/architecture/oake-semantic-architecture.svg')]:
@@ -195,6 +209,7 @@ def main():
         shutil.copyfile(doc / 'ontology.nt', doc / 'ontology.txt')
         (doc / 'index.html').write_text('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=index-en.html"><title>OAKE documentation</title></head><body><a href="index-en.html">OAKE documentation</a></body></html>\n', encoding='utf-8')
         (doc / '.nojekyll').touch()
+        write_sitemap(doc)
         for lang in LANGS:
             assert (doc / f'index-{lang}.html').is_file()
         if not (doc / 'webvowl').is_dir():
