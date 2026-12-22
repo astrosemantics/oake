@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0.0",
+  "ontology": {
+    "acronym": "OAKE",
+    "uri": "https://w3id.org/astrosemantics/oake/"
+  },
+  "evaluators": {
+    "ofaire": {
+      "name": "O'FAIRe",
+      "enabled": true,
+      "homepage": "https://github.com/agroportal/fairness",
+      "assessment_url": "https://ontoportal-astro.eu/ontologies/OAKE?p=summary",
+      "api_url": "https://ontoportal-astro.eu/ajax/fair_score/json/?ontologies=OAKE",
+      "collection_method": "automatic",
+      "timeout_seconds": 180,
+      "default_max_assessable": 405,
+      "default_max_theoretical": 478
+    },
+    "foops": {
+      "name": "FOOPS!",
+      "enabled": true,
+      "homepage": "https://foops.linkeddata.es/",
+      "assessment_url": "https://lov.linkeddata.es/dataset/vocabs/oake",
+      "api_url": "https://foops.linkeddata.es/assessOntology",
+      "collection_method": "automatic",
+      "timeout_seconds": 180,
+      "default_max_assessable": 24,
+      "default_max_theoretical": 24
+    }
+  },
+  "collection": {
+    "timeout_seconds": 60,
+    "max_retries": 3,
+    "verify_ontology_version": true,
+    "preserve_history": true,
+    "skip_unchanged_results": true
+  },
+  "output": {
+    "history": "data/fairness/history.json",
+    "latest": "data/fairness/latest.json",
+    "schema": "schemas/fairness-report.schema.json",
+    "dashboard": "FAIRNESS.md",
+    "charts_directory": "docs/assets/fairness"
+  }
+}
