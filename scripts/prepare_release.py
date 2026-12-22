@@ -93,8 +93,8 @@ def prepare(files, args):
     files.update({CORE: core, META: meta, CFF: cff, LOG: log})
 
 
-def run(root, *command):
-    result = subprocess.run([sys.executable, "-B", *command], cwd=root,
+def run(root, *command, python_executable=None):
+    result = subprocess.run([python_executable or sys.executable, "-B", *command], cwd=root,
                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
     if result.returncode:
         raise ValueError(result.stdout)
@@ -141,7 +141,8 @@ def main():
             newline = "\r\n" if b"\r\n" in before[name] else "\n"
             dest.write_bytes(value.replace("\n", newline).encode())
         run(stage, "-c", "from cffconvert import Citation; from pathlib import Path; "
-            "Citation(cffstr=Path('CITATION.cff').read_text(encoding='utf-8')).validate()")
+            "Citation(cffstr=Path('CITATION.cff').read_text(encoding='utf-8')).validate()",
+            python_executable=os.environ.get("OAKE_CITATION_PYTHON"))
         run(stage, "scripts/build_distributions.py")
         run(stage, "tests/test_version_consistency.py")
         run(stage, "tests/test_distribution_sync.py")
