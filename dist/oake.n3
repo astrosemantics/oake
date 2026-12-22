@@ -1162,8 +1162,7 @@ oake: a owl:Ontology ;
     dcat:landingPage <https://github.com/astrosemantics/oake> ;
     prov:wasAttributedTo <https://orcid.org/0009-0008-1759-5254> ;
     prov:wasGeneratedBy oake:developmentActivity ;
-    foaf:depiction <https://raw.githubusercontent.com/astrosemantics/oake/main/docs/images/architecture/oake-overall-architecture.svg>,
-        <https://raw.githubusercontent.com/astrosemantics/oake/main/docs/images/architecture/oake-semantic-architecture.svg> ;
+    foaf:depiction <https://raw.githubusercontent.com/astrosemantics/oake/main/docs/images/architecture/oake-semantic-architecture.svg> ;
     foaf:logo <https://raw.githubusercontent.com/astrosemantics/oake/main/docs/images/favicon/favicon-256x256.png> ;
     foaf:page <https://astrosemantics.github.io/oake/> ;
     schema:codeRepository <https://github.com/astrosemantics/oake> ;
