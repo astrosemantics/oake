@@ -326,15 +326,15 @@
     },
     {
       "evaluator": "FOOPS!",
-      "ontology_version": "0.1.2",
+      "ontology_version": "0.1.3",
       "observed_at": "2026-12-22",
       "date_precision": "day",
       "source": "https://foops.linkeddata.es/assessOntology",
       "collection_method": "automatic",
-      "score": 23.83333333,
+      "score": 24.0,
       "max_assessable": 24,
       "max_theoretical": 24,
-      "reported_percentage": 99.3056,
+      "reported_percentage": 100.0,
       "criteria": {
         "PURL1": {
           "score": 1.0,
@@ -372,7 +372,7 @@
           "max2": 1
         },
         "OM3": {
-          "score": 0.8333333333333334,
+          "score": 1.0,
           "max1": 1,
           "max2": 1
         },
