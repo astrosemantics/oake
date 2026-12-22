@@ -1,0 +1,267 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "External Ontology Registry Monitoring Report",
+  "description": "Structured monitoring report for ontology registries and FAIR assessment services.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "generated_at",
+    "ontology",
+    "release",
+    "registries",
+    "fairness",
+    "checks",
+    "services",
+    "execution",
+    "summary"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "ontology": {
+      "$ref": "#/$defs/ontology"
+    },
+    "release": {
+      "$ref": "#/$defs/release"
+    },
+    "registries": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object"
+      }
+    },
+    "fairness": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object"
+      }
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/check"
+      }
+    },
+    "services": {
+      "type": "object",
+      "additionalProperties": {
+        "$ref": "#/$defs/service"
+      }
+    },
+    "execution": {
+      "$ref": "#/$defs/execution"
+    },
+    "summary": {
+      "$ref": "#/$defs/summary"
+    }
+  },
+  "$defs": {
+    "ontology": {
+      "type": "object",
+      "required": [
+        "name",
+        "prefix",
+        "uri",
+        "github_repository"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "prefix": {
+          "type": "string",
+          "minLength": 1
+        },
+        "uri": {
+          "type": "string",
+          "format": "uri"
+        },
+        "github_repository": {
+          "type": "string",
+          "pattern": "^[^/]+/[^/]+$"
+        }
+      },
+      "additionalProperties": true
+    },
+    "release": {
+      "type": "object",
+      "properties": {
+        "version": {
+          "type": ["string", "null"]
+        },
+        "tag": {
+          "type": ["string", "null"]
+        },
+        "published_at": {
+          "type": ["string", "null"],
+          "format": "date-time"
+        },
+        "url": {
+          "type": ["string", "null"],
+          "format": "uri"
+        }
+      },
+      "additionalProperties": false
+    },
+    "check_status": {
+      "enum": [
+        "PASS",
+        "INFO",
+        "WARNING",
+        "PENDING",
+        "SKIPPED",
+        "ERROR",
+        "UNAVAILABLE",
+        "RETRY"
+      ]
+    },
+    "service_status": {
+      "enum": [
+        "NOT_RUN",
+        "AVAILABLE",
+        "UNAVAILABLE",
+        "ERROR",
+        "PENDING",
+        "SKIPPED",
+        "DISABLED",
+        "DEFERRED"
+      ]
+    },
+    "check": {
+      "type": "object",
+      "required": [
+        "timestamp",
+        "status",
+        "check",
+        "message"
+      ],
+      "properties": {
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "status": {
+          "$ref": "#/$defs/check_status"
+        },
+        "check": {
+          "type": "string",
+          "minLength": 1
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "service": {
+      "type": "object",
+      "required": [
+        "name",
+        "enabled",
+        "status"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "enabled": {
+          "type": "boolean"
+        },
+        "status": {
+          "$ref": "#/$defs/service_status"
+        },
+        "updated_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "message": {
+          "type": "string"
+        }
+      },
+      "additionalProperties": false
+    },
+    "execution": {
+      "type": "object",
+      "required": [
+        "event",
+        "workflow",
+        "run_id",
+        "run_number",
+        "run_attempt",
+        "repository",
+        "branch",
+        "commit_sha"
+      ],
+      "properties": {
+        "event": {
+          "type": "string",
+          "minLength": 1
+        },
+        "workflow": {
+          "type": ["string", "null"]
+        },
+        "run_id": {
+          "type": ["string", "null"]
+        },
+        "run_number": {
+          "type": ["string", "null"]
+        },
+        "run_attempt": {
+          "type": ["string", "null"]
+        },
+        "repository": {
+          "type": ["string", "null"]
+        },
+        "branch": {
+          "type": ["string", "null"]
+        },
+        "commit_sha": {
+          "type": ["string", "null"]
+        }
+      },
+      "additionalProperties": false
+    },
+    "summary": {
+      "type": "object",
+      "required": [
+        "total_checks",
+        "status_counts"
+      ],
+      "properties": {
+        "total_checks": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "status_counts": {
+          "type": "object",
+          "required": [
+            "PASS",
+            "INFO",
+            "WARNING",
+            "PENDING",
+            "SKIPPED",
+            "ERROR",
+            "UNAVAILABLE",
+            "RETRY"
+          ],
+          "propertyNames": {
+            "$ref": "#/$defs/check_status"
+          },
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": 0
+          }
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}
