@@ -80,7 +80,7 @@ jobs:
         id: app-token
         uses: actions/create-github-app-token@v3.5.0
         with:
-          app-id: ${{ vars.AUTOMATION_APP_ID }}
+          client-id: ${{ vars.AUTOMATION_APP_CLIENT_ID }}
           private-key: ${{ secrets.AUTOMATION_APP_PRIVATE_KEY }}
 
       - name: Create or update FAIRness pull request
