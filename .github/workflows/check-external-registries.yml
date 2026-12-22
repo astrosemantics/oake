@@ -11,10 +11,12 @@ on:
 
   push:
     branches:
+      - main
       - feature/142-external-registry-monitoring
     paths:
       - 'scripts/check_external_registries.py'
       - 'config/external_registries.json'
+      - 'schemas/registry-monitoring-report.schema.json'
       - '.github/workflows/check-external-registries.yml'
 
 permissions:
@@ -35,6 +37,10 @@ jobs:
         with:
           python-version: '3.12'
 
+      - name: Install validation dependencies
+        run: |
+          python -m pip install "jsonschema==4.25.1"
+
       - name: Run registry monitoring
         shell: bash
         env:
@@ -43,6 +49,44 @@ jobs:
         run: |
           set -o pipefail
           python scripts/check_external_registries.py | tee registry-monitoring-report.txt
+
+      - name: Validate monitoring report
+        if: always()
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from jsonschema import Draft202012Validator, FormatChecker
+
+          schema_path = Path("schemas/registry-monitoring-report.schema.json")
+          report_path = Path("registry-monitoring-report.json")
+
+          if not report_path.is_file():
+              raise SystemExit("ERROR: Monitoring report not found")
+
+          schema = json.loads(schema_path.read_text(encoding="utf-8"))
+          report = json.loads(report_path.read_text(encoding="utf-8"))
+
+          Draft202012Validator.check_schema(schema)
+
+          validator = Draft202012Validator(
+              schema,
+              format_checker=FormatChecker()
+          )
+
+          errors = sorted(
+              validator.iter_errors(report),
+              key=lambda error: error.json_path
+          )
+
+          if errors:
+              for error in errors:
+                  print(f"ERROR: {error.json_path}: {error.message}")
+              raise SystemExit(1)
+
+          print("PASS: Monitoring report complies with JSON Schema")
+          PY
 
       - name: Publish monitoring summary
         if: always()
