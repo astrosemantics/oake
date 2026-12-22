@@ -4,11 +4,16 @@
     "name": "OAKE",
     "prefix": "oake",
     "uri": "https://w3id.org/astrosemantics/oake/",
-    "github_repository": "astrosemantics/oake"
+    "github_repository": "astrosemantics/oake",
+    "full_name": "Ontology for the Astronomical Knowledge Ecosystem",
+    "documentation_url": "https://astrosemantics.github.io/oake/"
   },
   "monitoring": {
     "grace_period_hours": 72,
-    "request_timeout_seconds": 30
+    "request_timeout_seconds": 30,
+    "max_attempts": 3,
+    "retry_base_delay_seconds": 5,
+    "max_retry_delay_seconds": 60
   },
   "registries": {
     "lov": {
@@ -41,6 +46,24 @@
         "fairness_score",
         "last_submission_date",
         "license_metadata"
+      ],
+      "fair_expected_question_count": 61,
+      "fair_expected_criteria": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "A1",
+        "A11",
+        "A12",
+        "A2",
+        "I1",
+        "I2",
+        "I3",
+        "R1",
+        "R11",
+        "R12",
+        "R13"
       ]
     },
     "foops": {
@@ -57,7 +80,8 @@
         "principle_scores",
         "global_score",
         "score_consistency"
-      ]
+      ],
+      "expected_check_count": 24
     },
     "schemascope": {
       "name": "SchemaScope",
@@ -79,6 +103,21 @@
         "score_consistency",
         "evaluation_history",
         "evaluation_provenance"
+      ],
+      "expected_criteria": [
+        "findable",
+        "accessible",
+        "interoperable",
+        "reusable",
+        "quality",
+        "maintenance",
+        "adoption"
+      ],
+      "fair_criteria": [
+        "findable",
+        "accessible",
+        "interoperable",
+        "reusable"
       ]
     },
     "fairsharing": {
@@ -100,7 +139,7 @@
         "description",
         "publication_date",
         "data_license"
-            ]
+      ]
     },
     "zenodo": {
       "name": "Zenodo",
@@ -132,7 +171,7 @@
         "usage_statistics"
       ]
     },
-        "w3id": {
+    "w3id": {
       "name": "W3ID",
       "enabled": true,
       "version_uri_template": "{ontology_uri}{version}",
