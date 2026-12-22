@@ -87,10 +87,12 @@ def fetch(url, timeout, as_json=True, api_key=None, as_text=False,
                 headers=headers,
                 method=method
             )
-            if api_key:
+            authorization = headers.get("Authorization")
+
+            if authorization:
                 request.remove_header("Authorization")
                 request.add_unredirected_header(
-                    "Authorization", f"apikey token={api_key}"
+                    "Authorization", authorization
                 )
             with urlopen(request, timeout=timeout) as response: 
                 if as_text:
@@ -125,15 +127,27 @@ def fetch_json(url, timeout):
 
 
 def normalize_version(version):
-    return version.strip().lstrip("vV")
+    if not isinstance(version, str):
+        return ""
+
+    version = version.strip()
+
+    if version.startswith(("v", "V")):
+        version = version[1:]
+
+    return version
 
 
 def version_key(version):
-    return tuple(
-        int(part)
-        for part in normalize_version(version).split(".")
-    )
+    normalized = normalize_version(version)
 
+    if not re.fullmatch(
+        r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)",
+        normalized
+    ):
+        raise ValueError(f"Invalid semantic version: {version}")
+
+    return tuple(int(part) for part in normalized.split("."))
 
 def report(status, check, message):
     print(f"[{status}] {check}: {message}")
@@ -1789,10 +1803,21 @@ def check_zenodo(config, ontology, release, timeout, grace_period_hours):
 
 def inspect_http_headers(url, timeout, accept=None, follow_redirects=True):
 
-    class NoRedirect(HTTPRedirectHandler):
+    class HeadRedirectHandler(HTTPRedirectHandler):
         def redirect_request(self, req, fp, code, msg, headers,
                              newurl):
-            return None
+
+            if not follow_redirects:
+                return None
+
+            if not newurl.startswith("https://"):
+                return None
+
+            return Request(
+                newurl,
+                headers=dict(req.headers),
+                method="HEAD"
+            )
 
     headers = {
         "User-Agent": "OAKE-Registry-Monitoring/1.0"
@@ -1803,11 +1828,7 @@ def inspect_http_headers(url, timeout, accept=None, follow_redirects=True):
 
     request = Request(url, headers=headers, method="HEAD")
 
-    opener = (
-        build_opener()
-        if follow_redirects
-        else build_opener(NoRedirect())
-    )
+    opener = build_opener(HeadRedirectHandler())
 
     try:
         with opener.open(request, timeout=timeout) as response:
@@ -1821,14 +1842,17 @@ def inspect_http_headers(url, timeout, accept=None, follow_redirects=True):
             }
 
     except HTTPError as error:
-        return {
-            "status": error.code,
-            "url": error.geturl(),
-            "headers": {
-                key.lower(): value
-                for key, value in error.headers.items()
+        try:
+            return {
+                "status": error.code,
+                "url": error.geturl(),
+                "headers": {
+                    key.lower(): value
+                    for key, value in (error.headers or {}).items()
+                }
             }
-        }
+        finally:
+            error.close()
 
     except (URLError, TimeoutError, ConnectionError) as error:
         raise FetchError(url, error, temporary=True) from error
@@ -2073,12 +2097,12 @@ def check_w3id(config, ontology, release, timeout):
         )
 
 def get_release_age_hours(release):
-    if not release:
+    if not isinstance(release, dict):
         return None
 
     published_at = release.get("published_at")
 
-    if not published_at:
+    if not isinstance(published_at, str):
         return None
 
     try:
@@ -2086,14 +2110,18 @@ def get_release_age_hours(release):
             published_at.replace("Z", "+00:00")
         )
 
+        if published.tzinfo is None:
+            return None
+
         age_hours = (
             datetime.now(timezone.utc) - published
         ).total_seconds() / 3600
 
-        return max(0, age_hours)
+        return age_hours if age_hours >= 0 else None
 
-    except (ValueError, TypeError, AttributeError):
+    except (ValueError, TypeError, OverflowError):
         return None
+
 
 def check_version_synchronization(
     registry,
@@ -2103,21 +2131,29 @@ def check_version_synchronization(
 ):
     label = f"{registry} synchronization"
 
-    if not release or not indexed_version:
-        report("WARNING", label, "Version comparison unavailable")
+    if not isinstance(release, dict):
+        report("WARNING", label, "Release information unavailable")
         return "WARNING"
 
     expected_version = normalize_version(
-        release.get("tag_name") or ""
+        release.get("tag_name")
     )
 
     indexed_version = normalize_version(indexed_version)
 
-    if not expected_version or not indexed_version:
-        report("WARNING", label, "Missing version information")
+    try:
+        expected_key = version_key(expected_version)
+        indexed_key = version_key(indexed_version)
+
+    except ValueError:
+        report(
+            "WARNING",
+            label,
+            "Missing or invalid semantic version"
+        )
         return "WARNING"
 
-    if indexed_version == expected_version:
+    if indexed_key == expected_key:
         report("PASS", label, "Up to date")
         return "PASS"
 
@@ -2131,16 +2167,8 @@ def check_version_synchronization(
     if age_hours is not None:
         message += f" | Release age: {age_hours:.1f}h"
 
-    try:
-        older_version = (
-            version_key(indexed_version)
-            < version_key(expected_version)
-        )
-    except (ValueError, TypeError):
-        older_version = False
-
     if (
-        older_version
+        indexed_key < expected_key
         and age_hours is not None
         and age_hours < grace_period_hours
     ):
@@ -2218,48 +2246,107 @@ def set_service_status(identifier, status, message=None):
     if message is not None:
         service["message"] = message
 
+def run_service(identifier, function, *args, **kwargs):
+    try:
+        function(*args, **kwargs)
+
+    except Exception as error:
+        message = f"{type(error).__name__}: {error}"
+
+        set_service_status(
+            identifier,
+            "ERROR",
+            message
+        )
+
+        report(
+            "ERROR",
+            f"{identifier} monitoring",
+            message
+        )
+
 
 def main():
+    MONITORING_REPORT["generated_at"] = (
+        datetime.now(timezone.utc).isoformat()
+    )
+
     with CONFIG_PATH.open(encoding="utf-8") as file:
         config = json.load(file)
+
     initialize_services(config)
-    MONITORING_REPORT["generated_at"] = datetime.now(timezone.utc).isoformat()
     MONITORING_REPORT["ontology"] = config["ontology"].copy()
 
     repository = config["ontology"]["github_repository"]
     timeout = config["monitoring"]["request_timeout_seconds"]
+    registries = config["registries"]
 
     print("External ontology registries monitoring")
     print("=" * 50)
+
+    release = None
 
     try:
         release = fetch_json(
             f"https://api.github.com/repos/{repository}/releases/latest",
             timeout
         )
+
+        if not isinstance(release, dict):
+            raise ValueError("Invalid GitHub release response")
+
+        version_key(release.get("tag_name"))
+
         MONITORING_REPORT["release"] = {
-            "version": normalize_version(release.get("tag_name", "")),
+            "version": normalize_version(release.get("tag_name")),
             "tag": release.get("tag_name"),
             "published_at": release.get("published_at"),
             "url": release.get("html_url")
         }
+
     except FetchError as error:
-        report("UNAVAILABLE" if error.temporary else "ERROR", "GitHub release", str(error))
+        report(
+            "UNAVAILABLE" if error.temporary else "ERROR",
+            "GitHub release",
+            str(error)
+        )
         release = None
 
-    if config["registries"]["lov"]["enabled"]:
-        check_lov(config, release)
+    except ValueError as error:
+        report("ERROR", "GitHub release response", str(error))
+        release = None
 
-    if config["registries"]["ontoportal_astro"]["enabled"]:
-        check_ontoportal_astro(config, release)
-        check_fair_report(config, release)
+    if registries["lov"]["enabled"]:
+        run_service(
+            "lov",
+            check_lov,
+            config,
+            release
+        )
 
-    fairsharing = config["registries"].get("fairsharing", {})
+    if registries["ontoportal_astro"]["enabled"]:
+        run_service(
+            "ontoportal_astro",
+            check_ontoportal_astro,
+            config,
+            release
+        )
+
+        run_service(
+            "ofaire",
+            check_fair_report,
+            config,
+            release
+        )
+
+    fairsharing = registries.get("fairsharing", {})
     event_name = os.environ.get("GITHUB_EVENT_NAME", "local")
 
     if fairsharing.get("enabled"):
         if event_name in ("schedule", "workflow_dispatch", "local"):
-            check_fairsharing(
+            run_service(
+                "fairsharing",
+                check_fairsharing,
                 fairsharing,
                 config["ontology"],
                 timeout
@@ -2270,25 +2357,30 @@ def main():
                 "SKIPPED",
                 f"Skipped for event: {event_name}"
             )
+
             report(
                 "SKIPPED",
                 "FAIRsharing monitoring",
                 f"Skipped for event: {event_name}"
             )
 
-    bioregistry = config["registries"].get("bioregistry", {})
+    bioregistry = registries.get("bioregistry", {})
 
     if bioregistry.get("enabled"):
-        check_bioregistry(
+        run_service(
+            "bioregistry",
+            check_bioregistry,
             bioregistry,
             config["ontology"],
             timeout
         )
 
-    zenodo = config["registries"].get("zenodo", {})
+    zenodo = registries.get("zenodo", {})
 
     if zenodo.get("enabled"):
-        check_zenodo(
+        run_service(
+            "zenodo",
+            check_zenodo,
             zenodo,
             config["ontology"],
             release,
@@ -2296,17 +2388,24 @@ def main():
             config["monitoring"]["grace_period_hours"]
         )
 
-    w3id = config["registries"].get("w3id", {})
+    w3id = registries.get("w3id", {})
 
     if w3id.get("enabled"):
-        check_w3id(
+        run_service(
+            "w3id",
+            check_w3id,
             w3id,
             config["ontology"],
             release,
             timeout
         )
 
-    return 0 if release is not None else 1
+    has_errors = any(
+        check["status"] == "ERROR"
+        for check in MONITORING_REPORT["checks"]
+    )
+
+    return 1 if release is None or has_errors else 0
 
 
 if __name__ == "__main__":
