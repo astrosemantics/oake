@@ -4,6 +4,11 @@ import copy
 import json
 import sys
 import unittest
+import subprocess
+import tempfile
+import io
+from contextlib import redirect_stdout, redirect_stderr
+from unittest.mock import patch, Mock
 from pathlib import Path
 
 from jsonschema import Draft202012Validator, FormatChecker
@@ -12,6 +17,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import update_fairness
+import collect_ofaire
+import collect_foops
 
 
 class TestFairness(unittest.TestCase):
@@ -112,6 +119,114 @@ class TestFairness(unittest.TestCase):
 
             self.assertNotIn(signature, seen)
             seen.add(signature)
+
+
+class TestRobustness(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        self.history = update_fairness.read_json(ROOT / "data/fairness/history.json")
+        self.latest = update_fairness.read_json(ROOT / "data/fairness/latest.json")
+        self.config = update_fairness.read_json(ROOT / "config/fairness.json")
+        self.config["collection"].update(max_retries=3, verify_ontology_version=True,
+                                         skip_unchanged_results=True)
+        self.config["output"].update(history="history.json", latest="latest.json", schema="schema.json")
+        self.config["evaluators"] = {k: self.config["evaluators"][k] for k in ("ofaire", "foops")}
+        for evaluator in self.config["evaluators"].values():
+            evaluator.update(enabled=True, collection_method="automatic")
+        for name, data in (("history.json", self.history), ("latest.json", self.latest),
+                           ("config.json", self.config), ("schema.json", update_fairness.read_json(ROOT / "schemas/fairness-report.schema.json"))):
+            update_fairness.write_json(self.root / name, data)
+        self.current = {k: copy.deepcopy(update_fairness.latest_assessment(self.history["assessments"], v["name"]))
+                        for k, v in self.config["evaluators"].items()}
+
+    def snapshot(self):
+        return tuple((self.root / name).read_bytes() for name in ("history.json", "latest.json"))
+
+    def run_update(self, responses, dry_run=False):
+        with patch.object(update_fairness, "ROOT", self.root), \
+             patch.object(update_fairness, "CONFIG_PATH", self.root / "config.json"), \
+             patch.object(update_fairness, "collect", side_effect=lambda key, config: copy.deepcopy(responses[key])), \
+             patch.object(sys, "argv", ["update_fairness.py"] + (["--dry-run"] if dry_run else [])), \
+             redirect_stdout(io.StringIO()), redirect_stderr(io.StringIO()):
+            return update_fairness.main()
+
+    def newer(self, key):
+        item = copy.deepcopy(self.current[key])
+        major, minor, patch_number = update_fairness.version_key(item)
+        item["ontology_version"] = f"{major}.{minor}.{patch_number + 1}"
+        return item
+
+    def test_api_unavailable(self):
+        with patch.object(update_fairness.subprocess, "run", side_effect=subprocess.CalledProcessError(1, "collector")) as run, \
+             patch.object(update_fairness.time, "sleep"), redirect_stderr(io.StringIO()):
+            self.assertIsNone(update_fairness.collect("ofaire", self.config))
+            self.assertEqual(run.call_count, 3)
+
+    def test_timeout_retry(self):
+        result = Mock(stdout=json.dumps(self.current["foops"]))
+        with patch.object(update_fairness.subprocess, "run", side_effect=[subprocess.TimeoutExpired("collector", 1), result]) as run, \
+             patch.object(update_fairness.time, "sleep") as sleep, redirect_stderr(io.StringIO()):
+            self.assertEqual(update_fairness.collect("foops", self.config), self.current["foops"])
+            self.assertEqual(run.call_count, 2)
+            sleep.assert_called_once_with(5)
+
+    def test_malformed_json(self):
+        with patch.object(update_fairness.subprocess, "run", return_value=Mock(stdout="not JSON")) as run, \
+             patch.object(update_fairness.time, "sleep"), redirect_stderr(io.StringIO()):
+            self.assertIsNone(update_fairness.collect("ofaire", self.config))
+            self.assertEqual(run.call_count, 3)
+
+    def test_inconsistent_score(self):
+        invalid = copy.deepcopy(self.current["ofaire"])
+        invalid["score"] = invalid["max_assessable"] + 1
+        with self.assertRaises(ValueError):
+            update_fairness.validate_assessment(invalid)
+        before = self.snapshot()
+        self.assertEqual(self.run_update({**self.current, "ofaire": invalid}), 1)
+        self.assertEqual(self.snapshot(), before)
+
+    def test_wrong_ontology_uri(self):
+        uri = self.history["ontology"]["uri"]
+        with self.assertRaisesRegex(ValueError, "Unexpected ontology URI"):
+            collect_foops.normalize_assessment({"ontology_URI": "https://example.org/other"}, uri, "2026-12-22")
+        questions = {"R1.2Q4": {"properties": {"owl:versionInfo": "0.1.2"}},
+                     "F1Q4": {"properties": {"owl:versionIRI": uri + "0.1.2"}},
+                     "F1Q1": {"properties": {"owl:ontologyIRI": "https://example.org/other"}}}
+        with self.assertRaisesRegex(ValueError, "Unexpected ontology URI"):
+            collect_ofaire.extract_version(questions, uri)
+
+    def test_older_version_rejected(self):
+        older = copy.deepcopy(self.current["ofaire"])
+        older["ontology_version"] = "0.0.0"
+        before = self.snapshot()
+        self.assertEqual(self.run_update({**self.current, "ofaire": older}), 1)
+        self.assertEqual(self.snapshot(), before)
+
+    def test_partial_failure_preserves_files(self):
+        for successful, failed in (("ofaire", "foops"), ("foops", "ofaire")):
+            with self.subTest(failed=failed):
+                before = self.snapshot()
+                self.assertEqual(self.run_update({successful: self.newer(successful), failed: None}), 1)
+                self.assertEqual(self.snapshot(), before)
+
+    def test_valid_assessment_archived(self):
+        new = self.newer("ofaire")
+        responses = {**self.current, "ofaire": new}
+        self.assertEqual(self.run_update(responses), 0)
+        history = update_fairness.read_json(self.root / "history.json")
+        latest = update_fairness.read_json(self.root / "latest.json")
+        self.assertEqual(history["assessments"], self.history["assessments"] + [new])
+        self.assertIn(new, latest["assessments"])
+        before = self.snapshot()
+        self.assertEqual(self.run_update(responses), 0)
+        self.assertEqual(self.snapshot(), before)
+
+    def test_dry_run_preserves_files(self):
+        before = self.snapshot()
+        self.assertEqual(self.run_update({**self.current, "ofaire": self.newer("ofaire")}, dry_run=True), 0)
+        self.assertEqual(self.snapshot(), before)
 
 
 if __name__ == "__main__":
