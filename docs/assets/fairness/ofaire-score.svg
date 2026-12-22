@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="200" viewBox="0 0 400 200" role="img" font-family="Arial, sans-serif">
+<title>O&#x27;FAIRe score</title>
+<rect x="0" y="0" width="400" height="200" rx="12" fill="#f8fafc"/>
+<text x="24" y="32" font-size="20" fill="#334155" text-anchor="start" font-weight="bold">O&#x27;FAIRe</text>
+<text x="24" y="83" font-size="42" fill="#1d4ed8" text-anchor="start" font-weight="bold">71%</text>
+<text x="24" y="106" font-size="14" fill="#334155" text-anchor="start" font-weight="normal">Reported score</text>
+<rect x="24" y="120" width="352" height="12" rx="5" fill="#e2e8f0"/>
+<rect x="24" y="120" width="249.92" height="12" rx="5" fill="#2563eb"/>
+<text x="24" y="157" font-size="14" fill="#334155" text-anchor="start" font-weight="normal">342.25 / 405 assessable points</text>
+<text x="24" y="180" font-size="12" fill="#334155" text-anchor="start" font-weight="normal">OAKE v0.1.2 | 2026-12-22</text>
+</svg>
