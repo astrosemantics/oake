@@ -31,4 +31,5 @@ shape:OntologyMetadataShape a sh:NodeShape ;
     sh:property [ sh:path vann:preferredNamespacePrefix ; sh:minCount 1 ; sh:maxCount 1 ; sh:hasValue "oake" ] ;
     sh:property [ sh:path schema:codeRepository ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
     sh:property [ sh:path dcat:keyword ; sh:minCount 1 ; sh:nodeKind sh:Literal ; sh:minLength 1 ] ;
+    sh:property [ sh:path mod:status ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] ;
     sh:property [ sh:path mod:competencyQuestion ; sh:minCount 1 ; sh:nodeKind sh:Literal ; sh:minLength 1 ] .

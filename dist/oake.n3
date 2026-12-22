@@ -1724,5 +1724,6 @@ oake: a owl:Ontology ;
         "CQ9: 某次观测是在什么时候进行的？"@zh-Hans ;
     mod:hierarchyProperty rdfs:subClassOf,
         rdfs:subPropertyOf ;
-    mod:maxDepth 1 .
+    mod:maxDepth 1 ;
+    mod:status "alpha" .
 
