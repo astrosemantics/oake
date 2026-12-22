@@ -31,7 +31,10 @@ jobs:
         run: python -m unittest -v shapes/test_metadata_shacl.py
 
       - name: Validate citation metadata
-        run: cffconvert --validate
+        run: |
+          python -m venv "$RUNNER_TEMP/cffconvert-env"
+          "$RUNNER_TEMP/cffconvert-env/bin/python" -m pip install -r requirements-citation.txt
+          "$RUNNER_TEMP/cffconvert-env/bin/cffconvert" --validate
 
       - name: Build RDF distributions
         run: python scripts/build_distributions.py
