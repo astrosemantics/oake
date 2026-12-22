@@ -17,21 +17,81 @@
       "max_theoretical": 481,
       "reported_percentage": 59,
       "criteria": {
-        "F1":   {"score": 30,   "max1": 41, "max2": 41},
-        "F2":   {"score": 27,   "max1": 27, "max2": 27},
-        "F3":   {"score": 21,   "max1": 21, "max2": 21},
-        "F4":   {"score": 0,    "max1": 16, "max2": 24},
-        "A1":   {"score": 37,   "max1": 43, "max2": 43},
-        "A1.1": {"score": 28,   "max1": 28, "max2": 28},
-        "A1.2": {"score": 22,   "max1": 22, "max2": 22},
-        "A2":   {"score": 20,   "max1": 20, "max2": 20},
-        "I1":   {"score": 33,   "max1": 42, "max2": 44},
-        "I2":   {"score": 3.39, "max1": 22, "max2": 32},
-        "I3":   {"score": 7,    "max1": 7,  "max2": 33},
-        "R1":   {"score": 7,    "max1": 8,  "max2": 35},
-        "R1.1": {"score": 26,   "max1": 37, "max2": 37},
-        "R1.2": {"score": 15,   "max1": 36, "max2": 38},
-        "R1.3": {"score": 6,    "max1": 36, "max2": 36}
+        "F1": {
+          "score": 30,
+          "max1": 41,
+          "max2": 41
+        },
+        "F2": {
+          "score": 27,
+          "max1": 27,
+          "max2": 27
+        },
+        "F3": {
+          "score": 21,
+          "max1": 21,
+          "max2": 21
+        },
+        "F4": {
+          "score": 0,
+          "max1": 16,
+          "max2": 24
+        },
+        "A1": {
+          "score": 37,
+          "max1": 43,
+          "max2": 43
+        },
+        "A1.1": {
+          "score": 28,
+          "max1": 28,
+          "max2": 28
+        },
+        "A1.2": {
+          "score": 22,
+          "max1": 22,
+          "max2": 22
+        },
+        "A2": {
+          "score": 20,
+          "max1": 20,
+          "max2": 20
+        },
+        "I1": {
+          "score": 33,
+          "max1": 42,
+          "max2": 44
+        },
+        "I2": {
+          "score": 3.39,
+          "max1": 22,
+          "max2": 32
+        },
+        "I3": {
+          "score": 7,
+          "max1": 7,
+          "max2": 33
+        },
+        "R1": {
+          "score": 7,
+          "max1": 8,
+          "max2": 35
+        },
+        "R1.1": {
+          "score": 26,
+          "max1": 37,
+          "max2": 37
+        },
+        "R1.2": {
+          "score": 15,
+          "max1": 36,
+          "max2": 38
+        },
+        "R1.3": {
+          "score": 6,
+          "max1": 36,
+          "max2": 36
+        }
       }
     },
     {
@@ -46,21 +106,81 @@
       "max_theoretical": 481,
       "reported_percentage": 68,
       "criteria": {
-        "F1":   {"score": 41,    "max1": 41, "max2": 41},
-        "F2":   {"score": 27,    "max1": 27, "max2": 27},
-        "F3":   {"score": 21,    "max1": 21, "max2": 21},
-        "F4":   {"score": 0,     "max1": 16, "max2": 24},
-        "A1":   {"score": 37,    "max1": 43, "max2": 43},
-        "A1.1": {"score": 28,    "max1": 28, "max2": 28},
-        "A1.2": {"score": 22,    "max1": 22, "max2": 22},
-        "A2":   {"score": 20,    "max1": 20, "max2": 20},
-        "I1":   {"score": 38,    "max1": 42, "max2": 44},
-        "I2":   {"score": 10.39, "max1": 22, "max2": 32},
-        "I3":   {"score": 7,     "max1": 7,  "max2": 33},
-        "R1":   {"score": 7,     "max1": 8,  "max2": 35},
-        "R1.1": {"score": 34,    "max1": 37, "max2": 37},
-        "R1.2": {"score": 29,    "max1": 36, "max2": 38},
-        "R1.3": {"score": 6,     "max1": 36, "max2": 36}
+        "F1": {
+          "score": 41,
+          "max1": 41,
+          "max2": 41
+        },
+        "F2": {
+          "score": 27,
+          "max1": 27,
+          "max2": 27
+        },
+        "F3": {
+          "score": 21,
+          "max1": 21,
+          "max2": 21
+        },
+        "F4": {
+          "score": 0,
+          "max1": 16,
+          "max2": 24
+        },
+        "A1": {
+          "score": 37,
+          "max1": 43,
+          "max2": 43
+        },
+        "A1.1": {
+          "score": 28,
+          "max1": 28,
+          "max2": 28
+        },
+        "A1.2": {
+          "score": 22,
+          "max1": 22,
+          "max2": 22
+        },
+        "A2": {
+          "score": 20,
+          "max1": 20,
+          "max2": 20
+        },
+        "I1": {
+          "score": 38,
+          "max1": 42,
+          "max2": 44
+        },
+        "I2": {
+          "score": 10.39,
+          "max1": 22,
+          "max2": 32
+        },
+        "I3": {
+          "score": 7,
+          "max1": 7,
+          "max2": 33
+        },
+        "R1": {
+          "score": 7,
+          "max1": 8,
+          "max2": 35
+        },
+        "R1.1": {
+          "score": 34,
+          "max1": 37,
+          "max2": 37
+        },
+        "R1.2": {
+          "score": 29,
+          "max1": 36,
+          "max2": 38
+        },
+        "R1.3": {
+          "score": 6,
+          "max1": 36,
+          "max2": 36
+        }
       }
     },
     {
@@ -75,30 +195,579 @@
       "max_theoretical": 24,
       "reported_percentage": null,
       "criteria": {
-        "PURL1":      {"score": 1,    "max1": 1, "max2": 1},
-        "URI1":       {"score": 1,    "max1": 1, "max2": 1},
-        "VER1":       {"score": 1,    "max1": 1, "max2": 1},
-        "VER2":       {"score": 1,    "max1": 1, "max2": 1},
-        "URI2":       {"score": 1,    "max1": 1, "max2": 1},
-        "OM1":        {"score": 1,    "max1": 1, "max2": 1},
-        "FIND1":      {"score": 1,    "max1": 1, "max2": 1},
-        "FIND2":      {"score": 1,    "max1": 1, "max2": 1},
-        "FIND3":      {"score": 1,    "max1": 1, "max2": 1},
-        "CN1":        {"score": 1,    "max1": 1, "max2": 1},
-        "FIND_3_BIS": {"score": 1,    "max1": 1, "max2": 1},
-        "HTTP1":      {"score": 1,    "max1": 1, "max2": 1},
-        "RDF1":       {"score": 1,    "max1": 1, "max2": 1},
-        "VOC1":       {"score": 1,    "max1": 1, "max2": 1},
-        "VOC2":       {"score": 1,    "max1": 1, "max2": 1},
-        "DOC1":       {"score": 1,    "max1": 1, "max2": 1},
-        "OM2":        {"score": 1,    "max1": 1, "max2": 1},
-        "OM3":        {"score": 0.67, "max1": 1, "max2": 1},
-        "VOC3":       {"score": 1,    "max1": 1, "max2": 1},
-        "VOC4":       {"score": 1,    "max1": 1, "max2": 1},
-        "OM4.1":      {"score": 1,    "max1": 1, "max2": 1},
-        "OM4.2":      {"score": 1,    "max1": 1, "max2": 1},
-        "OM5.1":      {"score": 1,    "max1": 1, "max2": 1},
-        "OM5.2":      {"score": 1,    "max1": 1, "max2": 1}
+        "PURL1": {
+          "score": 1,
+          "max1": 1,
+          "max2": 1
+        },
+        "URI1": {
+          "score": 1,
+          "max1": 1,
+          "max2": 1
+        },
+        "VER1": {
+          "score": 1,
+          "max1": 1,
+          "max2": 1
+        },
+        "VER2": {
+          "score": 1,
+          "max1": 1,
+          "max2": 1
+        },
+        "URI2": {
+          "score": 1,
+          "max1": 1,
+          "max2": 1
+        },
+        "OM1": {
+          "score": 1,
+          "max1": 1,
+          "max2": 1
+        },
+        "FIND1": {
+          "score": 1,
+          "max1": 1,
+          "max2": 1
+        },
+        "FIND2": {
+          "score": 1,
+          "max1": 1,
+          "max2": 1
+        },
+        "FIND3": {
+          "score": 1,
+          "max1": 1,
+          "max2": 1
+        },
+        "CN1": {
+          "score": 1,
+          "max1": 1,
+          "max2": 1
+        },
+        "FIND_3_BIS": {
+          "score": 1,
+          "max1": 1,
+          "max2": 1
+        },
+        "HTTP1": {
+          "score": 1,
+          "max1": 1,
+          "max2": 1
+        },
+        "RDF1": {
+          "score": 1,
+          "max1": 1,
+          "max2": 1
+        },
+        "VOC1": {
+          "score": 1,
+          "max1": 1,
+          "max2": 1
+        },
+        "VOC2": {
+          "score": 1,
+          "max1": 1,
+          "max2": 1
+        },
+        "DOC1": {
+          "score": 1,
+          "max1": 1,
+          "max2": 1
+        },
+        "OM2": {
+          "score": 1,
+          "max1": 1,
+          "max2": 1
+        },
+        "OM3": {
+          "score": 0.67,
+          "max1": 1,
+          "max2": 1
+        },
+        "VOC3": {
+          "score": 1,
+          "max1": 1,
+          "max2": 1
+        },
+        "VOC4": {
+          "score": 1,
+          "max1": 1,
+          "max2": 1
+        },
+        "OM4.1": {
+          "score": 1,
+          "max1": 1,
+          "max2": 1
+        },
+        "OM4.2": {
+          "score": 1,
+          "max1": 1,
+          "max2": 1
+        },
+        "OM5.1": {
+          "score": 1,
+          "max1": 1,
+          "max2": 1
+        },
+        "OM5.2": {
+          "score": 1,
+          "max1": 1,
+          "max2": 1
+        }
+      }
+    },
+    {
+      "evaluator": "O'FAIRe",
+      "ontology_version": "0.1.2",
+      "observed_at": "2026-12-22",
+      "date_precision": "day",
+      "source": "https://ontoportal-astro.eu/ajax/fair_score/json/?ontologies=OAKE",
+      "collection_method": "automatic",
+      "score": 342.25,
+      "max_assessable": 405.0,
+      "max_theoretical": 478.0,
+      "reported_percentage": 71.0,
+      "criteria": {
+        "F1Q1": {
+          "score": 9.0,
+          "max1": 9.0,
+          "max2": 9.0
+        },
+        "F1Q2": {
+          "score": 11.0,
+          "max1": 11.0,
+          "max2": 11.0
+        },
+        "F1Q3": {
+          "score": 12.0,
+          "max1": 12.0,
+          "max2": 12.0
+        },
+        "F1Q4": {
+          "score": 9.0,
+          "max1": 9.0,
+          "max2": 9.0
+        },
+        "F2Q1": {
+          "score": 16.0,
+          "max1": 16.0,
+          "max2": 16.0
+        },
+        "F2Q2": {
+          "score": 4.0,
+          "max1": 4.0,
+          "max2": 4.0
+        },
+        "F2Q3": {
+          "score": 7.0,
+          "max1": 7.0,
+          "max2": 7.0
+        },
+        "F3Q1": {
+          "score": 0.0,
+          "max1": 0,
+          "max2": 21.0
+        },
+        "F3Q2": {
+          "score": 11.0,
+          "max1": 11.0,
+          "max2": 11.0
+        },
+        "F3Q3": {
+          "score": 10.0,
+          "max1": 10.0,
+          "max2": 10.0
+        },
+        "F4Q1": {
+          "score": 4.0,
+          "max1": 6.0,
+          "max2": 6.0
+        },
+        "F4Q2": {
+          "score": 0.0,
+          "max1": 10.0,
+          "max2": 10.0
+        },
+        "F4Q3": {
+          "score": 0.0,
+          "max1": 0,
+          "max2": 8.0
+        },
+        "A1Q1": {
+          "score": 6.0,
+          "max1": 6.0,
+          "max2": 6.0
+        },
+        "A1Q2": {
+          "score": 7.0,
+          "max1": 7.0,
+          "max2": 7.0
+        },
+        "A1Q3": {
+          "score": 18.0,
+          "max1": 24.0,
+          "max2": 24.0
+        },
+        "A1Q4": {
+          "score": 6.0,
+          "max1": 6.0,
+          "max2": 6.0
+        },
+        "A1.1Q1": {
+          "score": 20.0,
+          "max1": 20.0,
+          "max2": 20.0
+        },
+        "A1.1Q2": {
+          "score": 4.0,
+          "max1": 4.0,
+          "max2": 4.0
+        },
+        "A1.1Q3": {
+          "score": 4.0,
+          "max1": 4.0,
+          "max2": 4.0
+        },
+        "A1.2Q1": {
+          "score": 11.0,
+          "max1": 11.0,
+          "max2": 11.0
+        },
+        "A1.2Q2": {
+          "score": 11.0,
+          "max1": 11.0,
+          "max2": 11.0
+        },
+        "A2Q1": {
+          "score": 7.0,
+          "max1": 7.0,
+          "max2": 7.0
+        },
+        "A2Q2": {
+          "score": 5.0,
+          "max1": 5.0,
+          "max2": 5.0
+        },
+        "A2Q3": {
+          "score": 4.0,
+          "max1": 4.0,
+          "max2": 4.0
+        },
+        "A2Q4": {
+          "score": 4.0,
+          "max1": 4.0,
+          "max2": 4.0
+        },
+        "I1Q1": {
+          "score": 18.0,
+          "max1": 18.0,
+          "max2": 18.0
+        },
+        "I1Q2": {
+          "score": 10.0,
+          "max1": 10.0,
+          "max2": 10.0
+        },
+        "I1Q3": {
+          "score": 5.0,
+          "max1": 5.0,
+          "max2": 5.0
+        },
+        "I1Q4": {
+          "score": 5.0,
+          "max1": 5.0,
+          "max2": 5.0
+        },
+        "I1Q5": {
+          "score": 0.0,
+          "max1": 4.0,
+          "max2": 4.0
+        },
+        "I2Q1": {
+          "score": 0.0,
+          "max1": 5.0,
+          "max2": 5.0
+        },
+        "I2Q2": {
+          "score": 5.0,
+          "max1": 5.0,
+          "max2": 5.0
+        },
+        "I2Q3": {
+          "score": 0.0,
+          "max1": 0,
+          "max2": 3.0
+        },
+        "I2Q4": {
+          "score": 5.0,
+          "max1": 5.0,
+          "max2": 5.0
+        },
+        "I2Q5": {
+          "score": 0.0,
+          "max1": 0,
+          "max2": 7.0
+        },
+        "I2Q6": {
+          "score": 2.0,
+          "max1": 2.0,
+          "max2": 2.0
+        },
+        "I2Q7": {
+          "score": 3.25,
+          "max1": 5.0,
+          "max2": 5.0
+        },
+        "I3Q1": {
+          "score": 0.0,
+          "max1": 0,
+          "max2": 20.0
+        },
+        "I3Q2": {
+          "score": 0.0,
+          "max1": 0,
+          "max2": 6.0
+        },
+        "I3Q3": {
+          "score": 7.0,
+          "max1": 7.0,
+          "max2": 7.0
+        },
+        "R1Q1": {
+          "score": 5.0,
+          "max1": 5.0,
+          "max2": 5.0
+        },
+        "R1Q2": {
+          "score": 2.0,
+          "max1": 3.0,
+          "max2": 3.0
+        },
+        "R1Q3": {
+          "score": 0.0,
+          "max1": 0,
+          "max2": 7.0
+        },
+        "R1Q4": {
+          "score": 0.0,
+          "max1": 0,
+          "max2": 6.0
+        },
+        "R1Q5": {
+          "score": 0.0,
+          "max1": 0,
+          "max2": 6.0
+        },
+        "R1Q6": {
+          "score": 0.0,
+          "max1": 0,
+          "max2": 5.0
+        },
+        "R1.1Q1": {
+          "score": 15.0,
+          "max1": 15.0,
+          "max2": 15.0
+        },
+        "R1.1Q2": {
+          "score": 7.0,
+          "max1": 7.0,
+          "max2": 7.0
+        },
+        "R1.1Q3": {
+          "score": 15.0,
+          "max1": 15.0,
+          "max2": 15.0
+        },
+        "R1.2Q1": {
+          "score": 8.0,
+          "max1": 8.0,
+          "max2": 8.0
+        },
+        "R1.2Q2": {
+          "score": 4.0,
+          "max1": 6.0,
+          "max2": 6.0
+        },
+        "R1.2Q3": {
+          "score": 6.0,
+          "max1": 6.0,
+          "max2": 6.0
+        },
+        "R1.2Q4": {
+          "score": 4.0,
+          "max1": 4.0,
+          "max2": 4.0
+        },
+        "R1.2Q5": {
+          "score": 0.0,
+          "max1": 0,
+          "max2": 2.0
+        },
+        "R1.2Q6": {
+          "score": 6.0,
+          "max1": 6.0,
+          "max2": 6.0
+        },
+        "R1.2Q7": {
+          "score": 4.0,
+          "max1": 4.0,
+          "max2": 4.0
+        },
+        "R1.2Q8": {
+          "score": 0.0,
+          "max1": 2.0,
+          "max2": 2.0
+        },
+        "R1.3Q1": {
+          "score": 0.0,
+          "max1": 10.0,
+          "max2": 10.0
+        },
+        "R1.3Q2": {
+          "score": 0.0,
+          "max1": 20.0,
+          "max2": 20.0
+        },
+        "R1.3Q3": {
+          "score": 6.0,
+          "max1": 6.0,
+          "max2": 6.0
+        }
+      }
+    },
+    {
+      "evaluator": "FOOPS!",
+      "ontology_version": "0.1.2",
+      "observed_at": "2026-12-22",
+      "date_precision": "day",
+      "source": "https://foops.linkeddata.es/assessOntology",
+      "collection_method": "automatic",
+      "score": 23.83333333,
+      "max_assessable": 24,
+      "max_theoretical": 24,
+      "reported_percentage": 99.3056,
+      "criteria": {
+        "PURL1": {
+          "score": 1.0,
+          "max1": 1,
+          "max2": 1
+        },
+        "URI1": {
+          "score": 1.0,
+          "max1": 1,
+          "max2": 1
+        },
+        "CN1": {
+          "score": 1.0,
+          "max1": 1,
+          "max2": 1
+        },
+        "DOC1": {
+          "score": 1.0,
+          "max1": 1,
+          "max2": 1
+        },
+        "RDF1": {
+          "score": 1.0,
+          "max1": 1,
+          "max2": 1
+        },
+        "OM1": {
+          "score": 1.0,
+          "max1": 1,
+          "max2": 1
+        },
+        "OM2": {
+          "score": 1.0,
+          "max1": 1,
+          "max2": 1
+        },
+        "OM3": {
+          "score": 0.8333333333333334,
+          "max1": 1,
+          "max2": 1
+        },
+        "OM4.1": {
+          "score": 1.0,
+          "max1": 1,
+          "max2": 1
+        },
+        "OM4.2": {
+          "score": 1.0,
+          "max1": 1,
+          "max2": 1
+        },
+        "OM5.1": {
+          "score": 1.0,
+          "max1": 1,
+          "max2": 1
+        },
+        "OM5.2": {
+          "score": 1.0,
+          "max1": 1,
+          "max2": 1
+        },
+        "FIND1": {
+          "score": 1.0,
+          "max1": 1,
+          "max2": 1
+        },
+        "FIND2": {
+          "score": 1.0,
+          "max1": 1,
+          "max2": 1
+        },
+        "FIND3": {
+          "score": 1.0,
+          "max1": 1,
+          "max2": 1
+        },
+        "FIND_3_BIS": {
+          "score": 1.0,
+          "max1": 1,
+          "max2": 1
+        },
+        "HTTP1": {
+          "score": 1.0,
+          "max1": 1,
+          "max2": 1
+        },
+        "VOC1": {
+          "score": 1.0,
+          "max1": 1,
+          "max2": 1
+        },
+        "VOC2": {
+          "score": 1.0,
+          "max1": 1,
+          "max2": 1
+        },
+        "VOC3": {
+          "score": 1.0,
+          "max1": 1,
+          "max2": 1
+        },
+        "VOC4": {
+          "score": 1.0,
+          "max1": 1,
+          "max2": 1
+        },
+        "VER1": {
+          "score": 1.0,
+          "max1": 1,
+          "max2": 1
+        },
+        "VER2": {
+          "score": 1.0,
+          "max1": 1,
+          "max2": 1
+        },
+        "URI2": {
+          "score": 1.0,
+          "max1": 1,
+          "max2": 1
+        }
       }
     }
   ]
