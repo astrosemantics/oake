@@ -15,6 +15,11 @@ from urllib.request import Request, urlopen, build_opener, HTTPRedirectHandler
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG_PATH = ROOT / "config" / "external_registries.json"
 REPORT_PATH = ROOT / "registry-monitoring-report.json"
+HTTP_SETTINGS = {
+    "max_attempts": 3,
+    "retry_base_delay_seconds": 5,
+    "max_retry_delay_seconds": 60
+}
 
 MONITORING_REPORT = {
     "schema_version": "1.0",
@@ -35,7 +40,7 @@ class FetchError(Exception):
 
 
 def retry_delay(error, attempt):
-    delay = 5 * 2 ** attempt
+    delay = HTTP_SETTINGS["retry_base_delay_seconds"] * 2 ** attempt
     if isinstance(error, HTTPError):
         headers = error.headers or {}
         value = headers.get("Retry-After")
@@ -79,7 +84,9 @@ def fetch(url, timeout, as_json=True, api_key=None, as_text=False,
         body = json.dumps(payload).encode("utf-8")
         headers["Content-Type"] = "application/json"
         
-    for attempt in range(3):
+    max_attempts = HTTP_SETTINGS["max_attempts"]
+
+    for attempt in range(max_attempts):
         try:
             request = Request(
                 url,
@@ -113,10 +120,14 @@ def fetch(url, timeout, as_json=True, api_key=None, as_text=False,
                                  or "rate limit" in str(error.reason).lower())))
             else:
                 temporary = True
-            if not temporary or attempt == 2 or method.upper() == "POST":
+            if (
+                not temporary
+                or attempt == max_attempts - 1
+                or method.upper() == "POST"
+            ):
                 raise FetchError(url, error, temporary) from error
             delay = retry_delay(error, attempt)
-            if delay > 60:
+            if delay > HTTP_SETTINGS["max_retry_delay_seconds"]:
                 raise FetchError(url, f"{error}; retry deferred ({delay:.0f}s)", True) from error
             report("RETRY", "HTTP request", f"{url}: {error}; retry in {delay:.0f}s")
             time.sleep(delay)
@@ -493,12 +504,7 @@ def load_fair_reference(config):
         report("WARNING", "O'FAIRe reference", str(error))
         return None
 
-    expected = {
-        "F1", "F2", "F3", "F4",
-        "A1", "A11", "A12", "A2",
-        "I1", "I2", "I3",
-        "R1", "R11", "R12", "R13"
-    }
+    expected = set(registry["fair_expected_criteria"])
 
     if set(reference) != expected:
         report("WARNING", "O'FAIRe reference",
@@ -652,9 +658,11 @@ def check_fair_report(config, release):
 
         scores = extract_fair_question_scores(html)
         
-        if len(scores) != 61:
+        expected_count = registry["fair_expected_question_count"]
+
+        if len(scores) != expected_count:
             message = (
-                f"Expected 61 questions, "
+                f"Expected {expected_count} questions, "
                 f"found {len(scores)}"
             )
 
@@ -664,7 +672,7 @@ def check_fair_report(config, release):
             report(
                 "PASS",
                 "O'FAIRe question completeness",
-                "All 61 questions extracted"
+                f"All {expected_count} questions extracted"
             )
 
         report("INFO", "O'FAIRe questions extracted",
@@ -703,12 +711,7 @@ def check_fair_report(config, release):
                    f"{score['obtained']} / {score['max1']} (MAX1: {score['percentage_max1']}%) | "
                    f"{score['obtained']} / {score['max2']} (MAX2: {score['percentage_max2']}%)")
 
-        expected_criteria = {
-            "F1", "F2", "F3", "F4",
-            "A1", "A11", "A12", "A2",
-            "I1", "I2", "I3",
-            "R1", "R11", "R12", "R13"
-        }
+        expected_criteria = set(registry["fair_expected_criteria"])
 
         if set(criteria) == expected_criteria:
             totals = {}
@@ -926,15 +929,16 @@ def check_foops(config, release):
            data.get("overall_score", "Unknown"))
 
     anomalies = 0
+    expected_count = registry["expected_check_count"]
 
-    if len(scores) != len(checks) or len(scores) != 24:
+    if len(scores) != len(checks) or len(scores) != expected_count:
         anomalies += 1
         report("WARNING", "FOOPS! completeness",
                f"{len(scores)} valid checks / "
-               f"{len(checks)} received / 24 expected")
+               f"{len(checks)} received / {expected_count} expected")
     else:
         report("PASS", "FOOPS! completeness",
-               "All 24 checks extracted")
+               f"All {expected_count} checks extracted")
 
     api_score = data.get("overall_score")
 
@@ -972,7 +976,7 @@ def check_foops(config, release):
         "validation": {
             "anomalies": anomalies,
             "valid_checks": len(scores),
-            "expected_checks": 24
+            "expected_checks": expected_count
         },
         "raw_response": data
     }
@@ -1182,10 +1186,7 @@ def check_schemascope(config, release):
                f"{obtained} / {maximum} "
                f"({scores[criterion]['percentage']}%)")
 
-    fair_criteria = (
-        "findable", "accessible",
-        "interoperable", "reusable"
-    )
+    fair_criteria = tuple(registry["fair_criteria"])
 
     totals = {}
 
@@ -1239,15 +1240,7 @@ def check_schemascope(config, release):
 
     anomalies = 0
 
-    expected_criteria = {
-        "findable",
-        "accessible",
-        "interoperable",
-        "reusable",
-        "quality",
-        "maintenance",
-        "adoption"
-    }
+    expected_criteria = set(registry["expected_criteria"])
 
     missing_criteria = expected_criteria - set(scores)
     unexpected_criteria = set(scores) - expected_criteria
@@ -1261,7 +1254,7 @@ def check_schemascope(config, release):
         )
     else:
         report("PASS", "SchemaScope completeness",
-               "All seven criteria extracted")
+               f"All {len(expected_criteria)} criteria extracted")
 
     comparisons = []
 
@@ -1541,11 +1534,11 @@ def check_bioregistry(config, ontology, timeout):
     checks = [
         ("prefix", data.get("prefix"), prefix),
         ("ontology identity", data.get("name"),
-         "Ontology for the Astronomical Knowledge Ecosystem"),
+         ontology["full_name"]),
         ("URI format", data.get("uri_format"),
          ontology["uri"] + "$1"),
         ("homepage", data.get("homepage"),
-         "https://astrosemantics.github.io/oake/"),
+         ontology["documentation_url"]),
         ("repository", data.get("repository"), expected_repository),
         ("license", data.get("license"), config["expected_license"]),
         ("deprecation status", data.get("deprecated"), False)
@@ -2317,6 +2310,11 @@ def main():
 
     with CONFIG_PATH.open(encoding="utf-8") as file:
         config = json.load(file)
+
+    HTTP_SETTINGS.update({
+        key: config["monitoring"][key]
+        for key in HTTP_SETTINGS
+    })
 
     initialize_services(config)
     MONITORING_REPORT["ontology"] = config["ontology"].copy()
