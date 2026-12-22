@@ -144,7 +144,14 @@ class TestRobustness(unittest.TestCase):
     def snapshot(self):
         return tuple((self.root / name).read_bytes() for name in ("history.json", "latest.json"))
 
-    def run_update(self, responses, dry_run=False):
+    def run_update(self, responses, dry_run=False, pending_history=None):
+        args = ["update_fairness.py"]
+
+        if dry_run:
+            args.append("--dry-run")
+
+        if pending_history is not None:
+            args.extend(["--pending-history", str(pending_history)])
         with patch.object(update_fairness, "ROOT", self.root), \
              patch.object(update_fairness, "CONFIG_PATH", self.root / "config.json"), \
              patch.object(update_fairness, "collect", side_effect=lambda key, config: copy.deepcopy(responses[key])), \
@@ -221,6 +228,138 @@ class TestRobustness(unittest.TestCase):
         self.assertIn(new, latest["assessments"])
         before = self.snapshot()
         self.assertEqual(self.run_update(responses), 0)
+        self.assertEqual(self.snapshot(), before)
+
+    def test_merge_pending_history(self):
+        pending = copy.deepcopy(self.history)
+        new = self.newer("ofaire")
+        pending["assessments"].append(new)
+
+        validator = Draft202012Validator(
+            update_fairness.read_json(self.root / "schema.json"),
+            format_checker=FormatChecker(),
+        )
+
+        merged = update_fairness.merge_histories(
+            self.history, pending, validator
+        )
+
+        self.assertEqual(
+            merged["assessments"],
+            self.history["assessments"] + [new],
+        )
+
+    def test_merge_pending_without_duplicates(self):
+        validator = Draft202012Validator(
+            update_fairness.read_json(self.root / "schema.json"),
+            format_checker=FormatChecker(),
+        )
+
+        merged = update_fairness.merge_histories(
+            self.history,
+            copy.deepcopy(self.history),
+            validator,
+        )
+
+        self.assertEqual(merged, self.history)
+
+    def test_merge_multiple_pending_assessments(self):
+        pending = copy.deepcopy(self.history)
+        first = self.newer("ofaire")
+        second = self.newer("foops")
+
+        pending["assessments"].extend([first, second])
+
+        validator = Draft202012Validator(
+            update_fairness.read_json(self.root / "schema.json"),
+            format_checker=FormatChecker(),
+        )
+
+        merged = update_fairness.merge_histories(
+            self.history, pending, validator
+        )
+
+        self.assertEqual(
+            merged["assessments"],
+            self.history["assessments"] + [first, second],
+        )
+
+    def test_merge_incompatible_history(self):
+        pending = copy.deepcopy(self.history)
+        pending["ontology"]["uri"] = "https://example.org/other"
+
+        validator = Draft202012Validator(
+            update_fairness.read_json(self.root / "schema.json"),
+            format_checker=FormatChecker(),
+        )
+
+        with self.assertRaises(ValueError):
+            update_fairness.merge_histories(
+                self.history, pending, validator
+            )
+
+    def test_pending_history_archived_without_new_results(self):
+        pending = copy.deepcopy(self.history)
+        new = self.newer("ofaire")
+        pending["assessments"].append(new)
+
+        path = self.root / "pending.json"
+        update_fairness.write_json(path, pending)
+
+        responses = {**self.current, "ofaire": new}
+
+        self.assertEqual(
+            self.run_update(responses, pending_history=path), 0
+        )
+
+        history = update_fairness.read_json(self.root / "history.json")
+        latest = update_fairness.read_json(self.root / "latest.json")
+
+        self.assertEqual(
+            history["assessments"],
+            self.history["assessments"] + [new],
+        )
+        self.assertIn(new, latest["assessments"])
+
+    def test_pending_history_preserved_on_failure(self):
+        pending = copy.deepcopy(self.history)
+        pending["assessments"].append(self.newer("ofaire"))
+
+        path = self.root / "pending.json"
+        update_fairness.write_json(path, pending)
+
+        before = self.snapshot()
+        pending_before = path.read_bytes()
+
+        responses = {
+            "ofaire": self.newer("ofaire"),
+            "foops": None,
+        }
+
+        self.assertEqual(
+            self.run_update(responses, pending_history=path), 1
+        )
+        self.assertEqual(self.snapshot(), before)
+        self.assertEqual(path.read_bytes(), pending_before)
+
+    def test_pending_history_dry_run(self):
+        pending = copy.deepcopy(self.history)
+        new = self.newer("ofaire")
+        pending["assessments"].append(new)
+
+        path = self.root / "pending.json"
+        update_fairness.write_json(path, pending)
+
+        before = self.snapshot()
+
+        self.assertEqual(
+            self.run_update(
+                {**self.current, "ofaire": new},
+                dry_run=True,
+                pending_history=path,
+            ),
+            0,
+        )
         self.assertEqual(self.snapshot(), before)
 
     def test_dry_run_preserves_files(self):

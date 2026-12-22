@@ -48,6 +48,33 @@ def write_json(path, data):
 
     temporary.replace(path)
 
+def merge_histories(history, pending, validator):
+    """Merge committed and pending assessments without duplicates."""
+
+    validator.validate(history)
+    validator.validate(pending)
+
+    for field in ("ontology", "schema_version"):
+        if history[field] != pending[field]:
+            raise ValueError(f"Incompatible history: {field}")
+
+    merged = {
+        **history,
+        "assessments": list(history["assessments"]),
+    }
+
+    for assessment in pending["assessments"]:
+        validate_assessment(assessment)
+
+        if not any(
+            unchanged(existing, assessment)
+            for existing in merged["assessments"]
+        ):
+            merged["assessments"].append(assessment)
+
+    validator.validate(merged)
+
+    return merged
 
 def collect(key, config):
     """Execute a collector with retries."""
@@ -180,6 +207,12 @@ def main():
         help="Collect and validate without modifying files.",
     )
 
+    parser.add_argument(
+        "--pending-history",
+        type=Path,
+        help="Merge assessments from a pending automation branch.",
+    )
+
     args = parser.parse_args()
 
     config = read_json(CONFIG_PATH)
@@ -201,6 +234,23 @@ def main():
 
     if history["ontology"] != config["ontology"]:
         raise ValueError("History ontology does not match configuration")
+
+    pending_added = 0
+
+    if args.pending_history is not None:
+        previous_count = len(history["assessments"])
+
+        pending = read_json(args.pending_history)
+
+        history = merge_histories(
+            history, pending, validator
+        )
+
+        pending_added = (
+            len(history["assessments"]) - previous_count
+        )
+
+        print(f"Recovered pending assessments: {pending_added}")
 
     assessments = history["assessments"]
 
@@ -297,7 +347,7 @@ def main():
     validator.validate(latest)
 
     if not args.dry_run and failed == 0:
-        if added:
+        if added or pending_added:
             write_json(history_path, history)
 
         if not latest_path.exists() or read_json(latest_path) != latest:

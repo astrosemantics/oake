@@ -40,8 +40,33 @@ jobs:
       - name: Run FAIRness regression tests
         run: python -m unittest discover -s tests -p "test_fairness.py" -v
 
+      - name: Recover pending FAIR assessments
+        shell: bash
+        run: |
+          branch="refs/heads/automation/fairness-dashboard"
+
+          if git ls-remote --exit-code --heads origin "$branch"; then
+            git fetch --no-tags origin "$branch"
+            git show FETCH_HEAD:data/fairness/history.json > "$RUNNER_TEMP/pending-fairness-history.json"
+            echo "Pending FAIRness history recovered."
+          else
+            status=$?
+            if [ "$status" -ne 2 ]; then
+              exit "$status"
+            fi
+            echo "No pending FAIRness history."
+          fi
+
       - name: Collect and archive FAIR assessments
-        run: python scripts/update_fairness.py
+        shell: bash
+        run: |
+          pending="$RUNNER_TEMP/pending-fairness-history.json"
+
+          if [ -f "$pending" ]; then
+            python scripts/update_fairness.py --pending-history "$pending"
+          else
+            python scripts/update_fairness.py
+          fi
 
       - name: Generate FAIRness dashboard
         run: python scripts/generate_fairness_dashboard.py
