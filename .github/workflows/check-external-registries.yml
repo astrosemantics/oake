@@ -12,7 +12,6 @@ on:
   push:
     branches:
       - main
-      - feature/142-external-registry-monitoring
     paths:
       - 'scripts/check_external_registries.py'
       - 'config/external_registries.json'
