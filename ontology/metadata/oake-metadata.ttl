@@ -1,4 +1,4 @@
-# OAKE v0.1.2 — companion RDF metadata.
+# OAKE v0.1.3 — companion RDF metadata.
 # Not an independent ontology or OWL import.
 @prefix adms: <http://www.w3.org/ns/adms#> .
 @prefix cc: <http://creativecommons.org/ns#> .
@@ -150,7 +150,7 @@ oake: rdfs:label "OAKE"@ar,
     omv:usedOntologyEngineeringMethodology
         <https://github.com/astrosemantics/oake/blob/main/MODELLING_PRINCIPLES.md> ;
     omv:conformsToKnowledgeRepresentationParadigm <https://www.w3.org/TR/owl2-direct-semantics/> ;
-    omv:version "0.1.2" ;
+    omv:version "0.1.3" ;
     dc:coverage "تغطية عالمية لمنظومة علم الفلك."@ar,
         "Weltweite Abdeckung des Astronomie-Ökosystems."@de,
         "Worldwide coverage of the astronomy ecosystem."@en,
@@ -418,13 +418,13 @@ oake: rdfs:label "OAKE"@ar,
         "Uma base semântica para ligar o ecossistema mundial da astronomia."@pt,
         "Семантическая основа для объединения мировой астрономической экосистемы."@ru,
         "连接全球天文学生态系统的语义基础。"@zh-Hans ;
-    dcterms:bibliographicCitation "Piel, Steven. Ontology for the Astronomical Knowledge Ecosystem (OAKE), version 0.1.2. https://w3id.org/astrosemantics/oake/0.1.2"@en ;
+    dcterms:bibliographicCitation "Piel, Steven. Ontology for the Astronomical Knowledge Ecosystem (OAKE), version 0.1.3. https://w3id.org/astrosemantics/oake/0.1.3"@en ;
     dcterms:accrualPolicy <http://purl.org/cld/accpol/active> ;
     dcterms:accrualMethod <http://purl.org/cld/accmeth/itemcreation> ;
     dcterms:accrualPeriodicity <http://purl.org/cld/freq/irregular> ;
     dcterms:created "2026-07-31"^^xsd:date ;
     dcterms:issued "2026-12-12"^^xsd:date ;
-    dcterms:modified "2026-12-20"^^xsd:date ;
+    dcterms:modified "2026-12-22"^^xsd:date ;
     dcterms:creator <https://orcid.org/0009-0008-1759-5254> ;
     dcterms:contributor <https://orcid.org/0009-0008-1759-5254> ;
     dcterms:description "OAKE هي أنطولوجيا خفيفة ومكونة من وحدات وتعطي الأولوية لإعادة الاستخدام، صُممت لربط منظومة علم الفلك العالمية. وتوفر أساسًا دلاليًا مشتركًا لوصف الجهات الفاعلة والمنظمات وشبكات الرصد والبنى التحتية والأجهزة والأنشطة والأرصاد ومبادرات حماية السماء المظلمة والربط بينها. وتدعم التشغيل البيني الدلالي واتحاد الرسوم البيانية المعرفية وتتبع المصدر والتتبع الزمني في علم الفلك الاحترافي والهواة والتشاركي."@ar,
@@ -445,11 +445,11 @@ oake: rdfs:label "OAKE"@ar,
         <http://www.w3.org/ns/formats/N-Triples>,
         <http://www.w3.org/ns/formats/N3> ;
     dcterms:hasFormat
-        <https://astrosemantics.github.io/oake/0.1.2/ontology.ttl>,
-        <https://astrosemantics.github.io/oake/0.1.2/ontology.owl>,
-        <https://astrosemantics.github.io/oake/0.1.2/ontology.jsonld>,
-        <https://astrosemantics.github.io/oake/0.1.2/ontology.nt>,
-        <https://astrosemantics.github.io/oake/0.1.2/ontology.n3> ;
+        <https://astrosemantics.github.io/oake/0.1.3/ontology.ttl>,
+        <https://astrosemantics.github.io/oake/0.1.3/ontology.owl>,
+        <https://astrosemantics.github.io/oake/0.1.3/ontology.jsonld>,
+        <https://astrosemantics.github.io/oake/0.1.3/ontology.nt>,
+        <https://astrosemantics.github.io/oake/0.1.3/ontology.n3> ;
     dcterms:identifier "https://doi.org/10.5281/zenodo.25158233" ;
     datacite:hasIdentifier [
         a datacite:ResourceIdentifier ;
@@ -498,7 +498,7 @@ oake: rdfs:label "OAKE"@ar,
         <https://code.visualstudio.com/>,
         <https://chatgpt.com/> ;
     pav:curatedBy <https://orcid.org/0009-0008-1759-5254> ;
-    pav:version "0.1.2" ;
+    pav:version "0.1.3" ;
     vann:preferredNamespacePrefix "oake" ;
     vann:preferredNamespaceUri "https://w3id.org/astrosemantics/oake/" ;
     voaf:metadataVoc cc:,
@@ -1360,17 +1360,17 @@ oake:developmentActivity a prov:Activity ;
     prov:wasAssociatedWith <https://orcid.org/0009-0008-1759-5254> ;
     rdfs:seeAlso <https://github.com/astrosemantics/oake/blob/main/GOVERNANCE.md> .
 
-<https://astrosemantics.github.io/oake/0.1.2/ontology.ttl>
+<https://astrosemantics.github.io/oake/0.1.3/ontology.ttl>
     dcterms:isFormatOf oake: .
 
-<https://astrosemantics.github.io/oake/0.1.2/ontology.owl>
+<https://astrosemantics.github.io/oake/0.1.3/ontology.owl>
     dcterms:isFormatOf oake: .
 
-<https://astrosemantics.github.io/oake/0.1.2/ontology.jsonld>
+<https://astrosemantics.github.io/oake/0.1.3/ontology.jsonld>
     dcterms:isFormatOf oake: .
 
-<https://astrosemantics.github.io/oake/0.1.2/ontology.nt>
+<https://astrosemantics.github.io/oake/0.1.3/ontology.nt>
     dcterms:isFormatOf oake: .
 
-<https://astrosemantics.github.io/oake/0.1.2/ontology.n3>
+<https://astrosemantics.github.io/oake/0.1.3/ontology.n3>
     dcterms:isFormatOf oake: .
