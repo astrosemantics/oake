@@ -1,0 +1,249 @@
+{
+  "schema_version": "1.0",
+  "ontology": {
+    "name": "OAKE",
+    "prefix": "oake",
+    "uri": "https://w3id.org/astrosemantics/oake/",
+    "github_repository": "astrosemantics/oake",
+    "full_name": "Ontology for the Astronomical Knowledge Ecosystem",
+    "documentation_url": "https://astrosemantics.github.io/oake/"
+  },
+  "monitoring": {
+    "grace_period_hours": 72,
+    "request_timeout_seconds": 30,
+    "max_attempts": 3,
+    "retry_base_delay_seconds": 5,
+    "max_retry_delay_seconds": 60
+  },
+  "registries": {
+    "lov": {
+      "name": "Linked Open Vocabularies",
+      "enabled": true,
+      "record_url": "https://lov.linkeddata.es/dataset/vocabs/oake",
+      "api_url": "https://lov.linkeddata.es/dataset/api/v2/vocabulary/info?vocab={prefix}",
+      "checks": [
+        "availability",
+        "ontology_identity",
+        "indexed_version",
+        "source_url",
+        "archived_distribution",
+        "license_metadata"
+      ]
+    },
+    "ontoportal_astro": {
+      "name": "OntoPortal-Astro",
+      "enabled": true,
+      "acronym": "OAKE",
+      "api_url": "https://data.ontoportal-astro.eu/ontologies/{acronym}/latest_submission?include=all",
+      "fair_report_url": "https://ontoportal-astro.eu/ajax/fair_score/html/?ontologies={acronym}",
+      "fair_config_url": "https://raw.githubusercontent.com/agroportal/fairness/24def6b4b01fb7690e938adfc8477d6436c3cc1f/src/main/resources/config/common/questions.config.json",
+      "api_key_env": "ONTOPORTAL_ASTRO_API_KEY",
+      "checks": [
+        "availability",
+        "ontology_identity",
+        "indexed_version",
+        "processing_status",
+        "fairness_score",
+        "last_submission_date",
+        "license_metadata"
+      ],
+      "fair_expected_question_count": 61,
+      "fair_expected_criteria": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "A1",
+        "A11",
+        "A12",
+        "A2",
+        "I1",
+        "I2",
+        "I3",
+        "R1",
+        "R11",
+        "R12",
+        "R13"
+      ]
+    },
+    "foops": {
+      "name": "FOOPS!",
+      "enabled": false,
+      "api_url": "https://foops.linkeddata.es/assessOntology",
+      "request_method": "POST",
+      "request_timeout_seconds": 120,
+      "checks": [
+        "availability",
+        "ontology_identity",
+        "evaluated_version",
+        "individual_scores",
+        "principle_scores",
+        "global_score",
+        "score_consistency"
+      ],
+      "expected_check_count": 24
+    },
+    "schemascope": {
+      "name": "SchemaScope",
+      "enabled": false,
+      "record_url": "https://www.schemascope.org/o/{prefix}/",
+      "api_url": "https://www.schemascope.org/o/{prefix}/entry.json",
+      "checks": [
+        "availability",
+        "ontology_identity",
+        "discovered_version",
+        "evaluated_version",
+        "version_synchronization",
+        "evaluation_date",
+        "rubric_version",
+        "evaluator_version",
+        "individual_scores",
+        "fairness_score",
+        "global_score",
+        "score_consistency",
+        "evaluation_history",
+        "evaluation_provenance"
+      ],
+      "expected_criteria": [
+        "findable",
+        "accessible",
+        "interoperable",
+        "reusable",
+        "quality",
+        "maintenance",
+        "adoption"
+      ],
+      "fair_criteria": [
+        "findable",
+        "accessible",
+        "interoperable",
+        "reusable"
+      ]
+    },
+    "fairsharing": {
+      "name": "FAIRsharing",
+      "enabled": true,
+      "record_id": "9536",
+      "record_url": "https://fairsharing.org/9536",
+      "api_url": "https://fairsharing.org/{record_id}",
+      "request_method": "GET",
+      "accept": "application/ld+json",
+      "data_license": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "attribution_url": "https://fairsharing.org",
+      "attribution_logo": "https://api.fairsharing.org/img/fairsharing-attribution.svg",
+      "checks": [
+        "availability",
+        "record_identity",
+        "ontology_identity",
+        "homepage",
+        "description",
+        "publication_date",
+        "data_license"
+      ]
+    },
+    "zenodo": {
+      "name": "Zenodo",
+      "enabled": true,
+      "concept_record_id": "25158233",
+      "concept_doi": "10.5281/zenodo.25158233",
+      "api_url": "https://zenodo.org/api/records?q=conceptrecid:{concept_record_id}&all_versions=false",
+      "expected_license": "cc-by-4.0",
+      "expected_resource_type": "software",
+      "checks": [
+        "availability",
+        "record_identity",
+        "concept_doi",
+        "version_doi",
+        "indexed_version",
+        "version_synchronization",
+        "latest_version",
+        "publication_date",
+        "publication_status",
+        "access_right",
+        "license",
+        "resource_type",
+        "repository",
+        "related_identifiers",
+        "creators",
+        "archived_files",
+        "file_checksums",
+        "software_heritage",
+        "usage_statistics"
+      ]
+    },
+    "w3id": {
+      "name": "W3ID",
+      "enabled": true,
+      "version_uri_template": "{ontology_uri}{version}",
+      "distribution_base_url": "https://astrosemantics.github.io/oake/",
+      "request_method": "HEAD",
+      "formats": {
+        "turtle": {
+          "accept": "text/turtle",
+          "filename": "ontology.ttl",
+          "expected_redirect": 303
+        },
+        "rdfxml": {
+          "accept": "application/rdf+xml",
+          "filename": "ontology.owl",
+          "expected_redirect": 303
+        },
+        "jsonld": {
+          "accept": "application/ld+json",
+          "filename": "ontology.jsonld",
+          "expected_redirect": 303
+        },
+        "ntriples": {
+          "accept": "application/n-triples",
+          "filename": "ontology.nt",
+          "expected_redirect": 303
+        },
+        "n3": {
+          "accept": "text/n3",
+          "filename": "ontology.n3",
+          "expected_redirect": 303
+        },
+        "html": {
+          "accept": "text/html",
+          "filename": "",
+          "expected_redirect": 302
+        }
+      },
+      "checks": [
+        "availability",
+        "persistent_uri",
+        "version_uri",
+        "content_negotiation",
+        "redirect_status",
+        "redirect_destination",
+        "final_http_status",
+        "content_type",
+        "content_length",
+        "vary_accept",
+        "default_resolution"
+      ]
+    },
+    "bioregistry": {
+      "name": "Bioregistry",
+      "enabled": true,
+      "record_url": "https://bioregistry.io/registry/{prefix}",
+      "api_url": "https://bioregistry.io/api/registry/{prefix}",
+      "resolver_url": "https://bioregistry.io/{prefix}:{identifier}",
+      "registration_issue_url": "https://github.com/biopragmatics/bioregistry/issues/2275",
+      "expected_license": "CC-BY-4.0",
+      "example_identifier": "ObservingNetwork",
+      "checks": [
+        "availability",
+        "registration",
+        "prefix",
+        "ontology_identity",
+        "uri_format",
+        "homepage",
+        "repository",
+        "license",
+        "deprecation_status",
+        "identifier_resolution"
+      ]
+    }
+  }
+}

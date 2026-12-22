@@ -68,7 +68,10 @@ jobs:
           python-version: '3.11'
       - name: Install validation tools
         if: steps.source.outputs.proceed == 'true'
-        run: python -m pip install -r requirements-dev.txt
+        run: |
+          python -m pip install -r requirements-dev.txt
+          python -m venv "$RUNNER_TEMP/cffconvert-env"
+          "$RUNNER_TEMP/cffconvert-env/bin/python" -m pip install -r requirements-citation.txt
       - name: Match the published release and verify the Zenodo record
         if: steps.source.outputs.proceed == 'true'
         id: find
@@ -190,7 +193,7 @@ jobs:
           require(count == 1 and read(updated) == {**cff, "doi": doi}, "Expected only the new DOI field.")
           file.write_bytes(updated.encode("utf-8"))
           try:
-              subprocess.run(["cffconvert", "--validate"], check=True)
+              subprocess.run([str(Path(os.environ["RUNNER_TEMP"], "cffconvert-env", "bin", "cffconvert")), "--validate"], check=True)
               subprocess.run([sys.executable, "tests/test_version_consistency.py"], check=True)
           finally:
               file.write_bytes(original)

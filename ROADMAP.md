@@ -1,6 +1,6 @@
 # OAKE Roadmap
 
-**Current release** [v0.1.1](https://doi.org/10.5281/zenodo.25158234) · **Next target** v0.1.2 — FAIR consolidation
+**Current release** [v0.1.2](https://doi.org/10.5281/zenodo.25459018) · **Next target** v0.1.3 — FAIRness and Semantic Engineering Foundations
 
 The Ontology for the Astronomical Knowledge Ecosystem (OAKE) connects professional astronomy, amateur astronomy and citizen science. The first pilots use TESS-W photometers and Allsky cameras. The next step is to make the published ontology easier to find, verify and reuse.
 
@@ -16,7 +16,8 @@ The table describes objectives for the ontology. Each knowledge graph can publis
 | --- | --- | --- |
 | **0.1.0** · Published | Shared foundation | Lightweight OWL core, TESS-W and Allsky examples, a dark-sky recognition demonstrator and representative queries |
 | **0.1.1** · Published | FAIRness and publication | Improved metadata, multilingual competency questions, automated checks and a version DOI |
-| **0.1.2** · Next | FAIR consolidation | Documented reassessment, reproducible release checks and a record of unresolved external dependencies |
+| **0.1.2** · Published | FAIR consolidation | Enhanced metadata, semantic alignments, content negotiation and reproducible release checks |
+| **0.1.3** · Next | FAIRness and Semantic Engineering Foundations | Continuous FAIRness monitoring, automated external registry checks, version-aware assessments and reusable FAIRness reporting |
 | **0.2.x** | STARS4ALL / TESS-W | First sourced instance graph in 0.2.0, followed by reproducible updates and validation across more stations |
 | **0.3.x** | Allsky | One graph designed for worldwide coverage, tested first on two installations and expanded as sources permit |
 | **0.4.x** | Dark-sky designations | A time-aware territorial pilot linking certified areas to observing sites, subject to source availability and reuse rights |
@@ -176,7 +177,19 @@ The resources listed here are candidates for evaluation, not commitments to impo
 
 ## FAIRness and publication
 
-The O'FAIRe score displayed by OntoPortal-Astro rose from **282.39** for v0.1.0 to **327.39** for v0.1.1. The latter corresponds to 68.0% of the full 481-point scale as displayed by the portal. The assessment worksheet identifies 406 points as assessable at that time. Keep both denominators explicit when comparing evaluations.
+The O'FAIRe score displayed by OntoPortal-Astro has increased across the first three releases:
+
+| Version | O'FAIRe score | Change |
+| --- | ---: | ---: |
+| v0.1.0 | 282.39 | — |
+| v0.1.1 | 327.39 | +45.00 |
+| v0.1.2 | 342.25 | +14.86 |
+
+This represents a 21.2% increase in raw score since v0.1.0. Differences in assessment methodology and maximum credits must be considered when comparing results.
+
+Automated monitoring now retrieves assessment scores and maximum credits directly from OntoPortal-Astro and compares them with the official O'FAIRe configuration.
+
+Discrepancies between observed and reference maximum scores are explicitly reported rather than silently corrected. Assessment results are associated with the evaluated ontology version, independently of the latest published or indexed version.
 
 ### Published baseline
 
@@ -195,6 +208,57 @@ The O'FAIRe score displayed by OntoPortal-Astro rose from **282.39** for v0.1.0 
 - [ ] After publication, verify the release DOI, documentation and archived files. Record the new assessment once the portal identifies v0.1.2.
 
 Repeat the relevant checks for each subsequent release. Record external delays separately so that maintainers can distinguish them from regressions in OAKE.
+
+### v0.1.3 — Continuous FAIRness Monitoring
+
+Establish a continuous, automated and version-aware FAIRness
+monitoring framework, retrieving assessment results directly
+from external ontology registries and evaluation services.
+
+The objective is to minimise manual reporting, improve
+assessment reproducibility and establish FAIRness monitoring
+as a sustainable component of the ontology lifecycle.
+
+Tracked in [issue #142](https://github.com/astrosemantics/oake/issues/142).
+
+- [x] Implement a configurable external ontology registry monitoring framework.
+- [x] Automate LOV and OntoPortal-Astro monitoring through GitHub Actions.
+- [x] Detect discrepancies between published, indexed and evaluated ontology versions.
+- [x] Retrieve O'FAIRe assessment results directly from OntoPortal-Astro.
+- [x] Extract individual scores for all 61 assessment questions and 15 criteria.
+- [x] Dynamically extract assessable (MAX1) and theoretical (MAX2) maximum scores.
+- [x] Calculate scores and percentages for each FAIR principle and the global assessment.
+- [x] Implement internal score-bound consistency checks.
+- [x] Retrieve the official O'FAIRe scoring reference from a version-pinned source.
+- [x] Detect discrepancies between observed and reference maximum scores.
+- [x] Generate structured JSON and human-readable TXT monitoring reports.
+- [x] Publish and validate monitoring reports as GitHub Actions artifacts.
+- [x] Validate assessment completeness, score consistency and evaluated-version identification.
+- [x] Strengthen HTTP error handling, retry behaviour and isolation of external service failures.
+- [x] Define a JSON Schema for monitoring reports and validate reports automatically.
+- [x] Record execution provenance, retrieval timestamps, service availability and check summaries.
+- [x] Extend monitoring to Zenodo, W3ID, FAIRsharing and Bioregistry, distinguishing pending registrations from confirmed records.
+- [x] Implement FOOPS! and SchemaScope monitoring adapters with automated tests.
+- [ ] Enable FOOPS! monitoring once API usage conditions have been clarified.
+- [ ] Enable SchemaScope monitoring once OAKE registration and live integration have been verified.
+- [ ] Integrate BARTOC once a suitable accessible interface has been verified.
+- [x] Integrate 124 automated registry monitoring tests into GitHub Actions.
+- [x] Verify compatibility with the general OAKE quality checks (223 successful tests and one skipped tag-dependent test).
+- [x] Isolate citation validation dependencies and validate the release preparation workflow in preview mode.
+- [ ] Confirm scheduled and manual monitoring on the default branch after integration of [PR #145](https://github.com/astrosemantics/oake/pull/145).
+- [ ] Establish persistent assessment history across ontology versions.
+- [ ] Generate structured CSV assessment reports.
+- [ ] Develop an automated FAIRness dashboard with historical comparisons.
+- [ ] Detect persistent synchronisation discrepancies and FAIRness regressions.
+- [ ] Support automated registry updates where documented interfaces permit them.
+- [ ] Complete documentation of assessment provenance, retrieval dates and methodological limitations.
+- [ ] Ensure the monitoring framework can be reused by other ontology projects.
+
+The implementation and automated checks have been validated on the development branch. Production scheduling and live integration of disabled services remain to be confirmed. Persistent history, dashboards, regression alerts and automated registry updates are follow-up work.
+
+The monitoring framework must distinguish ontology quality
+issues from external indexing delays, assessment limitations
+and changes in evaluation methodologies.
 
 ---
 

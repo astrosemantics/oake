@@ -1,0 +1,115 @@
+name: External ontology registries monitoring
+
+on:
+  workflow_dispatch:
+
+  schedule:
+    - cron: '0 7 * * *'
+
+  release:
+    types: [published]
+
+  push:
+    branches:
+      - main
+      - feature/142-external-registry-monitoring
+    paths:
+      - 'scripts/check_external_registries.py'
+      - 'config/external_registries.json'
+      - 'schemas/registry-monitoring-report.schema.json'
+      - 'tests/test_external_registries.py'
+      - '.github/workflows/check-external-registries.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  monitor:
+    name: Check external ontology registries
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Install validation dependencies
+        run: |
+          python -m pip install "jsonschema[format]==4.25.1"
+
+      - name: Run automated unit tests
+        id: unit_tests
+        run: |
+          python -m unittest discover -s tests -p "test_external_registries.py" -v
+
+      - name: Run registry monitoring
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ONTOPORTAL_ASTRO_API_KEY: ${{ secrets.ONTOPORTAL_ASTRO_API_KEY }}
+        run: |
+          set -o pipefail
+          python scripts/check_external_registries.py | tee registry-monitoring-report.txt
+
+      - name: Validate monitoring report
+        if: ${{ always() && steps.unit_tests.outcome == 'success' }}
+        shell: bash
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          from jsonschema import Draft202012Validator, FormatChecker
+
+          schema_path = Path("schemas/registry-monitoring-report.schema.json")
+          report_path = Path("registry-monitoring-report.json")
+
+          if not report_path.is_file():
+              raise SystemExit("ERROR: Monitoring report not found")
+
+          schema = json.loads(schema_path.read_text(encoding="utf-8"))
+          report = json.loads(report_path.read_text(encoding="utf-8"))
+
+          Draft202012Validator.check_schema(schema)
+
+          validator = Draft202012Validator(
+              schema,
+              format_checker=FormatChecker()
+          )
+
+          errors = sorted(
+              validator.iter_errors(report),
+              key=lambda error: error.json_path
+          )
+
+          if errors:
+              for error in errors:
+                  print(f"ERROR: {error.json_path}: {error.message}")
+              raise SystemExit(1)
+
+          print("PASS: Monitoring report complies with JSON Schema")
+          PY
+
+      - name: Publish monitoring summary
+        if: ${{ always() && steps.unit_tests.outcome == 'success' }}
+        run: |
+          if [ -f registry-monitoring-report.txt ]; then
+            echo "## External ontology registries monitoring" >> "$GITHUB_STEP_SUMMARY"
+            echo '```text' >> "$GITHUB_STEP_SUMMARY"
+            cat registry-monitoring-report.txt >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload monitoring report
+        if: ${{ always() && steps.unit_tests.outcome == 'success' }}
+        uses: actions/upload-artifact@v5
+        with:
+          name: external-registries-report
+          path: |
+            registry-monitoring-report.txt
+            registry-monitoring-report.json
+          retention-days: 30
