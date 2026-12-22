@@ -143,19 +143,20 @@ def normalize_version(version):
 
     version = version.strip()
 
-    if version.startswith(("v", "V")):
-        version = version[1:]
+    match = re.fullmatch(
+        r"[vV]?((?:0|[1-9][0-9]*)\."
+        r"(?:0|[1-9][0-9]*)\."
+        r"(?:0|[1-9][0-9]*))",
+        version
+    )
 
-    return version
+    return match.group(1) if match else ""
 
 
 def version_key(version):
     normalized = normalize_version(version)
 
-    if not re.fullmatch(
-        r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)",
-        normalized
-    ):
+    if not normalized:
         raise ValueError(f"Invalid semantic version: {version}")
 
     return tuple(int(part) for part in normalized.split("."))
@@ -207,12 +208,15 @@ def check_lov(config, release):
 
     published_version = normalize_version(release["tag_name"]) if release else None
 
+    raw_versions = data.get("versions")
+
+    if not isinstance(raw_versions, list):
+        raw_versions = []
+
     versions = [
-        item for item in data.get("versions", [])
-        if re.fullmatch(
-            r"[vV]?\d+\.\d+\.\d+",
-            item.get("name") or ""
-        )
+        item for item in raw_versions
+        if isinstance(item, dict)
+        and normalize_version(item.get("name"))
     ]
     indexed_version = None
     if versions:
