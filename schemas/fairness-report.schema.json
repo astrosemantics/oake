@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "OAKE FAIR Assessment History",
+  "description": "Historical FAIR assessment results for OAKE.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "ontology",
+    "assessments"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+    },
+    "ontology": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["acronym", "uri"],
+      "properties": {
+        "acronym": {
+          "type": "string"
+        },
+        "uri": {
+          "type": "string",
+          "format": "uri"
+        }
+      }
+    },
+    "assessments": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/assessment"
+      }
+    }
+  },
+  "$defs": {
+    "assessment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evaluator",
+        "ontology_version",
+        "observed_at",
+        "date_precision",
+        "source",
+        "collection_method",
+        "score",
+        "max_assessable",
+        "max_theoretical",
+        "reported_percentage",
+        "criteria"
+      ],
+      "properties": {
+        "evaluator": {
+          "type": "string",
+          "minLength": 1
+        },
+        "ontology_version": {
+          "type": "string",
+          "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"
+        },
+        "observed_at": {
+          "oneOf": [
+            {
+              "type": "string",
+              "format": "date"
+            },
+            {
+              "type": "string",
+              "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "date_precision": {
+          "enum": ["day", "month", "unknown"]
+        },
+        "source": {
+          "type": "string",
+          "format": "uri"
+        },
+        "collection_method": {
+          "enum": ["manual", "automatic"]
+        },
+        "score": {
+          "type": "number",
+          "minimum": 0
+        },
+        "max_assessable": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "max_theoretical": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "reported_percentage": {
+          "type": ["number", "null"],
+          "minimum": 0,
+          "maximum": 100
+        },
+        "criteria": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/criterion"
+          }
+        }
+      }
+    },
+    "criterion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["score", "max1", "max2"],
+      "properties": {
+        "score": {
+          "type": ["number", "null"],
+          "minimum": 0
+        },
+        "max1": {
+          "type": "number",
+          "minimum": 0
+        },
+        "max2": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}
