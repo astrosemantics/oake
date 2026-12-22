@@ -177,7 +177,15 @@ The resources listed here are candidates for evaluation, not commitments to impo
 
 ## FAIRness and publication
 
-The O'FAIRe score displayed by OntoPortal-Astro rose from **282.39** for v0.1.0 to **327.39** for v0.1.1.
+The O'FAIRe score displayed by OntoPortal-Astro has increased across the first three releases:
+
+| Version | O'FAIRe score | Change |
+| --- | ---: | ---: |
+| v0.1.0 | 282.39 | — |
+| v0.1.1 | 327.39 | +45.00 |
+| v0.1.2 | 342.25 | +14.86 |
+
+This represents a 21.2% increase in raw score since v0.1.0. Differences in assessment methodology and maximum credits must be considered when comparing results.
 
 Automated monitoring now retrieves assessment scores and maximum credits directly from OntoPortal-Astro and compares them with the official O'FAIRe configuration.
 
@@ -225,18 +233,28 @@ Tracked in [issue #142](https://github.com/astrosemantics/oake/issues/142).
 - [x] Detect discrepancies between observed and reference maximum scores.
 - [x] Generate structured JSON and human-readable TXT monitoring reports.
 - [x] Publish and validate monitoring reports as GitHub Actions artifacts.
-- [ ] Validate assessment completeness and consistency across ontology versions.
-- [ ] Strengthen error handling and test external service failures.
-- [ ] Integrate FOOPS! assessment monitoring.
-- [ ] Integrate SchemaScope assessment monitoring.
-- [ ] Extend monitoring to additional ontology registries.
+- [x] Validate assessment completeness, score consistency and evaluated-version identification.
+- [x] Strengthen HTTP error handling, retry behaviour and isolation of external service failures.
+- [x] Define a JSON Schema for monitoring reports and validate reports automatically.
+- [x] Record execution provenance, retrieval timestamps, service availability and check summaries.
+- [x] Extend monitoring to Zenodo, W3ID, FAIRsharing and Bioregistry, distinguishing pending registrations from confirmed records.
+- [x] Implement FOOPS! and SchemaScope monitoring adapters with automated tests.
+- [ ] Enable FOOPS! monitoring once API usage conditions have been clarified.
+- [ ] Enable SchemaScope monitoring once OAKE registration and live integration have been verified.
+- [ ] Integrate BARTOC once a suitable accessible interface has been verified.
+- [x] Integrate 124 automated registry monitoring tests into GitHub Actions.
+- [x] Verify compatibility with the general OAKE quality checks (223 successful tests and one skipped tag-dependent test).
+- [x] Isolate citation validation dependencies and validate the release preparation workflow in preview mode.
+- [ ] Confirm scheduled and manual monitoring on the default branch after integration of [PR #145](https://github.com/astrosemantics/oake/pull/145).
 - [ ] Establish persistent assessment history across ontology versions.
 - [ ] Generate structured CSV assessment reports.
 - [ ] Develop an automated FAIRness dashboard with historical comparisons.
 - [ ] Detect persistent synchronisation discrepancies and FAIRness regressions.
 - [ ] Support automated registry updates where documented interfaces permit them.
-- [ ] Document assessment provenance, retrieval dates and methodological limitations.
+- [ ] Complete documentation of assessment provenance, retrieval dates and methodological limitations.
 - [ ] Ensure the monitoring framework can be reused by other ontology projects.
+
+The implementation and automated checks have been validated on the development branch. Production scheduling and live integration of disabled services remain to be confirmed. Persistent history, dashboards, regression alerts and automated registry updates are follow-up work.
 
 The monitoring framework must distinguish ontology quality
 issues from external indexing delays, assessment limitations
