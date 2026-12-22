@@ -769,6 +769,140 @@
           "max2": 1
         }
       }
+    },
+    {
+      "evaluator": "FOOPS!",
+      "ontology_version": "0.1.3",
+      "observed_at": "2026-12-22",
+      "date_precision": "day",
+      "source": "https://foops.linkeddata.es/assessOntology",
+      "collection_method": "automatic",
+      "score": 24.0,
+      "max_assessable": 24,
+      "max_theoretical": 24,
+      "reported_percentage": 100.0,
+      "criteria": {
+        "PURL1": {
+          "score": 1.0,
+          "max1": 1,
+          "max2": 1
+        },
+        "URI1": {
+          "score": 1.0,
+          "max1": 1,
+          "max2": 1
+        },
+        "CN1": {
+          "score": 1.0,
+          "max1": 1,
+          "max2": 1
+        },
+        "DOC1": {
+          "score": 1.0,
+          "max1": 1,
+          "max2": 1
+        },
+        "RDF1": {
+          "score": 1.0,
+          "max1": 1,
+          "max2": 1
+        },
+        "OM1": {
+          "score": 1.0,
+          "max1": 1,
+          "max2": 1
+        },
+        "OM2": {
+          "score": 1.0,
+          "max1": 1,
+          "max2": 1
+        },
+        "OM3": {
+          "score": 1.0,
+          "max1": 1,
+          "max2": 1
+        },
+        "OM4.1": {
+          "score": 1.0,
+          "max1": 1,
+          "max2": 1
+        },
+        "OM4.2": {
+          "score": 1.0,
+          "max1": 1,
+          "max2": 1
+        },
+        "OM5.1": {
+          "score": 1.0,
+          "max1": 1,
+          "max2": 1
+        },
+        "OM5.2": {
+          "score": 1.0,
+          "max1": 1,
+          "max2": 1
+        },
+        "FIND1": {
+          "score": 1.0,
+          "max1": 1,
+          "max2": 1
+        },
+        "FIND2": {
+          "score": 1.0,
+          "max1": 1,
+          "max2": 1
+        },
+        "FIND3": {
+          "score": 1.0,
+          "max1": 1,
+          "max2": 1
+        },
+        "FIND_3_BIS": {
+          "score": 1.0,
+          "max1": 1,
+          "max2": 1
+        },
+        "HTTP1": {
+          "score": 1.0,
+          "max1": 1,
+          "max2": 1
+        },
+        "VOC1": {
+          "score": 1.0,
+          "max1": 1,
+          "max2": 1
+        },
+        "VOC2": {
+          "score": 1.0,
+          "max1": 1,
+          "max2": 1
+        },
+        "VOC3": {
+          "score": 1.0,
+          "max1": 1,
+          "max2": 1
+        },
+        "VOC4": {
+          "score": 1.0,
+          "max1": 1,
+          "max2": 1
+        },
+        "VER1": {
+          "score": 1.0,
+          "max1": 1,
+          "max2": 1
+        },
+        "VER2": {
+          "score": 1.0,
+          "max1": 1,
+          "max2": 1
+        },
+        "URI2": {
+          "score": 1.0,
+          "max1": 1,
+          "max2": 1
+        }
+      }
     }
   ]
 }
