@@ -70,11 +70,25 @@ def customize(text, lang, props, version, year, doi, concept, editor, en):
     text = replace_one(text, NAV_PATTERN, language_nav(lang), 'language navigation')
     logo = '<img src="assets/oake.png" alt="OAKE logo" class="oake-logo"><p class="oake-baseline" lang="en" dir="ltr">' + BASELINE + '</p>'
     text = replace_one(text, r'<img\b[^>]*favicon-256x256\.png[^>]*>', logo, 'logo')
-    # WIDOCO's output may have either architecture image, depending on the release metadata.
-    pattern = r'https://raw\.githubusercontent\.com/astrosemantics/oake/[^"\s<>]+/docs/images/architecture/oake-(?:overall|semantic)-architecture\.svg'
-    text, count = re.subn(pattern, 'assets/oake-semantic-architecture.svg', text)
-    if not count:
-        raise ValueError('architecture depiction not found')
+    # Remove the obsolete architecture illustration from legacy releases.
+    text = re.sub(
+        r'<img\b[^>]*\bsrc=["\']https://raw\.githubusercontent\.com/astrosemantics/oake/[^"\s<>]+/docs/images/architecture/oake-overall-architecture\.svg["\'][^>]*>',
+        '',
+        text,
+        flags=re.I
+    )
+
+    # Use the canonical semantic architecture illustration.
+    pattern = r'https://raw\.githubusercontent\.com/astrosemantics/oake/[^"\s<>]+/docs/images/architecture/oake-semantic-architecture\.svg'
+    text = re.sub(pattern, 'assets/oake-semantic-architecture.svg', text)
+
+    count = len(re.findall(
+        r'<img\b[^>]*\bsrc=["\']assets/oake-semantic-architecture\.svg["\']',
+        text,
+        flags=re.I
+    ))
+    if count != 1:
+        raise ValueError(f'{lang}: expected exactly one architecture image; found {count}')
     text = replace_one(text, r'</head>', CSS + '\n</head>', 'head')
     cite = (f'<dd dir="ltr" lang="en">Piel, Steven ({year}). {TITLE}, version {version}. Zenodo. '
             f'<a href="https://doi.org/{doi}">https://doi.org/{doi}</a></dd>'
