@@ -17,7 +17,7 @@ The table describes objectives for the ontology. Each knowledge graph can publis
 | **0.1.0** · Published | Shared foundation | Lightweight OWL core, TESS-W and Allsky examples, a dark-sky recognition demonstrator and representative queries |
 | **0.1.1** · Published | FAIRness and publication | Improved metadata, multilingual competency questions, automated checks and a version DOI |
 | **0.1.2** · Published | FAIR consolidation | Enhanced metadata, semantic alignments, content negotiation and reproducible release checks |
-| **0.1.3** · Next | FAIRness and Semantic Engineering Foundations | Continuous FAIRness monitoring, automated external registry checks, version-aware assessments and reusable FAIRness reporting |
+| **0.1.3** · Release preparation | FAIRness and Semantic Engineering Foundations | Automated FAIRness monitoring, assessment history, external registry checks, semantic disambiguation and multilingual discoverability |
 | **0.2.x** | STARS4ALL / TESS-W | First sourced instance graph in 0.2.0, followed by reproducible updates and validation across more stations |
 | **0.3.x** | Allsky | One graph designed for worldwide coverage, tested first on two installations and expanded as sources permit |
 | **0.4.x** | Dark-sky designations | A time-aware territorial pilot linking certified areas to observing sites, subject to source availability and reuse rights |
@@ -246,19 +246,25 @@ Tracked in [issue #142](https://github.com/astrosemantics/oake/issues/142).
 - [x] Verify compatibility with the general OAKE quality checks (223 successful tests and one skipped tag-dependent test).
 - [x] Isolate citation validation dependencies and validate the release preparation workflow in preview mode.
 - [ ] Confirm scheduled and manual monitoring on the default branch after integration of [PR #145](https://github.com/astrosemantics/oake/pull/145).
-- [ ] Establish persistent assessment history across ontology versions.
+- [x] Establish persistent assessment history across ontology versions.
 - [ ] Generate structured CSV assessment reports.
-- [ ] Develop an automated FAIRness dashboard with historical comparisons.
+- [x] Develop an automated FAIRness dashboard with historical comparisons.
 - [ ] Detect persistent synchronisation discrepancies and FAIRness regressions.
 - [ ] Support automated registry updates where documented interfaces permit them.
-- [ ] Complete documentation of assessment provenance, retrieval dates and methodological limitations.
+- [x] Complete documentation of assessment provenance, retrieval dates and methodological limitations.
 - [ ] Ensure the monitoring framework can be reused by other ontology projects.
+- [x] Declare ontology maturity status and enforce metadata validation (#143).
+- [x] Implement multilingual semantic disambiguation and discoverability improvements (#144).
+- [x] Automate O'FAIRe and FOOPS! assessment history and dashboard generation (#147).
+- [x] Correct duplicated WIDOCO architecture illustrations across all supported languages (#151).
+- [x] Generate multilingual SEO metadata and an XML sitemap.
+- [ ] Validate published structured metadata and monitor search engine indexing.
 
-The implementation and automated checks have been validated on the development branch. Production scheduling and live integration of disabled services remain to be confirmed. Persistent history, dashboards, regression alerts and automated registry updates are follow-up work.
+The monitoring framework, persistent assessment history, automated FAIRness dashboard and multilingual discoverability mechanisms have been implemented and validated. Manual execution of external registry monitoring on the default branch has been confirmed.
 
-The monitoring framework must distinguish ontology quality
-issues from external indexing delays, assessment limitations
-and changes in evaluation methodologies.
+Scheduled execution, additional registry integrations, persistent discrepancy alerts, automated registry updates and search engine indexing remain follow-up activities.
+
+The monitoring framework must distinguish ontology quality issues from external indexing delays, assessment limitations and changes in evaluation methodologies.
 
 ---
 
