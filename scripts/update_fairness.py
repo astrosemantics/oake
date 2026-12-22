@@ -296,7 +296,7 @@ def main():
     validator.validate(history)
     validator.validate(latest)
 
-    if not args.dry_run:
+    if not args.dry_run and failed == 0:
         if added:
             write_json(history_path, history)
 
