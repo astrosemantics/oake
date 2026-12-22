@@ -11,6 +11,7 @@ on:
       - feature/147-fairness-dashboard
     paths:
       - ".github/workflows/update-fairness.yml"
+      - "FAIRNESS.md"
 
 permissions:
   contents: write
