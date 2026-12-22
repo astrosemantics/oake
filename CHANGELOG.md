@@ -7,8 +7,6 @@ aims to follow Semantic Versioning.
 
 ## [Unreleased]
 
-## [0.1.3] - 2026-12-22
-
 FAIRness and Semantic Engineering Foundations.
 
 This release establishes automated, version-aware FAIRness monitoring, strengthens ontology discoverability and consolidates sustainable semantic engineering and publication practices.
