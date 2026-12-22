@@ -7,6 +7,44 @@ aims to follow Semantic Versioning.
 
 ## [Unreleased]
 
+FAIRness and Semantic Engineering Foundations.
+
+This release establishes automated, version-aware FAIRness monitoring, strengthens ontology discoverability and consolidates sustainable semantic engineering and publication practices.
+
+### Added
+
+- Automated monitoring of external ontology registries and persistent identifiers (#142).
+- Version-aware O'FAIRe assessment retrieval and scoring reference comparison.
+- Structured monitoring reports, JSON Schema validation and execution provenance.
+- Explicit ontology maturity status using `mod:status`, with SHACL validation (#143).
+- Multilingual semantic disambiguation using `schema:disambiguatingDescription` in all 11 supported languages (#144).
+- OntoPortal-Astro catalogue and registration metadata.
+- Multilingual HTML discovery metadata, canonical URLs and hreflang annotations.
+- Enhanced Schema.org JSON-LD structured metadata.
+- Open Graph metadata and automatic XML sitemap generation.
+- Automated FAIRness dashboard and persistent assessment history for O'FAIRe and FOOPS! (#147).
+- Automated FAIRness charts and historical comparisons.
+- Regression tests for multilingual discovery metadata.
+
+### Changed
+
+- Improved ontology naming and discoverability in the README.
+- Extended FAIRness assessment methodology and governance documentation.
+- Strengthened automated quality assurance and external service monitoring.
+- Consolidated version-aware FAIRness reporting and assessment interpretation.
+
+### Fixed
+
+- Removed the obsolete overall architecture diagram and corrected duplicated WIDOCO illustrations across all 11 languages (#151).
+
+### Compatibility
+
+- Backward compatibility with OAKE v0.1.2.
+- No changes to native class or property IRIs.
+- No changes to the core conceptual model.
+- No additional ontology imports.
+- No new equivalence axioms.
+
 ## [0.1.2] - 2026-12-20
 
 FAIRness consolidation, semantic interoperability and publication improvements.
