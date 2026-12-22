@@ -83,4 +83,3 @@ Up to ten assessable gaps per evaluator, ranked by missing points within that ev
 Historical O'FAIRe entries use aggregated criteria; newer entries use individual questions. Global maxima may differ across releases and from sums of individual maxima.
 
 See the [assessment methodology, governance notes and scientific references](docs/fairness/methodology.md). Ontology FAIRness is distinct from knowledge graph quality and does not establish third-party adoption.
-<!-- Temporary automated regeneration test -->
