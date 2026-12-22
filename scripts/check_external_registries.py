@@ -651,6 +651,21 @@ def check_fair_report(config, release):
                evaluated_version)
 
         scores = extract_fair_question_scores(html)
+        
+        if len(scores) != 61:
+            message = (
+                f"Expected 61 questions, "
+                f"found {len(scores)}"
+            )
+
+            set_service_status("ofaire", "ERROR", message)
+            report("ERROR", "O'FAIRe completeness", message)
+        else:
+            report(
+                "PASS",
+                "O'FAIRe question completeness",
+                "All 61 questions extracted"
+            )
 
         report("INFO", "O'FAIRe questions extracted",
                str(len(scores)))
@@ -731,8 +746,12 @@ def check_fair_report(config, release):
             MONITORING_REPORT["fairness"]["ofaire"]["totals"] = totals
       
         else:
-            report("WARNING", "O'FAIRe totals",
-                   "Incomplete or unexpected criterion set")
+            message = (
+                "Incomplete or unexpected criterion set"
+            )
+
+            set_service_status("ofaire", "ERROR", message)
+            report("ERROR", "O'FAIRe totals", message)
             
         check_version_synchronization(
             registry="O'FAIRe",
@@ -742,8 +761,10 @@ def check_fair_report(config, release):
         )
         
     else:
-        report("WARNING", "O'FAIRe evaluated version",
-               "Missing or ambiguous version IRI")
+        message = "Missing or ambiguous version IRI"
+
+        set_service_status("ofaire", "ERROR", message)
+        report("ERROR", "O'FAIRe evaluated version", message)
 
 def check_foops(config, release):
     ontology = config["ontology"]
@@ -2265,6 +2286,29 @@ def run_service(identifier, function, *args, **kwargs):
             message
         )
 
+def validate_report_consistency():
+    checks = MONITORING_REPORT["checks"]
+    summary = MONITORING_REPORT["summary"]
+    counts = summary["status_counts"]
+
+    if summary["total_checks"] != len(checks):
+        raise ValueError("Inconsistent total check count")
+
+    if sum(counts.values()) != len(checks):
+        raise ValueError("Inconsistent status counts")
+
+    for status, expected in counts.items():
+        observed = sum(
+            1 for check in checks
+            if check["status"] == status
+        )
+
+        if observed != expected:
+            raise ValueError(
+                f"Inconsistent count for {status}: "
+                f"{observed} != {expected}"
+            )
+
 
 def main():
     MONITORING_REPORT["generated_at"] = (
@@ -2400,12 +2444,21 @@ def main():
             timeout
         )
 
-    has_errors = any(
+    has_check_errors = any(
         check["status"] == "ERROR"
         for check in MONITORING_REPORT["checks"]
     )
 
-    return 1 if release is None or has_errors else 0
+    has_service_errors = any(
+        service["status"] == "ERROR"
+        for service in MONITORING_REPORT["services"].values()
+    )
+
+    return 1 if (
+        release is None
+        or has_check_errors
+        or has_service_errors
+    ) else 0
 
 
 if __name__ == "__main__":
@@ -2418,14 +2471,24 @@ if __name__ == "__main__":
         try:
             record_execution_context()
             summarize_checks()
+            validate_report_consistency()
 
-            with REPORT_PATH.open("w", encoding="utf-8") as file:
-                json.dump(
-                    MONITORING_REPORT,
-                    file,
-                    indent=2,
-                    ensure_ascii=False
-                )
+            temporary_path = REPORT_PATH.with_suffix(".json.tmp")
+
+            try:
+                with temporary_path.open("w", encoding="utf-8") as file:
+                    json.dump(
+                        MONITORING_REPORT,
+                        file,
+                        indent=2,
+                        ensure_ascii=False,
+                        allow_nan=False
+                    )
+
+                temporary_path.replace(REPORT_PATH)
+
+            finally:
+                temporary_path.unlink(missing_ok=True)
             print(f"JSON report generated: {REPORT_PATH.name}")
         except Exception as error:
             report("ERROR", "JSON export", str(error))
