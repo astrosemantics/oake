@@ -10,7 +10,7 @@
 
 | Evaluator | Version | Score | MAX1 | MAX2 | Share of MAX1 | Reported | Observed |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
-| [O'FAIRe](https://ontoportal-astro.eu/ajax/fair_score/json/?ontologies=OAKE) | 0.1.2 | 342.25 | 405 | 478 | 84.51% | 71% | 2026-12-22 |
+| [O'FAIRe](https://ontoportal-astro.eu/ajax/fair_score/json/?ontologies=OAKE) | 0.1.3 | 342.25 | 405 | 478 | 84.51% | 71% | 2026-12-23 |
 | [FOOPS!](https://foops.linkeddata.es/assessOntology) | 0.1.3 | 24 | 24 | 24 | 100% | 100% | 2026-12-22 |
 
 ## FAIRness evolution
@@ -72,6 +72,7 @@ No assessable gaps recorded.
 | [O'FAIRe](https://ontoportal-astro.eu/ajax/fair_score/json/?ontologies=OAKE) | 0.1.2 | 342.25 | 405 | 478 | 84.51% | 71% | 2026-12-22 |
 | [FOOPS!](https://foops.linkeddata.es/assessOntology) | 0.1.2 | 23.83 | 24 | 24 | 99.31% | 99.31% | 2026-12-22 |
 | [FOOPS!](https://foops.linkeddata.es/assessOntology) | 0.1.3 | 24 | 24 | 24 | 100% | 100% | 2026-12-22 |
+| [O'FAIRe](https://ontoportal-astro.eu/ajax/fair_score/json/?ontologies=OAKE) | 0.1.3 | 342.25 | 405 | 478 | 84.51% | 71% | 2026-12-23 |
 
 </details>
 
