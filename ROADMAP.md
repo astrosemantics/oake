@@ -1,8 +1,8 @@
 # OAKE Roadmap
 
-**Current release** [v0.1.2](https://doi.org/10.5281/zenodo.25459018) · **Next target** v0.1.3 — FAIRness and Semantic Engineering Foundations
+**Current release** [v0.1.3](https://github.com/astrosemantics/oake/releases/tag/v0.1.3) · **Next target** v0.2.0 — Foundational semantic architecture and knowledge graph interoperability
 
-The Ontology for the Astronomical Knowledge Ecosystem (OAKE) connects professional astronomy, amateur astronomy and citizen science. The first pilots use TESS-W photometers and Allsky cameras. The next step is to make the published ontology easier to find, verify and reuse.
+The Ontology for the Astronomical Knowledge Ecosystem (OAKE) connects professional astronomy, amateur astronomy and citizen science. The first pilots use TESS-W photometers and Allsky cameras. The next step is to consolidate the shared semantic architecture against all 50 existing competency questions and demonstrate interoperability between independent knowledge graphs. Multilingual accessibility in all 11 supported languages and FAIRness and ontology engineering excellence are permanent requirements.
 
 **Goal for 1.0.0** — A stable ontology with open decision-making and documented contributions from people involved in both amateur and professional astronomy.
 
@@ -17,11 +17,12 @@ The table describes objectives for the ontology. Each knowledge graph can publis
 | **0.1.0** · Published | Shared foundation | Lightweight OWL core, TESS-W and Allsky examples, a dark-sky recognition demonstrator and representative queries |
 | **0.1.1** · Published | FAIRness and publication | Improved metadata, multilingual competency questions, automated checks and a version DOI |
 | **0.1.2** · Published | FAIR consolidation | Enhanced metadata, semantic alignments, content negotiation and reproducible release checks |
-| **0.1.3** · Release preparation | FAIRness and Semantic Engineering Foundations | Automated FAIRness monitoring, assessment history, external registry checks, semantic disambiguation and multilingual discoverability |
-| **0.2.x** | STARS4ALL / TESS-W | First sourced instance graph in 0.2.0, followed by reproducible updates and validation across more stations |
-| **0.3.x** | Allsky | One graph designed for worldwide coverage, tested first on two installations and expanded as sources permit |
+| **0.1.3** · Published | FAIRness and Semantic Engineering Foundations | Automated FAIRness monitoring, assessment history, external registry checks, semantic disambiguation and multilingual discoverability |
+| **0.2.0** | Foundational semantic architecture and knowledge graph interoperability | Coverage and reproducible validation of CQ1–CQ50, representative pilots, cross-graph interoperability, multilingual validation and a FAIR and engineering quality framework |
+| **0.2.x** | STARS4ALL / TESS-W | Extend the sourced instance graph through reproducible updates and validation across more stations |
+| **0.3.x** | Allsky | One graph designed for worldwide coverage, building on the v0.2.0 pilots and expanded as sources permit |
 | **0.4.x** | Dark-sky designations | A time-aware territorial pilot linking certified areas to observing sites, subject to source availability and reuse rights |
-| **0.5.x** | Federation | A reproducible query across independently versioned graphs, with evidence for each match |
+| **0.5.x** | Federation | Extend the v0.2.0 interoperability demonstration into reproducible federation across independently versioned graphs, with evidence for each match |
 | **0.6.x** | FRIPON and Global Meteor Network (GMN) | Compare station and camera metadata across meteor networks using a common deployment model |
 | **0.7.x** | AAVSO and variable-star observing | Trace a documented contribution from an observer or programme to an observation and its data source |
 | **0.8.x** | Professional networks and archives | Test the model on a professional observing network and demonstrate discovery of an archival data product |
@@ -30,11 +31,67 @@ The table describes objectives for the ontology. Each knowledge graph can publis
 
 The proposed sequence is indicative. Community feedback, access conditions and demonstrated needs may change the order. Mentioning a network does not imply participation or endorsement. Professional interoperability informs the design from the first pilots.
 
+### v0.2.0 — Foundational semantic architecture and knowledge graph interoperability
+
+This release establishes OAKE as a lightweight, generic, modular and reuse-first semantic glue for the astronomical knowledge ecosystem, rather than an exhaustive ontology of astronomy. It follows [VISION.md](VISION.md), [MODELLING_PRINCIPLES.md](MODELLING_PRINCIPLES.md) and [README.md](README.md). The software audit is one part of the wider conceptual audit, not a separate release objective.
+
+| Strategic workstream | Tracking issue | Expected outcome |
+| --- | --- | --- |
+| Foundational architecture and interoperability | [#173](https://github.com/astrosemantics/oake/issues/173) | Documented semantic patterns and reproducible validation for CQ1–CQ50; cross-graph interoperability |
+| Multilingualism | [#174](https://github.com/astrosemantics/oake/issues/174) | Coverage across all 11 supported languages, linguistic quality workflow and automated checks |
+| FAIRness and ontology engineering excellence | [#175](https://github.com/astrosemantics/oake/issues/175) | Requirements catalogue, evidence-based baseline, quality assurance framework and release gates |
+
+Operational work remains tracked in [#167](https://github.com/astrosemantics/oake/issues/167) and [#168](https://github.com/astrosemantics/oake/issues/168). FAIRness dashboard maintenance is tracked in [#170](https://github.com/astrosemantics/oake/issues/170); evaluator limitations are tracked in [#171](https://github.com/astrosemantics/oake/issues/171), currently associated with the 1.0.0 milestone.
+
+Candidate pilot corpus (subject to evidence, reuse conditions and contributor agreement): Kersaint-Plabennec (Allsky), Chelmsford Skies (indi-allsky), GEVEX (AllSkEye), Pointe du Diable (ALPHEA), and STARS4ALL stars1523 (TESS-W). DarkSky International and ANPCEN provide recognition scenarios; FRIPON, professional observatories and space missions such as JWST provide additional architectural stress tests. Full graph population is not required for every domain. Unknown metadata must remain explicit.
+
+- [ ] Inventory the v0.1.3 model and audit all 50 existing competency questions, preserving their identifiers (#173).
+- [ ] Produce a coverage matrix, human-readable conceptual diagrams and documented semantic patterns for CQ1–CQ50.
+- [ ] Evaluate existing semantic artefacts, including IVOA, UAT, WMO and generic Semantic Web standards; document reuse decisions and unresolved gaps (MP1, MP11, MP12).
+- [ ] Address spatial, temporal, provenance and information qualification requirements across the model.
+- [ ] Document source evidence, actors, organisations, sites and observing systems for the pilot corpus (#167; MP12–MP14).
+- [ ] Compare identity, configuration, deployment, software, governance, observations, derived products, telemetry and public services (#168; MP7, MP15).
+- [ ] Reconcile existing identifiers and patterns; introduce core or modular ontology changes only when demonstrated needs justify them (MP2–MP5, MP8–MP9).
+- [ ] Validate all 50 questions with reference SPARQL queries, expected results and positive and negative test scenarios; use SHACL for appropriate data constraints. Distinguish missing source data from modelling gaps and verified records from illustrative test data (MP6, MP9, MP14).
+- [ ] Demonstrate reproducible interoperability between independently identifiable graphs, preserving source identity, provenance and governance.
+- [ ] Establish multilingual coverage and linguistic quality checks (#174).
+- [ ] Establish the FAIR and ontology engineering quality framework and initial implementation (#175).
+- [ ] Invite operator and contributor review; document feedback, limitations and release decisions.
+- [ ] Run release quality gates and FAIRness checks; document outstanding external assessment limitations separately.
+
+Worldwide harvesting, operational federation and comprehensive network inventories are deferred to later releases. A bounded cross-graph interoperability demonstration and the first sourced TESS-W deployment remain v0.2.0 objectives. Release readiness depends on evidence rather than a fixed deadline.
+
 ### Architecture and scope
 
 - **Shared ontology (TBox).** Reuse SOSA/SSN, PROV-O, ORG, OWL-Time and SKOS. Check astronomy-specific resources such as IVOA vocabularies and the Unified Astronomy Thesaurus (UAT), and WMO resources where relevant.
 - **Optional extensions.** Use SKOS for controlled terms, SHACL for validation and an optional OWL module when a demonstrated modelling gap requires additional semantics.
 - **Independent knowledge graphs (ABoxes).** Each maintainer controls identifiers, provenance, licences, access, versioning and updates. Graphs declare which OAKE version they use. A shared need demonstrated by multiple applications is a candidate for the core.
+
+### Permanent cross-cutting quality requirements
+
+These requirements apply to v0.2.0 and every subsequent release, including beyond 1.0.0.
+
+#### Multilingual accessibility (#174)
+
+- [ ] Maintain required labels, definitions, controlled vocabulary annotations and competency questions in all 11 supported languages, with stable language-independent identifiers.
+- [ ] Define coverage requirements for generated and manually maintained documentation; verify WIDOCO outputs, language tags, non-Latin scripts and right-to-left rendering where applicable.
+- [ ] Establish terminology consistency, translation provenance, community review and correction workflows. Measure completeness separately from linguistic accuracy and human review status.
+- [ ] Establish a versioned coverage baseline and automated multilingual regression checks.
+
+#### FAIRness and ontology engineering excellence (#175)
+
+- [ ] Catalogue applicable FAIR recommendations for semantic artefacts and ontology engineering best practices, including requirements not assessed by FOOPS! or O'FAIRe.
+- [ ] Establish an evidence-based baseline and assessment matrix with automated, manual and hybrid checks, documented applicability, limitations and versioned results.
+- [ ] Review persistent identifiers, metadata, licensing, accessibility, semantic reuse, dependencies, logical consistency, validation, versioning, provenance, governance, reproducibility and sustainability.
+- [ ] Maintain automated FAIR assessments and investigate evaluator discrepancies without optimising scores at the expense of semantic correctness.
+- [ ] Establish a prioritised improvement process and publish outstanding gaps. Comprehensive assessment and initial implementation are required for v0.2.0; full compliance with every applicable recommendation is a continuing objective.
+
+#### Release quality gates
+
+- [ ] Verify semantic and logical quality, competency question coverage and cross-graph interoperability.
+- [ ] Verify multilingual completeness, consistency checks and documented linguistic review status.
+- [ ] Verify FAIR and engineering requirements, persistent identifiers, distributions, documentation and reproducibility.
+- [ ] Verify compatibility and regression tests; document justified exceptions, unresolved limitations and release decisions.
 
 ### What makes OAKE ready for 1.0.0?
 
@@ -137,7 +194,8 @@ Particular attention will be given to use cases that cross traditional community
 - [ ] Distinguish organisations, projects, networks, observing facilities, geographical sites, platforms, instruments and deployments
 - [ ] Distinguish individual instruments from instrument types and models
 - [ ] Address both observation networks and territorial astronomy ecosystems
-- [ ] Produce the conceptual diagram
+- [ ] Produce human-readable conceptual diagrams showing actors, organisations, projects, programmes, missions, networks, activities, resources and knowledge, with spatial, temporal, provenance and qualification dimensions
+- [ ] Validate the conceptual architecture against all 50 existing competency questions
 - [ ] Refine the model through representative examples, knowledge graphs and community feedback
 
 ---
@@ -152,6 +210,7 @@ Particular attention will be given to use cases that cross traditional community
 - [x] Review [issue #10](https://github.com/astrosemantics/oake/issues/10), migrate the deprecated SSN terms and document the [SOSA/SSN namespace policy](docs/semantic-alignments.md)
 - [ ] Evaluate reuse and alignments involving SKOS, PROV-O, ORG, GeoSPARQL, OWL-Time, DCAT and Schema.org
 - [ ] Review astronomy-specific resources, including relevant IVOA vocabularies and the Unified Astronomy Thesaurus (UAT)
+- [ ] Review relevant WMO semantic resources and standards for atmospheric and environmental phenomena
 - [ ] Review citizen science resources, including PPSR Core and the Citizen Science Ontology (CSO)
 - [ ] Document vocabulary versions, mapping rationale, limitations and unresolved gaps
 - [ ] Validate proposed alignments against the competency questions and practical use cases
@@ -283,7 +342,7 @@ The initial examples test modelling choices. Each new sourced graph should docum
 ### 0.3.x — Allsky
 
 - [x] Open a [community discussion](https://github.com/AllskyTeam/allsky/discussions/5828).
-- [ ] Design one worldwide Allsky graph. Start with Kersaint-Plabennec and, subject to the contributor's agreement, Chelmsford Skies.
+- [ ] Design one worldwide Allsky graph. Build on the v0.2.0 pilots, including Kersaint-Plabennec and, subject to the contributor's agreement, Chelmsford Skies.
 - [ ] Assess the camera map and other sources for stable identifiers, update mechanisms, reuse rights and location privacy.
 - [ ] Separate station identity, camera and lens, host computer, software, deployment history and public services. Distinguish an unavailable image from a confirmed equipment outage.
 - [ ] Validate a minimal public record and richer contributor-supplied descriptions with the same model. Document coverage gaps before scaling up.
@@ -297,6 +356,8 @@ The initial examples test modelling choices. Each new sourced graph should docum
 - [ ] Test successive boundaries using Alpes Azur Mercantour. Link each reserve extent to its documented core and peripheral areas. Check geometry and date coverage before asserting spatial membership.
 
 ### 0.5.x — Federation
+
+Build on the bounded cross-graph interoperability demonstration required for v0.2.0; extend towards operational federation without requiring centralisation.
 
 - [ ] Ask which photometers and all-sky cameras operated inside a certified reserve during a given period. Test with versioned graph snapshots and report unresolved cases.
 - [ ] Compare results with those available from each source alone. Publish the query, input versions and expected results.
@@ -418,4 +479,4 @@ These areas do not automatically require separate ontology modules. Amateur and 
 
 OAKE should enable questions and applications that are difficult to address when these resources remain semantically isolated, including use cases spanning amateur astronomy, professional astronomy, citizen science and other parts of the astronomical ecosystem.
 
-This vision combines interoperable, independently maintained knowledge graphs at international, network and territorial scales, supported by a shared and progressively refined semantic model.
+This vision combines interoperable, independently maintained knowledge graphs at international, network and territorial scales, supported by a shared and progressively refined semantic model. OAKE acts as semantic glue, preserving the autonomy of specialised graphs and connecting them through reusable semantic patterns. Multilingual accessibility and evidence-based FAIR and ontology engineering excellence remain permanent commitments.
