@@ -16,7 +16,7 @@ import zipfile
 import yaml
 from rdflib import Graph, Namespace, URIRef
 from rdflib.namespace import OWL, RDF
-from discovery_metadata import customize_discovery_metadata, write_sitemap
+from discovery_metadata import customize_discovery_metadata, write_sitemap, write_landing_page
 
 ROOT = Path(__file__).resolve().parents[2]
 LANGS = dict(en='English', fr='Français', es='Español', de='Deutsch', it='Italiano',
@@ -207,7 +207,7 @@ def main():
         shutil.copyfile(doc / 'ontology.owl', doc / 'ontology.xml')
         shutil.copyfile(doc / 'ontology.jsonld', doc / 'ontology.json')
         shutil.copyfile(doc / 'ontology.nt', doc / 'ontology.txt')
-        (doc / 'index.html').write_text('<!doctype html><html lang="en"><head><meta charset="utf-8"><meta http-equiv="refresh" content="0; url=index-en.html"><title>OAKE documentation</title></head><body><a href="index-en.html">OAKE documentation</a></body></html>\n', encoding='utf-8')
+        write_landing_page(doc, graph, version, doi, concept, LANGS)
         (doc / '.nojekyll').touch()
         write_sitemap(doc)
         for lang in LANGS:
