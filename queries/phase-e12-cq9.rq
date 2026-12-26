@@ -1,0 +1,16 @@
+PREFIX e: <https://example.org/oake/phase-e12/>
+PREFIX a: <https://example.org/oake/phase-a/>
+PREFIX b: <https://example.org/oake/phase-b/>
+PREFIX c: <https://example.org/oake/phase-c/>
+PREFIX d: <https://example.org/oake/phase-d/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX org: <http://www.w3.org/ns/org#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX oake: <https://w3id.org/astrosemantics/oake/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT ?phenomenon ?result WHERE { ?observation sosa:phenomenonTime/time:inXSDDateTimeStamp ?phenomenon ; sosa:resultTime ?result . }

@@ -1,0 +1,31 @@
+PREFIX e: <https://example.org/oake/phase-e12/>
+PREFIX a: <https://example.org/oake/phase-a/>
+PREFIX b: <https://example.org/oake/phase-b/>
+PREFIX c: <https://example.org/oake/phase-c/>
+PREFIX d: <https://example.org/oake/phase-d/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX org: <http://www.w3.org/ns/org#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX oake: <https://w3id.org/astrosemantics/oake/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+# Synthetic supplementary evidence; no real claims.
+a:association prov:wasDerivedFrom e:source .
+e:locationClaim a rdf:Statement, prov:Entity ; rdf:subject a:session ; rdf:predicate prov:atLocation ; rdf:object a:site ; prov:wasDerivedFrom e:source .
+e:source a prov:Entity .
+e:unrelated a prov:Agent .
+e:club a org:Organization, prov:Agent ; org:classification e:clubType .
+e:clubType a skos:Concept ; skos:inScheme e:types .
+e:types a skos:ConceptScheme .
+e:activity a prov:Activity ; prov:qualifiedAssociation e:participation .
+e:participation a prov:Association ; prov:agent e:club ; prov:wasDerivedFrom e:source .
+e:responsible a prov:Role .
+c:imageObservation prov:qualifiedAssociation e:responsibility ; sosa:phenomenonTime e:instant .
+e:responsibility a prov:Association ; prov:agent c:operator ; prov:hadRole e:responsible ; prov:wasDerivedFrom e:source .
+e:instant a time:Instant ; time:inXSDDateTimeStamp "2026-02-01T21:59:00Z"^^xsd:dateTimeStamp .
+e:capabilityClaim a rdf:Statement, prov:Entity ; rdf:subject b:camera ; rdf:predicate sosa:observes ; rdf:object c:appearance ; prov:wasDerivedFrom e:source .
+e:retrieval a prov:Activity ; prov:used d:source ; prov:endedAtTime "2026-02-02T00:00:00Z"^^xsd:dateTime .
