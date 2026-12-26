@@ -1,0 +1,26 @@
+@prefix ex: <https://example.org/oake/phase-c/> .
+@prefix b: <https://example.org/oake/phase-b/> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+# Synthetic fixture extending phase B identities; no real endpoints or measurements.
+ex:sky a sosa:FeatureOfInterest .
+ex:brightness a sosa:ObservableProperty .
+ex:appearance a sosa:ObservableProperty .
+b:camera sosa:observes ex:appearance .
+b:photometer sosa:observes ex:brightness .
+ex:operator a prov:Agent .
+ex:imageObservation a sosa:Observation, prov:Activity ; sosa:madeBySensor b:camera ; sosa:hasFeatureOfInterest ex:sky ; sosa:observedProperty ex:appearance ; prov:atLocation b:site2 ; prov:wasAssociatedWith ex:operator ; sosa:resultTime "2026-02-01T22:00:00Z"^^xsd:dateTime ; sosa:hasResult ex:image .
+ex:measurement a sosa:Observation, prov:Activity ; sosa:madeBySensor b:photometer ; sosa:hasFeatureOfInterest ex:sky ; sosa:observedProperty ex:brightness ; prov:atLocation b:site ; sosa:resultTime "2026-02-01T22:00:00Z"^^xsd:dateTime ; sosa:hasResult ex:value .
+ex:value a sosa:Result, qudt:QuantityValue, prov:Entity ; qudt:value "0.0002"^^xsd:decimal ; qudt:hasUnit unit:CD-PER-M2 ; prov:wasGeneratedBy ex:measurement .
+ex:image a sosa:Result, prov:Entity ; prov:wasGeneratedBy ex:imageObservation .
+ex:processing a prov:Activity ; prov:used ex:image .
+ex:derivedImage a prov:Entity ; prov:wasGeneratedBy ex:processing ; prov:wasDerivedFrom ex:image .
+ex:catalog a dcat:Catalog ; dcat:dataset ex:dataset ; dcat:service ex:service .
+ex:dataset a dcat:Dataset ; dct:source ex:image ; dct:relation b:camera ; dcat:distribution ex:distribution .
+ex:distribution a dcat:Distribution ; dcat:accessURL <https://example.invalid/images> ; dcat:accessService ex:service ; dct:accessRights "Synthetic example; no live access"@en .
+ex:service a dcat:DataService ; dcat:endpointURL <https://example.invalid/api> ; dcat:servesDataset ex:dataset .
