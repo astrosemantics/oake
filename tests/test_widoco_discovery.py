@@ -23,6 +23,8 @@ from discovery_metadata import (
     page_url,
     customize_discovery_metadata,
     write_sitemap,
+    write_landing_page,
+    DISTRIBUTIONS,
 )
 
 
@@ -147,6 +149,34 @@ class TestWidocoDiscovery(unittest.TestCase):
                 set(urls),
                 {page_url(lang) for lang in LANGUAGES},
             )
+
+    def test_landing_page(self):
+        with tempfile.TemporaryDirectory() as directory:
+            output = Path(directory)
+            for filename, _ in DISTRIBUTIONS:
+                (output / filename).touch()
+            for lang in LANGUAGES:
+                (output / f"index-{lang}.html").touch()
+            write_landing_page(output, self.graph, "0.1.3", "10.5281/zenodo.123456",
+                               "10.5281/zenodo.25158233", dict.fromkeys(LANGUAGES, "Language"))
+            text = (output / "index.html").read_text(encoding="utf-8")
+            self.assertNotIn('http-equiv="refresh"', text)
+            for lang in LANGUAGES:
+                self.assertIn(f'href="{page_url(lang)}"', text)
+            for filename, mime in DISTRIBUTIONS:
+                self.assertIn(f'href="{BASE_URL + filename}"', text)
+            data = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', text, re.S).group(1))
+            ontology = data["@graph"][1]
+            self.assertEqual(ontology["@id"], ONTOLOGY_URI)
+            self.assertEqual(ontology["version"], "0.1.3")
+            self.assertEqual(len(ontology["encoding"]), 8)
+            self.assertIn('/blob/v0.1.3/docs/competency-questions.md', text)
+
+    def test_landing_page_missing_distribution(self):
+        with tempfile.TemporaryDirectory() as directory:
+            with self.assertRaisesRegex(ValueError, 'Missing published distribution'):
+                write_landing_page(directory, self.graph, "0.1.3", "10.5281/zenodo.123456",
+                                   "10.5281/zenodo.25158233", {})
 
 
 if __name__ == "__main__":
