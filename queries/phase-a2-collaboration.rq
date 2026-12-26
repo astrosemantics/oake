@@ -1,0 +1,9 @@
+PREFIX ex: <https://example.org/oake/phase-a2/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX foaf: <http://xmlns.com/foaf/0.1/>
+SELECT DISTINCT ?activity ?project ?actor ?partner ?role ?partnerRole ?plan ?source WHERE {
+ GRAPH ex:evidence { ?activity dct:isPartOf ?project ; prov:used ?plan ; prov:qualifiedAssociation ?a, ?b .
+ ?plan a prov:Plan . ?a prov:agent ?actor ; prov:hadRole ?role . ?b prov:agent ?partner ; prov:hadRole ?partnerRole . FILTER(?actor != ?partner) }
+ GRAPH ?source { ?record foaf:primaryTopic ?actor ; dct:source ?source . }
+}
