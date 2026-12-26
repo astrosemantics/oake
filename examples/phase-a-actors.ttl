@@ -1,0 +1,13 @@
+# Synthetic fixture only; no real actors or identity claims.
+@prefix ex: <https://example.org/oake/phase-a/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+ex:observer a foaf:Person, prov:Agent .
+ex:club a org:Organization, prov:Agent .
+ex:membership a org:Membership ; org:member ex:observer ; org:organization ex:club ; org:role ex:member ; org:memberDuring ex:period .
+ex:member a org:Role .
+ex:period a time:Interval ; time:hasBeginning ex:start .
+ex:start a time:Instant ; time:inXSDDate "2026-01-01"^^xsd:date .

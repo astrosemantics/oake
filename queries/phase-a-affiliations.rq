@@ -1,0 +1,7 @@
+PREFIX org: <http://www.w3.org/ns/org#>
+PREFIX time: <http://www.w3.org/2006/time#>
+SELECT ?agent ?organisation ?role ?start ?end WHERE {
+  ?membership a org:Membership ; org:member ?agent ; org:organization ?organisation ; org:role ?role .
+  OPTIONAL { ?membership org:memberDuring/time:hasBeginning/time:inXSDDate ?start }
+  OPTIONAL { ?membership org:memberDuring/time:hasEnd/time:inXSDDate ?end }
+}

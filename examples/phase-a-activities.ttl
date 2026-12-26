@@ -1,0 +1,9 @@
+# Synthetic independent source graph; shared URI is stipulated, not inferred.
+@prefix ex: <https://example.org/oake/phase-a/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+ex:session a prov:Activity ; prov:atLocation ex:site ; prov:startedAtTime "2026-06-01T21:00:00Z"^^xsd:dateTime ; prov:endedAtTime "2026-06-01T22:00:00Z"^^xsd:dateTime ; prov:qualifiedAssociation ex:association ; prov:wasAssociatedWith ex:observer .
+ex:association a prov:Association ; prov:agent ex:observer ; prov:hadRole ex:operator .
+ex:operator a prov:Role .
+ex:site a prov:Location .
+ex:unknownSession a prov:Activity ; prov:wasAssociatedWith ex:observer .
