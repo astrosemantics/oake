@@ -1,0 +1,13 @@
+PREFIX oake: <https://w3id.org/astrosemantics/oake/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX dct: <http://purl.org/dc/terms/>
+SELECT ?award ?programme ?authority ?level ?start ?end ?source ?created WHERE {
+ ?award a oake:RecognitionAward ; oake:recognitionRecipient ?territory ; oake:recognitionProgramme ?programme .
+ OPTIONAL { ?programme dct:created ?created }
+ OPTIONAL { ?award oake:awardingOrganisation ?authority }
+ OPTIONAL { ?award oake:recognitionLevel ?level }
+ OPTIONAL { ?award oake:validDuring/time:hasBeginning/time:inXSDDateTimeStamp ?start }
+ OPTIONAL { ?award oake:validDuring/time:hasEnd/time:inXSDDateTimeStamp ?end }
+ OPTIONAL { ?award prov:wasDerivedFrom ?source }
+}
