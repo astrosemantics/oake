@@ -1,0 +1,18 @@
+# Synthetic evidence graph, independent of both directories.
+@prefix ex: <https://example.org/oake/phase-a2/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix schema: <https://schema.org/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+ex:matchA a rdf:Statement, prov:Entity ; rdf:subject ex:recordA ; rdf:predicate foaf:primaryTopic ; rdf:object ex:actor ; prov:wasDerivedFrom ex:verificationReport .
+ex:matchB a rdf:Statement, prov:Entity ; rdf:subject ex:recordB ; rdf:predicate foaf:primaryTopic ; rdf:object ex:actor ; prov:wasDerivedFrom ex:verificationReport .
+ex:verificationReport a prov:Entity ; dct:description "Synthetic stipulated identity verification; not a name matching algorithm." .
+ex:project a schema:Project .
+ex:session a prov:Activity ; dct:isPartOf ex:project ; prov:qualifiedAssociation ex:assocA, ex:assocB ; prov:wasAssociatedWith ex:actor, ex:partner ; prov:used ex:jointPlan .
+ex:partner a prov:Agent .
+ex:assocA a prov:Association ; prov:agent ex:actor ; prov:hadRole ex:observer .
+ex:assocB a prov:Association ; prov:agent ex:partner ; prov:hadRole ex:analyst .
+ex:observer a prov:Role . ex:analyst a prov:Role .
+ex:jointPlan a prov:Plan ; dct:description "Synthetic documented joint observation and analysis." .
+ex:unrelatedSession a prov:Activity ; prov:wasAssociatedWith ex:otherActor .
