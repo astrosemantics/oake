@@ -18,7 +18,7 @@ OAKE aims to become an open, modular and community-driven semantic framework for
 
 Rather than replacing existing ontologies, OAKE promotes their coordinated reuse through common modelling principles, shared semantic practices and modular extensions.
 
-Its ambition is to facilitate semantic interoperability between organisations, projects, infrastructures, instruments, observations, datasets, software, publications and other knowledge resources across professional, amateur, educational and citizen-science communities.
+Its ambition is to facilitate semantic interoperability between people, organisations, projects, programmes, missions, networks, infrastructures, instruments, observations, datasets, software, publications and other knowledge resources across professional, amateur, educational and citizen-science communities, encompassing both terrestrial and space-based astronomy.
 
 OAKE considers professional and amateur astronomy as parts of a single, interconnected astronomical ecosystem. Rather than modelling them as separate domains, it seeks to provide a common semantic framework through which their organisations, infrastructures, instruments, activities, data and knowledge resources can be described and connected.
 
@@ -26,7 +26,9 @@ OAKE is not limited to astronomical observations, instruments or data. Its scope
 
 The primary added value of OAKE lies in making these heterogeneous parts of the astronomical ecosystem semantically interoperable. Rather than replacing existing domain models, OAKE seeks to connect and reuse them within a coherent framework.
 
-Spatial and temporal dimensions are transversal to this ecosystem. OAKE should support not only the description of where astronomical entities and activities are located, but also how they and their relationships evolve over time.
+OAKE acts as semantic glue: a lightweight shared foundation through which independently developed knowledge graphs can be progressively connected, without replacing their domain models or requiring a single centralised graph.
+
+Spatial context, temporal context, provenance and information qualification are cross-cutting dimensions of this ecosystem. They support the description of entities, activities, relationships and the information about them, wherever applicable.
 
 ## A foundational priority: connecting astronomical actors
 
@@ -52,11 +54,13 @@ OAKE is guided by a small number of fundamental principles.
 - Prefer controlled vocabularies over ontology proliferation.
 - Separate ontologies, controlled vocabularies and knowledge graphs.
 - Develop domain concepts through modular extensions.
-- Promote FAIR principles.
+- Apply FAIR principles by design and pursue excellence in ontology engineering throughout the project lifecycle.
+- Validate modelling decisions against explicit requirements and competency questions.
+- Treat spatial context, temporal context, provenance and information qualification as cross-cutting requirements.
 - Encourage community-driven governance.
 - Ensure long-term semantic stability.
 - Bridge professional and amateur astronomy within a shared semantic ecosystem.
-- Design for international, multilingual and cross-community reuse.
+- Design for international, multilingual and cross-community reuse, with comprehensive coverage across all 11 supported languages.
 
 ---
 
@@ -88,6 +92,17 @@ Integration mechanisms may include mappings, transformations into RDF, identifie
 
 The resulting knowledge graphs should progressively support cross-source discovery and queries, without requiring every source to be centrally hosted. Federation is an architectural objective, not a claim that a federated query service is already operational.
 
+## Cross-cutting semantic dimensions
+
+- **Spatial context:** terrestrial and celestial locations, spatial extents, reference frames and spatial relationships.
+- **Temporal context:** events, intervals, historical evolution and the validity of entities and relationships.
+- **Provenance:** sources, responsible agents, methods, derivations and transformations.
+- **Information qualification:** accuracy, uncertainty, completeness, validation status, currency and applicable reuse conditions.
+
+The model should distinguish the entities and events being described from the information and assertions about them. Different sources may provide incomplete, conflicting or differently qualified descriptions of the same entity. Integration should preserve these distinctions rather than silently erase them.
+
+Independently maintained knowledge graphs should retain their source identifiers, governance and domain-specific semantics. Shared patterns and justified mappings should enable interoperability without requiring identical internal models.
+
 ---
 
 # Scope
@@ -104,15 +119,48 @@ Examples of thematic areas include:
 - citizen science;
 - education and outreach;
 - dark-sky initiatives;
+- professional observatories and space missions;
+- celestial objects and astronomical or atmospheric phenomena;
+- scientific projects, programmes and collaborations;
 - semantic artefacts.
 
 ## Progressive implementation
 
-The first release (v0.1.0) is intended to establish a minimal shared model of actors, organisations, networks, sites and instruments, illustrated through TESS-W / STARS4ALL and the Allsky ecosystem initiated by Thomas Jacquin. These use cases should test the ability to connect existing descriptions and represent missing relationships. A complementary minimal dark-sky recognition scenario connects protection organisations, territorial labels and certifications to the observation ecosystem. Provenance and historical validity are cross-cutting requirements; comprehensive territorial inventories are deferred.
+The initial v0.1.x releases established a preliminary semantic foundation, with examples involving TESS-W / STARS4ALL, the Allsky ecosystem initiated by Thomas Jacquin, and dark-sky recognition. These examples provide a starting point for assessing shared modelling patterns, provenance and historical validity.
 
-Subsequent maintenance releases should consolidate the model, documentation and alignments. FRIPON is envisaged as the next network use case, to test extensibility and connections between amateur and professional astronomy. Further extensions should be driven by demonstrated needs and community contributions rather than an exhaustive initial inventory.
+The v0.2.0 release prioritises consolidation of the foundational architecture, validation of all 50 existing competency questions, multilingual coverage and a comprehensive FAIRness and ontology engineering quality assurance framework. Allsky, INDI-Allsky, TESS-W and dark-sky recognition programmes serve as representative validation cases rather than as the boundaries of the conceptual model. Professional observatories, meteor observation networks and space missions provide additional scenarios for assessing genericity.
+
+Subsequent releases should progressively connect specialised knowledge graphs, including those related to FRIPON and other astronomical communities. Large-scale population and operational federation should evolve according to demonstrated needs, source availability, reuse conditions and community contributions.
 
 See [ROADMAP.md](ROADMAP.md) for the development sequence.
+
+---
+
+# Multilingualism and linguistic accessibility
+
+Multilingualism is a permanent requirement of OAKE, not merely a documentation feature. OAKE aims to provide semantically equivalent labels, definitions, controlled vocabulary descriptions, competency questions and ontology documentation across all 11 supported languages. The coverage of manually maintained documentation should follow an explicit multilingual policy, with any limitations made visible.
+
+Identifiers must remain language-independent. Translation completeness, terminology consistency and linguistic review status should be assessed separately. Authoritative multilingual terminology should be reused where appropriate, and community contributions should progressively improve linguistic accuracy.
+
+---
+
+# FAIRness and ontology engineering excellence
+
+OAKE aims to be exemplary in the application of FAIR principles to semantic artefacts and in responsible ontology engineering. Automated assessments such as FOOPS! and O'FAIRe are valuable evidence, but their scores do not establish comprehensive FAIR compliance. Applicable recommendations, including those not assessed by existing tools, should be evaluated and documented.
+
+Quality assurance should cover persistent identifiers, metadata, licensing, semantic consistency, justified reuse, documentation, provenance, versioning, reproducibility, governance, discoverability and long-term preservation. Ontology-level quality and FAIRness should be distinguished from the quality and FAIRness of individual datasets and knowledge graphs.
+
+Each release should be subject to documented quality gates, supported by automated and manual evidence, with limitations and remaining improvements explicitly tracked. These commitments apply throughout the project lifecycle, beyond v1.0.0.
+
+---
+
+# Requirements-driven development and validation
+
+Competency questions provide a traceable basis for assessing the adequacy of the semantic model. The v0.2.0 consolidation should address all 50 existing competency questions while preserving their identifiers. Future requirements should be driven by demonstrated needs and community feedback.
+
+Documented semantic patterns, reference SPARQL queries, expected results and appropriate SHACL constraints should support reproducible validation and regression testing. The ability of the model to express and answer a question must be distinguished from the availability of real-world source data. Explicitly identified synthetic examples may complement sourced datasets.
+
+Cross-graph interoperability should be demonstrated through representative queries spanning independently identifiable knowledge graphs. Validation should guide the introduction of new OAKE-specific terms only when existing semantic resources cannot adequately meet documented requirements.
 
 ---
 
@@ -135,7 +183,8 @@ OAKE aims to:
 - improve interoperability between astronomy knowledge resources;
 - facilitate the discovery and integration of semantic artefacts;
 - encourage the reuse of existing standards;
-- support FAIR knowledge graphs;
+- support FAIR knowledge graphs and high-quality semantic artefacts;
+- improve multilingual access to astronomical knowledge;
 - improve the discoverability and semantic connectivity of astronomical actors;
 - enable cross-source queries about organisations, networks, instruments and collaborations;
 - strengthen links between professional and amateur astronomy;
@@ -148,6 +197,8 @@ OAKE aims to:
 OAKE currently explores the development of a lightweight conceptual core supported by existing semantic standards.
 
 Rather than redefining universal concepts, OAKE seeks to build upon widely adopted ontologies and vocabularies such as PROV-O, SOSA/SSN (using the SOSA namespace for terms defined in SOSA), W3C ORG, GeoSPARQL, OWL-Time, DCAT and SKOS.
+
+Domain-specific resources, including IVOA standards and vocabularies, the Unified Astronomy Thesaurus (UAT) and relevant World Meteorological Organization (WMO) resources, should be evaluated for reuse and alignment. Their inclusion here identifies candidates for assessment, not a claim that all are already integrated.
 
 The project uses the following persistent namespace:
 
@@ -164,3 +215,5 @@ Namespace and term stability should be maintained through documented governance 
 Beyond the development of a single ontology, OAKE aims to foster an open ecosystem of interoperable ontologies, controlled vocabularies and knowledge graphs for astronomy.
 
 Its long-term ambition is to provide a stable, international and multilingual semantic foundation that enables professional and amateur astronomers, researchers, educators, observatories, organisations, citizen-science initiatives, software systems and knowledge infrastructures to describe, discover and connect astronomy knowledge in a consistent, interoperable and sustainable way.
+
+Success should be demonstrated through meaningful cross-domain interoperability, reproducible validation, multilingual accessibility, responsible FAIR practices and independent reuse, rather than the size of the ontology or automated assessment scores alone.
