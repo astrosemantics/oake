@@ -117,7 +117,25 @@ These are conceptual anchors rather than necessarily OAKE-defined OWL classes.
 
 Their implementation should rely on existing semantic standards whenever possible.
 
-Additional concepts such as observation, instrument, dataset, organisation, project or publication belong to reused ontologies or specialised modules.
+The four historical anchors remain useful entry points, not an exhaustive or fixed class hierarchy. The v0.2.0 architecture review must also address organisations, projects, programmes, missions, networks and resources (physical, digital and semantic), their identities and contextual relationships. Organisations may act as agents; projects and programmes may involve multiple activities and agents over time. Resources may be produced, used, maintained or described by these actors and activities.
+
+The following diagram is a target conceptual view, not a declaration of implemented OWL classes or properties.
+
+```mermaid
+flowchart TB
+    A[People and organisations] --- P[Projects, programmes, missions and networks]
+    A --- B[Activities]
+    P --- B
+    B --- R[Physical, digital and semantic resources]
+    B --- C[Celestial objects and phenomena]
+    R --- C
+    X[Spatial and temporal context] -.-> B
+    X -.-> R
+    Y[Provenance and information qualification] -.-> A
+    Y -.-> R
+```
+
+Reuse existing terms wherever suitable. The boundary between the shared foundation and specialised modules must be justified by competency questions across terrestrial and space-based astronomy, rather than by any single pilot. No new OAKE class or property is implied by this diagram.
 
 ---
 
@@ -165,6 +183,8 @@ Preferred external resources currently include:
 | General metadata | Dublin Core Terms |
 | Ontology metadata | MOD |
 | Controlled vocabularies | SKOS |
+
+IVOA standards and semantic resources, UAT and WMO resources are additional candidates to assess for relevant astronomical, thematic and environmental needs. Their inclusion here does not establish a formal alignment or import.
 
 OAKE-specific ontology terms should only be introduced when no suitable reusable term exists and when the need is supported by competency questions.
 
@@ -252,7 +272,9 @@ flowchart LR
 
 Reuse source identifiers where appropriate and retain links to original records. Distinguish an actor from a record describing that actor, and distinguish identity from roles, affiliations and participation. Identity mappings require evidence; `owl:sameAs` is reserved for justified identity equivalence. Preserve conflicting assertions with their provenance rather than silently merging them. Named graphs and PROV-O are candidate mechanisms for source attribution. Record transformation versions and validation results where applicable. Respect licensing and personal-data constraints.
 
-The initial release (0.1.0) targets selected TESS-W and Allsky entities and their associated actors. Cross-graph queries may initially run over a locally assembled RDF dataset. Neither a central triple store nor a public SPARQL endpoint is a release prerequisite. FRIPON is planned for 0.2.0 to test extensibility. Wider actor coverage and professional infrastructure integration remain incremental objectives.
+The initial v0.1.x pilots address selected TESS-W, Allsky and dark-sky scenarios. The v0.2.0 milestone consolidates the shared foundation, assesses all 50 existing competency questions and demonstrates interoperability across independently scoped graphs. FRIPON, GMN and professional or space-based infrastructure scenarios may test generality without requiring complete inventories. See [the roadmap](../ROADMAP.md) for sequencing.
+
+Cross-graph queries may initially run over a locally assembled RDF dataset with explicit source boundaries. Remote federated queries are a distinct deployment option, not an existing service or release prerequisite. Neither a central triple store nor a public SPARQL endpoint is required. Each graph retains its own governance, identifiers, licence, release cycle and access conditions. Integration profiles should record compatible versions, mapping evidence, source freshness and coverage. Demonstrations must distinguish local assembly from live federation.
 
 The existence and coverage of comparable federations must be assessed through the state-of-the-art review. External partnerships are not assumed.
 
@@ -433,7 +455,15 @@ Spatial entities may be linked to:
 - observing sites;
 - named geographic features.
 
-OAKE should avoid creating astronomy-specific representations of time or space unless a specialised requirement cannot be represented by existing standards.
+OAKE should avoid creating astronomy-specific representations of time or space unless a specialised requirement cannot be represented by existing standards. Terrestrial coordinates, orbital trajectories and celestial positions or footprints must not be conflated. Record reference frames, epochs, units, precision and transformations when relevant; evaluate IVOA resources for astronomical spatial and temporal needs rather than assuming GeoSPARQL alone is sufficient.
+
+Distinguish event time, validity time, observation time, publication and retrieval time. Preserve original precision and historical states; missing dates do not establish continuity.
+
+## Information qualification
+
+Spatial context (MP16), temporal history (MP15), provenance (MP14) and information qualification (MP17) are cross-cutting dimensions, applied at the granularity required by each use case. Distinguish the state of a real-world entity from the state of its description or service. For example, an unavailable camera image is not proof of an inactive station.
+
+Record uncertainty, completeness relative to a stated scope, validation status, freshness, conflicting claims and reuse conditions where relevant. Keep factual assertions, source records, inferred statements and curated interpretations distinguishable. Evaluate DQV and other reusable qualification patterns before introducing terms. Qualification does not imply that every assertion must be reified or every field mandatory.
 
 ---
 
@@ -499,6 +529,8 @@ SHACL validation does not establish real-world identity or factual accuracy. Ide
 SHACL shapes should normally be maintained separately from ontology files.
 
 Different applications may define different validation profiles while sharing the same ontology.
+
+For v0.2.0, maintain a traceability matrix for all 50 existing competency questions, preserving their identifiers. Record requirements, modelling patterns, reference queries, fixtures, expected results and coverage limitations. Distinguish model gaps, missing data, query limitations and unsupported requirements. Use positive and negative fixtures where applicable and label synthetic data explicitly. Assess cross-graph queries against source-aware datasets. The [quality assurance policy](../QUALITY_ASSURANCE.md) defines the proposed release gates; the [multilingual policy](../MULTILINGUALISM.md) defines language coverage.
 
 ---
 
@@ -568,7 +600,7 @@ Possible distributions include:
 
 | Artefact | Possible formats |
 |---|---|
-| Ontology | Turtle, RDF/XML, JSON-LD |
+| Ontology | Turtle, RDF/XML, JSON-LD, N-Triples, N3 |
 | Controlled vocabulary | Turtle, JSON-LD, CSV |
 | Knowledge graph | Turtle, TriG, N-Quads, JSON-LD |
 | Validation profile | SHACL Turtle |
@@ -583,7 +615,7 @@ The registered OAKE W3ID namespace is:
 https://w3id.org/astrosemantics/oake/
 ```
 
-The namespace is registered; individual term IRIs and release conventions remain subject to review before the first release.
+The namespace is registered and published identifiers must remain stable. Versioning and compatibility follow the [governance policy](../GOVERNANCE.md).
 
 ---
 
@@ -598,7 +630,9 @@ The repository should reflect the semantic architecture.
 ├── MODELLING_PRINCIPLES.md
 ├── ROADMAP.md
 ├── GOVERNANCE.md
-├── CONTRIBUTING.md   # planned
+├── CONTRIBUTING.md
+├── MULTILINGUALISM.md
+├── QUALITY_ASSURANCE.md
 ├── LICENCE
 ├── CITATION.cff
 │
@@ -618,7 +652,7 @@ The repository should reflect the semantic architecture.
 ├── vocabularies/
 │
 ├── mappings/          # proposed integration mappings
-├── scripts/           # proposed reproducible transformations
+├── scripts/           # automation and reproducible transformations
 ├── shapes/
 │
 ├── knowledge-graphs/
@@ -684,7 +718,7 @@ This document should be read together with:
 
 ## Current status
 
-The semantic architecture is currently a draft.
+The semantic architecture is an evolving design document. Target patterns introduced for v0.2.0 require implementation and validation; they do not describe an already deployed federation.
 
 It is intended to guide the initial development of OAKE and will evolve through implementation, testing and community review.
 
