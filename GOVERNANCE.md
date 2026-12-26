@@ -94,6 +94,20 @@ and supported by automated quality and validation checks.
 
 ---
 
+## Governance of shared and independent resources
+
+The maintainer is responsible for OAKE releases, not for the scientific authority or operational availability of independently maintained graphs. Graph publishers retain responsibility for their identifiers, content, licences, access policies, corrections and lifecycle. Participation does not imply endorsement or transfer of ownership.
+
+Document the scope, responsible organisation or agent, source attribution, compatible semantic versions and maintenance arrangements of each integrated graph. Resolve identity and mapping disagreements through documented evidence; retain competing assertions when appropriate. Respect consent, privacy and withdrawal requests, including limitations on redistribution of previously published information.
+
+## Review and accountability
+
+Proposals should identify affected modelling principles, requirements, competency questions, alternatives, dependencies and compatibility implications. Record the decision, rationale, evidence and unresolved limitations in issues or pull requests. Seek domain and language expertise where available; distinguish maintainer approval from independent scientific or linguistic validation.
+
+The maintainer coordinates the quality and multilingual policies in [QUALITY_ASSURANCE.md](QUALITY_ASSURANCE.md) and [MULTILINGUALISM.md](MULTILINGUALISM.md). Future reviewers and domain editors may assume defined responsibilities without requiring central control of external graphs. Conflicts of interest and material disagreements should be disclosed and documented.
+
+---
+
 ## Versioning and release policy
 
 OAKE follows a versioning scheme based on Semantic Versioning
@@ -131,7 +145,7 @@ must remain accessible and unchanged.
 
 ### Release quality and FAIRness
 
-Each release should undergo:
+Each release must be assessed against the applicable release gates in [QUALITY_ASSURANCE.md](QUALITY_ASSURANCE.md). The existing checks include:
 
 - RDF syntax validation.
 - OWL profile and consistency validation.
@@ -141,7 +155,7 @@ Each release should undergo:
 - Persistent identifier resolution checks.
 
 FAIRness assessments are documented in
-[FAIRNESS.md](FAIRNESS.md).
+[FAIRNESS.md](FAIRNESS.md), an automatically generated dashboard. Its [methodology](docs/fairness/methodology.md) remains the reference for evaluator interpretation. Scores alone do not establish release readiness. Document any permitted exceptions and their follow-up before release; do not waive mandatory integrity checks.
 
 ---
 
