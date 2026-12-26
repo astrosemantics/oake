@@ -1,0 +1,7 @@
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+SELECT ?derived ?processing ?raw ?observation ?sensor WHERE {
+ ?derived prov:wasDerivedFrom ?raw ; prov:wasGeneratedBy ?processing .
+ ?processing prov:used ?raw .
+ ?observation a sosa:Observation ; sosa:hasResult ?raw ; sosa:madeBySensor ?sensor .
+}

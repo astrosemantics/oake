@@ -1,0 +1,8 @@
+PREFIX dcat: <http://www.w3.org/ns/dcat#>
+PREFIX dct: <http://purl.org/dc/terms/>
+SELECT ?instrument ?dataset ?distribution ?access ?service ?endpoint ?conditions WHERE {
+ ?dataset a dcat:Dataset ; dct:relation ?instrument ; dcat:distribution ?distribution .
+ ?distribution dcat:accessURL ?access .
+ OPTIONAL { ?distribution dct:accessRights ?conditions }
+ OPTIONAL { ?distribution dcat:accessService ?service . ?service dcat:servesDataset ?dataset ; dcat:endpointURL ?endpoint }
+}

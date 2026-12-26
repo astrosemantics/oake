@@ -1,0 +1,8 @@
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX qudt: <http://qudt.org/schema/qudt/>
+SELECT ?observation ?sensor ?target ?property ?site ?agent ?time ?result ?value ?unit WHERE {
+ ?observation a sosa:Observation ; sosa:madeBySensor ?sensor ; sosa:hasFeatureOfInterest ?target ; sosa:observedProperty ?property ; prov:atLocation ?site ; sosa:resultTime ?time ; sosa:hasResult ?result .
+ OPTIONAL { ?observation prov:wasAssociatedWith ?agent }
+ OPTIONAL { ?result qudt:value ?value ; qudt:hasUnit ?unit }
+}
