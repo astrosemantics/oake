@@ -1,0 +1,23 @@
+# Synthetic extension of the phase B fixture; not actual awards or geography.
+@prefix ex: <https://example.org/oake/phase-d/> .
+@prefix b: <https://example.org/oake/phase-b/> .
+@prefix oake: <https://w3id.org/astrosemantics/oake/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+ex:authority a org:Organization .
+ex:territory a geo:Feature .
+b:site geo:sfWithin ex:territory .
+# Explicit synthetic containment, not computed from geometry.
+ex:source a prov:Entity ; prov:generatedAtTime "2026-02-01T00:00:00Z"^^xsd:dateTime .
+ex:type a skos:Concept ; skos:prefLabel "Synthetic designation"@en .
+ex:level1 a skos:Concept ; skos:notation "1" .
+ex:level2 a skos:Concept ; skos:notation "2" .
+ex:programme a oake:RecognitionProgramme ; oake:administeredBy ex:authority ; oake:recognitionType ex:type ; dct:created "2024"^^xsd:gYear ; prov:wasDerivedFrom ex:source .
+ex:award1 a oake:RecognitionAward ; oake:recognitionProgramme ex:programme ; oake:recognitionRecipient ex:territory ; oake:recognitionType ex:type ; oake:recognitionLevel ex:level1 ; oake:awardingOrganisation ex:authority ; oake:validDuring b:period1 ; prov:wasDerivedFrom ex:source .
+ex:award2 a oake:RecognitionAward ; oake:recognitionProgramme ex:programme ; oake:recognitionRecipient ex:territory ; oake:recognitionType ex:type ; oake:recognitionLevel ex:level2 ; oake:awardingOrganisation ex:authority ; oake:validDuring b:period2 ; prov:wasDerivedFrom ex:source .
+ex:undated a oake:RecognitionAward ; oake:recognitionProgramme ex:programme ; oake:recognitionRecipient ex:territory ; prov:wasDerivedFrom ex:source .

@@ -1,0 +1,14 @@
+PREFIX oake: <https://w3id.org/astrosemantics/oake/>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT DISTINCT ?system ?deployment ?award ?territory WHERE {
+ ?deployment a sosa:Deployment ; sosa:deployedSystem ?system ; prov:atLocation ?site ; time:hasTime ?dp .
+ ?site geo:sfWithin ?territory .
+ ?award a oake:RecognitionAward ; oake:recognitionRecipient ?territory ; oake:validDuring ?ap .
+ ?dp time:hasBeginning/time:inXSDDateTimeStamp ?ds ; time:hasEnd/time:inXSDDateTimeStamp ?de .
+ ?ap time:hasBeginning/time:inXSDDateTimeStamp ?as ; time:hasEnd/time:inXSDDateTimeStamp ?ae .
+ FILTER(xsd:dateTime(STR(?ds)) < xsd:dateTime(STR(?de)) && xsd:dateTime(STR(?as)) < xsd:dateTime(STR(?ae)) && xsd:dateTime(STR(?ds)) < xsd:dateTime(STR(?ae)) && xsd:dateTime(STR(?as)) < xsd:dateTime(STR(?de)))
+}
