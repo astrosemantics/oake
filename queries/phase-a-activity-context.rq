@@ -1,0 +1,11 @@
+PREFIX prov: <http://www.w3.org/ns/prov#>
+SELECT DISTINCT ?activity ?agent ?role ?place ?start ?end WHERE {
+  ?activity a prov:Activity .
+  { ?activity prov:wasAssociatedWith ?agent }
+  UNION { ?activity prov:qualifiedAssociation/prov:agent ?agent }
+  OPTIONAL { ?activity prov:qualifiedAssociation ?association .
+             ?association prov:agent ?agent ; prov:hadRole ?role }
+  OPTIONAL { ?activity prov:atLocation ?place }
+  OPTIONAL { ?activity prov:startedAtTime ?start }
+  OPTIONAL { ?activity prov:endedAtTime ?end }
+}
