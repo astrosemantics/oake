@@ -1,0 +1,37 @@
+@prefix ex: <https://example.org/oake/phase-b/> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix schema: <https://schema.org/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+# Entirely synthetic fixture; software names illustrate distinct ecosystems.
+ex:camera a sosa:Sensor, prov:Entity ; schema:model ex:cameraModel .
+ex:cameraModel a schema:ProductModel ; schema:name "Synthetic camera model" .
+ex:photometer a sosa:Sensor, prov:Entity ; schema:model ex:tessModel .
+ex:tessModel a schema:ProductModel ; schema:name "TESS-W" .
+ex:lens1 a schema:Product ; schema:model ex:lensModel1 .
+ex:lens2 a schema:Product ; schema:model ex:lensModel2 .
+ex:lensModel1 a schema:ProductModel ; schema:name "Synthetic lens A" .
+ex:lensModel2 a schema:ProductModel ; schema:name "Synthetic lens B" .
+ex:allsky a schema:SoftwareApplication ; schema:name "Allsky" .
+ex:indi a schema:SoftwareApplication ; schema:name "indi-allsky" .
+ex:allskeye a schema:SoftwareApplication ; schema:name "AllSkEye" .
+ex:release1 a schema:SoftwareApplication ; dct:isVersionOf ex:allsky ; schema:softwareVersion "synthetic-1" .
+ex:release2 a schema:SoftwareApplication ; dct:isVersionOf ex:indi ; schema:softwareVersion "synthetic-2" .
+ex:instance1 a prov:Entity ; prov:wasDerivedFrom ex:release1 .
+ex:instance2 a prov:Entity ; prov:wasDerivedFrom ex:release2 .
+# Configurations are records of system states, not additional physical systems.
+ex:config1 a prov:Entity ; prov:specializationOf ex:camera ; dct:hasPart ex:lens1, ex:instance1 ; time:hasTime ex:period1 ; prov:wasDerivedFrom ex:fixture .
+ex:config2 a prov:Entity ; prov:specializationOf ex:camera ; dct:hasPart ex:lens2, ex:instance2 ; time:hasTime ex:period2 ; prov:wasDerivedFrom ex:fixture .
+ex:fixture a prov:Entity ; dct:description "Synthetic test evidence, not actual station metadata"@en .
+ex:platform a sosa:Platform ; .
+ex:site a geo:Feature .
+ex:site2 a geo:Feature .
+ex:deployment1 a sosa:Deployment ; sosa:deployedSystem ex:camera ; sosa:deployedOnPlatform ex:platform ; prov:atLocation ex:site ; time:hasTime ex:period1 ; prov:wasDerivedFrom ex:fixture .
+ex:deployment2 a sosa:Deployment ; sosa:deployedSystem ex:camera ; sosa:deployedOnPlatform ex:platform ; prov:atLocation ex:site2 ; time:hasTime ex:period2 ; prov:wasDerivedFrom ex:fixture .
+ex:tessDeployment a sosa:Deployment ; sosa:deployedSystem ex:photometer ; sosa:deployedOnPlatform ex:platform ; prov:atLocation ex:site ; time:hasTime ex:unknownPeriod .
+ex:period1 a time:Interval ; time:hasBeginning [ time:inXSDDateTimeStamp "2025-01-01T00:00:00Z"^^xsd:dateTimeStamp ] ; time:hasEnd [ time:inXSDDateTimeStamp "2026-01-01T00:00:00Z"^^xsd:dateTimeStamp ] .
+ex:period2 a time:Interval ; time:hasBeginning [ time:inXSDDateTimeStamp "2026-01-01T00:00:00Z"^^xsd:dateTimeStamp ] ; time:hasEnd [ time:inXSDDateTimeStamp "2027-01-01T00:00:00Z"^^xsd:dateTimeStamp ] .
+ex:unknownPeriod a time:Interval ; time:hasBeginning [ time:inXSDDateTimeStamp "2025-01-01T00:00:00Z"^^xsd:dateTimeStamp ] .

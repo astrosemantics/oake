@@ -1,0 +1,8 @@
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX time: <http://www.w3.org/2006/time#>
+SELECT ?system ?deployment ?platform ?site ?start ?end WHERE {
+ ?deployment a sosa:Deployment ; sosa:deployedSystem ?system ; sosa:deployedOnPlatform ?platform ; prov:atLocation ?site ; time:hasTime ?period .
+ OPTIONAL { ?period time:hasBeginning/time:inXSDDateTimeStamp ?start }
+ OPTIONAL { ?period time:hasEnd/time:inXSDDateTimeStamp ?end }
+}

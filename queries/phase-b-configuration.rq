@@ -1,0 +1,13 @@
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX schema: <https://schema.org/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+SELECT ?system ?config ?lens ?model ?instance ?release ?product WHERE {
+ ?config prov:specializationOf ?system ; dct:hasPart ?lens, ?instance ; time:hasTime ?period .
+ ?lens schema:model ?model .
+ ?instance prov:wasDerivedFrom ?release .
+ ?release dct:isVersionOf ?product .
+ ?period time:hasBeginning/time:inXSDDateTimeStamp ?start ; time:hasEnd/time:inXSDDateTimeStamp ?end .
+ FILTER(?date >= xsd:dateTime(STR(?start)) && ?date < xsd:dateTime(STR(?end)))
+}
