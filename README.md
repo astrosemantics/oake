@@ -97,7 +97,7 @@ The existing pilots serve as validation scenarios for a generic foundation, rath
 
 - [Long-term vision](VISION.md)
 - [Modelling principles](MODELLING_PRINCIPLES.md)
-- [Semantic architecture](SEMANTIC_ARCHITECTURE.md)
+- [Semantic architecture](docs/semantic-architecture.md)
 - [Scientific and technical documentation](docs/README.md)
 - [Development roadmap](ROADMAP.md)
 - [Governance](GOVERNANCE.md)
