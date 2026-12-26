@@ -1,0 +1,14 @@
+PREFIX e: <https://example.org/oake/phase-e12/>
+PREFIX b: <https://example.org/oake/phase-b/>
+PREFIX c: <https://example.org/oake/phase-c/>
+PREFIX d: <https://example.org/oake/phase-d/>
+PREFIX org: <http://www.w3.org/ns/org#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX schema: <https://schema.org/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX oake: <https://w3id.org/astrosemantics/oake/>
+SELECT DISTINCT ?resource ?relation ?source WHERE { ?claim a rdf:Statement ; rdf:subject ?organisation ; rdf:predicate ?relation ; rdf:object ?resource ; prov:wasDerivedFrom ?source . VALUES ?relation { schema:owns } ?organisation ?relation ?resource . ?resource a sosa:Sensor . }

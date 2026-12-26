@@ -1,0 +1,26 @@
+PREFIX e: <https://example.org/oake/phase-e12/>
+PREFIX b: <https://example.org/oake/phase-b/>
+PREFIX c: <https://example.org/oake/phase-c/>
+PREFIX d: <https://example.org/oake/phase-d/>
+PREFIX org: <http://www.w3.org/ns/org#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX schema: <https://schema.org/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX oake: <https://w3id.org/astrosemantics/oake/>
+# Synthetic independent scenarios.
+e:owner a prov:Agent ; schema:owns b:camera .
+e:partner a org:Organization .
+e:club org:linkedTo e:partner ; schema:owns b:camera .
+e:link a rdf:Statement, prov:Entity ; rdf:subject e:club ; rdf:predicate org:linkedTo ; rdf:object e:partner ; prov:wasDerivedFrom e:source .
+e:ownership a rdf:Statement, prov:Entity ; rdf:subject e:club ; rdf:predicate schema:owns ; rdf:object b:camera ; prov:wasDerivedFrom e:source .
+e:statement a rdf:Statement, prov:Entity ; rdf:subject e:club ; rdf:predicate org:linkedTo ; rdf:object e:partner ; prov:wasDerivedFrom e:source ; dct:modified "2026-01-02T00:00:00Z"^^xsd:dateTime .
+e:ingestion a prov:Activity ; prov:used e:statement ; prov:endedAtTime "2026-01-03T00:00:00Z"^^xsd:dateTime .
+e:platform2 a sosa:Platform .
+e:deployment3 a sosa:Deployment ; sosa:deployedSystem b:camera ; sosa:deployedOnPlatform e:platform2 ; prov:atLocation b:site2 ; time:hasTime e:period3 .
+e:period3 a time:Interval ; time:hasBeginning [ time:inXSDDateTimeStamp "2027-01-01T00:00:00Z"^^xsd:dateTimeStamp ] ; time:hasEnd [ time:inXSDDateTimeStamp "2028-01-01T00:00:00Z"^^xsd:dateTimeStamp ] .
+e:programme a oake:RecognitionProgramme ; oake:recognitionType e:type ; oake:administeredBy e:club .
+e:award a oake:RecognitionAward ; oake:recognitionType e:type ; oake:recognitionProgramme e:programme ; oake:awardingOrganisation e:partner .
