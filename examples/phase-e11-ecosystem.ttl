@@ -1,0 +1,35 @@
+# Synthetic evidence only; local role and status concepts are not OAKE vocabulary.
+PREFIX e: <https://example.org/oake/phase-e11/>
+PREFIX b: <https://example.org/oake/phase-b/>
+PREFIX d: <https://example.org/oake/phase-d/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX org: <http://www.w3.org/ns/org#>
+PREFIX schema: <https://schema.org/>
+PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX geo: <http://www.opengis.net/ont/geosparql#>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX oake: <https://w3id.org/astrosemantics/oake/>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+e:source a prov:Entity .
+e:club a org:Organization, prov:Agent ; org:hasSite e:office ; schema:owns b:photometer .
+e:office a org:Site, geo:Feature ; geo:sfWithin d:territory .
+e:other a org:Organization ; org:hasSite e:remoteOffice .
+e:remoteOffice a org:Site, geo:Feature .
+e:operator a prov:Role .
+e:maintenance a prov:Role .
+e:operation a prov:Activity ; prov:used b:camera, e:facility ; prov:qualifiedAssociation e:association, e:maintenanceAssociation ; time:hasTime b:period1 ; prov:wasDerivedFrom e:source .
+e:association a prov:Association ; prov:agent e:club ; prov:hadRole e:operator .
+e:maintenanceAssociation a prov:Association ; prov:agent e:other ; prov:hadRole e:maintenance .
+e:facility a schema:Place, geo:Feature ; geo:sfWithin d:territory .
+e:running a skos:Concept .
+e:offline a skos:Concept .
+e:status1 a prov:Entity ; prov:specializationOf b:camera ; dct:type e:running ; prov:generatedAtTime "2025-06-01T00:00:00Z"^^xsd:dateTime ; prov:wasDerivedFrom e:source .
+e:status2 a prov:Entity ; prov:specializationOf b:camera ; dct:type e:offline ; prov:generatedAtTime "2025-07-01T00:00:00Z"^^xsd:dateTime ; prov:wasDerivedFrom e:source .
+e:service a schema:Service .
+e:serviceStatus a prov:Entity ; prov:specializationOf e:service ; dct:type e:offline ; prov:generatedAtTime "2025-06-01T00:00:00Z"^^xsd:dateTime ; prov:wasDerivedFrom e:source .
+d:programme dct:requires e:criterion .
+e:criterion a prov:Entity ; dct:description "Synthetic lighting requirement"@en ; prov:wasDerivedFrom e:source .
+e:network a oake:ObservingNetwork ; dct:spatial d:territory .
+e:learning a schema:LearningResource ; dct:spatial d:territory .
