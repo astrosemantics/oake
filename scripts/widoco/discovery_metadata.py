@@ -241,9 +241,13 @@ def write_landing_page(output, graph, version, doi, concept, languages):
     ]}
     payload = json.dumps(metadata, ensure_ascii=False, indent=2).replace('<', '\\u003c')
     docs = '\n'.join(f'<li><a lang="{language_tag(lang)}" hreflang="{language_tag(lang)}" href="{page_url(lang)}">{escape(languages[lang])}</a></li>' for lang in LANGUAGES)
-    downloads = '\n'.join(f'<li><a href="{BASE_URL + filename}" type="{mime}">{filename}</a> — {mime}</li>' for filename, mime in DISTRIBUTIONS)
+    downloads = '\n'.join(f'<li><a href="{BASE_URL + filename}" type="{mime}">{filename}</a><br>{mime}</li>' for filename, mime in DISTRIBUTIONS)
     alternates = '\n'.join(f'<link rel="alternate" type="{mime}" href="{BASE_URL + filename}">' for filename, mime in DISTRIBUTIONS)
     cq_url = f'https://github.com/astrosemantics/oake/blob/v{version}/docs/competency-questions.md'
+    status = localized_value(graph, Namespace("https://w3id.org/mod#").status, 'en')
+    if not status:
+        status = str(graph.value(URIRef(ONTOLOGY_URI), Namespace("https://w3id.org/mod#").status) or '')
+    status_badge = f'<span>{escape(status.capitalize())}</span>' if status else ''
     text = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -252,19 +256,31 @@ def write_landing_page(output, graph, version, doi, concept, languages):
 <link rel="canonical" href="{BASE_URL}">
 {alternates}
 <script type="application/ld+json">{payload}</script>
-<style>body{{font:1rem/1.6 system-ui,sans-serif;max-width:65rem;margin:2rem auto;padding:0 1rem}} a{{overflow-wrap:anywhere}} img{{max-width:220px;height:auto}}</style>
+<style>
+*{{box-sizing:border-box}} body{{margin:0;background:#f2f5fa;color:#172c4b;font:15px/1.45 system-ui,sans-serif}}
+main{{max-width:1180px;margin:auto;padding:20px 24px}} a{{color:#164d83;overflow-wrap:anywhere}} a:hover{{color:#795000}} a:focus-visible{{outline:3px solid #a87516;outline-offset:3px}}
+header,.card,footer{{background:white;border:1px solid #dce4ef;border-radius:12px;padding:16px 20px}}
+header{{border-top:4px solid #b88a35}} .hero{{display:flex;align-items:center;gap:26px}} .hero img{{width:300px;max-width:100%;height:auto;flex-shrink:0}}
+h1{{font-size:clamp(22px,2.4vw,32px);line-height:1.15;margin:0 0 12px}} header p{{margin:12px 0 0}} .badges{{display:flex;gap:8px;flex-wrap:wrap}} .badges>*{{background:#edf2f8;border-radius:5px;padding:4px 10px;font-weight:600}}
+.grid{{display:grid;grid-template-columns:1fr 1.15fr;gap:14px;margin:14px 0}} h2{{font-size:17px;margin:0 0 10px}} ul{{list-style:none;padding:0;margin:0}} .docs,.downloads,.resources{{display:grid;gap:6px 10px}} .docs{{grid-template-columns:repeat(3,minmax(0,1fr))}} .downloads{{grid-template-columns:repeat(2,minmax(0,1fr))}} .docs a,.resources a{{display:block;background:#f2f6fb;padding:6px 9px;border-radius:5px}} .downloads li{{background:#f2f6fb;border-radius:5px;padding:5px 9px;font-size:12px;overflow-wrap:anywhere}} .downloads a{{font-size:14px;font-weight:600}} .resources{{grid-template-columns:repeat(4,minmax(0,1fr))}} footer{{margin-top:14px;padding:10px 20px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}} footer strong{{margin-right:8px}}
+@media(max-width:760px){{main{{padding:12px}} .hero{{flex-direction:column;align-items:flex-start;gap:12px}} .grid{{grid-template-columns:1fr}} .resources{{grid-template-columns:repeat(2,minmax(0,1fr))}}}}
+@media(max-width:380px){{.docs,.downloads{{grid-template-columns:1fr 1fr}} .resources{{grid-template-columns:1fr}}}}
+</style>
 </head><body><main>
-<img src="assets/oake.png" alt="OAKE logo">
-<h1>{escape(name)} (OAKE)</h1><p>{escape(description)}</p>
-<p>Version {escape(version)} · <a href="{license_url}">CC BY 4.0</a></p>
-<h2>Documentation</h2><ul>{docs}</ul>
-<h2>RDF distributions</h2><ul>{downloads}</ul>
-<h2>Competency questions</h2><p><a href="{escape(cq_url)}">Competency questions for this release</a></p>
-<h2>Identifiers and source</h2><ul>
+<header><div class="hero"><img src="assets/oake.png" alt="OAKE — Ontology for the Astronomical Knowledge Ecosystem"><div>
+<h1>{escape(name)} (OAKE)</h1><div class="badges"><span>Version {escape(version)}</span>{status_badge}<a href="{license_url}">CC BY 4.0</a></div></div></div>
+<p>{escape(description)}</p></header>
+<div class="grid"><section class="card"><h2>Documentation</h2><ul class="docs">{docs}</ul></section>
+<section class="card"><h2>RDF distributions</h2><ul class="downloads">{downloads}</ul></section></div>
+<section class="card"><h2>Project resources</h2><ul class="resources">
+<li><a href="{escape(cq_url)}">Competency questions</a></li>
 <li><a href="{ONTOLOGY_URI}">Persistent ontology URI</a></li>
 <li><a href="https://doi.org/{escape(doi)}">Release DOI</a></li>
 <li><a href="https://doi.org/{escape(concept)}">Concept DOI</a></li>
 <li><a href="https://github.com/astrosemantics/oake">Source repository</a></li>
-<li><a href="sitemap.xml">Sitemap</a></li></ul>
+<li><a href="https://github.com/astrosemantics/oake/releases/tag/v{escape(version)}">Release</a></li>
+<li><a href="https://github.com/astrosemantics/oake/blob/main/FAIRNESS.md">FAIRness dashboard</a></li>
+<li><a href="sitemap.xml">Sitemap</a></li></ul></section>
+<footer><strong>Catalogues</strong><a href="https://lov.linkeddata.es/dataset/vocabs/oake">LOV</a><a href="https://ontoportal-astro.eu/ontologies/OAKE">OntoPortal-Astro</a><a href="https://fairsharing.org/9536">FAIRsharing</a></footer>
 </main></body></html>'''
     (output / 'index.html').write_text(text, encoding='utf-8')
