@@ -8,6 +8,8 @@ date-released: 2026-12-27
 
 
 
+doi: "10.5281/zenodo.25688508"
+
 identifiers:
   - type: doi
     value: "10.5281/zenodo.25158233"
