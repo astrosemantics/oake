@@ -241,17 +241,17 @@ oake:recognitionLevel a owl:ObjectProperty ;
         "标识特定计划所规定的受控认可等级，例如星级类别。"@zh-Hans .
 
 oake:recognitionProgramme a owl:ObjectProperty ;
-    rdfs:label "برنامج منح التقدير"@ar,
-        "Auszeichnungsprogramm"@de,
-        "recognition programme"@en,
-        "programa de reconocimiento"@es,
-        "programme de labellisation"@fr,
-        "मान्यता कार्यक्रम"@hi,
-        "Programma di riconoscimento"@it,
-        "認定・表彰プログラム"@ja,
-        "Programa de reconhecimento"@pt,
-        "Программа признания заслуг"@ru,
-        "认可计划"@zh-Hans ;
+    rdfs:label "ضمن برنامج منح التقدير"@ar,
+        "im Rahmen des Auszeichnungsprogramms"@de,
+        "under recognition programme"@en,
+        "en el marco del programa de reconocimiento"@es,
+        "dans le cadre du programme de labellisation"@fr,
+        "मान्यता कार्यक्रम के अंतर्गत"@hi,
+        "nell’ambito del programma di riconoscimento"@it,
+        "認定・表彰プログラムの下で"@ja,
+        "no âmbito do programa de reconhecimento"@pt,
+        "в рамках программы признания заслуг"@ru,
+        "依据认可计划"@zh-Hans ;
     rdfs:domain oake:RecognitionAward ;
     rdfs:isDefinedBy oake: ;
     rdfs:range oake:RecognitionProgramme ;

@@ -41,8 +41,8 @@ If incompatibility is established, document the breaking changes and review the 
    A pending version DOI is expected. Preserve the [concept DOI](https://doi.org/10.5281/zenodo.25158233).
 2. Run again with the reviewed inputs, a definite compatibility choice and **Preview only** unchecked.
    The `create-branch` job creates `release/vX.Y.Z`. Use the summary link to open a PR into `main`.
-3. Review both Turtle source files, [CITATION.cff](CITATION.cff), [CHANGELOG.md](CHANGELOG.md)
-   and the three regenerated files in [dist](dist/).
+3. Review the canonical Turtle source, [CITATION.cff](CITATION.cff), [CHANGELOG.md](CHANGELOG.md)
+   and the five regenerated RDF distributions in [dist](dist/).
 4. Edit the changelog on the release branch. Keep one dated heading in the form `## [X.Y.Z] - YYYY-MM-DD`.
    Include substantive notes below it, describe compatibility and migration steps, and keep deferred changes under
    `[Unreleased]`. The publication workflow takes its release notes from this section.
