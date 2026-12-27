@@ -12,7 +12,7 @@ class DistributionSyncTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.expected = Graph()
-        for source in ("ontology/core/oake.ttl", "ontology/metadata/oake-metadata.ttl"):
+        for source in ("ontology/oake.ttl",):
             cls.expected.parse(ROOT / source, format="turtle")
 
     def check_distribution(self, filename, rdf_format):

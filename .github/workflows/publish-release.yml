@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: 'Version already prepared on main (X.Y.Z, without v)'
+        description: 'Version already prepared on selected release branch (X.Y.Z, without v)'
         type: string
         required: true
       dry_run:
@@ -39,7 +39,7 @@ jobs:
           CONFIRM: ${{ inputs.confirmation }}
         run: |
           set -euo pipefail
-          [[ "$GITHUB_REPOSITORY" == astrosemantics/oake && "$GITHUB_REF" == refs/heads/main ]] || { echo "Select main in astrosemantics/oake"; exit 1; }
+          [[ "$GITHUB_REPOSITORY" == astrosemantics/oake && ( "$GITHUB_REF" == refs/heads/main || ( "$GITHUB_REF" == refs/heads/release/0.1.4 && "$VERSION" == 0.1.4 ) ) ]] || { echo "Select main or release/0.1.4 for version 0.1.4 in astrosemantics/oake"; exit 1; }
           [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Expected X.Y.Z"; exit 1; }
           if [[ "$PREVIEW" == false ]]; then
             [[ "$CONFIRM" == "PUBLISH v$VERSION" && "$GITHUB_RUN_ATTEMPT" == 1 ]] || { echo "Use a fresh dispatch and exact confirmation"; exit 1; }
@@ -69,7 +69,7 @@ jobs:
           tag = "v" + v
           data = YAML(typ="safe").load(Path("CITATION.cff").read_text("utf-8"))
           if data["version"] != v:
-              raise SystemExit("Version must match CITATION.cff on main. Prepare the version first.")
+              raise SystemExit("Version must match CITATION.cff on selected branch. Prepare the version first.")
           existing = subprocess.check_output(["git", "tag", "--list", tag], text=True).strip()
           preview = os.environ["PREVIEW"] == "true"
           if not preview and existing:
@@ -87,9 +87,9 @@ jobs:
           Path(os.environ["RUNNER_TEMP"], "notes.md").write_text(notes + "\n", "utf-8")
           with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as out:
               print(f"## OAKE {tag} — {'preview only' if preview else 'release candidate'}", file=out)
-              print(f"Source: main at {os.environ['GITHUB_SHA']}", file=out)
+              print(f"Source: {os.environ['GITHUB_REF_NAME']} at {os.environ['GITHUB_SHA']}", file=out)
               if existing:
-                  print("\n**Existing tag. Preview of current main only. Publication blocked.**", file=out)
+                  print("\n**Existing tag. Preview of selected branch only. Publication blocked.**", file=out)
               print("\n### Release notes\n\n" + notes, file=out)
           PY
       - name: Run unit, distribution, SHACL and CFF checks
@@ -110,8 +110,9 @@ jobs:
           set -euo pipefail
           jar="$RUNNER_TEMP/robot.jar"
           curl --fail --location --retry 3 https://github.com/ontodev/robot/releases/download/v1.9.8/robot.jar -o "$jar"
-          java -jar "$jar" validate-profile --input ontology/core/oake.ttl --profile DL
-          java -Xmx4G -jar "$jar" reason --input ontology/core/oake.ttl --reasoner hermit --output "$RUNNER_TEMP/reasoned.owl"
+          java -jar "$jar" validate-profile --input $RUNNER_TEMP/rebuilt/oake-core.ttl --profile DL
+          java -Xmx4G -jar "$jar" reason --input $RUNNER_TEMP/rebuilt/oake-core.ttl --reasoner hermit --output "$RUNNER_TEMP/reasoned.owl"
+          python scripts/check_reasoned_core.py "$RUNNER_TEMP/rebuilt/oake-core.ttl" "$RUNNER_TEMP/reasoned.owl"
       - name: Verify files against the selected commit
         shell: bash
         run: |
@@ -136,7 +137,7 @@ jobs:
     needs: verify
     if: >-
       github.repository == 'astrosemantics/oake' &&
-      github.ref == 'refs/heads/main' && github.run_attempt == '1' &&
+      (github.ref == 'refs/heads/main' || (github.ref == 'refs/heads/release/0.1.4' && inputs.version == '0.1.4')) && github.run_attempt == '1' &&
       inputs.dry_run == false && inputs.confirmation == format('PUBLISH v{0}', inputs.version)
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -173,8 +174,8 @@ jobs:
           if grep -Fxq "$tag" <<< "$releases" || grep -Fxq "$tag" <<< "$tags"; then
             echo "Tag, draft or release already exists. Nothing changed."; exit 1
           fi
-          head=$(gh api "$repo/git/ref/heads/main" --jq '.object.sha')
-          [[ "$head" == "$GITHUB_SHA" ]] || { echo "main has advanced. Start a fresh run."; exit 1; }
+          head=$(gh api "$repo/git/ref/heads/$GITHUB_REF_NAME" --jq '.object.sha')
+          [[ "$head" == "$GITHUB_SHA" ]] || { echo "Selected branch has advanced. Start a fresh run."; exit 1; }
           # POST only. Never move or delete an existing tag.
           gh api --method POST "$repo/git/refs" -f ref="refs/tags/$tag" -f sha="$GITHUB_SHA" >/dev/null
           echo "Created $tag. If publication fails, inspect the tag and any draft before recovery." >> "$GITHUB_STEP_SUMMARY"

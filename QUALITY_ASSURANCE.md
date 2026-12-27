@@ -60,3 +60,9 @@ Mandatory integrity failures, material semantic errors, broken required identifi
 Establish the v0.1.3 baseline, inventory existing checks and identify gaps before changing workflows. Prioritise meaningful risks, implement checks incrementally, preserve historical evidence and record changes in issues and pull requests. The maintainer coordinates release decisions under [governance](GOVERNANCE.md); domain experts and independent reviewers contribute as available. External graph publishers retain responsibility for their content. Record review scope and avoid implying independent validation where none occurred.
 
 Related policies: [modelling principles](MODELLING_PRINCIPLES.md), [multilingualism](MULTILINGUALISM.md), [semantic architecture](docs/semantic-architecture.md), [roadmap](ROADMAP.md).
+
+The [OBO-inspired review](docs/fairness/obo-principles-review.md) records the adapted principles and term-quality regression checks introduced for v0.1.4. These checks complement, rather than replace, semantic and linguistic review.
+
+### v0.1.4 logical validation boundary
+
+The canonical source contains both logical axioms and descriptive RDF metadata. The generated logical projection is the input to ROBOT OWL 2 DL validation and HermiT reasoning; the complete RDF distributions are subject to RDF round-trip and applicable SHACL checks. No OWL 2 DL conformance claim is made for the complete metadata graph. The reasoned-core output check supplements ROBOT by detecting missing named OAKE classes and explicit bottom-class entailments. Reviewed external declarations and import decisions are covered by regression tests; see the [engineering review](docs/fairness/engineering-review.md).

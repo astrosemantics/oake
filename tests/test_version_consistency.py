@@ -19,7 +19,7 @@ class VersionConsistencyTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.graph = Graph()
-        for source in ("ontology/core/oake.ttl", "ontology/metadata/oake-metadata.ttl"):
+        for source in ("ontology/oake.ttl",):
             cls.graph.parse(ROOT / source, format="turtle")
         cls.cff = YAML(typ="safe").load((ROOT / "CITATION.cff").read_text("utf-8"))
         cls.version = cls.cff["version"]
@@ -72,6 +72,7 @@ class VersionConsistencyTests(unittest.TestCase):
         links = list(self.graph.objects(OAKE, DCTERMS.hasFormat))
         self.assertTrue(links, "Missing dcterms:hasFormat")
         for link in links:
+            self.assertIn((link, DCTERMS.isFormatOf, OAKE), self.graph)
             match = re.match(
                 r"https://(?:github\.com/astrosemantics/oake/releases/download/v"
                 r"|astrosemantics\.github\.io/oake/)([^/]+)/", str(link)

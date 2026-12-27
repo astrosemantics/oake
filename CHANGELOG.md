@@ -7,6 +7,40 @@ aims to follow Semantic Versioning.
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-12-27
+
+Ontology Quality and Metadata Consolidation.
+
+This release strengthens ontology engineering practices, metadata architecture, FAIRness and automated quality assurance.
+
+### Added
+
+- Machine-actionable landing page and discovery metadata.
+- Systematic O'FAIRe assessment gap analysis (#198).
+- OBO Foundry principles review (#194).
+- Additional automated semantic and metadata regression tests.
+
+### Changed
+
+- Consolidated ontology axioms and descriptive metadata into a single authoritative Turtle source (#193).
+- Strengthened modelling principles and governance documentation.
+- Consolidated the reuse-first strategy (#195).
+- Strengthened ROBOT and HermiT validation (#196).
+- Introduced a generated logical projection for OWL 2 DL validation.
+
+### Fixed
+
+- Distinguished the recognitionProgramme property label from the corresponding class label in all 11 supported languages.
+
+### Compatibility
+
+- Backward compatibility with OAKE v0.1.3.
+- No changes to existing class or property IRIs.
+- No changes to logical axioms.
+- No additional ontology imports.
+- No migration of existing instance data required.
+- The authoritative ontology source is now `ontology/oake.ttl`.
+
 ## [0.1.3] - 2026-12-22
 
 FAIRness and Semantic Engineering Foundations.
@@ -155,7 +189,8 @@ Initial public release of OAKE.
 - Automated RDF distributions in Turtle, RDF/XML and JSON-LD.
 - Scientific and technical documentation.
 
-[Unreleased]: https://github.com/astrosemantics/oake/compare/v0.1.3...HEAD
+[Unreleased]: https://github.com/astrosemantics/oake/compare/v0.1.4...HEAD
+[0.1.4]: https://github.com/astrosemantics/oake/compare/v0.1.3...v0.1.4
 [0.1.3]: https://github.com/astrosemantics/oake/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/astrosemantics/oake/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/astrosemantics/oake/compare/v0.1.0...v0.1.1
