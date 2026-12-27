@@ -18,6 +18,8 @@ OAKE was initiated by **[Steven Piel](https://orcid.org/0009-0008-1759-5254)**, 
 
 ## Ontology engineering and Semantic Web
 
+- **[Clément Jonquet](https://orcid.org/0000-0002-2404-1582)** — for his review of OAKE and valuable guidance on ontology engineering and FAIRness, particularly his recommendations regarding the OBO Foundry principles, ROBOT-based practices, ontology reuse, and the consolidation of ontology axioms and descriptive metadata into a single authoritative source.
+
 - **[María Poveda-Villalón](https://orcid.org/0000-0003-3587-0367)** — Ontology Engineering Group, Universidad Politécnica de Madrid — for pointing to SAREF4ENVI and its modelling of STARS4ALL TESS photometers, and for providing guidance on relevant versions and modelling choices.
 
 - **[Oscar Corcho](https://orcid.org/0000-0002-9260-0753)** — Ontology Engineering Group, Universidad Politécnica de Madrid — for early discussions on semantic modelling around TESS/STARS4ALL, including the relevance of SOSA/SSN, and for encouraging further development of the idea.
@@ -27,6 +29,10 @@ OAKE was initiated by **[Steven Piel](https://orcid.org/0009-0008-1759-5254)**, 
 ## Technical and project guidance
 
 - **[Ibrahim Afzal Mohammad](https://orcid.org/0009-0005-8027-0418)** — Ifremer — for technical and organisational guidance on the development of OAKE, including recommendations on the creation of a dedicated GitHub organisation, collaborative workflows, and the use of GitHub Projects and other project-management capabilities, and for offering to contribute further to the project.
+
+## Observational astronomy and citizen science
+
+- **Trevor Nicholls** — for sharing his practical experience with Allsky observing systems, providing valuable feedback on observing station identification, metadata, privacy and operator consent, and volunteering his installation as a real-world case study for OAKE.
 
 ## Contributors
 
