@@ -23,7 +23,7 @@ FILTER(xsd:dateTime(STR(?begin)) <= ?at && ?at < xsd:dateTime(STR(?end)))'''
 class TBoxCandidateTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.tbox = Graph().parse(ROOT/'ontology/core/oake.ttl')
+        cls.tbox = Graph().parse(ROOT/'ontology/oake.ttl')
         cls.p = Graph().parse(ROOT/'examples/network-participation-record-pilot.ttl')
         cls.a = Graph().parse(ROOT/'examples/recognition-record-pilot.ttl')
 

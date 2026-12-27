@@ -44,13 +44,13 @@ jobs:
       - name: Validate core OWL 2 DL profile
         run: |
           java -jar robot.jar validate-profile \
-            --input ontology/core/oake.ttl \
+            --input dist/oake-core.ttl \
             --profile DL
 
       - name: Check core consistency with HermiT
         run: |
           java -Xmx4G -jar robot.jar reason \
-            --input ontology/core/oake.ttl \
+            --input dist/oake-core.ttl \
             --reasoner hermit \
             --output /tmp/oake-core-reasoned.owl
             

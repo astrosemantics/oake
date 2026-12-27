@@ -910,8 +910,7 @@ oake: a owl:Ontology ;
         "通过连接现有资源、促进天文学各群体之间的联系并支持联邦知识图谱的发展，促进天文学知识的发现、整合、互操作和复用。"@zh-Hans ;
     rdfs:seeAlso <https://api.github.com/repos/astrosemantics/oake>,
         <https://github.com/astrosemantics/oake/blob/main/CITATION.cff>,
-        <https://github.com/astrosemantics/oake/blob/main/docs/competency-questions.md>,
-        <https://github.com/astrosemantics/oake/blob/main/ontology/metadata/oake-metadata.ttl> ;
+        <https://github.com/astrosemantics/oake/blob/main/docs/competency-questions.md> ;
     owl:backwardCompatibleWith oake:0.1.2 ;
     owl:priorVersion oake:0.1.2 ;
     owl:versionIRI oake:0.1.3 ;

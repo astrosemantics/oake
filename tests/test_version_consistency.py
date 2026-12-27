@@ -19,7 +19,7 @@ class VersionConsistencyTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.graph = Graph()
-        for source in ("ontology/core/oake.ttl", "ontology/metadata/oake-metadata.ttl"):
+        for source in ("ontology/oake.ttl",):
             cls.graph.parse(ROOT / source, format="turtle")
         cls.cff = YAML(typ="safe").load((ROOT / "CITATION.cff").read_text("utf-8"))
         cls.version = cls.cff["version"]

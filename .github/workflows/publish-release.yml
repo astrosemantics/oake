@@ -110,8 +110,8 @@ jobs:
           set -euo pipefail
           jar="$RUNNER_TEMP/robot.jar"
           curl --fail --location --retry 3 https://github.com/ontodev/robot/releases/download/v1.9.8/robot.jar -o "$jar"
-          java -jar "$jar" validate-profile --input ontology/core/oake.ttl --profile DL
-          java -Xmx4G -jar "$jar" reason --input ontology/core/oake.ttl --reasoner hermit --output "$RUNNER_TEMP/reasoned.owl"
+          java -jar "$jar" validate-profile --input $RUNNER_TEMP/rebuilt/oake-core.ttl --profile DL
+          java -Xmx4G -jar "$jar" reason --input $RUNNER_TEMP/rebuilt/oake-core.ttl --reasoner hermit --output "$RUNNER_TEMP/reasoned.owl"
       - name: Verify files against the selected commit
         shell: bash
         run: |

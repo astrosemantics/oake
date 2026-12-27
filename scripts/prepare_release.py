@@ -23,8 +23,8 @@ from ruamel.yaml import YAML
 
 ROOT = Path(__file__).resolve().parents[1]
 CFF, LOG = "CITATION.cff", "CHANGELOG.md"
-CORE = "ontology/core/oake.ttl"
-META = "ontology/metadata/oake-metadata.ttl"
+SOURCE = "ontology/oake.ttl"
+MARKER = "# === DESCRIPTIVE METADATA ==="
 DIST = ["dist/oake." + ext for ext in ("ttl", "rdf", "jsonld", "nt", "n3")]
 BASE = "https://w3id.org/astrosemantics/oake/"
 PAGES = "https://astrosemantics.github.io/oake/"
@@ -40,7 +40,8 @@ def once(text, pattern, replacement):
 
 
 def prepare(files, args):
-    cff, log, core, meta = (files[k] for k in (CFF, LOG, CORE, META))
+    cff, log, source = (files[k] for k in (CFF, LOG, SOURCE))
+    core, meta = source.split(MARKER)
     data = YAML(typ="safe").load(cff)
     old, new = data["version"], args.version
     if not all(re.fullmatch(VERSION, v) for v in (old, new)):
@@ -65,10 +66,7 @@ def prepare(files, args):
     log = once(log, "^" + re.escape(f"[Unreleased]: {COMPARE}v{old}...HEAD") + "$",
                f"[Unreleased]: {COMPARE}v{new}...HEAD\n[{new}]: {COMPARE}v{old}...v{new}")
 
-    for key in (CORE, META):
-        files[key] = once(files[key], "^" + re.escape("# OAKE v" + old) + r"(?= )",
-                          "# OAKE v" + new)
-    core, meta = files[CORE], files[META]
+    core = once(core, "^" + re.escape("# OAKE v" + old) + r"(?= )", "# OAKE v" + new)
     core = once(core, r"^    owl:versionIRI <[^>]+> ;", f"    owl:versionIRI <{BASE}{new}> ;")
     core = once(core, r"^    owl:priorVersion <[^>]+> ;", f"    owl:priorVersion <{BASE}{old}> ;")
     core = re.sub(r"^    owl:backwardCompatibleWith <[^>]+> ;\n", "", core, flags=re.M)
@@ -90,7 +88,7 @@ def prepare(files, args):
             raise ValueError(
                 f"Expected two distribution references for {page}, found {count}"
             )
-    files.update({CORE: core, META: meta, CFF: cff, LOG: log})
+    files.update({SOURCE: core + MARKER + meta, CFF: cff, LOG: log})
 
 
 def run(root, *command, python_executable=None):
@@ -118,14 +116,14 @@ def main():
         print("Pending Zenodo DOI: removing the old version DOI. WIDOCO must wait.")
     if not args.compatible:
         print("No backward compatibility assertion in the proposed release.")
-    paths = [CFF, LOG, CORE, META, *DIST]
+    paths = [CFF, LOG, SOURCE, *DIST]
     before = {}
     for name in paths:
         path = ROOT / name
         if path.resolve() != path:
             raise ValueError(f"Refusing a symbolic link: {name}")
         before[name] = path.read_bytes()
-    text = {p: before[p].decode().replace("\r\n", "\n") for p in paths[:4]}
+    text = {p: before[p].decode().replace("\r\n", "\n") for p in paths[:3]}
     proposed = text.copy()
     prepare(proposed, args)
     with tempfile.TemporaryDirectory() as tmp:
