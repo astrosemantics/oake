@@ -1,0 +1,1356 @@
+{
+  "observed_at": "2026-12-27T13:14:06.869322+00:00",
+  "sources": {
+    "http://creativecommons.org/ns#": {
+      "requested": "https://creativecommons.org/ns",
+      "error": "Unsupported MIME: text/html"
+    },
+    "http://kannel.open.ac.uk/ontology#": {
+      "requested": "http://kannel.open.ac.uk/ontology",
+      "error": "<urlopen error [Errno 11001] getaddrinfo failed>"
+    },
+    "http://omv.ontoware.org/2005/05/ontology#": {
+      "requested": "http://omv.ontoware.org/2005/05/ontology",
+      "error": "Unsupported MIME: text/html"
+    },
+    "http://purl.org/dc/terms/": {
+      "requested": "https://www.dublincore.org/specifications/dublin-core/dcmi-terms/dublin_core_terms.rdf",
+      "resolved": "https://www.dublincore.org/specifications/dublin-core/dcmi-terms/dublin_core_terms.rdf",
+      "mime": "application/rdf+xml",
+      "sha256": "61cb016bd7614e8dc46ce861b4c82a7f36dcf9a821f8b27dd0a07b06879760fa",
+      "triples": 700
+    },
+    "http://purl.org/pav/": {
+      "requested": "http://purl.org/pav/",
+      "resolved": "http://pav-ontology.github.io/pav/pav.rdf",
+      "mime": "application/rdf+xml",
+      "sha256": "b0a814e74b9199c2c5c2988cb923256ca459e2bed4afcb8c285d7fe956d0ee88",
+      "triples": 344
+    },
+    "http://purl.org/spar/datacite/": {
+      "requested": "http://purl.org/spar/datacite",
+      "error": "Unsupported MIME: application/xml"
+    },
+    "http://purl.org/vocommons/voaf#": {
+      "requested": "http://purl.org/vocommons/voaf",
+      "error": "HTTP Error 500: Internal Server Error"
+    },
+    "http://www.essepuntato.it/2010/06/literalreification/": {
+      "requested": "http://www.essepuntato.it/2010/06/literalreification",
+      "error": "Unsupported MIME: text/html"
+    },
+    "http://www.w3.org/ns/adms#": {
+      "requested": "https://www.w3.org/ns/adms",
+      "error": "Unsupported MIME: text/html"
+    },
+    "http://www.w3.org/ns/dcat#": {
+      "requested": "https://www.w3.org/ns/dcat3.ttl",
+      "resolved": "https://www.w3.org/ns/dcat3.ttl",
+      "mime": "text/turtle",
+      "sha256": "d1624d3bbf364f6fc1d43b9a188bbb9e67639b1a7d46a5cb7ea3f5d47d02b62f",
+      "triples": 1695
+    },
+    "http://www.w3.org/ns/prov#": {
+      "requested": "https://www.w3.org/ns/prov-o-20130430",
+      "resolved": "https://www.w3.org/ns/prov-o-20130430",
+      "mime": "text/turtle",
+      "sha256": "3d03c8e15753178541fb8cd59fbefecaf1861f9c37ef75190c6e938b85fb0c3d",
+      "triples": 1146
+    },
+    "http://xmlns.com/foaf/0.1/": {
+      "requested": "http://xmlns.com/foaf/spec/index.rdf",
+      "resolved": "https://xmlns.com/foaf/spec/index.rdf",
+      "mime": "application/ld+json",
+      "sha256": "eecbe127c9a3878f77df5f96dc77dce10ad7909b344be71e752b599386bc25d6",
+      "triples": 620
+    },
+    "https://schema.org/": {
+      "requested": "https://schema.org/version/latest/schemaorg-current-https.ttl",
+      "resolved": "https://schema.org/version/latest/schemaorg-current-https.ttl",
+      "mime": "text/turtle",
+      "sha256": "7f15ca89398c4f235f478a4b3b8d1f975d63c5a860b77c8a8fce01f791b7ae2f",
+      "triples": 17515
+    },
+    "https://w3id.org/mod#": {
+      "requested": "https://w3id.org/mod",
+      "error": "Unsupported MIME: text/plain"
+    }
+  },
+  "terms": [
+    {
+      "iri": "http://creativecommons.org/ns#license",
+      "source_namespace": "http://creativecommons.org/ns#",
+      "status": "retrieval_failed",
+      "types": [],
+      "domains": [],
+      "ranges": [],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 1,
+      "local_literal_objects": 0,
+      "local_resource_objects": 1,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "http://creativecommons.org/ns#morePermissions",
+      "source_namespace": "http://creativecommons.org/ns#",
+      "status": "retrieval_failed",
+      "types": [],
+      "domains": [],
+      "ranges": [],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 1,
+      "local_literal_objects": 0,
+      "local_resource_objects": 1,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "http://creativecommons.org/ns#useGuidelines",
+      "source_namespace": "http://creativecommons.org/ns#",
+      "status": "retrieval_failed",
+      "types": [],
+      "domains": [],
+      "ranges": [],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 1,
+      "local_literal_objects": 0,
+      "local_resource_objects": 1,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "http://kannel.open.ac.uk/ontology#isAlignedTo",
+      "source_namespace": "http://kannel.open.ac.uk/ontology#",
+      "status": "retrieval_failed",
+      "types": [],
+      "domains": [],
+      "ranges": [],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 2,
+      "local_literal_objects": 0,
+      "local_resource_objects": 2,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "http://omv.ontoware.org/2005/05/ontology#acronym",
+      "source_namespace": "http://omv.ontoware.org/2005/05/ontology#",
+      "status": "retrieval_failed",
+      "types": [],
+      "domains": [],
+      "ranges": [],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 1,
+      "local_literal_objects": 1,
+      "local_resource_objects": 0,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "http://omv.ontoware.org/2005/05/ontology#conformsToKnowledgeRepresentationParadigm",
+      "source_namespace": "http://omv.ontoware.org/2005/05/ontology#",
+      "status": "retrieval_failed",
+      "types": [],
+      "domains": [],
+      "ranges": [],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 1,
+      "local_literal_objects": 0,
+      "local_resource_objects": 1,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "http://omv.ontoware.org/2005/05/ontology#creationDate",
+      "source_namespace": "http://omv.ontoware.org/2005/05/ontology#",
+      "status": "retrieval_failed",
+      "types": [],
+      "domains": [],
+      "ranges": [],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 1,
+      "local_literal_objects": 1,
+      "local_resource_objects": 0,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "http://omv.ontoware.org/2005/05/ontology#description",
+      "source_namespace": "http://omv.ontoware.org/2005/05/ontology#",
+      "status": "retrieval_failed",
+      "types": [],
+      "domains": [],
+      "ranges": [],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 1,
+      "local_literal_objects": 1,
+      "local_resource_objects": 0,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "http://omv.ontoware.org/2005/05/ontology#designedForOntologyTask",
+      "source_namespace": "http://omv.ontoware.org/2005/05/ontology#",
+      "status": "retrieval_failed",
+      "types": [],
+      "domains": [],
+      "ranges": [],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 3,
+      "local_literal_objects": 0,
+      "local_resource_objects": 3,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "http://omv.ontoware.org/2005/05/ontology#hasFormalityLevel",
+      "source_namespace": "http://omv.ontoware.org/2005/05/ontology#",
+      "status": "retrieval_failed",
+      "types": [],
+      "domains": [],
+      "ranges": [],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 1,
+      "local_literal_objects": 0,
+      "local_resource_objects": 1,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "http://omv.ontoware.org/2005/05/ontology#keywords",
+      "source_namespace": "http://omv.ontoware.org/2005/05/ontology#",
+      "status": "retrieval_failed",
+      "types": [],
+      "domains": [],
+      "ranges": [],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 1,
+      "local_literal_objects": 1,
+      "local_resource_objects": 0,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "http://omv.ontoware.org/2005/05/ontology#name",
+      "source_namespace": "http://omv.ontoware.org/2005/05/ontology#",
+      "status": "retrieval_failed",
+      "types": [],
+      "domains": [],
+      "ranges": [],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 1,
+      "local_literal_objects": 1,
+      "local_resource_objects": 0,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "http://omv.ontoware.org/2005/05/ontology#naturalLanguage",
+      "source_namespace": "http://omv.ontoware.org/2005/05/ontology#",
+      "status": "retrieval_failed",
+      "types": [],
+      "domains": [],
+      "ranges": [],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 11,
+      "local_literal_objects": 11,
+      "local_resource_objects": 0,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "http://omv.ontoware.org/2005/05/ontology#reference",
+      "source_namespace": "http://omv.ontoware.org/2005/05/ontology#",
+      "status": "retrieval_failed",
+      "types": [],
+      "domains": [],
+      "ranges": [],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 5,
+      "local_literal_objects": 0,
+      "local_resource_objects": 5,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "http://omv.ontoware.org/2005/05/ontology#status",
+      "source_namespace": "http://omv.ontoware.org/2005/05/ontology#",
+      "status": "retrieval_failed",
+      "types": [],
+      "domains": [],
+      "ranges": [],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 1,
+      "local_literal_objects": 1,
+      "local_resource_objects": 0,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "http://omv.ontoware.org/2005/05/ontology#usedOntologyEngineeringMethodology",
+      "source_namespace": "http://omv.ontoware.org/2005/05/ontology#",
+      "status": "retrieval_failed",
+      "types": [],
+      "domains": [],
+      "ranges": [],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 1,
+      "local_literal_objects": 0,
+      "local_resource_objects": 1,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "http://omv.ontoware.org/2005/05/ontology#usedOntologyEngineeringTool",
+      "source_namespace": "http://omv.ontoware.org/2005/05/ontology#",
+      "status": "retrieval_failed",
+      "types": [],
+      "domains": [],
+      "ranges": [],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 3,
+      "local_literal_objects": 0,
+      "local_resource_objects": 3,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "http://omv.ontoware.org/2005/05/ontology#version",
+      "source_namespace": "http://omv.ontoware.org/2005/05/ontology#",
+      "status": "retrieval_failed",
+      "types": [],
+      "domains": [],
+      "ranges": [],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 1,
+      "local_literal_objects": 1,
+      "local_resource_objects": 0,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "http://purl.org/dc/terms/abstract",
+      "source_namespace": "http://purl.org/dc/terms/",
+      "status": "explicit_type_found",
+      "types": [
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+      ],
+      "domains": [],
+      "ranges": [],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 11,
+      "local_literal_objects": 11,
+      "local_resource_objects": 0,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "http://purl.org/dc/terms/accessRights",
+      "source_namespace": "http://purl.org/dc/terms/",
+      "status": "explicit_type_found",
+      "types": [
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+      ],
+      "domains": [],
+      "ranges": [],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 1,
+      "local_literal_objects": 0,
+      "local_resource_objects": 1,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "http://purl.org/dc/terms/accrualMethod",
+      "source_namespace": "http://purl.org/dc/terms/",
+      "status": "explicit_type_found",
+      "types": [
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+      ],
+      "domains": [
+        "http://purl.org/dc/dcmitype/Collection"
+      ],
+      "ranges": [],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 1,
+      "local_literal_objects": 0,
+      "local_resource_objects": 1,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "http://purl.org/dc/terms/accrualPeriodicity",
+      "source_namespace": "http://purl.org/dc/terms/",
+      "status": "explicit_type_found",
+      "types": [
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+      ],
+      "domains": [
+        "http://purl.org/dc/dcmitype/Collection"
+      ],
+      "ranges": [],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 1,
+      "local_literal_objects": 0,
+      "local_resource_objects": 1,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "http://purl.org/dc/terms/accrualPolicy",
+      "source_namespace": "http://purl.org/dc/terms/",
+      "status": "explicit_type_found",
+      "types": [
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+      ],
+      "domains": [
+        "http://purl.org/dc/dcmitype/Collection"
+      ],
+      "ranges": [],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 1,
+      "local_literal_objects": 0,
+      "local_resource_objects": 1,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "http://purl.org/dc/terms/bibliographicCitation",
+      "source_namespace": "http://purl.org/dc/terms/",
+      "status": "explicit_type_found",
+      "types": [
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+      ],
+      "domains": [],
+      "ranges": [
+        "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 1,
+      "local_literal_objects": 1,
+      "local_resource_objects": 0,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "http://purl.org/dc/terms/contributor",
+      "source_namespace": "http://purl.org/dc/terms/",
+      "status": "explicit_type_found",
+      "types": [
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+      ],
+      "domains": [],
+      "ranges": [],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 1,
+      "local_literal_objects": 0,
+      "local_resource_objects": 1,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "http://purl.org/dc/terms/created",
+      "source_namespace": "http://purl.org/dc/terms/",
+      "status": "explicit_type_found",
+      "types": [
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+      ],
+      "domains": [],
+      "ranges": [
+        "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 1,
+      "local_literal_objects": 1,
+      "local_resource_objects": 0,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "http://purl.org/dc/terms/creator",
+      "source_namespace": "http://purl.org/dc/terms/",
+      "status": "explicit_type_found",
+      "types": [
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+      ],
+      "domains": [],
+      "ranges": [],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 1,
+      "local_literal_objects": 0,
+      "local_resource_objects": 1,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "http://purl.org/dc/terms/description",
+      "source_namespace": "http://purl.org/dc/terms/",
+      "status": "explicit_type_found",
+      "types": [
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+      ],
+      "domains": [],
+      "ranges": [],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 11,
+      "local_literal_objects": 11,
+      "local_resource_objects": 0,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "http://purl.org/dc/terms/format",
+      "source_namespace": "http://purl.org/dc/terms/",
+      "status": "explicit_type_found",
+      "types": [
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+      ],
+      "domains": [],
+      "ranges": [],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 5,
+      "local_literal_objects": 0,
+      "local_resource_objects": 5,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "http://purl.org/dc/terms/hasFormat",
+      "source_namespace": "http://purl.org/dc/terms/",
+      "status": "explicit_type_found",
+      "types": [
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+      ],
+      "domains": [],
+      "ranges": [],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 5,
+      "local_literal_objects": 0,
+      "local_resource_objects": 5,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "http://purl.org/dc/terms/identifier",
+      "source_namespace": "http://purl.org/dc/terms/",
+      "status": "explicit_type_found",
+      "types": [
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+      ],
+      "domains": [],
+      "ranges": [
+        "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 1,
+      "local_literal_objects": 1,
+      "local_resource_objects": 0,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "http://purl.org/dc/terms/isFormatOf",
+      "source_namespace": "http://purl.org/dc/terms/",
+      "status": "explicit_type_found",
+      "types": [
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+      ],
+      "domains": [],
+      "ranges": [],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 5,
+      "local_literal_objects": 0,
+      "local_resource_objects": 5,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "http://purl.org/dc/terms/isReferencedBy",
+      "source_namespace": "http://purl.org/dc/terms/",
+      "status": "explicit_type_found",
+      "types": [
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+      ],
+      "domains": [],
+      "ranges": [],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 3,
+      "local_literal_objects": 0,
+      "local_resource_objects": 3,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "http://purl.org/dc/terms/issued",
+      "source_namespace": "http://purl.org/dc/terms/",
+      "status": "explicit_type_found",
+      "types": [
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+      ],
+      "domains": [],
+      "ranges": [
+        "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 1,
+      "local_literal_objects": 1,
+      "local_resource_objects": 0,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "http://purl.org/dc/terms/language",
+      "source_namespace": "http://purl.org/dc/terms/",
+      "status": "explicit_type_found",
+      "types": [
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+      ],
+      "domains": [],
+      "ranges": [],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 11,
+      "local_literal_objects": 0,
+      "local_resource_objects": 11,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "http://purl.org/dc/terms/license",
+      "source_namespace": "http://purl.org/dc/terms/",
+      "status": "explicit_type_found",
+      "types": [
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+      ],
+      "domains": [],
+      "ranges": [],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 1,
+      "local_literal_objects": 0,
+      "local_resource_objects": 1,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "http://purl.org/dc/terms/modified",
+      "source_namespace": "http://purl.org/dc/terms/",
+      "status": "explicit_type_found",
+      "types": [
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+      ],
+      "domains": [],
+      "ranges": [
+        "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 1,
+      "local_literal_objects": 1,
+      "local_resource_objects": 0,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "http://purl.org/dc/terms/publisher",
+      "source_namespace": "http://purl.org/dc/terms/",
+      "status": "explicit_type_found",
+      "types": [
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+      ],
+      "domains": [],
+      "ranges": [],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 1,
+      "local_literal_objects": 0,
+      "local_resource_objects": 1,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "http://purl.org/dc/terms/relation",
+      "source_namespace": "http://purl.org/dc/terms/",
+      "status": "explicit_type_found",
+      "types": [
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+      ],
+      "domains": [],
+      "ranges": [],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 7,
+      "local_literal_objects": 0,
+      "local_resource_objects": 7,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "http://purl.org/dc/terms/rightsHolder",
+      "source_namespace": "http://purl.org/dc/terms/",
+      "status": "explicit_type_found",
+      "types": [
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+      ],
+      "domains": [],
+      "ranges": [],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 1,
+      "local_literal_objects": 0,
+      "local_resource_objects": 1,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "http://purl.org/dc/terms/source",
+      "source_namespace": "http://purl.org/dc/terms/",
+      "status": "explicit_type_found",
+      "types": [
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+      ],
+      "domains": [],
+      "ranges": [],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 1,
+      "local_literal_objects": 0,
+      "local_resource_objects": 1,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "http://purl.org/dc/terms/title",
+      "source_namespace": "http://purl.org/dc/terms/",
+      "status": "explicit_type_found",
+      "types": [
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+      ],
+      "domains": [],
+      "ranges": [
+        "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 11,
+      "local_literal_objects": 11,
+      "local_resource_objects": 0,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "http://purl.org/pav/authoredBy",
+      "source_namespace": "http://purl.org/pav/",
+      "status": "explicit_type_found",
+      "types": [
+        "http://www.w3.org/2002/07/owl#ObjectProperty"
+      ],
+      "domains": [],
+      "ranges": [],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 1,
+      "local_literal_objects": 0,
+      "local_resource_objects": 1,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "http://purl.org/pav/createdBy",
+      "source_namespace": "http://purl.org/pav/",
+      "status": "explicit_type_found",
+      "types": [
+        "http://www.w3.org/2002/07/owl#ObjectProperty"
+      ],
+      "domains": [],
+      "ranges": [],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 1,
+      "local_literal_objects": 0,
+      "local_resource_objects": 1,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "http://purl.org/pav/createdOn",
+      "source_namespace": "http://purl.org/pav/",
+      "status": "explicit_type_found",
+      "types": [
+        "http://www.w3.org/2002/07/owl#DatatypeProperty"
+      ],
+      "domains": [],
+      "ranges": [
+        "http://www.w3.org/2001/XMLSchema#dateTime"
+      ],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 1,
+      "local_literal_objects": 1,
+      "local_resource_objects": 0,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "http://purl.org/pav/createdWith",
+      "source_namespace": "http://purl.org/pav/",
+      "status": "explicit_type_found",
+      "types": [
+        "http://www.w3.org/2002/07/owl#ObjectProperty"
+      ],
+      "domains": [],
+      "ranges": [],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 4,
+      "local_literal_objects": 0,
+      "local_resource_objects": 4,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "http://purl.org/pav/curatedBy",
+      "source_namespace": "http://purl.org/pav/",
+      "status": "explicit_type_found",
+      "types": [
+        "http://www.w3.org/2002/07/owl#ObjectProperty"
+      ],
+      "domains": [],
+      "ranges": [],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 1,
+      "local_literal_objects": 0,
+      "local_resource_objects": 1,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "http://purl.org/pav/version",
+      "source_namespace": "http://purl.org/pav/",
+      "status": "explicit_type_found",
+      "types": [
+        "http://www.w3.org/2002/07/owl#DatatypeProperty"
+      ],
+      "domains": [],
+      "ranges": [
+        "http://www.w3.org/2001/XMLSchema#string"
+      ],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 1,
+      "local_literal_objects": 1,
+      "local_resource_objects": 0,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "http://purl.org/spar/datacite/hasIdentifier",
+      "source_namespace": "http://purl.org/spar/datacite/",
+      "status": "retrieval_failed",
+      "types": [],
+      "domains": [],
+      "ranges": [],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 1,
+      "local_literal_objects": 0,
+      "local_resource_objects": 1,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "http://purl.org/spar/datacite/usesIdentifierScheme",
+      "source_namespace": "http://purl.org/spar/datacite/",
+      "status": "retrieval_failed",
+      "types": [],
+      "domains": [],
+      "ranges": [],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 1,
+      "local_literal_objects": 0,
+      "local_resource_objects": 1,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "http://purl.org/spar/datacite/ResourceIdentifier",
+      "source_namespace": "http://purl.org/spar/datacite/",
+      "status": "retrieval_failed",
+      "types": [],
+      "domains": [],
+      "ranges": [],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 0,
+      "local_literal_objects": 0,
+      "local_resource_objects": 0,
+      "local_type_uses": 1
+    },
+    {
+      "iri": "http://purl.org/vocommons/voaf#metadataVoc",
+      "source_namespace": "http://purl.org/vocommons/voaf#",
+      "status": "retrieval_failed",
+      "types": [],
+      "domains": [],
+      "ranges": [],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 19,
+      "local_literal_objects": 0,
+      "local_resource_objects": 19,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "http://purl.org/vocommons/voaf#specializes",
+      "source_namespace": "http://purl.org/vocommons/voaf#",
+      "status": "retrieval_failed",
+      "types": [],
+      "domains": [],
+      "ranges": [],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 2,
+      "local_literal_objects": 0,
+      "local_resource_objects": 2,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "http://purl.org/vocommons/voaf#toDoList",
+      "source_namespace": "http://purl.org/vocommons/voaf#",
+      "status": "retrieval_failed",
+      "types": [],
+      "domains": [],
+      "ranges": [],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 1,
+      "local_literal_objects": 0,
+      "local_resource_objects": 1,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "http://www.essepuntato.it/2010/06/literalreification/hasLiteralValue",
+      "source_namespace": "http://www.essepuntato.it/2010/06/literalreification/",
+      "status": "retrieval_failed",
+      "types": [],
+      "domains": [],
+      "ranges": [],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 1,
+      "local_literal_objects": 1,
+      "local_resource_objects": 0,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "http://www.w3.org/ns/adms#status",
+      "source_namespace": "http://www.w3.org/ns/adms#",
+      "status": "retrieval_failed",
+      "types": [],
+      "domains": [],
+      "ranges": [],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 1,
+      "local_literal_objects": 0,
+      "local_resource_objects": 1,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "http://www.w3.org/ns/dcat#keyword",
+      "source_namespace": "http://www.w3.org/ns/dcat#",
+      "status": "explicit_type_found",
+      "types": [
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property",
+        "http://www.w3.org/2002/07/owl#DatatypeProperty"
+      ],
+      "domains": [],
+      "ranges": [
+        "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 209,
+      "local_literal_objects": 209,
+      "local_resource_objects": 0,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "http://www.w3.org/ns/dcat#landingPage",
+      "source_namespace": "http://www.w3.org/ns/dcat#",
+      "status": "explicit_type_found",
+      "types": [
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property",
+        "http://www.w3.org/2002/07/owl#ObjectProperty"
+      ],
+      "domains": [],
+      "ranges": [
+        "http://xmlns.com/foaf/0.1/Document"
+      ],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 1,
+      "local_literal_objects": 0,
+      "local_resource_objects": 1,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "http://www.w3.org/ns/prov#wasAssociatedWith",
+      "source_namespace": "http://www.w3.org/ns/prov#",
+      "status": "explicit_type_found",
+      "types": [
+        "http://www.w3.org/2002/07/owl#ObjectProperty"
+      ],
+      "domains": [
+        "http://www.w3.org/ns/prov#Activity"
+      ],
+      "ranges": [
+        "http://www.w3.org/ns/prov#Agent"
+      ],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 1,
+      "local_literal_objects": 0,
+      "local_resource_objects": 1,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "http://www.w3.org/ns/prov#wasAttributedTo",
+      "source_namespace": "http://www.w3.org/ns/prov#",
+      "status": "explicit_type_found",
+      "types": [
+        "http://www.w3.org/2002/07/owl#ObjectProperty"
+      ],
+      "domains": [
+        "http://www.w3.org/ns/prov#Entity"
+      ],
+      "ranges": [
+        "http://www.w3.org/ns/prov#Agent"
+      ],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 1,
+      "local_literal_objects": 0,
+      "local_resource_objects": 1,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "http://www.w3.org/ns/prov#wasGeneratedBy",
+      "source_namespace": "http://www.w3.org/ns/prov#",
+      "status": "explicit_type_found",
+      "types": [
+        "http://www.w3.org/2002/07/owl#ObjectProperty"
+      ],
+      "domains": [
+        "http://www.w3.org/ns/prov#Entity"
+      ],
+      "ranges": [
+        "http://www.w3.org/ns/prov#Activity"
+      ],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 1,
+      "local_literal_objects": 0,
+      "local_resource_objects": 1,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "http://xmlns.com/foaf/0.1/depiction",
+      "source_namespace": "http://xmlns.com/foaf/0.1/",
+      "status": "explicit_type_found",
+      "types": [
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property",
+        "http://www.w3.org/2002/07/owl#ObjectProperty"
+      ],
+      "domains": [
+        "http://www.w3.org/2002/07/owl#Thing"
+      ],
+      "ranges": [
+        "http://xmlns.com/foaf/0.1/Image"
+      ],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 1,
+      "local_literal_objects": 0,
+      "local_resource_objects": 1,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "http://xmlns.com/foaf/0.1/logo",
+      "source_namespace": "http://xmlns.com/foaf/0.1/",
+      "status": "explicit_type_found",
+      "types": [
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property",
+        "http://www.w3.org/2002/07/owl#InverseFunctionalProperty",
+        "http://www.w3.org/2002/07/owl#ObjectProperty"
+      ],
+      "domains": [
+        "http://www.w3.org/2002/07/owl#Thing"
+      ],
+      "ranges": [
+        "http://www.w3.org/2002/07/owl#Thing"
+      ],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 1,
+      "local_literal_objects": 0,
+      "local_resource_objects": 1,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "http://xmlns.com/foaf/0.1/name",
+      "source_namespace": "http://xmlns.com/foaf/0.1/",
+      "status": "explicit_type_found",
+      "types": [
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property",
+        "http://www.w3.org/2002/07/owl#DatatypeProperty"
+      ],
+      "domains": [
+        "http://www.w3.org/2002/07/owl#Thing"
+      ],
+      "ranges": [
+        "http://www.w3.org/2000/01/rdf-schema#Literal"
+      ],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 1,
+      "local_literal_objects": 1,
+      "local_resource_objects": 0,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "http://xmlns.com/foaf/0.1/page",
+      "source_namespace": "http://xmlns.com/foaf/0.1/",
+      "status": "explicit_type_found",
+      "types": [
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property",
+        "http://www.w3.org/2002/07/owl#ObjectProperty"
+      ],
+      "domains": [
+        "http://www.w3.org/2002/07/owl#Thing"
+      ],
+      "ranges": [
+        "http://xmlns.com/foaf/0.1/Document"
+      ],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 1,
+      "local_literal_objects": 0,
+      "local_resource_objects": 1,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "https://schema.org/codeRepository",
+      "source_namespace": "https://schema.org/",
+      "status": "explicit_type_found",
+      "types": [
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+      ],
+      "domains": [],
+      "ranges": [],
+      "deprecated": [],
+      "domainIncludes": [
+        "https://schema.org/SoftwareSourceCode"
+      ],
+      "rangeIncludes": [
+        "https://schema.org/URL"
+      ],
+      "local_predicate_uses": 1,
+      "local_literal_objects": 0,
+      "local_resource_objects": 1,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "https://schema.org/copyrightHolder",
+      "source_namespace": "https://schema.org/",
+      "status": "explicit_type_found",
+      "types": [
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+      ],
+      "domains": [],
+      "ranges": [],
+      "deprecated": [],
+      "domainIncludes": [
+        "https://schema.org/CreativeWork"
+      ],
+      "rangeIncludes": [
+        "https://schema.org/Organization",
+        "https://schema.org/Person"
+      ],
+      "local_predicate_uses": 1,
+      "local_literal_objects": 0,
+      "local_resource_objects": 1,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "https://schema.org/includedInDataCatalog",
+      "source_namespace": "https://schema.org/",
+      "status": "explicit_type_found",
+      "types": [
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+      ],
+      "domains": [],
+      "ranges": [],
+      "deprecated": [],
+      "domainIncludes": [
+        "https://schema.org/Dataset"
+      ],
+      "rangeIncludes": [
+        "https://schema.org/DataCatalog"
+      ],
+      "local_predicate_uses": 3,
+      "local_literal_objects": 0,
+      "local_resource_objects": 3,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "https://schema.org/maintainer",
+      "source_namespace": "https://schema.org/",
+      "status": "explicit_type_found",
+      "types": [
+        "http://www.w3.org/1999/02/22-rdf-syntax-ns#Property"
+      ],
+      "domains": [],
+      "ranges": [],
+      "deprecated": [],
+      "domainIncludes": [
+        "https://schema.org/CreativeWork"
+      ],
+      "rangeIncludes": [
+        "https://schema.org/Organization",
+        "https://schema.org/Person"
+      ],
+      "local_predicate_uses": 1,
+      "local_literal_objects": 0,
+      "local_resource_objects": 1,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "https://w3id.org/mod#acronym",
+      "source_namespace": "https://w3id.org/mod#",
+      "status": "retrieval_failed",
+      "types": [],
+      "domains": [],
+      "ranges": [],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 1,
+      "local_literal_objects": 1,
+      "local_resource_objects": 0,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "https://w3id.org/mod#competencyQuestion",
+      "source_namespace": "https://w3id.org/mod#",
+      "status": "retrieval_failed",
+      "types": [],
+      "domains": [],
+      "ranges": [],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 550,
+      "local_literal_objects": 550,
+      "local_resource_objects": 0,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "https://w3id.org/mod#hierarchyProperty",
+      "source_namespace": "https://w3id.org/mod#",
+      "status": "retrieval_failed",
+      "types": [],
+      "domains": [],
+      "ranges": [],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 2,
+      "local_literal_objects": 0,
+      "local_resource_objects": 2,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "https://w3id.org/mod#maxDepth",
+      "source_namespace": "https://w3id.org/mod#",
+      "status": "retrieval_failed",
+      "types": [],
+      "domains": [],
+      "ranges": [],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 1,
+      "local_literal_objects": 1,
+      "local_resource_objects": 0,
+      "local_type_uses": 0
+    },
+    {
+      "iri": "https://w3id.org/mod#status",
+      "source_namespace": "https://w3id.org/mod#",
+      "status": "retrieval_failed",
+      "types": [],
+      "domains": [],
+      "ranges": [],
+      "deprecated": [],
+      "domainIncludes": [],
+      "rangeIncludes": [],
+      "local_predicate_uses": 1,
+      "local_literal_objects": 1,
+      "local_resource_objects": 0,
+      "local_type_uses": 0
+    }
+  ]
+}

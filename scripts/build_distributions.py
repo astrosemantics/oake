@@ -7,8 +7,8 @@ from rdflib.compare import isomorphic
 
 ROOT = Path(__file__).resolve().parents[1]
 ONTOLOGY = URIRef("https://w3id.org/astrosemantics/oake/")
-CORE = ROOT / "ontology/core/oake.ttl"
-METADATA = ROOT / "ontology/metadata/oake-metadata.ttl"
+SOURCE = ROOT / "ontology/oake.ttl"
+CORE_MARKER = "# === DESCRIPTIVE METADATA ==="
 FORMATS = {
     "ttl": "turtle",
     "rdf": "xml",
@@ -28,7 +28,7 @@ def selected_path(value, directory):
 
 def build(output, graphs=(), modules=()):
     merged = Graph()
-    paths = [CORE, METADATA]
+    paths = [SOURCE]
     paths += [selected_path(p, "ontology/modules") for p in modules]
     paths += [selected_path(p, "knowledge-graphs") for p in graphs]
     for path in dict.fromkeys(paths):
@@ -44,6 +44,12 @@ def build(output, graphs=(), modules=()):
             raise ValueError(f"Missing or conflicting {predicate}")
     output = Path(output).resolve()
     output.mkdir(parents=True, exist_ok=True)
+    # The logical projection is generated, not a second authoring source.
+    text = SOURCE.read_text(encoding="utf-8")
+    if text.count(CORE_MARKER) != 1:
+        raise ValueError("Expected exactly one logical/metadata section marker")
+    core = Graph().parse(data=text.split(CORE_MARKER)[0], format="turtle")
+    core.serialize(destination=output / "oake-core.ttl", format="turtle", encoding="utf-8")
     # Selected data or modules are explicit: never silently include examples or shapes.
     stem = "oake-selection" if graphs or modules else "oake"
     for extension, fmt in FORMATS.items():

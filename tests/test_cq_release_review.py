@@ -23,7 +23,7 @@ class CQReleaseReviewTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.tess = Graph().parse(E / 'tess-stars1523.ttl')
-        cls.schema = Graph().parse(ROOT / 'ontology/core/oake.ttl')
+        cls.schema = Graph().parse(ROOT / 'ontology/oake.ttl')
 
     def test_cq5_explicit_target(self):
         q = PREFIX + 'SELECT ?target WHERE { ?obs sosa:hasFeatureOfInterest ?target }'

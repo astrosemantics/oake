@@ -22,7 +22,7 @@ class MultilingualMetadataTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.graph = Graph().parse(
-            ROOT / 'ontology/metadata/oake-metadata.ttl', format='turtle'
+            ROOT / 'ontology/oake.ttl', format='turtle'
         )
 
     def language_of(self, value):

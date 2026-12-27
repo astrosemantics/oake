@@ -159,6 +159,14 @@ FAIRness assessments are documented in
 
 ---
 
+## Community feedback and semantic stability
+
+The maintainer is the contact for ontology feedback through the public GitHub issue tracker and is responsible for coordinating its review. Acknowledge and triage requests, record decisions and rationale, and identify deferred work without promising a fixed response time. Seek relevant scientific and linguistic expertise where needed.
+
+Before releasing material semantic or compatibility changes, announce the proposal through the relevant public issue or pull request and notify known affected collaborators where practicable. Record the impact, migration guidance and unresolved concerns in the release notes.
+
+Preserve the intended referent of each published term, including during 0.x development. If a change substantially alters that referent, mint a new IRI and document the relationship and migration; retain the old identifier and mark it deprecated where appropriate. Correcting a label or clarifying a definition without changing its referent does not require a new IRI. Review these decisions explicitly before release.
+
 ## Future governance
 
 OAKE is intended to evolve from a maintainer-led project into a community-driven initiative.
