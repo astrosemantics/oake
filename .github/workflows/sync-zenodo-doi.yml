@@ -23,7 +23,9 @@ concurrency:
 jobs:
   lookup:
     if: >-
-      github.repository == 'astrosemantics/oake' && github.ref == 'refs/heads/main' &&
+      github.repository == 'astrosemantics/oake' &&
+      (github.ref == 'refs/heads/main' ||
+       (github.ref == 'refs/heads/release/0.1.4' && github.event_name == 'workflow_dispatch')) &&
       (github.event_name == 'workflow_dispatch' ||
        (github.event.workflow_run.conclusion == 'success' &&
         github.event.workflow_run.event == 'workflow_dispatch' &&
@@ -112,6 +114,7 @@ jobs:
           cff = read(text)
           v = cff["version"]
           require(re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", v), "Invalid version.")
+          require(os.environ["GITHUB_REF_NAME"] == "main" or v == "0.1.4", "Unexpected maintenance version.")
           tag = "v" + v
           concept = "10.5281/zenodo.25158233"
           preview = os.environ["PREVIEW"] == "true"
@@ -127,7 +130,7 @@ jobs:
           ref = "refs/tags/" + tag
           sha = subprocess.check_output(["git", "rev-parse", ref + "^{commit}"], text=True).strip()
           require(subprocess.run(["git", "merge-base", "--is-ancestor", sha, "HEAD"]).returncode == 0,
-                  "Tag is not in main history.")
+                  "Tag is not in selected branch history.")
           if os.environ["GITHUB_EVENT_NAME"] == "workflow_run":
               require(sha == os.environ["SOURCE_SHA"], "Triggering commit does not match the published tag.")
           note(f"Published GitHub release {tag} at {sha[:12]}.")
@@ -242,8 +245,8 @@ jobs:
           PY
           git add -- CITATION.cff
           git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "docs: record Zenodo DOI for OAKE v$VERSION" -- CITATION.cff
-          head=$(git ls-remote origin refs/heads/main | cut -f1)
-          [[ "$head" == "$GITHUB_SHA" ]] || { echo "main changed. Start a new run."; exit 1; }
+          head=$(git ls-remote origin "$GITHUB_REF" | cut -f1)
+          [[ "$head" == "$GITHUB_SHA" ]] || { echo "Selected branch changed. Start a new run."; exit 1; }
           # Empty expected ref: create only, never replace an existing branch.
           git push --force-with-lease="refs/heads/$branch:" origin "HEAD:refs/heads/$branch"
-          echo "[Review the DOI and open a pull request]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch?expand=1)" >> "$GITHUB_STEP_SUMMARY"
+          echo "[Review the DOI and open a pull request]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/$GITHUB_REF_NAME...$branch?expand=1)" >> "$GITHUB_STEP_SUMMARY"

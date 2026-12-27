@@ -21,7 +21,10 @@ concurrency:
 
 jobs:
   readiness:
-    if: github.ref == 'refs/heads/main'
+    if: >-
+      github.repository == 'astrosemantics/oake' &&
+      (github.ref == 'refs/heads/main' ||
+       (github.ref == 'refs/heads/release/0.1.4' && github.event_name == 'workflow_dispatch'))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
@@ -68,7 +71,7 @@ jobs:
 
           def stop(reason, error=False):
               note(("**Failed** — " if error else "**Waiting** — ") + reason)
-              note("No deployment. Start a new run from main after resolving this condition.")
+              note("No deployment. Start a new run from the selected branch after resolving this condition.")
               raise SystemExit(1 if error else 0)
 
           def fetch(url, github=False):
@@ -92,6 +95,8 @@ jobs:
           version = cff["version"]
           if not re.fullmatch(r"[0-9]+\.[0-9]+\.[0-9]+", version):
               stop("Expected a stable version.", True)
+          if os.environ["GITHUB_REF_NAME"] != "main" and version != "0.1.4":
+              stop("Unexpected maintenance version.", True)
           tag = "v" + version
           note(f"### OAKE {tag} — publication checks")
           if os.environ["CHECK_ONLY"] == "true":
@@ -111,7 +116,7 @@ jobs:
               stop(f"Missing tag {tag}.")
           sha = git("rev-parse", ref + "^{commit}").decode()
           if subprocess.run(["git", "merge-base", "--is-ancestor", sha, "HEAD"]).returncode:
-              stop("Release commit is not in the current main history.", True)
+              stop("Release commit is not in the selected branch history.", True)
           graph = Graph().parse(data=git("show", ref + ":dist/oake.ttl"), format="turtle")
           base = "https://w3id.org/astrosemantics/oake/"
           if (set(graph.objects(URIRef(base), OWL.versionIRI)) != {URIRef(base + version)}
@@ -193,11 +198,11 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Prevent deployment from an outdated main commit
+      - name: Prevent deployment from an outdated selected branch commit
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          head_sha=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)
+          head_sha=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/$GITHUB_REF_NAME" --jq .object.sha)
           test "$head_sha" = "$GITHUB_SHA"
       - name: Deploy GitHub Pages
         id: deployment
