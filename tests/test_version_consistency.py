@@ -72,6 +72,7 @@ class VersionConsistencyTests(unittest.TestCase):
         links = list(self.graph.objects(OAKE, DCTERMS.hasFormat))
         self.assertTrue(links, "Missing dcterms:hasFormat")
         for link in links:
+            self.assertIn((link, DCTERMS.isFormatOf, OAKE), self.graph)
             match = re.match(
                 r"https://(?:github\.com/astrosemantics/oake/releases/download/v"
                 r"|astrosemantics\.github\.io/oake/)([^/]+)/", str(link)
