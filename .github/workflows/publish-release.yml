@@ -112,6 +112,7 @@ jobs:
           curl --fail --location --retry 3 https://github.com/ontodev/robot/releases/download/v1.9.8/robot.jar -o "$jar"
           java -jar "$jar" validate-profile --input $RUNNER_TEMP/rebuilt/oake-core.ttl --profile DL
           java -Xmx4G -jar "$jar" reason --input $RUNNER_TEMP/rebuilt/oake-core.ttl --reasoner hermit --output "$RUNNER_TEMP/reasoned.owl"
+          python scripts/check_reasoned_core.py "$RUNNER_TEMP/rebuilt/oake-core.ttl" "$RUNNER_TEMP/reasoned.owl"
       - name: Verify files against the selected commit
         shell: bash
         run: |

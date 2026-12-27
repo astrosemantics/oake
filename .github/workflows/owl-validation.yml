@@ -53,4 +53,6 @@ jobs:
             --input dist/oake-core.ttl \
             --reasoner hermit \
             --output /tmp/oake-core-reasoned.owl
-            
+
+      - name: Check named classes in reasoned core
+        run: python scripts/check_reasoned_core.py dist/oake-core.ttl /tmp/oake-core-reasoned.owl
