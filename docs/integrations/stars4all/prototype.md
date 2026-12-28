@@ -32,3 +32,21 @@ Comparisons group claims by exact inventory identifier and source field family, 
 | DQV | Snapshot-level counts implemented; no claim of instrument quality. |
 
 No ontology modification, new dependency or public graph publication. All outputs remain private.
+
+
+## Territorial and organisational evidence
+
+The offline connector retains the declared `info_location.region` and
+`info_location.sub_region` labels as source claims, with the same record-level
+PROV-O provenance and comparison metrics as country. Labels are not resolved
+territorial identities; no GeoSPARQL feature, geometry, CRS or containment
+relationship is asserted. Town, place and coordinates remain excluded.
+
+For `info_org.name`, only the presence of a non-empty string accepted by the
+existing field filter is retained per inventory record. Aggregate counts use
+records, not distinct identifiers or organisations. A present name does not
+establish an organisation's identity, legal status or role. No ORG individual
+or membership is asserted. Names, contacts and organisation URLs are excluded.
+GeoSPARQL and ORG mappings remain candidates pending identity, role, privacy
+and reuse clarification. Free-text territorial labels may themselves contain
+unexpected information: all outputs remain private. No live access is enabled.
