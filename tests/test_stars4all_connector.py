@@ -26,3 +26,16 @@ class ConnectorTests(unittest.TestCase):
         from rdflib import URIRef
         graph.add((URIRef('urn:invalid'),RDF.type,EX.SourceIdentifier))
         self.assertFalse(validate(graph,shacl_graph=shapes)[0])
+    def test_descriptive_claims(self):
+        from rdflib import Literal
+        from rdflib.namespace import PROV
+        values = {'inventory':[{'name':'a','zero_point':20.1,'info_tess':{'zero_point':21,'period':30},'info_location':{'country':'France','latitude':123},'info_org':{'name':'private-org'}},{'name':'a','zero_point':22}], '1h':['a'], '24h':['a'], '7d':['a']}
+        graph, metrics = build({k:(json.dumps(v).encode(),None) for k,v in values.items()})
+        self.assertEqual(metrics['field_claim_counts']['zero_point'],2)
+        self.assertEqual(len(set(graph.subjects(RDF.type,EX.InventoryRecord))),2)
+        result = graph.query('SELECT ?v WHERE { ?c a <urn:oake:prototype:stars4all:FieldClaim>; <urn:oake:prototype:stars4all:sourceField> "zero_point"; <http://www.w3.org/1999/02/22-rdf-syntax-ns#value> ?v . }')
+        self.assertEqual({float(r.v) for r in result},{20.1,22.0})
+        self.assertNotIn('private-org',graph.serialize(format='turtle'))
+        self.assertNotIn(Literal(123),set(graph.objects()))
+        for claim in graph.subjects(RDF.type,EX.FieldClaim):
+            self.assertIn((graph.value(claim,PROV.wasDerivedFrom),RDF.type,EX.InventoryRecord),graph)
