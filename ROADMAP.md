@@ -1,12 +1,14 @@
 # OAKE Roadmap
 
-**Current release** [v0.1.3](https://github.com/astrosemantics/oake/releases/tag/v0.1.3) · **Next target** v0.2.0 — Foundational semantic architecture and knowledge graph interoperability
+**Current release** [v0.1.4](https://github.com/astrosemantics/oake/releases/tag/v0.1.4) · **Next target** v0.2.0 — Foundational semantic architecture and knowledge graph interoperability
 
 The Ontology for the Astronomical Knowledge Ecosystem (OAKE) connects professional astronomy, amateur astronomy and citizen science. The first pilots use TESS-W photometers and Allsky cameras. The next step is to consolidate the shared semantic architecture against all 50 existing competency questions and demonstrate interoperability between independent knowledge graphs. Multilingual accessibility in all 11 supported languages and FAIRness and ontology engineering excellence are permanent requirements.
 
 **Goal for 1.0.0** — A stable ontology with open decision-making and documented contributions from people involved in both amateur and professional astronomy.
 
 [Semantic architecture in WIDOCO](https://astrosemantics.github.io/oake/assets/oake-semantic-architecture.svg) · [FAIR assessment history](FAIRNESS.md) · [OntoPortal-Astro](https://ontoportal-astro.eu/ontologies/OAKE)
+
+The v0.2.0 release also targets two sourced all-sky installation graphs, an automated STARS4ALL TESS-W metadata graph and an integrated ecosystem monitoring portal.
 
 ## Release strategy
 
@@ -18,8 +20,9 @@ The table describes objectives for the ontology. Each knowledge graph can publis
 | **0.1.1** · Published | FAIRness and publication | Improved metadata, multilingual competency questions, automated checks and a version DOI |
 | **0.1.2** · Published | FAIR consolidation | Enhanced metadata, semantic alignments, content negotiation and reproducible release checks |
 | **0.1.3** · Published | FAIRness and Semantic Engineering Foundations | Automated FAIRness monitoring, assessment history, external registry checks, semantic disambiguation and multilingual discoverability |
-| **0.2.0** | Foundational semantic architecture and knowledge graph interoperability | Coverage and reproducible validation of CQ1–CQ50, representative pilots, cross-graph interoperability, multilingual validation and a FAIR and engineering quality framework |
-| **0.2.x** | STARS4ALL / TESS-W | Extend the sourced instance graph through reproducible updates and validation across more stations |
+| **0.1.4** · Published | Ontology quality and metadata consolidation | Single authoritative ontology source, OBO principles review, strengthened logical validation and machine-actionable discovery metadata |
+| **0.2.0** | Foundational semantic architecture and knowledge graph interoperability | Coverage and reproducible validation of CQ1–CQ50, two sourced all-sky graphs, automated TESS-W metadata integration, an ecosystem dashboard portal, cross-graph interoperability, multilingual validation and a FAIR and engineering quality framework |
+| **0.2.x** | STARS4ALL / TESS-W | Maintain and improve the automated station metadata graph, historical coverage and validation |
 | **0.3.x** | Allsky | One graph designed for worldwide coverage, building on the v0.2.0 pilots and expanded as sources permit |
 | **0.4.x** | Dark-sky designations | A time-aware territorial pilot linking certified areas to observing sites, subject to source availability and reuse rights |
 | **0.5.x** | Federation | Extend the v0.2.0 interoperability demonstration into reproducible federation across independently versioned graphs, with evidence for each match |
@@ -38,6 +41,9 @@ This release establishes OAKE as a lightweight, generic, modular and reuse-first
 | Strategic workstream | Tracking issue | Expected outcome |
 | --- | --- | --- |
 | Foundational architecture and interoperability | [#173](https://github.com/astrosemantics/oake/issues/173) | Documented semantic patterns and reproducible validation for CQ1–CQ50; cross-graph interoperability |
+| Real-world Allsky and INDI-Allsky graphs | [#205](https://github.com/astrosemantics/oake/issues/205) | Two sourced, consent-aware installation descriptions and reusable patterns |
+| Automated STARS4ALL integration | [#206](https://github.com/astrosemantics/oake/issues/206) | Reproducible API-to-RDF pipeline, validation and monitoring |
+| Ecosystem dashboard portal | [#207](https://github.com/astrosemantics/oake/issues/207) | Five complementary monitoring areas, including connected graphs |
 | Multilingualism | [#174](https://github.com/astrosemantics/oake/issues/174) | Coverage across all 11 supported languages, linguistic quality workflow and automated checks |
 | FAIRness and ontology engineering excellence | [#175](https://github.com/astrosemantics/oake/issues/175) | Requirements catalogue, evidence-based baseline, quality assurance framework and release gates |
 
@@ -45,7 +51,7 @@ Operational work remains tracked in [#167](https://github.com/astrosemantics/oak
 
 Candidate pilot corpus (subject to evidence, reuse conditions and contributor agreement): Kersaint-Plabennec (Allsky), Chelmsford Skies (indi-allsky), GEVEX (AllSkEye), Pointe du Diable (ALPHEA), and STARS4ALL stars1523 (TESS-W). DarkSky International and ANPCEN provide recognition scenarios; FRIPON, professional observatories and space missions such as JWST provide additional architectural stress tests. Full graph population is not required for every domain. Unknown metadata must remain explicit.
 
-- [ ] Inventory the v0.1.3 model and audit all 50 existing competency questions, preserving their identifiers (#173).
+- [ ] Inventory the v0.1.3 baseline, preserve v0.1.4 improvements and audit all 50 existing competency questions, preserving their identifiers (#173).
 - [ ] Produce a coverage matrix, human-readable conceptual diagrams and documented semantic patterns for CQ1–CQ50.
 - [ ] Evaluate existing semantic artefacts, including IVOA, UAT, WMO and generic Semantic Web standards; document reuse decisions and unresolved gaps (MP1, MP11, MP12).
 - [ ] Address spatial, temporal, provenance and information qualification requirements across the model.
@@ -59,7 +65,16 @@ Candidate pilot corpus (subject to evidence, reuse conditions and contributor ag
 - [ ] Invite operator and contributor review; document feedback, limitations and release decisions.
 - [ ] Run release quality gates and FAIRness checks; document outstanding external assessment limitations separately.
 
-Worldwide harvesting, operational federation and comprehensive network inventories are deferred to later releases. A bounded cross-graph interoperability demonstration and the first sourced TESS-W deployment remain v0.2.0 objectives. Release readiness depends on evidence rather than a fixed deadline.
+Automated harvesting of accessible and permitted TESS-W station metadata is a v0.2.0 objective, subject to API availability and reuse conditions. Worldwide Allsky harvesting, comprehensive inventories of other networks and operational federation at scale remain later objectives. A bounded cross-graph interoperability demonstration remains required. Release readiness depends on evidence rather than a fixed deadline.
+
+### Operational deliverables for v0.2.0
+
+- [ ] Publish two sourced Allsky and INDI-Allsky installation graphs (#205), subject to operator consent and privacy requirements. Distinguish persistent identity, configuration, deployment, operational status, maintenance, observation capabilities and service availability.
+- [ ] Assess STARS4ALL API access, metadata coverage, identifiers and reuse conditions (#206). Generate RDF for all accessible and permitted TESS-W station records with stable identities, provenance, scheduled synchronisation and validation. Preserve the last valid graph on failed or incomplete updates.
+- [ ] Develop the GitHub Pages ecosystem portal (#207) with five monitoring areas: ontology and releases, FAIRness, external registries and discoverability, knowledge graphs, and semantic quality.
+- [ ] Register the STARS4ALL and all-sky graphs with machine-readable metadata, source and governance information, compatible OAKE versions, validation results and access links. For automated graphs, expose synchronisation status, last successful update, counts and completeness indicators.
+- [ ] Reuse existing monitoring workflows and separate collection, indicator generation and presentation. Preserve persistent URLs, WIDOCO access and v0.1.4 discovery metadata; support all 11 languages and right-to-left rendering.
+- [ ] Coordinate discoverability (#178) and multilingual abstracts (#199) with the portal and release quality requirements.
 
 ### Architecture and scope
 
@@ -331,18 +346,19 @@ The monitoring framework must distinguish ontology quality issues from external 
 
 The initial examples test modelling choices. Each new sourced graph should document the difference between illustrative data and verified records. Start with metadata and links to services or datasets. Ingesting image archives or continuous observation streams is outside the initial scope.
 
-### 0.2.x — STARS4ALL / TESS-W
+### 0.2.0 and 0.2.x — STARS4ALL / TESS-W
 
 - [x] Initiate discussions with the STARS4ALL team.
 - [ ] For 0.2.0, use stars1523 to document a first real deployment with source evidence, a station, a photometer, a responsible actor where public, and a data access point where available.
-- [ ] Agree on permitted metadata reuse and maintenance responsibilities before extending coverage.
+- [ ] Verify API access, permitted metadata reuse and maintenance responsibilities before extending coverage (#206).
 - [ ] Test replacement and relocation of instruments, including incomplete dates. Publish SHACL checks and a query identifying the instrument deployed at a site on a given date.
-- [ ] Repeat the transformation on additional stations and document gaps in the shared model.
+- [ ] Automate the transformation for all accessible and permitted station records in v0.2.0; validate, publish and monitor the derived graph independently of the ontology. Continue improving coverage and historical information in 0.2.x.
 
-### 0.3.x — Allsky
+### 0.2.0 pilots and 0.3.x — Allsky
 
 - [x] Open a [community discussion](https://github.com/AllskyTeam/allsky/discussions/5828).
-- [ ] Design one worldwide Allsky graph. Build on the v0.2.0 pilots, including Kersaint-Plabennec and, subject to the contributor's agreement, Chelmsford Skies.
+- [ ] Publish the two sourced installation graphs in v0.2.0 (#205), subject to consent; document maintenance and failures without inferring equipment status from missing images.
+- [ ] Design one worldwide Allsky graph for 0.3.x. Build on the v0.2.0 pilots, including Kersaint-Plabennec and, subject to the contributor's agreement, Chelmsford Skies.
 - [ ] Assess the camera map and other sources for stable identifiers, update mechanisms, reuse rights and location privacy.
 - [ ] Separate station identity, camera and lens, host computer, software, deployment history and public services. Distinguish an unavailable image from a confirmed equipment outage.
 - [ ] Validate a minimal public record and richer contributor-supplied descriptions with the same model. Document coverage gaps before scaling up.
