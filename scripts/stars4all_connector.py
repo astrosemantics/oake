@@ -10,6 +10,7 @@ from urllib.request import urlopen
 from rdflib import Graph, Namespace, Literal, URIRef, RDF
 from rdflib.namespace import DCTERMS, PROV, XSD, SKOS
 
+SOSA = Namespace("http://www.w3.org/ns/sosa/")
 DQV = Namespace("http://www.w3.org/ns/dqv#")
 
 BASE = 'https://api.stars4all.eu/'
@@ -158,6 +159,32 @@ def build(snapshots):
         counts[key].update(matches=len(sets[key]&sets['inventory']), unmatched=len(sets[key]-sets['inventory']), inventory_without_match=len(sets['inventory']-sets[key]))
     quality = qualify(g)
     return g, {'comparison_counts': quality, 'counts': counts, 'field_claim_counts': field_counts, 'organisation_presence_counts': organisation_counts, 'nested_windows': sets['1h'] <= sets['24h'] <= sets['7d'], 'retrieval_times': {k:v[1] for k,v in snapshots.items()}, 'publication_allowed': False}
+
+def add_confirmed_sensor(graph, record, sensor, evidence):
+    """Explicit, externally reviewed identity assertion; never inferred from API fields.
+
+    Caller must verify evidence and permission. Not invoked by the API connector.
+    """
+    if not all(isinstance(v, URIRef) for v in (record, sensor, evidence)):
+        raise ValueError('Record, sensor and evidence must be IRIs')
+    if len({record, sensor, evidence}) != 3:
+        raise ValueError('Record, sensor and evidence must be distinct')
+    if (record, RDF.type, EX.InventoryRecord) not in graph:
+        raise ValueError('Unknown inventory record')
+    if (evidence, RDF.type, PROV.Entity) not in graph or not list(graph.objects(evidence, DCTERMS.source)):
+        raise ValueError('Explicit evidence with source required')
+    if any((sensor, RDF.type, kind) in graph for kind in (EX.InventoryRecord, EX.SourceIdentifier, EX.SourceEvidence, PROV.Entity)):
+        raise ValueError('Sensor must not reuse a source evidence identity')
+    assertion = EX['sensor-confirmation:'+digest(json.dumps([str(record), str(sensor), str(evidence)]))]
+    graph.bind('sosa', SOSA)
+    graph.add((sensor, RDF.type, SOSA.Sensor))
+    graph.add((assertion, RDF.type, EX.SensorConfirmation))
+    graph.add((assertion, RDF.type, PROV.Entity))
+    graph.add((assertion, EX.confirmedSensor, sensor))
+    graph.add((assertion, EX.confirmedRecord, record))
+    graph.add((assertion, PROV.wasDerivedFrom, evidence))
+    return assertion
+
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)

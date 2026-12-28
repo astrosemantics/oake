@@ -59,3 +59,30 @@ class ConnectorTests(unittest.TestCase):
         for private in ('private-town','private-name','private-mail'):
             self.assertNotIn(private, serial)
         self.assertEqual(len(list(graph.query('SELECT ?v WHERE { ?c <urn:oake:prototype:stars4all:sourceField> "info_location.region"; <http://www.w3.org/1999/02/22-rdf-syntax-ns#value> ?v }'))),1)
+
+    def test_explicit_sensor_confirmation(self):
+        from scripts.stars4all_connector import add_confirmed_sensor, SOSA
+        from rdflib import URIRef
+        from rdflib.namespace import PROV, DCTERMS
+        values = {'inventory':[{'name':'stars123','info_tess':{'period':60,'zero_point':20}}], '1h':['stars123'], '24h':[], '7d':[]}
+        graph,_ = build({k:(json.dumps(v).encode(),None) for k,v in values.items()})
+        self.assertFalse(list(graph.subjects(RDF.type,SOSA.Sensor)))
+        record = next(graph.subjects(RDF.type,EX.InventoryRecord))
+        sensor, evidence = URIRef('urn:synthetic:sensor'), URIRef('urn:synthetic:confirmation')
+        with self.assertRaises(ValueError): add_confirmed_sensor(graph,record,sensor,evidence)
+        graph.add((evidence,RDF.type,PROV.Entity))
+        graph.add((evidence,DCTERMS.source,URIRef('urn:synthetic:review')))
+        with self.assertRaises(ValueError): add_confirmed_sensor(graph,record,record,evidence)
+        assertion = add_confirmed_sensor(graph,record,sensor,evidence)
+        self.assertEqual(add_confirmed_sensor(graph,record,sensor,evidence),assertion)
+        self.assertEqual(set(graph.subjects(RDF.type,SOSA.Sensor)),{sensor})
+        self.assertIn((assertion,PROV.wasDerivedFrom,evidence),graph)
+        self.assertEqual(len(list(graph.query('SELECT ?s WHERE { ?a <urn:oake:prototype:stars4all:confirmedSensor> ?s . ?s a <http://www.w3.org/ns/sosa/Sensor> }'))),1)
+        self.assertFalse(list(graph.triples((None,SOSA.observes,None))))
+        try: from pyshacl import validate
+        except ImportError: return
+        from pathlib import Path
+        shapes = str(Path(__file__).resolve().parents[1]/'shapes/stars4all-prototype.ttl')
+        self.assertTrue(validate(graph,shacl_graph=shapes)[0])
+        graph.add((record,RDF.type,SOSA.Sensor))
+        self.assertFalse(validate(graph,shacl_graph=shapes)[0])
