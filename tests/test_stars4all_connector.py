@@ -48,3 +48,14 @@ class ConnectorTests(unittest.TestCase):
         self.assertEqual(q['period']['uncomparable'],1)
         self.assertEqual(q['country']['agreement'],1)
         self.assertEqual(len(list(graph.query('SELECT ?a WHERE { ?a a <urn:oake:prototype:stars4all:ComparisonAssessment>; <urn:oake:prototype:stars4all:comparisonStatus> "divergent" }'))),1)
+
+    def test_territorial_and_organisation_presence(self):
+        values = {'inventory':[{'name':'a','info_location':{'region':'Brittany','sub_region':'Finistere','town':'private-town','latitude':123},'info_org':{'name':'private-name','mail':'private-mail'}},{'name':'b','info_org':{'name':' '}}], '1h':[], '24h':[], '7d':[]}
+        graph, metrics = build({k:(json.dumps(v).encode(),None) for k,v in values.items()})
+        self.assertEqual(metrics['organisation_presence_counts'], {'records_with_organisation_name':1,'records_without_organisation_name':1})
+        self.assertEqual(metrics['comparison_counts']['region']['single'],1)
+        self.assertEqual(metrics['comparison_counts']['sub_region']['missing'],1)
+        serial = graph.serialize(format='turtle')
+        for private in ('private-town','private-name','private-mail'):
+            self.assertNotIn(private, serial)
+        self.assertEqual(len(list(graph.query('SELECT ?v WHERE { ?c <urn:oake:prototype:stars4all:sourceField> "info_location.region"; <http://www.w3.org/1999/02/22-rdf-syntax-ns#value> ?v }'))),1)

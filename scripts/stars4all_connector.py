@@ -33,7 +33,8 @@ def parse(raw, inventory=False):
 
 # Explicit allowlist: source claims, not verified instrument properties.
 FIELDS = ('zero_point', 'filters', 'info_tess.zero_point', 'info_tess.filters',
-          'info_tess.period', 'info_location.country', 'country')
+          'info_tess.period', 'info_location.country', 'country',
+          'info_location.region', 'info_location.sub_region')
 
 def field_value(row, path):
     value = row
@@ -49,6 +50,7 @@ def field_value(row, path):
 
 def describe(g, raw, snap):
     counts = {field: 0 for field in FIELDS}
+    organisation_counts = dict(records_with_organisation_name=0, records_without_organisation_name=0)
     for index, row in enumerate(json.loads(raw)):
         ref = EX['identifier:'+digest(row['name'])]
         record = EX['record:'+digest(str(snap)+'\n'+str(index))]
@@ -57,6 +59,10 @@ def describe(g, raw, snap):
         g.add((record, EX.identifier, ref))
         g.add((record, EX.rowIndex, Literal(index)))
         g.add((record, PROV.wasDerivedFrom, snap))
+        # Only presence is retained: names may identify individuals.
+        org_present = isinstance(field_value(row, 'info_org.name'), str)
+        organisation_counts['records_with_organisation_name' if org_present else 'records_without_organisation_name'] += 1
+        g.add((record, EX.organisationNamePresent, Literal(org_present)))
         for field in FIELDS:
             value = field_value(row, field)
             if value is None: continue
@@ -67,13 +73,15 @@ def describe(g, raw, snap):
             g.add((claim, RDF.value, Literal(value)))
             g.add((claim, PROV.wasDerivedFrom, record))
             counts[field] += 1
-    return counts
+    return counts, organisation_counts
 
 # Comparison categories are local concepts, not verified sensor properties.
 GROUPS = {'zero_point': ('zero_point', 'info_tess.zero_point'),
           'filters': ('filters', 'info_tess.filters'),
           'country': ('country', 'info_location.country'),
-          'period': ('info_tess.period',)}
+          'period': ('info_tess.period',),
+          'region': ('info_location.region',),
+          'sub_region': ('info_location.sub_region',)}
 
 def comparison_value(group, value):
     if group in ('zero_point', 'period'):
@@ -145,11 +153,11 @@ def build(snapshots):
             g.add((ref, RDF.type, EX.SourceIdentifier)); g.add((ref, DCTERMS.identifier, Literal(identifier)))
             evidence = EX['evidence:'+digest(str(snap)+'\n'+identifier)]
             g.add((evidence, RDF.type, EX.SourceEvidence)); g.add((evidence, EX.identifier, ref)); g.add((evidence, PROV.wasDerivedFrom, snap))
-        if key == 'inventory': field_counts = describe(g, raw, snap)
+        if key == 'inventory': field_counts, organisation_counts = describe(g, raw, snap)
     for key in WINDOWS:
         counts[key].update(matches=len(sets[key]&sets['inventory']), unmatched=len(sets[key]-sets['inventory']), inventory_without_match=len(sets['inventory']-sets[key]))
     quality = qualify(g)
-    return g, {'comparison_counts': quality, 'counts': counts, 'field_claim_counts': field_counts, 'nested_windows': sets['1h'] <= sets['24h'] <= sets['7d'], 'retrieval_times': {k:v[1] for k,v in snapshots.items()}, 'publication_allowed': False}
+    return g, {'comparison_counts': quality, 'counts': counts, 'field_claim_counts': field_counts, 'organisation_presence_counts': organisation_counts, 'nested_windows': sets['1h'] <= sets['24h'] <= sets['7d'], 'retrieval_times': {k:v[1] for k,v in snapshots.items()}, 'publication_allowed': False}
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)

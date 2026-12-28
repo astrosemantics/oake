@@ -13,7 +13,7 @@ p:RecordShape a sh:NodeShape ; sh:targetClass p:InventoryRecord ;
  sh:property [ sh:path p:rowIndex ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ] ;
  sh:property [ sh:path prov:wasDerivedFrom ; sh:minCount 1 ; sh:maxCount 1 ; sh:class prov:Entity ] .
 p:ClaimShape a sh:NodeShape ; sh:targetClass p:FieldClaim ;
- sh:property [ sh:path p:sourceField ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "zero_point" "filters" "info_tess.zero_point" "info_tess.filters" "info_tess.period" "info_location.country" "country" ) ] ;
+ sh:property [ sh:path p:sourceField ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "zero_point" "filters" "info_tess.zero_point" "info_tess.filters" "info_tess.period" "info_location.country" "country" "info_location.region" "info_location.sub_region" ) ] ;
  sh:property [ sh:path <http://www.w3.org/1999/02/22-rdf-syntax-ns#value> ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:Literal ] ;
  sh:property [ sh:path prov:wasDerivedFrom ; sh:minCount 1 ; sh:maxCount 1 ; sh:class p:InventoryRecord ] .
 
@@ -22,3 +22,6 @@ p:ComparisonShape a sh:NodeShape ; sh:targetClass p:ComparisonAssessment ;
  sh:property [ sh:path dc:subject ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
  sh:property [ sh:path p:comparisonStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "missing" "single" "agreement" "divergent" "uncomparable" ) ] ;
  sh:property [ sh:path prov:wasDerivedFrom ; sh:class p:FieldClaim ] .
+
+p:OrganisationPresenceShape a sh:NodeShape ; sh:targetClass p:InventoryRecord ;
+ sh:property [ sh:path p:organisationNamePresent ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:boolean ] .
