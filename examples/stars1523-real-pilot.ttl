@@ -1,0 +1,34 @@
+@prefix p: <urn:oake:pilot:stars1523:> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix schema: <https://schema.org/> .
+
+p:sensor a sosa:Sensor ; dct:identifier "stars1523" ;
+    rdfs:label "TESS-W stars1523" ; prov:wasDerivedFrom p:local-settings, p:owner-report .
+p:email a prov:Entity ; dct:date "2025-11-26"^^xsd:date ; dct:description "Private contemporary operator report of initial emissions and obstructed installation." .
+p:slide a prov:Entity ; dct:description "Operator presentation, slide 11: mast installation on 26 February 2026." .
+p:owner-report a prov:Entity ; dct:date "2026-12-28"^^xsd:date ; dct:description "Operator confirmation of vertical orientation and unobstructed field of view; hardware generation uncertain." .
+p:local-settings a prov:Entity ; dct:date "2026-12-28"^^xsd:date ; dct:description "Local instrument settings screenshot; sensitive connection details omitted." .
+p:api-report a prov:Entity ; dct:date "2026-12-28"^^xsd:date ; dct:description "Previously reported API metadata value; not independently rechecked in this pilot." .
+p:temporary a sosa:Deployment ; sosa:deployedSystem p:sensor ;
+    prov:wasDerivedFrom p:email, p:slide ; time:hasTime p:temporary-period ;
+    dct:description "Temporary window-ledge installation; partially obstructed field of view. Operator reported measurements not representative of site sky conditions." .
+p:temporary-period a time:Interval ; time:hasEnd p:transition-day .
+p:first-emission a time:Instant ; time:inXSDDateTimeStamp "2025-11-25T21:00:00+01:00"^^xsd:dateTimeStamp ;
+    prov:wasDerivedFrom p:email ; dct:description "Reported start of emissions, not independently verified first archived observation." .
+p:transition-day a time:Instant ; time:inXSDDate "2026-02-26"^^xsd:date ; prov:wasDerivedFrom p:slide, p:owner-report .
+p:permanent a sosa:Deployment ; sosa:deployedSystem p:sensor ; time:hasTime p:permanent-period ;
+    prov:wasDerivedFrom p:slide, p:owner-report ; dct:description "Mast installation; vertical orientation and unobstructed field of view confirmed by operator." .
+p:permanent-period a time:Interval ; time:hasBeginning p:transition-day .
+p:firmware a schema:SoftwareApplication ; schema:softwareVersion "4.32" ; prov:wasDerivedFrom p:local-settings ; dct:description "Displayed firmware; compilation date 2024-10-17, not installation date." .
+p:configuration a prov:Entity ; dct:subject p:sensor ; dct:hasPart p:firmware ; prov:wasDerivedFrom p:local-settings ; dct:date "2026-12-28"^^xsd:date ;
+    dct:description "Single channel; MQTT transmission period 60 seconds; frequency offset 0 Hz; C1 20.29." .
+p:generation-estimate a prov:Entity ; dct:subject p:sensor ; prov:wasDerivedFrom p:owner-report ; dct:description "Operator suspects second or third hardware generation; neither confirmed." .
+p:calibration-local a prov:Entity ; dct:subject p:sensor ; rdf:value 20.29 ; rdfs:label "C1" ; prov:wasDerivedFrom p:local-settings .
+p:calibration-api a prov:Entity ; dct:subject p:sensor ; rdf:value 20.24 ; rdfs:label "zero_point" ; prov:wasDerivedFrom p:api-report .
+p:comparison a prov:Entity ; prov:wasDerivedFrom p:calibration-local, p:calibration-api ; dct:description "Numerical difference 0.05; semantic equivalence and temporal comparability not established. Not a confirmed contradiction." .
