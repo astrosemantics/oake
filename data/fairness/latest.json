@@ -326,8 +326,8 @@
     },
     {
       "evaluator": "FOOPS!",
-      "ontology_version": "0.1.3",
-      "observed_at": "2026-12-22",
+      "ontology_version": "0.1.4",
+      "observed_at": "2026-12-27",
       "date_precision": "day",
       "source": "https://foops.linkeddata.es/assessOntology",
       "collection_method": "automatic",
