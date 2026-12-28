@@ -1,0 +1,10 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix p: <urn:oake:prototype:stars4all:> .
+@prefix dc: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+p:IdentifierShape a sh:NodeShape ; sh:targetClass p:SourceIdentifier ;
+ sh:property [ sh:path dc:identifier ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ; sh:minLength 1 ] .
+p:EvidenceShape a sh:NodeShape ; sh:targetClass p:SourceEvidence ;
+ sh:property [ sh:path p:identifier ; sh:minCount 1 ; sh:maxCount 1 ; sh:class p:SourceIdentifier ] ;
+ sh:property [ sh:path prov:wasDerivedFrom ; sh:minCount 1 ; sh:maxCount 1 ; sh:class prov:Entity ] .
