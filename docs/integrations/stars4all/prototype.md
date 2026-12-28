@@ -18,3 +18,17 @@ Next: confirm licensing, identifier semantics and field mappings, add descriptiv
 Each inventory row is a separate PROV entity linked to its snapshot and exact source identifier. Duplicate rows and conflicting top-level/nested values remain distinct. An allowlist exports scalar claims only: `zero_point`, `filters`, `info_tess.zero_point`, `info_tess.filters`, `info_tess.period`, `country`, `info_location.country`. Blank, non-scalar and oversized values are omitted; metrics count exported claims, not validated measurements. Country labels are not normalized. No coordinates, organization names, contact details or free-text descriptions are deliberately selected. This is not a guarantee of anonymization: even allowlisted source strings and identifiers can contain unexpected personal data. Keep all outputs private.
 
 Each claim uses RDF value and PROV derivation; provisional field paths retain source semantics. No physical sensor, calibration event, quantity unit, deployment, organization or country entity is inferred. SOSA/SSN, SAREF4ENVI, QUDT, GeoSPARQL, ORG, OWL-Time, DCAT and DQV mappings remain candidates pending confirmation of field semantics and privacy policy. The earlier statement that no calibration fields are exported is superseded: raw zero-point claims are now retained, without interpreting their units or validity. No ontology changes or publication automation.
+
+## Qualification and quality metrics
+
+Comparisons group claims by exact inventory identifier and source field family, including duplicate rows. Numeric values are compared as finite decimals; text uses whitespace trimming and Unicode case folding only. Raw claims remain unchanged. `missing`, `single`, `agreement`, `divergent` and `uncomparable` are mutually exclusive per identifier and family. Divergence is a candidate discrepancy, not proof of contradiction; agreement is not independent verification. Counts use distinct inventory identifiers as denominator, not emitting-only identifiers. SKOS concepts categorize source fields; DQV measurements describe the inventory snapshot. Assessment links retain all compared claims. These local concepts are provisional. Live collection is now disabled pending provider confirmation, superseding the earlier optional live mode.
+
+| Candidate standard | Mapping decision |
+|---|---|
+| SOSA/SSN and SAREF4ENVI | Deferred: source identifiers are not yet confirmed physical sensors; no observation or device class inferred. |
+| QUDT | Deferred: zero-point meaning and period units require confirmation; numeric comparison is not unit conversion. |
+| GeoSPARQL | Deferred: country labels are not geographic entities and precise coordinates remain excluded. |
+| SKOS, Dublin Core, PROV-O | Field categories, classification and evidence provenance implemented. |
+| DQV | Snapshot-level counts implemented; no claim of instrument quality. |
+
+No ontology modification, new dependency or public graph publication. All outputs remain private.
