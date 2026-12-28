@@ -50,3 +50,17 @@ or membership is asserted. Names, contacts and organisation URLs are excluded.
 GeoSPARQL and ORG mappings remain candidates pending identity, role, privacy
 and reuse clarification. Free-text territorial labels may themselves contain
 unexpected information: all outputs remain private. No live access is enabled.
+
+## Explicit instrumental confirmation
+
+The optional Python function `add_confirmed_sensor(graph, record, sensor, evidence)`
+implements a minimal SOSA sensor pattern with a separate qualified confirmation
+entity and PROV-O source evidence. It is not called by `build` or the CLI.
+The caller must independently verify identity, evidence and permission; structural
+checks do not establish truth. The synthetic regression fixture demonstrates the
+pattern without asserting any real STARS4ALL sensor identity. Record and sensor
+IRIs must differ. No device kind, observation capability, calibration event,
+filter response or period unit is inferred. SAREF4ENVI mappings remain deferred
+until the versioned RDF axioms and provider semantics are verified. Existing
+zero-point, filter and period claims retain their original provenance. SHACL
+checks the confirmation structure, not the authenticity of the source.
