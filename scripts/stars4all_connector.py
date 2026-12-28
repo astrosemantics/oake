@@ -27,6 +27,44 @@ def parse(raw, inventory=False):
         ids.append(value)
     return ids
 
+# Explicit allowlist: source claims, not verified instrument properties.
+FIELDS = ('zero_point', 'filters', 'info_tess.zero_point', 'info_tess.filters',
+          'info_tess.period', 'info_location.country', 'country')
+
+def field_value(row, path):
+    value = row
+    for part in path.split('.'):
+        if not isinstance(value, dict) or part not in value:
+            return None
+        value = value[part]
+    if isinstance(value, bool) or not isinstance(value, (str, int, float)):
+        return None
+    if isinstance(value, str) and (not value.strip() or len(value) > 200):
+        return None
+    return value
+
+def describe(g, raw, snap):
+    counts = {field: 0 for field in FIELDS}
+    for index, row in enumerate(json.loads(raw)):
+        ref = EX['identifier:'+digest(row['name'])]
+        record = EX['record:'+digest(str(snap)+'\n'+str(index))]
+        g.add((record, RDF.type, EX.InventoryRecord))
+        g.add((record, RDF.type, PROV.Entity))
+        g.add((record, EX.identifier, ref))
+        g.add((record, EX.rowIndex, Literal(index)))
+        g.add((record, PROV.wasDerivedFrom, snap))
+        for field in FIELDS:
+            value = field_value(row, field)
+            if value is None: continue
+            claim = EX['claim:'+digest(str(record)+'\n'+field)]
+            g.add((claim, RDF.type, EX.FieldClaim))
+            g.add((claim, RDF.type, PROV.Entity))
+            g.add((claim, EX.sourceField, Literal(field)))
+            g.add((claim, RDF.value, Literal(value)))
+            g.add((claim, PROV.wasDerivedFrom, record))
+            counts[field] += 1
+    return counts
+
 def build(snapshots):
     g = Graph(); g.bind('prov', PROV); g.bind('dcterms', DCTERMS); g.bind('pilot', EX)
     sets = {}; counts = {}
@@ -45,9 +83,10 @@ def build(snapshots):
             g.add((ref, RDF.type, EX.SourceIdentifier)); g.add((ref, DCTERMS.identifier, Literal(identifier)))
             evidence = EX['evidence:'+digest(str(snap)+'\n'+identifier)]
             g.add((evidence, RDF.type, EX.SourceEvidence)); g.add((evidence, EX.identifier, ref)); g.add((evidence, PROV.wasDerivedFrom, snap))
+        if key == 'inventory': field_counts = describe(g, raw, snap)
     for key in WINDOWS:
         counts[key].update(matches=len(sets[key]&sets['inventory']), unmatched=len(sets[key]-sets['inventory']), inventory_without_match=len(sets['inventory']-sets[key]))
-    return g, {'counts': counts, 'nested_windows': sets['1h'] <= sets['24h'] <= sets['7d'], 'retrieval_times': {k:v[1] for k,v in snapshots.items()}, 'publication_allowed': False}
+    return g, {'counts': counts, 'field_claim_counts': field_counts, 'nested_windows': sets['1h'] <= sets['24h'] <= sets['7d'], 'retrieval_times': {k:v[1] for k,v in snapshots.items()}, 'publication_allowed': False}
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
