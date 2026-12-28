@@ -39,3 +39,12 @@ class ConnectorTests(unittest.TestCase):
         self.assertNotIn(Literal(123),set(graph.objects()))
         for claim in graph.subjects(RDF.type,EX.FieldClaim):
             self.assertIn((graph.value(claim,PROV.wasDerivedFrom),RDF.type,EX.InventoryRecord),graph)
+
+    def test_comparison(self):
+        values = {'inventory':[{'name':'a','zero_point':'20.10','info_tess':{'zero_point':20.1,'period':'unknown'},'country':'France','info_location':{'country':' france '}},{'name':'b','zero_point':20,'info_tess':{'zero_point':21}},{'name':'c'}], '1h':[], '24h':[], '7d':[]}
+        graph, metrics = build({k:(json.dumps(v).encode(),None) for k,v in values.items()})
+        q = metrics['comparison_counts']
+        self.assertEqual(q['zero_point'],dict(missing=1,single=0,agreement=1,divergent=1,uncomparable=0))
+        self.assertEqual(q['period']['uncomparable'],1)
+        self.assertEqual(q['country']['agreement'],1)
+        self.assertEqual(len(list(graph.query('SELECT ?a WHERE { ?a a <urn:oake:prototype:stars4all:ComparisonAssessment>; <urn:oake:prototype:stars4all:comparisonStatus> "divergent" }'))),1)

@@ -2,11 +2,15 @@
 import argparse
 import hashlib
 import json
+from decimal import Decimal, InvalidOperation
+from collections import defaultdict
 from pathlib import Path
 from datetime import datetime, timezone
 from urllib.request import urlopen
 from rdflib import Graph, Namespace, Literal, URIRef, RDF
-from rdflib.namespace import DCTERMS, PROV, XSD
+from rdflib.namespace import DCTERMS, PROV, XSD, SKOS
+
+DQV = Namespace("http://www.w3.org/ns/dqv#")
 
 BASE = 'https://api.stars4all.eu/'
 WINDOWS = ('1h', '24h', '7d')
@@ -65,6 +69,64 @@ def describe(g, raw, snap):
             counts[field] += 1
     return counts
 
+# Comparison categories are local concepts, not verified sensor properties.
+GROUPS = {'zero_point': ('zero_point', 'info_tess.zero_point'),
+          'filters': ('filters', 'info_tess.filters'),
+          'country': ('country', 'info_location.country'),
+          'period': ('info_tess.period',)}
+
+def comparison_value(group, value):
+    if group in ('zero_point', 'period'):
+        try:
+            number = Decimal(str(value))
+            if number.is_finite():
+                return number
+        except InvalidOperation:
+            pass
+        return None
+    return str(value).strip().casefold()
+
+def qualify(g):
+    buckets = defaultdict(lambda: defaultdict(list))
+    records = list(g.subjects(RDF.type, EX.InventoryRecord))
+    identifiers = {g.value(r, EX.identifier) for r in records}
+    for claim in g.subjects(RDF.type, EX.FieldClaim):
+        field = str(g.value(claim, EX.sourceField))
+        group = next(k for k, fields in GROUPS.items() if field in fields)
+        concept = EX['field-category:'+group]
+        g.add((concept, RDF.type, SKOS.Concept))
+        g.add((concept, SKOS.prefLabel, Literal(group.replace('_', ' '), lang='en')))
+        g.add((claim, DCTERMS.subject, concept))
+        record = g.value(claim, PROV.wasDerivedFrom)
+        buckets[g.value(record, EX.identifier)][group].append(claim)
+    totals = {}
+    for group in GROUPS:
+        counts = dict(missing=0, single=0, agreement=0, divergent=0, uncomparable=0)
+        for identifier in identifiers:
+            claims = buckets[identifier][group]
+            values = [comparison_value(group, g.value(c, RDF.value)) for c in claims]
+            status = ('missing' if not claims else 'uncomparable' if None in values else
+                      'single' if len(values)==1 else 'agreement' if len(set(values))==1 else 'divergent')
+            counts[status] += 1
+            assessment = EX['assessment:'+digest(str(identifier)+'\n'+group)]
+            g.add((assessment, RDF.type, PROV.Entity))
+            g.add((assessment, RDF.type, EX.ComparisonAssessment))
+            g.add((assessment, EX.identifier, identifier))
+            g.add((assessment, DCTERMS.subject, EX['field-category:'+group]))
+            g.add((assessment, EX.comparisonStatus, Literal(status)))
+            for claim in claims: g.add((assessment, PROV.wasDerivedFrom, claim))
+        totals[group] = counts
+        for status, count in counts.items():
+            metric = EX['metric:'+group+':'+status]
+            measurement = EX['measurement:'+group+':'+status]
+            g.add((metric, RDF.type, DQV.Metric))
+            g.add((measurement, RDF.type, DQV.QualityMeasurement))
+            g.add((measurement, DQV.isMeasurementOf, metric))
+            g.add((measurement, DQV.value, Literal(count)))
+            for snapshot in g.subjects(EX.window, Literal('inventory')):
+                g.add((measurement, DQV.computedOn, snapshot))
+    return totals
+
 def build(snapshots):
     g = Graph(); g.bind('prov', PROV); g.bind('dcterms', DCTERMS); g.bind('pilot', EX)
     sets = {}; counts = {}
@@ -86,12 +148,14 @@ def build(snapshots):
         if key == 'inventory': field_counts = describe(g, raw, snap)
     for key in WINDOWS:
         counts[key].update(matches=len(sets[key]&sets['inventory']), unmatched=len(sets[key]-sets['inventory']), inventory_without_match=len(sets['inventory']-sets[key]))
-    return g, {'counts': counts, 'field_claim_counts': field_counts, 'nested_windows': sets['1h'] <= sets['24h'] <= sets['7d'], 'retrieval_times': {k:v[1] for k,v in snapshots.items()}, 'publication_allowed': False}
+    quality = qualify(g)
+    return g, {'comparison_counts': quality, 'counts': counts, 'field_claim_counts': field_counts, 'nested_windows': sets['1h'] <= sets['24h'] <= sets['7d'], 'retrieval_times': {k:v[1] for k,v in snapshots.items()}, 'publication_allowed': False}
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     mode = p.add_mutually_exclusive_group(required=True); mode.add_argument('--input', type=Path); mode.add_argument('--live', action='store_true')
     p.add_argument('--output', type=Path, required=True); args = p.parse_args()
+    if args.live: p.error('Live collection disabled pending provider access confirmation')
     if args.output.exists(): p.error('Output directory must not exist; use a new private directory')
     snapshots = {}
     for key in ('inventory', *WINDOWS):
