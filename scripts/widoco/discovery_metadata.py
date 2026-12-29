@@ -261,11 +261,11 @@ def write_landing_page(output, graph, version, doi, concept, languages):
     graphs = json.loads((folder / 'graphs.json').read_text())['graphs']
     cq = json.loads((folder / 'quality.json').read_text())['development_cq_checkpoint']['status']
     assessments = json.loads((ROOT / 'data/fairness/latest.json').read_text())['assessments']
-    scores = ' · '.join(f'{a["evaluator"]} {a["reported_percentage"]:g}% (v{a["ontology_version"]})' for a in assessments if a.get('reported_percentage') is not None)
-    summaries = {'releases': 'v'+escape(version), 'fairness': escape(scores),
-                 'registries': f'{sum(c["status"]=="registered" for c in cats)} {tr("registered")} · {sum(c["status"]=="pending" for c in cats)} {tr("pending")}',
-                 'graphs': f'{sum(g["status"]=="documentary development pilot" for g in graphs)} {tr("pilot")}',
-                 'quality': f'{len(cq["T"])}/{sum(map(len,cq.values()))} {tr("demonstrated")} · {tr("development")}'}
+    scores = ' · '.join(f'{escape(a["evaluator"])} <strong>{a["reported_percentage"]:g}%</strong> (v{escape(a["ontology_version"])})' for a in assessments if a.get('reported_percentage') is not None)
+    summaries = {'releases': '<strong>v'+escape(version)+'</strong>', 'fairness': scores,
+                 'registries': f'<strong>{sum(c["status"]=="registered" for c in cats)}</strong> {tr("registered")} · <strong>{sum(c["status"]=="pending" for c in cats)}</strong> {tr("pending")}',
+                 'graphs': f'<strong>{sum(g["status"]=="documentary development pilot" for g in graphs)}</strong> {tr("pilot")}',
+                 'quality': f'<strong>{len(cq["T"])}/{sum(map(len,cq.values()))}</strong> {tr("demonstrated")} · {tr("development")}'}
     dashboard_links = ''.join(f'<li><a href="ecosystem/{slug}.html" target="_blank" rel="noopener noreferrer">{icon(slug)}{tr(slug)}<small>{summaries[slug]}</small></a></li>' for slug,_ in DASHBOARDS)
     (output / 'assets/homepage.js').write_bytes(Path(__file__).with_name('homepage.js').read_bytes())
     alternates = '\n'.join(f'<link rel="alternate" type="{mime}" href="{BASE_URL + filename}">' for filename, mime in DISTRIBUTIONS)
@@ -295,8 +295,8 @@ def write_landing_page(output, graph, version, doi, concept, languages):
 <script type="application/json" id="home-locales">{locale_payload}</script>
 <script src="assets/homepage.js" defer></script>
 </head><body class="homepage"><main>
-<div class="language-picker"><label for="home-language">{tr("language")}</label> <select id="home-language">{options}</select></div><header><h1 data-i18n="title">{escape(name)}</h1><div class="hero"><img src="assets/oake.png" alt="OAKE — Ontology for the Astronomical Knowledge Ecosystem"><div>
-<div class="acronym">OAKE</div><div class="badges"><a href="{repo}/releases/tag/v{escape(version)}">{tr("version")} {escape(version)}</a>{status_badge}<a href="{license_url}">CC BY 4.0</a></div><div class="badges identifier-badges">{identifiers}</div></div></div>
+<div class="language-picker"><label for="home-language">{icon("registries")}{tr("language")}</label> <select id="home-language">{options}</select></div><header><h1 data-i18n="title">{escape(name)}</h1><div class="hero"><img src="assets/oake.png" alt="OAKE — Ontology for the Astronomical Knowledge Ecosystem"><div>
+<div class="badges"><a href="{repo}/releases/tag/v{escape(version)}">{tr("version")} {escape(version)}</a>{status_badge}<a href="{license_url}">CC BY 4.0</a></div><div class="badges identifier-badges">{identifiers}</div></div></div>
 <p data-i18n="description">{escape(description)}</p></header>
 <section class="card quick-access"><div class="doc-access">{icon("docs")}<ul class="docs">{docs}</ul></div><div class="rdf-access"><h2>{icon("downloads")}{tr("downloads")}</h2><ul class="downloads">{downloads}</ul></div></section>
 <section class="card"><h2>{icon("resources")}{tr("resources")}</h2><ul class="resources">
@@ -305,7 +305,7 @@ def write_landing_page(output, graph, version, doi, concept, languages):
 <li><a href="{repo}/blob/main/LICENCE">{icon("license")}{tr("license")}</a></li>
 <li><a href="{repo}/blob/main/CONTRIBUTING.md">{icon("contributing")}{tr("contributing")}</a></li>
 <li><a href="{escape(cq_url)}">{icon("cq")}{tr("cq")}</a></li>
-<li><a href="sitemap.xml">{icon("sitemap")}{tr("sitemap")}</a></li></ul></section>
+</ul></section>
 <section class="card dashboard-card"><h2>{icon("dashboards")}{tr("dashboards")}</h2><ul class="resources dashboard-links">{dashboard_links}</ul><small class="dashboard-note">{tr("english")}</small></section>
 </main></body></html>'''
     (output / 'index.html').write_text(text, encoding='utf-8')

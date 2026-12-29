@@ -178,7 +178,9 @@ class TestWidocoDiscovery(unittest.TestCase):
             self.assertTrue(all(set(v) == set(locales['en']) for v in locales.values()))
             self.assertEqual(text.count('data-doc='), 11)
             self.assertLess(text.index('class="language-picker"'), text.index('<header>'))
-            self.assertIn('class="acronym">OAKE</div>', text)
+            self.assertNotIn('class="acronym">OAKE</div>', text)
+            self.assertNotIn('href="sitemap.xml"', text)
+            self.assertRegex(text, r"<strong>\d+/\d+</strong>")
             self.assertIn('class="card quick-access"', text)
             for filename, mime in DISTRIBUTIONS:
                 self.assertIn(f'>{Path(filename).suffix}</a>', text)

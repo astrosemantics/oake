@@ -23,6 +23,9 @@ h1{font-size:clamp(22px,2.4vw,32px);line-height:1.15;margin:0 0 12px} header p{m
 @media(max-width:760px){.homepage .hero{align-items:center;gap:8px}.homepage .hero img{width:300px}.homepage .hero>div{text-align:center}.homepage .badges{justify-content:center}.homepage .rdf-access{flex-basis:100%}.homepage header h1{font-size:22px}.homepage .quick-access{gap:10px}}
 
 /* Homepage identity */
-.homepage .hero{justify-content:flex-start;gap:32px}.homepage .hero img{width:450px;max-width:45%;flex-shrink:0}.homepage .hero>div{min-width:0}.homepage .identifier-badges{margin-top:8px}.homepage .identifier-badges a{display:inline-flex;align-items:center}.homepage .card:not(.dashboard-card) .resources{grid-template-columns:repeat(6,minmax(0,1fr))}
+.homepage .hero{justify-content:flex-start;gap:32px}.homepage .hero img{width:450px;max-width:45%;flex-shrink:0}.homepage .hero>div{min-width:0}.homepage .identifier-badges{margin-top:8px}.homepage .identifier-badges a{display:inline-flex;align-items:center}.homepage .card:not(.dashboard-card) .resources{grid-template-columns:repeat(5,minmax(0,1fr))}
 @media(max-width:900px){.homepage .card:not(.dashboard-card) .resources{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.homepage .hero{align-items:center;gap:12px}.homepage .hero img{width:450px;max-width:100%}.homepage .card:not(.dashboard-card) .resources{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Homepage polish */
+.homepage .badges>*{font-size:14px;padding:5px 11px}.homepage .doc-access{background:#12345b;color:white;padding:5px 12px}.homepage .doc-access a{color:white}.homepage .doc-access:focus-within{outline:2px solid #b38b40;outline-offset:3px}.homepage .dashboard-links strong{font-size:13px;color:#142d4b}.homepage .language-picker label{display:inline-flex;align-items:center}.homepage .hero>div{flex:1}
