@@ -1,6 +1,9 @@
 name: Publish OAKE documentation
 
 on:
+  workflow_run:
+    workflows: [Archive semantic quality evidence]
+    types: [completed]
   workflow_dispatch:
     inputs:
       check_only:
@@ -23,6 +26,7 @@ jobs:
   readiness:
     if: >-
       github.repository == 'astrosemantics/oake' &&
+      (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success') &&
       (github.ref == 'refs/heads/main' ||
        (github.ref == 'refs/heads/release/0.1.4' && github.event_name == 'workflow_dispatch'))
     runs-on: ubuntu-latest
@@ -147,7 +151,7 @@ jobs:
 
   build:
     needs: readiness
-    if: needs.readiness.outputs.ready == 'true' && (github.event_name == 'push' || inputs.check_only == false)
+    if: needs.readiness.outputs.ready == 'true' && (github.event_name != 'workflow_dispatch' || inputs.check_only == false)
     permissions:
       contents: read
       pages: read

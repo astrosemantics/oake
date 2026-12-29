@@ -73,8 +73,11 @@ def render(root, output, folder, version, table, link):
         def cell(evidence,key):
             for report in evidence.values():
                 if key in report['checks']:
-                    return esc(report['checks'][key])+' · '+link(repo+'/actions/runs/'+str(int(report['run_id'])), 'CI run')
-            return 'Not available'
+                    status = report['checks'][key]
+                    style = {'success':'registered','failure':'failure','cancelled':'pending','skipped':'planned','not_run':'planned'}.get(status,'planned')
+                    return (f'<span class="status-badge status-{style}">{esc(status)}</span> · '+link(repo+'/actions/runs/'+str(int(report['run_id'])), 'CI run')
+                            +'<br><small>'+esc(report['observed_at'])+' · '+link(repo+'/commit/'+esc(report['commit']),esc(report['commit'][:7]))+'</small>')
+            return '<span class="status-badge status-planned">Not available</span>'
         return table(['Check','Published release','Development commit'],[(label,cell(release_checks,key),cell(dev_checks,key)) for key,label in keys])
     return ('<p>Build-time RDF metrics. Published release '+esc(version)+'; development source declares '+esc(development['version'])+'. Development evidence is not release acceptance.</p>'
         '<h2>Ontology at a glance</h2>'+table(['Metric','Published release','Development source'],rows)
@@ -82,4 +85,4 @@ def render(root, output, folder, version, table, link):
         +'<h2>Competency questions</h2><p>Development checkpoint only; selected scenarios, not full acceptance.</p><div class="quality-cards">'+''.join(f'<div><strong>{len(cq[k])} / 50</strong><br>{label}</div>' for k,label in [('T','Demonstrated'),('P','Partial'),('N','Not demonstrated')])+'</div><p>Partial: '+esc(', '.join('CQ'+str(n) for n in cq['P']) or 'None')+' · '+link(repo+'/blob/main/docs/audits/v0.2.0-cq-coverage.md','Audit and limitations')+'</p>'
         +'<h2>Multilingual coverage</h2>'+table(['Language','Release labels','Release definitions','Development labels','Development definitions'],[(lang,fraction(published,lang,'labels'),fraction(published,lang,'definitions'),fraction(development,lang,'labels'),fraction(development,lang,'definitions')) for lang in LANGS])
         +'<h2>Automated validation</h2>'+check_rows([('regression_tests','Unit and SHACL tests'),('shacl','Metadata SHACL'),('citation','Citation metadata'),('distributions','RDF build')])
-        +'<h2>Quality evolution</h2><p>Retained CI reports (up to 50 completed main push runs per workflow, subject to artifact expiry). No permanent archive or inferred trend.</p><p>'+link('quality-history.json','Retained CI evidence (JSON)')+' · '+link('quality.json','Machine-readable quality snapshot (JSON)')+'</p>')
+        +'<h2>Quality evolution</h2><p>Archived CI reports and recently retained main-branch evidence. Historical coverage starts with available reports; no inferred results.</p><p>'+link('quality-history.json','Archived CI evidence (JSON)')+' · '+link('quality.json','Machine-readable quality snapshot (JSON)')+'</p>')
