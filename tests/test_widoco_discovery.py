@@ -157,10 +157,18 @@ class TestWidocoDiscovery(unittest.TestCase):
                 (output / filename).touch()
             for lang in LANGUAGES:
                 (output / f"index-{lang}.html").touch()
+            from rdflib import OWL, URIRef, Literal
+            self.graph.set((URIRef(ONTOLOGY_URI), OWL.versionInfo, Literal("0.1.3")))
+            self.graph.serialize(destination=str(output / "ontology.ttl"), format="turtle")
             write_landing_page(output, self.graph, "0.1.3", "10.5281/zenodo.123456",
                                "10.5281/zenodo.25158233", dict.fromkeys(LANGUAGES, "Language"))
             text = (output / "index.html").read_text(encoding="utf-8")
             self.assertNotIn('http-equiv="refresh"', text)
+            self.assertNotIn('Catalogues · Registered', text)
+            self.assertNotIn('FAIRness dashboard', text)
+            self.assertEqual(text.count('class="portal-icon"'), 9)
+            quality = json.loads((output / 'ecosystem/quality.json').read_text())
+            self.assertEqual(quality['published']['version'], '0.1.3')
             for lang in LANGUAGES:
                 self.assertIn(f'href="{page_url(lang)}"', text)
             for filename, mime in DISTRIBUTIONS:

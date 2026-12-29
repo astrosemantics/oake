@@ -240,7 +240,8 @@ def write_landing_page(output, graph, version, doi, concept, languages):
          'encoding': encodings}
     ]}
     from ecosystem_portal import write_dashboards
-    dashboard_links, catalogue_rows, parts = write_dashboards(output, version, doi, concept)
+    from portal_icons import icon
+    dashboard_links, _, parts = write_dashboards(output, version, doi, concept)
     metadata['@graph'][0]['hasPart'] = parts
     payload = json.dumps(metadata, ensure_ascii=False, indent=2).replace('<', '\\u003c')
     docs = '\n'.join(f'<li><a lang="{language_tag(lang)}" hreflang="{language_tag(lang)}" href="{page_url(lang)}">{escape(languages[lang])}</a></li>' for lang in LANGUAGES)
@@ -264,18 +265,16 @@ def write_landing_page(output, graph, version, doi, concept, languages):
 <header><div class="hero"><img src="assets/oake.png" alt="OAKE — Ontology for the Astronomical Knowledge Ecosystem"><div>
 <h1>{escape(name)} (OAKE)</h1><div class="badges"><span>Version {escape(version)}</span>{status_badge}<a href="{license_url}">CC BY 4.0</a></div></div></div>
 <p>{escape(description)}</p></header>
-<div class="grid"><section class="card"><h2>Documentation</h2><ul class="docs">{docs}</ul></section>
-<section class="card"><h2>RDF distributions</h2><ul class="downloads">{downloads}</ul></section></div>
-<section class="card"><h2>Project resources</h2><ul class="resources">
+<div class="grid"><section class="card"><h2>{icon("docs")}Documentation</h2><ul class="docs">{docs}</ul></section>
+<section class="card"><h2>{icon("downloads")}RDF distributions</h2><ul class="downloads">{downloads}</ul></section></div>
+<section class="card"><h2>{icon("resources")}Project resources</h2><ul class="resources">
 <li><a href="{escape(cq_url)}">Competency questions</a></li>
 <li><a href="{ONTOLOGY_URI}">Persistent ontology URI</a></li>
 <li><a href="https://doi.org/{escape(doi)}">Release DOI</a></li>
 <li><a href="https://doi.org/{escape(concept)}">Concept DOI</a></li>
 <li><a href="https://github.com/astrosemantics/oake">Source repository</a></li>
 <li><a href="https://github.com/astrosemantics/oake/releases/tag/v{escape(version)}">Release</a></li>
-<li><a href="https://github.com/astrosemantics/oake/blob/main/FAIRNESS.md">FAIRness dashboard</a></li>
 <li><a href="sitemap.xml">Sitemap</a></li></ul></section>
-<section class="card dashboard-card"><h2>Ecosystem dashboards</h2><ul class="resources dashboard-links">{dashboard_links}</ul></section>
-<footer>{catalogue_rows}</footer>
+<section class="card dashboard-card"><h2>{icon("dashboards")}Ecosystem dashboards</h2><ul class="resources dashboard-links">{dashboard_links}</ul></section>
 </main></body></html>'''
     (output / 'index.html').write_text(text, encoding='utf-8')
