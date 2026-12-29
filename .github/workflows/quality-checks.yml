@@ -28,18 +28,22 @@ jobs:
         run: python -c "import pyshacl; print(pyshacl.__version__)"
 
       - name: Run unit and SHACL tests
+        id: regression_tests
         run: python -m unittest discover -s tests -v
 
       - name: Validate consolidated metadata with SHACL
+        id: shacl
         run: python -m unittest -v shapes/test_metadata_shacl.py
 
       - name: Validate citation metadata
+        id: citation
         run: |
           python -m venv "$RUNNER_TEMP/cffconvert-env"
           "$RUNNER_TEMP/cffconvert-env/bin/python" -m pip install -r requirements-citation.txt
           "$RUNNER_TEMP/cffconvert-env/bin/cffconvert" --validate
 
       - name: Build RDF distributions
+        id: distributions
         run: python scripts/build_distributions.py
 
       - name: Upload RDF distributions
@@ -48,3 +52,20 @@ jobs:
           name: oake-rdf-distributions
           path: dist/
           if-no-files-found: error
+
+      - name: Record semantic quality evidence
+        if: ${{ always() }}
+        env:
+          CHECK_REGRESSION_TESTS: ${{ steps.regression_tests.outcome }}
+          CHECK_SHACL: ${{ steps.shacl.outcome }}
+          CHECK_CITATION: ${{ steps.citation.outcome }}
+          CHECK_DISTRIBUTIONS: ${{ steps.distributions.outcome }}
+        run: python scripts/record_quality.py quality-checks
+      - name: Upload semantic quality evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: semantic-quality-quality-checks
+          path: quality-report.json
+          if-no-files-found: error
+          retention-days: 90
