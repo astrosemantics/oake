@@ -18,6 +18,7 @@ p:ClaimShape a sh:NodeShape ; sh:targetClass p:FieldClaim ;
  sh:property [ sh:path prov:wasDerivedFrom ; sh:minCount 1 ; sh:maxCount 1 ; sh:class p:InventoryRecord ] .
 
 p:ComparisonShape a sh:NodeShape ; sh:targetClass p:ComparisonAssessment ;
+ sh:property [ sh:path p:inventorySnapshot ; sh:minCount 1 ; sh:maxCount 1 ; sh:class prov:Entity ] ;
  sh:property [ sh:path p:identifier ; sh:minCount 1 ; sh:maxCount 1 ; sh:class p:SourceIdentifier ] ;
  sh:property [ sh:path dc:subject ; sh:minCount 1 ; sh:maxCount 1 ; sh:nodeKind sh:IRI ] ;
  sh:property [ sh:path p:comparisonStatus ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ( "missing" "single" "agreement" "divergent" "uncomparable" ) ] ;
