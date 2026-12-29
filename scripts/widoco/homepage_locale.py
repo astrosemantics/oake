@@ -17,4 +17,20 @@ ROWS = {
 
 def translations():
     assert all(len(row.split('|')) == len(KEYS) for row in ROWS.values())
-    return {lang: dict(zip(KEYS, row.split('|'))) for lang, row in ROWS.items()}
+    result = {lang: dict(zip(KEYS, row.split('|'))) for lang, row in ROWS.items()}
+    extras = {
+        'en': 'Ontology URI|Version IRI|Version DOI|Roadmap|License|Contributing',
+        'fr': 'URI de l’ontologie|IRI de version|DOI de version|Feuille de route|Licence|Contribuer',
+        'es': 'URI de la ontología|IRI de versión|DOI de versión|Hoja de ruta|Licencia|Contribuir',
+        'de': 'Ontologie-URI|Versions-IRI|Versions-DOI|Roadmap|Lizenz|Mitwirken',
+        'it': 'URI dell’ontologia|IRI della versione|DOI della versione|Roadmap|Licenza|Contribuire',
+        'pt': 'URI da ontologia|IRI da versão|DOI da versão|Roteiro|Licença|Contribuir',
+        'ru': 'URI онтологии|IRI версии|DOI версии|Дорожная карта|Лицензия|Участие',
+        'ar': 'URI الأنطولوجيا|IRI الإصدار|DOI الإصدار|خارطة الطريق|الترخيص|المساهمة',
+        'zh': '本体 URI|版本 IRI|版本 DOI|路线图|许可证|参与贡献',
+        'ja': 'オントロジー URI|版 IRI|版 DOI|ロードマップ|ライセンス|貢献',
+        'hi': 'ऑन्टोलॉजी URI|संस्करण IRI|संस्करण DOI|कार्ययोजना|लाइसेंस|योगदान',
+    }
+    for lang, row in extras.items():
+        result[lang].update(zip('uri version_iri release_doi roadmap license contributing'.split(), row.split('|')))
+    return result
