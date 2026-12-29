@@ -13,8 +13,8 @@ SKY = Namespace(BASE + "allsky/")
 TIME = Namespace("http://www.w3.org/2006/time#")
 SOSA = Namespace("http://www.w3.org/ns/sosa/")
 EXPECTED = [
-    (TESS.stars1523, TESS["stars1523-deployment-2025"], "2025-12-01"),
-    (SKY["allsky-kersaint-plabennec"], SKY["allsky-deployment-2026"], "2026-09-05"),
+    (TESS.stars1523, TESS["stars1523-deployment-2025"], "2026-02-26"),
+    (SKY["allsky-kersaint-plabennec"], SKY["allsky-deployment-2026"], None),
 ]
 
 
@@ -35,25 +35,28 @@ class KergreachPeriods(unittest.TestCase):
             with self.subTest(deployment=deployment):
                 self.assertIn((deployment, SOSA.deployedSystem, system), self.sources)
                 interval, = g.objects(deployment, TIME.hasTime)
-                start, = g.objects(interval, TIME.hasBeginning)
                 intervals.add(interval)
-                starts.add(start)
                 self.assertIn((interval, RDF.type, TIME.Interval), g)
-                self.assertIn((start, RDF.type, TIME.Instant), g)
-                source, = self.sources.objects(deployment, SOSA.startTime)
-                self.assertEqual(source, Literal(day, datatype=XSD.date))
-                self.assertEqual(list(g.objects(start, TIME.inXSDDate)), [source])
-                self.assertNotIn((start, TIME.inXSDDateTimeStamp, None), g)
-                self.assertNotIn((start, TIME.inXSDDateTime, None), g)
+                source = self.sources.value(deployment, SOSA.startTime)
+                self.assertEqual(source, Literal(day, datatype=XSD.date) if day else None)
+                if day is None:
+                    self.assertEqual(list(g.objects(interval, TIME.hasBeginning)), [])
+                else:
+                    start, = g.objects(interval, TIME.hasBeginning)
+                    starts.add(start)
+                    self.assertIn((start, RDF.type, TIME.Instant), g)
+                    self.assertEqual(list(g.objects(start, TIME.inXSDDate)), [source])
+                    self.assertNotIn((start, TIME.inXSDDateTimeStamp, None), g)
+                    self.assertNotIn((start, TIME.inXSDDateTime, None), g)
                 self.assertNotIn((interval, TIME.hasEnd, None), g)
                 self.assertNotIn((deployment, SOSA.endTime, None), self.sources + g)
         self.assertEqual(len(intervals), 2)
-        self.assertEqual(len(starts), 2)
+        self.assertEqual(len(starts), 1)
 
     def test_query_joins_both_sources(self):
         query = (ROOT / "queries/kergreach-deployment-starts.rq").read_text(encoding="utf-8")
         graph = self.sources + self.periods
         self.assertEqual(
             [tuple(row) for row in graph.query(query)],
-            [(s, d, Literal(day, datatype=XSD.date)) for s, d, day in EXPECTED],
+            [(s, d, Literal(day, datatype=XSD.date)) for s, d, day in EXPECTED if day],
         )

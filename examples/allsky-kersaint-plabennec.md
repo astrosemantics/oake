@@ -25,8 +25,8 @@ more composite observational system.
 
 ## Real-world installation
 
-The installation used in this case study is an operational AllSky system
-located at Kergreach, Kersaint-Plabennec, Brittany, France.
+The installation used in this case study is an AllSky system (currently unavailable)
+located at Kersaint-Plabennec, Brittany, France.
 
 Current known information:
 
@@ -35,14 +35,13 @@ Current known information:
 - **lens:** 2.5 mm fisheye lens
 - **computer:** Raspberry Pi 5 Model B, 16 GB
 - **software:** Allsky
-- **operational since:** 2026-09-05
-- **public image access:** https://allsky.tail01e8e7.ts.net/allsky/
+- **permanent mast deployment:** late September 2026 (approximate)
+- **public image access:** [endpoint withheld]
 - **deployment place:** the same site as the TESS-W `stars1523` deployment
-- **approximate coordinates:** 48.498 N, 4.398 W
+- **public location precision:** municipality
 - **field of view:** not yet characterised precisely
 
-The AllSky and TESS-W devices are physically separated by only a few
-centimetres. At the spatial precision used by the current examples, they
+The AllSky and TESS-W devices are physically separated by approximately 60 cm. At the spatial precision used by the current examples, they
 should therefore reuse the same place resource rather than create two
 artificially distinct geographical entities.
 
@@ -92,8 +91,8 @@ AllSky observing system
 │   └── Allsky
 │
 ├── deployment
-│   ├── Kergreach shared observing place
-│   ├── operational since 2026-09-05
+│   ├── Kersaint-Plabennec shared observing place
+│   ├── permanent mast deployment late September 2026 (approximate)
 │   └── field of view not yet characterised
 │
 ├── observations / acquisitions
@@ -117,7 +116,7 @@ AllSky observing system
 | System composition | SAREF / SAREF4SYST / SOSA/SSN | represent components and functional subsystems |
 | Temporal configuration | PROV-O, complemented by SAREF/SAREF4SYST and OWL-Time where needed | represent successive time-bounded configurations without changing system identity |
 | Deployment | SOSA/SSN | represent the installation at the observing place |
-| Place / geometry | GeoSPARQL | reuse the Kergreach place resource |
+| Place / geometry | GeoSPARQL | reuse the Kersaint-Plabennec place resource |
 | Time | SOSA/SSN, OWL-Time | represent operational and deployment periods |
 | Field of view | astronomy-specific / imaging vocabularies to investigate | represent measured angular coverage |
 | Image acquisition | SOSA/SSN | represent observation/acquisition activity |
@@ -142,7 +141,7 @@ AllSky system
 ├── lens → 2.5 mm fisheye lens
 ├── computer → Raspberry Pi 5
 ├── software → Allsky
-└── deployment → Kergreach
+└── deployment → Kersaint-Plabennec
 ```
 
 The complete system is the functional configuration that performs the
@@ -352,18 +351,14 @@ The same place resource should therefore be reused.
 Conceptually:
 
 ```text
-Kergreach observing place
+Kersaint-Plabennec observing place
 ├── TESS-W stars1523 deployment
 └── AllSky deployment
 ```
 
-The approximate geometry currently used is:
+Public location is limited to the municipality; no point geometry is published.
 
-```text
-POINT (-4.398 48.498)
-```
-
-The difference of a few centimetres between the physical devices is below
+The separation of approximately 60 cm between the physical devices is below
 the spatial resolution relevant to the current examples.
 
 The model should avoid creating a new `Place` merely because a second
@@ -378,7 +373,7 @@ complete system.
 Known temporal information:
 
 ```text
-operational since → 2026-09-05
+permanent mast deployment → late September 2026 (approximate)
 ```
 
 A deployment pattern should allow the system to be moved, replaced or
@@ -390,8 +385,8 @@ Conceptually:
 ```text
 AllSky deployment
 ├── deployed system → AllSky observing system
-├── place → Kergreach observing place
-├── start → 2026-09-05
+├── place → Kersaint-Plabennec observing place
+├── start → late September 2026 (approximate)
 └── end → open / not specified
 ```
 
@@ -423,13 +418,13 @@ Conceptually:
 AllSky observing system
 │
 ├── deployment
-│   └── Kergreach, since 2026-09-05
+│   └── Kersaint-Plabennec, since late September 2026 (approximate)
 │
 └── configurations
     ├── configuration A
     │   ├── camera → ZWO ASI678MC
     │   ├── lens → current 2.5 mm fisheye lens
-    │   └── validity → from 2026-09-05 until replacement
+    │   └── validity → exact bounds unknown
     │
     └── configuration B
         ├── camera → ZWO ASI678MC
@@ -464,13 +459,13 @@ The preferred working pattern for this case study is therefore:
 persistent AllSky system
 │
 ├── deployment
-│   └── Kergreach, since 2026-09-05
+│   └── Kersaint-Plabennec, since late September 2026 (approximate)
 │
 └── temporal specializations
     ├── configuration 1
     │   ├── prov:specializationOf → persistent AllSky system
     │   ├── lens → current 2.5 mm fisheye lens
-    │   ├── prov:generatedAtTime → 2026-09-05
+    │   ├── generation time → unknown
     │   └── prov:invalidatedAtTime → replacement date
     │
     └── configuration 2
@@ -535,7 +530,7 @@ introduce an OAKE-specific field-of-view property prematurely.
 The principal observational product of the AllSky installation is a sky
 image.
 
-The feature of interest is the sky observed from Kergreach. The observed
+The feature of interest is the sky observed from Kersaint-Plabennec. The observed
 property is its appearance across the camera field of view
 (`ex:sky-appearance`, an example-local instance of `sosa:Property`).
 The image is the observation result. This description makes no claim
@@ -590,11 +585,9 @@ RDF in the example.
 
 ## Public image access
 
-The public endpoint is:
+The endpoint is withheld to respect the public location policy.
 
-https://allsky.tail01e8e7.ts.net/allsky/
-
-This URL should not be treated as the identity of the physical camera or
+A service URL should not be treated as the identity of the physical camera or
 the AllSky system.
 
 The intended distinction is:
@@ -620,7 +613,7 @@ through which they are accessed.
 The AllSky and TESS-W case studies are intentionally complementary.
 
 ```text
-Kergreach observing place
+Kersaint-Plabennec observing place
 │
 ├── TESS-W deployment
 │   └── stars1523
@@ -662,7 +655,7 @@ heterogeneous resources deployed at the same real-world observing place.
 | Part-whole relationships | SAREF / SAREF4SYST / SOSA/SSN | ALIGN / OPEN |
 | Successive technical configurations | PROV-O `specializationOf`, generation/invalidation; composition via SAREF/SAREF4SYST | ALIGN |
 | AllSky deployment | SOSA/SSN | REUSE |
-| Kergreach observing place | shared GeoSPARQL place with stars1523 | REUSE |
+| Kersaint-Plabennec observing place | shared GeoSPARQL place with stars1523 | REUSE |
 | Deployment start date | SOSA/SSN temporal property | REUSE |
 | Field of view | existing optical/imaging terminology to investigate | OPEN |
 | Image acquisition | SOSA/SSN | ALIGN |
@@ -721,7 +714,7 @@ The current example already tests:
 - the 2.5 mm fisheye lens;
 - the Raspberry Pi;
 - the Allsky software;
-- deployment at the shared Kergreach observing place;
+- deployment at the shared Kersaint-Plabennec observing place;
 - a real image acquisition;
 - the generated image as a distinct digital resource;
 - and public web access.
@@ -742,3 +735,5 @@ Priority should be given to:
 
 A future change of lens will provide an additional real-world test of the
 temporal-configuration pattern based on PROV-O specializations.
+
+Operator update (2026-12-29): indoor and window trials took place in summer 2026; permanent mast installation followed in late September. The system has been unavailable since early December; a connection issue is suspected, not confirmed. See the [documentary graph](../knowledge-graphs/allsky/kersaint-plabennec.ttl).

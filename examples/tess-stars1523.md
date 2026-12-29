@@ -32,10 +32,9 @@ The device used in this case study is:
 - **firmware:** v4.32
 - **observation interval:** 60 seconds
 - **network:** worldwide TESS photometer network associated with STARS4ALL
-- **deployment date used for this case study:** 2025-12-01
-- **location:** Kersaint-Plabennec / Kergreach, Brittany, France
-- **approximate coordinates used in the current installation context:**
-  48.498 N, 4.398 W
+- **permanent mast deployment date:** 2026-02-26
+- **location:** Kersaint-Plabennec, Brittany, France
+- **public location precision:** municipality
 
 The exact technical and administrative metadata used in a future
 knowledge graph should be verified against the authoritative TESS
@@ -247,12 +246,12 @@ SOSA/SSN provides a direct deployment pattern:
 ```text
 Deployment
 ├── sosa:deployedSystem → stars1523
-├── geographic location → Kergreach deployment place
-├── sosa:startTime → 2025-12-01
+├── geographic location → Kersaint-Plabennec deployment place
+├── sosa:startTime → 2026-02-26
 └── sosa:endTime → open / not specified
 ```
 
-The deployment date used in this case study is **2025-12-01**.
+The permanent mast deployment date is **2026-02-26**.
 
 For a simple start date, `sosa:startTime` is sufficient. OWL-Time becomes
 useful when richer interval semantics, temporal relations or reusable
@@ -273,20 +272,12 @@ representation.
 Conceptually:
 
 ```text
-Kergreach deployment place
-    ├── geometry → point
+Kersaint-Plabennec deployment place
+    ├── public location → municipality
     └── hosts / is location of → deployment
 ```
 
-The approximate coordinates currently used for this case study are:
-
-```text
-latitude  = 48.498
-longitude = -4.398
-```
-
-These coordinates should be treated as deployment metadata and may later
-be replaced by more precise or authoritative coordinates if required.
+Public location is limited to the municipality; no point geometry is published.
 
 The modelling should also allow several geographical levels to coexist,
 for example:
@@ -575,3 +566,5 @@ That RDF example should:
 
 The resulting pattern can then be generalised from one device to the
 worldwide TESS photometer network.
+
+The earlier temporary installation is documented separately in [the real pilot](stars1523-real-pilot.ttl).

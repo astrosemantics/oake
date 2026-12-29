@@ -1,0 +1,50 @@
+@prefix ex: <https://w3id.org/astrosemantics/oake/examples/allsky/> .
+@prefix place: <https://w3id.org/astrosemantics/oake/examples/place/> .
+@prefix p: <urn:oake:pilot:stars1523:> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix org: <http://www.w3.org/ns/org#> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix schema: <https://schema.org/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+
+ex:documentary-report a prov:Entity ; dct:date "2026-12-29"^^xsd:date ;
+    dct:description "Operator statements collected on 29 December 2026; approximate dates retained as descriptions." .
+ex:lens-photo-evidence a prov:Entity ; dct:description "Private photograph showing 2.5 mm and 1:1.2 markings; image not distributed." .
+ex:mount-photo-evidence a prov:Entity ; dct:description "Private photographs showing the adapter and two separate masts; images not distributed." .
+place:kergreach-observing-place a geo:Feature, dct:Location ;
+    rdfs:label "Shared observing site in Kersaint-Plabennec"@en ;
+    dct:spatial ex:municipality ; prov:wasDerivedFrom ex:documentary-report .
+ex:municipality a schema:AdministrativeArea ; schema:name "Kersaint-Plabennec" ;
+    schema:containedInPlace [ a schema:AdministrativeArea ; schema:name "Finistère" ;
+        schema:containedInPlace [ a schema:AdministrativeArea ; schema:name "Bretagne" ;
+            schema:containedInPlace [ a schema:Country ; schema:name "France" ] ] ] .
+ex:allsky-kersaint-plabennec a sosa:System, prov:Entity ;
+    rdfs:label "Allsky observing system in Kersaint-Plabennec"@en ;
+    sosa:hasDeployment ex:indoor-trials, ex:window-trials, ex:allsky-deployment-2026 ;
+    dct:hasPart ex:zwo-asi678mc, ex:raspberry-pi-5, ex:fisheye-lens-2-5mm, ex:enclosure, ex:allsky-mast, ex:adapter, ex:allsky-software ;
+    prov:wasDerivedFrom ex:documentary-report .
+ex:zwo-asi678mc a sosa:Sensor, prov:Entity ; rdfs:label "ZWO ASI678MC" .
+ex:raspberry-pi-5 a prov:Entity ; rdfs:label "Raspberry Pi 5, 16 GB" .
+ex:fisheye-lens-2-5mm a prov:Entity ; rdfs:label "2.5 mm fisheye lens, f/1.2" ; prov:wasDerivedFrom ex:lens-photo-evidence, ex:documentary-report .
+ex:enclosure a prov:Entity ; rdfs:label "Camera enclosure" .
+ex:allsky-software a schema:SoftwareApplication ; schema:name "Allsky" .
+ex:indoor-trials a sosa:Deployment ; sosa:deployedSystem ex:allsky-kersaint-plabennec ; dct:temporal "Summer 2026 (approximate)" ; dct:description "Indoor trials; exact dates and ordering unknown." ; prov:wasDerivedFrom ex:documentary-report .
+ex:window-trials a sosa:Deployment ; sosa:deployedSystem ex:allsky-kersaint-plabennec ; dct:temporal "Summer 2026 (approximate)" ; dct:description "Window-ledge trials; exact dates and ordering unknown." ; prov:wasDerivedFrom ex:documentary-report .
+ex:allsky-deployment-2026 a sosa:Deployment ; sosa:deployedSystem ex:allsky-kersaint-plabennec ; dct:spatial place:kergreach-observing-place ; dct:temporal "Late September 2026 (approximate)" ; prov:wasDerivedFrom ex:documentary-report .
+ex:adapter a prov:Entity ; rdfs:label "3D-printed enclosure-to-mast adapter" ; prov:wasGeneratedBy ex:printing ; prov:wasDerivedFrom ex:mount-photo-evidence .
+ex:design a prov:Activity ; prov:wasAssociatedWith ex:unnamed-contributor ; prov:generated ex:adapter-design .
+ex:adapter-design a prov:Entity .
+ex:printing a prov:Activity ; prov:used ex:adapter-design ; prov:wasAssociatedWith ex:unnamed-contributor .
+ex:unnamed-contributor a prov:Person ; org:memberOf <http://www.wikidata.org/entity/Q139827700> .
+<http://www.wikidata.org/entity/Q139827700> a org:Organization ; rdfs:label "Astro-club Alnitak" .
+ex:allsky-mast a prov:Entity ; rdfs:label "Allsky mast" .
+ex:tess-mast a prov:Entity ; rdfs:label "TESS-W mast" .
+ex:shared-support a prov:Entity ; rdfs:label "Shared garden shed" ; dct:hasPart ex:allsky-mast, ex:tess-mast .
+ex:colocation-report a prov:Entity ; dct:subject ex:allsky-mast, ex:tess-mast ; dct:description "Separate masts approximately 60 cm apart on the same shed; no mutual optical interference reported." ; prov:wasDerivedFrom ex:documentary-report, ex:mount-photo-evidence .
+p:permanent dct:spatial place:kergreach-observing-place .
+ex:outage-report a prov:Entity ; dct:subject ex:allsky-kersaint-plabennec ; dct:date "2026-12-29"^^xsd:date ; dct:temporal "Early December 2026 onward (as reported on 29 December)" ; dct:description "Not operational; suspected camera-to-Raspberry Pi connection issue, diagnosis unconfirmed and repair pending. Physical deployment unchanged." ; prov:wasDerivedFrom ex:documentary-report .

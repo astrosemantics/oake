@@ -66,7 +66,7 @@ def write_dashboards(output, version, doi, concept):
     graphs = {'schema_version': 1, 'ontology_release': version, 'graphs': [
         {'id': 'stars1523', 'label': 'TESS-W stars1523', 'status': 'documentary development pilot', 'source': REPO+'/blob/main/examples/stars1523-real-pilot.ttl', 'live_monitoring': False, 'last_retrieval': None},
         {'id': 'stars4all', 'label': 'STARS4ALL', 'status': 'pending provider approval', 'source': REPO+'/issues/206', 'live_monitoring': False, 'last_retrieval': None},
-        {'id':'allsky','label':'Allsky','status':'Planned','source':REPO+'/issues/205','live_monitoring':False,'last_retrieval':None},
+        {'id':'allsky','label':'Allsky — Kersaint-Plabennec','status':'documentary development pilot','source':REPO+'/blob/main/knowledge-graphs/allsky/kersaint-plabennec.ttl','operator_report_date':'2026-12-29','reported_operational_status':'not operational','location_precision':'municipality','live_monitoring':False,'last_retrieval':None},
         {'id':'indi-allsky','label':'INDI-AllSky','status':'Planned','source':REPO+'/issues/205','live_monitoring':False,'last_retrieval':None}]}
     for filename, data in [('catalogues.json', catalogues), ('graphs.json', graphs)]:
         (folder / filename).write_text(json.dumps(data, indent=2)+'\n', encoding='utf-8')
@@ -77,7 +77,7 @@ def write_dashboards(output, version, doi, concept):
     catalogue_details = ''.join('<li><strong>'+html.escape(c['name'])+'</strong> — '+c['status']+' · '+' · '.join(link(x['url'],x['label']) for x in c['links'])+'</li>' for c in catalogues['catalogues'])
     catalogue_keys = ['lov','ontoportal-astro','fairsharing','bartoc','schemascope','bioregistry']
     catalogue_table = table(['Catalogue','Status','Indexed version','Links'], [(visual(k)+html.escape(c['name']), badge(c['status']), html.escape(c['indexed_version'] or 'Not verified'), ' · '.join(link(x['url'],x['label'],True) for x in c['links'])) for k,c in zip(catalogue_keys,catalogues['catalogues'])])
-    graph_table = table(['Knowledge graph','Status','Resource'], [(visual(k)+html.escape(g['label']),badge(g['status']),link(g['source'],'Details',True)) for k,g in zip(['tess-w','stars4all','allsky','indi-allsky'],graphs['graphs'])])
+    graph_table = table(['Knowledge graph','Status','Resource'], [(visual(k)+html.escape(g['label']),badge(g['status']),link(g['source'],'Details',True) + ('<br>Operator report: 29 Dec 2026; not operational (not live)' if g['id']=='allsky' else '')) for k,g in zip(['tess-w','stars4all','allsky','indi-allsky'],graphs['graphs'])])
     content = {
         'releases': f'<p>Published ontology version: {html.escape(version)}</p><p>{link("https://doi.org/"+doi,"Release DOI")} · {link("https://doi.org/"+concept,"Concept DOI")} · {link(REPO+"/releases/tag/v"+version,"Release")} · {link("../index.html","RDF distributions and documentation")}</p>',
         'fairness': '<p>Monitoring snapshot at site build; assessments may refer to different releases. '+link(REPO+'/blob/main/FAIRNESS.md','Current source',True)+'</p><div class="evaluator-logos">'+visual('foops')+visual('ofaire')+'</div><div class="fairness-content">'+fairness_html+'</div>',

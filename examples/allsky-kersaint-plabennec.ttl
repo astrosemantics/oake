@@ -1,4 +1,4 @@
-# OAKE non-normative example: AllSky installation at Kergreach
+# OAKE non-normative example: AllSky installation in Kersaint-Plabennec
 #
 # This example uses external semantic resources only.
 #
@@ -43,12 +43,8 @@
 
 place:kergreach-observing-place
     a geo:Feature , dcterms:Location ;
-    rdfs:label "Kergreach observing place"@en ;
-    geo:hasGeometry place:kergreach-observing-place-geometry .
-
-place:kergreach-observing-place-geometry
-    a geo:Geometry ;
-    geo:asWKT "POINT (-4.398 48.498)"^^geo:wktLiteral .
+    rdfs:label "Shared observing site in Kersaint-Plabennec"@en ;
+    dcterms:spatial <https://w3id.org/astrosemantics/oake/examples/allsky/municipality> .
 
 
 # ---------------------------------------------------------------------------
@@ -57,7 +53,7 @@ place:kergreach-observing-place-geometry
 
 ex:allsky-kersaint-plabennec
     a sosa:System , s4syst:System , prov:Entity ;
-    rdfs:label "AllSky observing system at Kergreach"@en ;
+    rdfs:label "AllSky observing system in Kersaint-Plabennec"@en ;
     sosa:hasDeployment ex:allsky-deployment-2026 .
 
 # No machine_id is asserted here. If an Allsky Map identifier is later
@@ -72,9 +68,8 @@ ex:allsky-kersaint-plabennec
 
 ex:allsky-config-2026-09-05
     a sosa:System , s4syst:System , prov:Entity ;
-    rdfs:label "AllSky configuration from 2026-09-05"@en ;
+    rdfs:label "AllSky documented equipment configuration"@en ;
     prov:specializationOf ex:allsky-kersaint-plabennec ;
-    dcterms:date "2026-09-05"^^xsd:date ;
     s4syst:hasSubSystem ex:zwo-asi678mc , ex:raspberry-pi-5 ;
     dcterms:hasPart ex:fisheye-lens-2-5mm , ex:allsky-software .
 
@@ -97,7 +92,7 @@ ex:zwo-asi678mc
 
 ex:fisheye-lens-2-5mm
     a prov:Entity ;
-    rdfs:label "2.5 mm fisheye lens"@en .
+    rdfs:label "2.5 mm fisheye lens, f/1.2"@en .
 
 ex:raspberry-pi-5
     a saref:Device , s4syst:System , prov:Entity ;
@@ -116,9 +111,9 @@ ex:allsky-software
 
 ex:allsky-deployment-2026
     a sosa:Deployment ;
-    rdfs:label "Deployment of the AllSky system at Kergreach"@en ;
+    rdfs:label "Deployment of the AllSky system in Kersaint-Plabennec"@en ;
     sosa:deployedSystem ex:allsky-kersaint-plabennec ;
-    sosa:startTime "2026-09-05"^^xsd:date ;
+    dcterms:temporal "Late September 2026 (approximate)" ;
     dcterms:spatial place:kergreach-observing-place .
 
 
@@ -129,7 +124,6 @@ ex:allsky-deployment-2026
 ex:allsky-public-page
     a schema:WebPage ;
     schema:name "Kersaint-Plabennec AllSky" ;
-    schema:url <https://allsky.tail01e8e7.ts.net/allsky/> ;
     schema:about ex:allsky-kersaint-plabennec .
 
 # ---------------------------------------------------------------------------
@@ -160,7 +154,7 @@ ex:allsky-public-page
 
 ex:sky-observed-from-kergreach
     a sosa:FeatureOfInterest ;
-    rdfs:label "Sky observed from Kergreach"@en .
+    rdfs:label "Sky observed from Kersaint-Plabennec"@en .
 
 
 ex:sky-appearance
@@ -243,3 +237,6 @@ ex:allsky-image-20260914T065056Z
     rdfs:label "AllSky image acquired at 2026-09-14 06:50:56 UTC"@en ;
     dcterms:created "2026-09-14T06:50:56Z"^^xsd:dateTime ;
     prov:wasGeneratedBy ex:allsky-observation-20260914T065056Z .
+
+<https://w3id.org/astrosemantics/oake/examples/allsky/municipality>
+    a dcterms:Location ; rdfs:label "Kersaint-Plabennec, Finistère, Bretagne, France"@en .

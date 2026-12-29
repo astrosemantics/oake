@@ -1,1 +1,3 @@
-# Allsky Knowledge Graph
+# Allsky documentary knowledge graph
+
+Draft for issue #205. `kersaint-plabennec.ttl` is an operator-reported pilot, not a live feed or an official network dataset. Dates are approximate unless explicitly documented. The historical September 14 acquisition remains in the legacy example pending confirmation of its deployment context. The shared site and system identifiers reuse existing example identifiers; the TESS-W permanent deployment links to the same site. No coordinates, private images or contributor name are distributed. The Wikidata organization link is operator supplied. Publication and dataset licensing remain subject to review. Do not combine with legacy examples containing more precise location information without reviewing privacy first.
