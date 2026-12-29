@@ -67,17 +67,17 @@ Reviewed 2026-12-29 for OAKE v0.1.4; [internal audit](https://github.com/astrose
 
 | Criterion | Current score / question maximum | Classification | Review status | OAKE action / evidence | Upstream references |
 | --- | --- | --- | --- | --- | --- |
-| R1.3Q2 | 0/20 | Acknowledged evaluator limitation | Design discussion | Investigate genuine community membership; do not claim artificial affiliations. Hard-coded groups exclude astronomy groups; OAKE currently declares none. | [agroportal/fairness#52](https://github.com/agroportal/fairness/issues/52) — unknown · [EarthPortal/fairness#3](https://github.com/EarthPortal/fairness/issues/3) — unknown · [EarthPortal/ontoportal_web_ui#64](https://github.com/EarthPortal/ontoportal_web_ui/issues/64) — unknown · [ontoportal-astro/project-management#50](https://github.com/ontoportal-astro/project-management/issues/50) — unknown |
-| F4Q1, F4Q2 | F4Q1: 4/6; F4Q2: 0/10 | Acknowledged evaluator limitation | Upstream design discussion | Verify catalogue matching and actual registrations. Shared catalogue configuration concern; exact OAKE impact unverified. | [agroportal/fairness#54](https://github.com/agroportal/fairness/issues/54) — unknown · [agroportal/fairness#56](https://github.com/agroportal/fairness/issues/56) — unknown · [ontoportal/ontoportal_web_ui#90](https://github.com/ontoportal/ontoportal_web_ui/issues/90) — unknown · [ontoportal-astro/project-management#57](https://github.com/ontoportal-astro/project-management/issues/57) — unknown |
+| R1.3Q2 | 0/20 | Acknowledged evaluator limitation | Design discussion | Investigate genuine community membership; do not claim artificial affiliations. Hard-coded groups exclude astronomy groups; OAKE currently declares none. | [agroportal/fairness#52](https://github.com/agroportal/fairness/issues/52) — open · [EarthPortal/fairness#3](https://github.com/EarthPortal/fairness/issues/3) — open · [EarthPortal/ontoportal_web_ui#64](https://github.com/EarthPortal/ontoportal_web_ui/issues/64) — open · [ontoportal-astro/project-management#50](https://github.com/ontoportal-astro/project-management/issues/50) — open |
+| F4Q1, F4Q2 | F4Q1: 4/6; F4Q2: 0/10 | Acknowledged evaluator limitation | Upstream design discussion | Verify catalogue matching and actual registrations. Shared catalogue configuration concern; exact OAKE impact unverified. | [agroportal/fairness#54](https://github.com/agroportal/fairness/issues/54) — open · [agroportal/fairness#56](https://github.com/agroportal/fairness/issues/56) — open · [ontoportal/ontoportal_web_ui#90](https://github.com/ontoportal/ontoportal_web_ui/issues/90) — open · [ontoportal-astro/project-management#57](https://github.com/ontoportal-astro/project-management/issues/57) — open |
 | R1.3Q1 | 0/10 | Ontology improvement opportunity | Open | Document demonstrated external use and formal endorsement only.  | — |
-| A1Q3 | 18/24 | Evaluator limitation and suspected discrepancy | Reported | Maintain content negotiation; defer additional formats pending investigation. Scale and redirect handling concerns; deployed implementation unverified. | [agroportal/fairness#48](https://github.com/agroportal/fairness/issues/48) — unknown |
+| A1Q3 | 18/24 | Evaluator limitation and suspected discrepancy | Reported | Maintain content negotiation; defer additional formats pending investigation. Scale and redirect handling concerns; deployed implementation unverified. | [agroportal/fairness#48](https://github.com/agroportal/fairness/issues/48) — open |
 | I2Q1 | 0/5 | Potential methodological limitation | To investigate | Retain selective reuse; do not add imports solely for scoring.  | — |
-| I1Q5 | 0/4 | Acknowledged evaluator limitation | Improvement acknowledged | Verify metadata extraction; retain semantically correct format relations. Both reports concern inverse format properties. | [agroportal/fairness#49](https://github.com/agroportal/fairness/issues/49) — unknown · [EarthPortal/fairness#5](https://github.com/EarthPortal/fairness/issues/5) — unknown |
-| I2Q7 | 3.25/5 | Intentional evaluator design limitation | Rationale clarified; URI concern unresolved | Retain relevant metadata vocabularies. 3.75/5 ceiling intentional in reviewed configuration; #58 closed after clarification, not demonstrated fix. | [agroportal/fairness#7](https://github.com/agroportal/fairness/issues/7) — unknown · [agroportal/fairness#58](https://github.com/agroportal/fairness/issues/58) — unknown |
-| R1.2Q2 | 4/6 | Context-dependent methodological limitation | Reported | Do not declare fictitious invalidation.  | [EarthPortal/ontoportal_web_ui#68](https://github.com/EarthPortal/ontoportal_web_ui/issues/68) — unknown |
-| R1.2Q8 | 0/2 | Context-dependent methodological limitation | Backlog | Document actual funding status; no fictitious funder.  | [agroportal/fairness#60](https://github.com/agroportal/fairness/issues/60) — unknown |
+| I1Q5 | 0/4 | Acknowledged evaluator limitation | Improvement acknowledged | Verify metadata extraction; retain semantically correct format relations. Both reports concern inverse format properties. | [agroportal/fairness#49](https://github.com/agroportal/fairness/issues/49) — open · [EarthPortal/fairness#5](https://github.com/EarthPortal/fairness/issues/5) — open |
+| I2Q7 | 3.25/5 | Intentional evaluator design limitation | Rationale clarified; URI concern unresolved | Retain relevant metadata vocabularies. 3.75/5 ceiling intentional in reviewed configuration; #58 closed after clarification, not demonstrated fix. | [agroportal/fairness#7](https://github.com/agroportal/fairness/issues/7) — open · [agroportal/fairness#58](https://github.com/agroportal/fairness/issues/58) — closed |
+| R1.2Q2 | 4/6 | Context-dependent methodological limitation | Reported | Do not declare fictitious invalidation.  | [EarthPortal/ontoportal_web_ui#68](https://github.com/EarthPortal/ontoportal_web_ui/issues/68) — open |
+| R1.2Q8 | 0/2 | Context-dependent methodological limitation | Backlog | Document actual funding status; no fictitious funder.  | [agroportal/fairness#60](https://github.com/agroportal/fairness/issues/60) — open |
 | R1Q2 | 2/3 | Context-dependent metadata gap | To investigate | Review obsolete-parent metadata only if applicable. Distinct from R1 aggregation discrepancy. | — |
-| R1 | — | Suspected aggregation error | Reported | Preserve official maxima and investigate aggregation. R1 score 7, portal maximum 5, assessable question maxima 8 in reviewed response. | [agroportal/fairness#61](https://github.com/agroportal/fairness/issues/61) — unknown |
+| R1 | — | Suspected aggregation error | Reported | Preserve official maxima and investigate aggregation. R1 score 7, portal maximum 5, assessable question maxima 8 in reviewed response. | [agroportal/fairness#61](https://github.com/agroportal/fairness/issues/61) — open |
 
 ### Upstream issue monitoring
 
@@ -87,22 +87,22 @@ GitHub states are observations, not proof of a fix. Last observed change is the 
 
 | Issue | GitHub state | API updated at | Observed change | Collection |
 | --- | --- | --- | --- | --- |
-| [agroportal/fairness#52](https://github.com/agroportal/fairness/issues/52) | unknown | — | — | not collected |
-| [EarthPortal/fairness#3](https://github.com/EarthPortal/fairness/issues/3) | unknown | — | — | not collected |
-| [EarthPortal/ontoportal_web_ui#64](https://github.com/EarthPortal/ontoportal_web_ui/issues/64) | unknown | — | — | not collected |
-| [ontoportal-astro/project-management#50](https://github.com/ontoportal-astro/project-management/issues/50) | unknown | — | — | not collected |
-| [agroportal/fairness#54](https://github.com/agroportal/fairness/issues/54) | unknown | — | — | not collected |
-| [agroportal/fairness#56](https://github.com/agroportal/fairness/issues/56) | unknown | — | — | not collected |
-| [ontoportal/ontoportal_web_ui#90](https://github.com/ontoportal/ontoportal_web_ui/issues/90) | unknown | — | — | not collected |
-| [ontoportal-astro/project-management#57](https://github.com/ontoportal-astro/project-management/issues/57) | unknown | — | — | not collected |
-| [agroportal/fairness#48](https://github.com/agroportal/fairness/issues/48) | unknown | — | — | not collected |
-| [agroportal/fairness#49](https://github.com/agroportal/fairness/issues/49) | unknown | — | — | not collected |
-| [EarthPortal/fairness#5](https://github.com/EarthPortal/fairness/issues/5) | unknown | — | — | not collected |
-| [agroportal/fairness#7](https://github.com/agroportal/fairness/issues/7) | unknown | — | — | not collected |
-| [agroportal/fairness#58](https://github.com/agroportal/fairness/issues/58) | unknown | — | — | not collected |
-| [EarthPortal/ontoportal_web_ui#68](https://github.com/EarthPortal/ontoportal_web_ui/issues/68) | unknown | — | — | not collected |
-| [agroportal/fairness#60](https://github.com/agroportal/fairness/issues/60) | unknown | — | — | not collected |
-| [agroportal/fairness#61](https://github.com/agroportal/fairness/issues/61) | unknown | — | — | not collected |
+| [agroportal/fairness#52](https://github.com/agroportal/fairness/issues/52) | open | 2026-07-01T18:18:14Z | 2026-12-29T23:23:07.729002+00:00 | available |
+| [EarthPortal/fairness#3](https://github.com/EarthPortal/fairness/issues/3) | open | 2026-10-13T05:44:37Z | 2026-12-29T23:23:07.729002+00:00 | available |
+| [EarthPortal/ontoportal_web_ui#64](https://github.com/EarthPortal/ontoportal_web_ui/issues/64) | open | 2026-12-19T13:47:43Z | 2026-12-29T23:23:07.729002+00:00 | available |
+| [ontoportal-astro/project-management#50](https://github.com/ontoportal-astro/project-management/issues/50) | open | 2026-10-01T07:09:36Z | 2026-12-29T23:23:07.729002+00:00 | available |
+| [agroportal/fairness#54](https://github.com/agroportal/fairness/issues/54) | open | 2026-10-12T14:37:51Z | 2026-12-29T23:23:07.729002+00:00 | available |
+| [agroportal/fairness#56](https://github.com/agroportal/fairness/issues/56) | open | 2026-12-19T14:09:37Z | 2026-12-29T23:23:07.729002+00:00 | available |
+| [ontoportal/ontoportal_web_ui#90](https://github.com/ontoportal/ontoportal_web_ui/issues/90) | open | 2026-10-01T20:21:30Z | 2026-12-29T23:23:07.729002+00:00 | available |
+| [ontoportal-astro/project-management#57](https://github.com/ontoportal-astro/project-management/issues/57) | open | 2026-10-01T08:05:24Z | 2026-12-29T23:23:07.729002+00:00 | available |
+| [agroportal/fairness#48](https://github.com/agroportal/fairness/issues/48) | open | 2026-12-17T18:16:18Z | 2026-12-29T23:23:07.729002+00:00 | available |
+| [agroportal/fairness#49](https://github.com/agroportal/fairness/issues/49) | open | 2026-12-19T14:06:58Z | 2026-12-29T23:23:07.729002+00:00 | available |
+| [EarthPortal/fairness#5](https://github.com/EarthPortal/fairness/issues/5) | open | 2026-09-24T15:43:22Z | 2026-12-29T23:23:07.729002+00:00 | available |
+| [agroportal/fairness#7](https://github.com/agroportal/fairness/issues/7) | open | 2021-10-21T10:32:53Z | 2026-12-29T23:23:07.729002+00:00 | available |
+| [agroportal/fairness#58](https://github.com/agroportal/fairness/issues/58) | closed | 2026-12-19T16:33:16Z | 2026-12-29T23:23:07.729002+00:00 | available |
+| [EarthPortal/ontoportal_web_ui#68](https://github.com/EarthPortal/ontoportal_web_ui/issues/68) | open | 2026-09-24T15:59:23Z | 2026-12-29T23:23:07.729002+00:00 | available |
+| [agroportal/fairness#60](https://github.com/agroportal/fairness/issues/60) | open | 2026-12-29T22:43:18Z | 2026-12-29T23:23:07.729002+00:00 | available |
+| [agroportal/fairness#61](https://github.com/agroportal/fairness/issues/61) | open | 2026-12-29T22:46:26Z | 2026-12-29T23:23:07.729002+00:00 | available |
 
 ### Aggregate consistency
 
