@@ -172,6 +172,12 @@ class TestWidocoDiscovery(unittest.TestCase):
             self.assertEqual(locales['fr']['docs'], 'Documentation')
             self.assertTrue(all(set(v) == set(locales['en']) for v in locales.values()))
             self.assertEqual(text.count('data-doc='), 11)
+            self.assertLess(text.index('class="language-picker"'), text.index('<header>'))
+            self.assertIn('class="acronym">OAKE</div>', text)
+            self.assertIn('class="card quick-access"', text)
+            for filename, mime in DISTRIBUTIONS:
+                self.assertIn(f'>{Path(filename).suffix}</a>', text)
+                self.assertIn(f'title="{filename} — {mime}"', text)
             self.assertTrue((output / 'assets/homepage.js').is_file())
             self.assertIn('data-i18n="development"', text)
             quality = json.loads((output / 'ecosystem/quality.json').read_text())

@@ -8,7 +8,7 @@
     document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
     document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = locales[lang][el.dataset.i18n]; });
     document.querySelectorAll('[data-doc]').forEach(el => { el.hidden = el.dataset.doc !== lang; });
-    document.title = locales[lang].title;
+    document.title = locales[lang].title + " (OAKE)";
   }
   let lang = 'en';
   try { lang = localStorage.getItem('oake-home-language') || 'en'; } catch (_) {}
