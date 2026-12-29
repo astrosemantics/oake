@@ -36,6 +36,11 @@ class PortalTests(unittest.TestCase):
             self.assertIn('Pending', footer)
             graphs = json.loads((root/'ecosystem/graphs.json').read_text())['graphs']
             self.assertTrue(all(not g['live_monitoring'] for g in graphs))
+            self.assertEqual(sum(g['status']=='documentary development pilot' for g in graphs), 2)
+            allsky = next(g for g in graphs if g['id']=='allsky')
+            self.assertEqual(allsky['location_precision'], 'municipality')
+            self.assertIsNone(allsky['last_retrieval'])
+            self.assertIn('not operational (not live)', (root/'ecosystem/graphs.html').read_text())
 
     def test_dashboard_content(self):
         with tempfile.TemporaryDirectory() as tmp:

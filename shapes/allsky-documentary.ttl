@@ -1,0 +1,19 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+@prefix schema: <https://schema.org/> .
+@prefix ex: <https://w3id.org/astrosemantics/oake/examples/allsky/> .
+ex:DocumentaryDeploymentShape a sh:NodeShape ; sh:targetClass sosa:Deployment ;
+ sh:property [ sh:path sosa:deployedSystem ; sh:minCount 1 ; sh:maxCount 1 ; sh:class sosa:System ] ;
+ sh:property [ sh:path dct:temporal ; sh:minCount 1 ] ;
+ sh:property [ sh:path prov:wasDerivedFrom ; sh:minCount 1 ; sh:class prov:Entity ] .
+ex:PublicSiteShape a sh:NodeShape ; sh:targetNode <https://w3id.org/astrosemantics/oake/examples/place/kergreach-observing-place> ;
+ sh:property [ sh:path dct:spatial ; sh:minCount 1 ; sh:maxCount 1 ; sh:class schema:AdministrativeArea ] .
+ex:NoPreciseLocationShape a sh:NodeShape ;
+ sh:targetSubjectsOf geo:hasGeometry, geo:asWKT, schema:latitude, schema:longitude ;
+ sh:property [ sh:path geo:hasGeometry ; sh:maxCount 0 ] ;
+ sh:property [ sh:path geo:asWKT ; sh:maxCount 0 ] ;
+ sh:property [ sh:path schema:latitude ; sh:maxCount 0 ] ;
+ sh:property [ sh:path schema:longitude ; sh:maxCount 0 ] .
