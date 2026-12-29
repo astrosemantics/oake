@@ -3,6 +3,8 @@ import html
 import json
 import shutil
 import mistune
+from portal_icons import icon
+from semantic_quality import render
 from pathlib import Path
 
 BASE = 'https://astrosemantics.github.io/oake/'
@@ -81,7 +83,7 @@ def write_dashboards(output, version, doi, concept):
         'fairness': '<p>Monitoring snapshot at site build; assessments may refer to different releases. '+link(REPO+'/blob/main/FAIRNESS.md','Current source',True)+'</p><div class="evaluator-logos">'+visual('foops')+visual('ofaire')+'</div><div class="fairness-content">'+fairness_html+'</div>',
         'registries': '<p>Declared catalogue status; not a live verification. Pending requests are not confirmed registrations.</p>'+catalogue_table+'<p>'+link('catalogues.json','Machine-readable catalogue registry (JSON)')+'</p>',
         'graphs': '<p>Development resources may be newer than the published ontology. No live collection or publication of network data.</p>'+graph_table+'<p>'+link('graphs.json','Machine-readable graph registry (JSON)')+'</p>',
-        'quality': '<p>Detailed dashboard planned. Existing evidence: '+link(REPO+'/actions','CI checks')+' · '+link(REPO+'/blob/main/docs/audits/v0.2.0-cq-coverage.md','Development CQ coverage')+'</p>'}
+        'quality': render(ROOT, output, folder, version, table, link)}
     shutil.copyfile(ROOT / 'assets/logos/README.md', assets / 'logos-attribution.md')
     shutil.copyfile(ROOT / 'assets/logos/manifest.json', assets / 'logos-manifest.json')
     for slug in ('fairness', 'registries', 'graphs'):
@@ -91,5 +93,5 @@ def write_dashboards(output, version, doi, concept):
         url = BASE+'ecosystem/'+slug+'.html'
         parts.append({'@type':'WebPage','name':title,'url':url})
         (folder/(slug+'.html')).write_text(f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{html.escape(title)} — OAKE</title><link rel="canonical" href="{url}"><link rel="stylesheet" href="../assets/portal.css"></head><body><main><header><p>{link("../index.html","OAKE home")}</p><h1>{html.escape(title)}</h1></header><section class="card dashboard-card">{content[slug]}</section></main></body></html>', encoding='utf-8')
-    parts.extend({'@type':'DataDownload','name':name,'contentUrl':BASE+'ecosystem/'+filename,'encodingFormat':'application/json'} for name,filename in [('Catalogue registry','catalogues.json'),('Graph registry','graphs.json')])
-    return ''.join('<li>'+link('ecosystem/'+slug+'.html',title,True)+'</li>' for slug,title in DASHBOARDS), footer, parts
+    parts.extend({'@type':'DataDownload','name':name,'contentUrl':BASE+'ecosystem/'+filename,'encodingFormat':'application/json'} for name,filename in [('Catalogue registry','catalogues.json'),('Graph registry','graphs.json'),('Semantic quality snapshot','quality.json')])
+    return ''.join('<li>'+link('ecosystem/'+slug+'.html',title,True).replace('>'+html.escape(title), '>'+icon(slug)+html.escape(title), 1)+'</li>' for slug,title in DASHBOARDS), footer, parts

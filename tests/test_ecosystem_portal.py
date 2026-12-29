@@ -16,8 +16,13 @@ class PortalTests(unittest.TestCase):
                 self.assertIn(f'ecosystem/{slug}.html', links)
                 self.assertIn('../assets/portal.css', (root/'ecosystem'/f'{slug}.html').read_text())
             self.assertFalse((root/'ecosystem/index.html').exists())
-            self.assertEqual(len(parts), 7)
+            self.assertEqual(len(parts), 8)
             self.assertTrue((root/'assets/portal.css').is_file())
+            quality = json.loads((root/'ecosystem/quality.json').read_text())
+            self.assertIsNone(quality['published'])
+            self.assertEqual(sum(map(len, quality['development_cq_checkpoint']['status'].values())), 50)
+            self.assertTrue(all(v is None for v in quality['validation'].values()))
+            self.assertEqual(links.count('class="portal-icon"'), 5)
     def test_pending_not_registered(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

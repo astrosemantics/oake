@@ -1,0 +1,3 @@
+# Semantic quality dashboard
+
+Generated during the existing WIDOCO site build. `ecosystem/quality.json` records the release distribution and checkout source separately, including SHA-256 of each Turtle file. Counts are explicit RDF triples (not inferred axioms), and named OAKE-owned terms explicitly typed as OWL classes or properties. Language coverage counts terms with at least one non-empty label or SKOS definition in each language, not translation correctness. CQ counts come from the dated v0.2.0 audit checkpoint, not a new execution or release acceptance. Validation results are null until version-bound evidence is collected. Historical trends and automatic CI result ingestion are future work. No new dependencies or workflows are required for the current snapshot.
