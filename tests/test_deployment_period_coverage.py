@@ -36,9 +36,10 @@ class DeploymentCoverage(unittest.TestCase):
                 for row in rows:
                     self.assertEqual(row.period is not None, enriched)
                     self.assertEqual(row.start, graph.value(row.deployment, SOSA.startTime))
-                    self.assertEqual(row.start.datatype, XSD.date)
+                    if row.start is not None:
+                        self.assertEqual(row.start.datatype, XSD.date)
                     self.assertIsNone(row.end)
-                    self.assertEqual(str(row.coverage), "start-only")
+                    self.assertEqual(str(row.coverage), "start-only" if row.start is not None else "neither")
 
     def test_bounded_examples_preserve_timestamps(self):
         rows = list(load("allsky-deployments").query(QUERY))

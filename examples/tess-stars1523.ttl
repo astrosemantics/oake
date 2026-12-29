@@ -67,18 +67,14 @@ ex:stars1523
 
 place:kergreach-observing-place
     a geo:Feature , dcterms:Location ;
-    rdfs:label "Kergreach observing place"@en ;
-    geo:hasGeometry place:kergreach-observing-place-geometry .
-
-place:kergreach-observing-place-geometry
-    a geo:Geometry ;
-    geo:asWKT "POINT (-4.398 48.498)"^^geo:wktLiteral .
+    rdfs:label "Shared observing site in Kersaint-Plabennec"@en ;
+    dcterms:spatial <https://w3id.org/astrosemantics/oake/examples/allsky/municipality> .
 
 ex:stars1523-deployment-2025
     a sosa:Deployment ;
-    rdfs:label "Deployment of stars1523 at Kergreach"@en ;
+    rdfs:label "Deployment of stars1523 in Kersaint-Plabennec"@en ;
     sosa:deployedSystem ex:stars1523 ;
-    sosa:startTime "2025-12-01"^^xsd:date ;
+    sosa:startTime "2026-02-26"^^xsd:date ;
     dcterms:spatial place:kergreach-observing-place .
 
 
@@ -185,3 +181,6 @@ ex:stars1523-rdf-record-20260913T000132
     dcterms:references ex:obs-stars1523-20260913T000132-mag ,
         ex:obs-stars1523-20260913T000132-tamb ,
         ex:obs-stars1523-20260913T000132-tsky .
+
+<https://w3id.org/astrosemantics/oake/examples/allsky/municipality>
+    a dcterms:Location ; rdfs:label "Kersaint-Plabennec, Finistère, Bretagne, France"@en .

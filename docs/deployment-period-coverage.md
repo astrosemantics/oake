@@ -21,8 +21,10 @@ and run it again. The second run also returns the interval IRIs.
 
 | Deployment | Start | End | Coverage on both runs |
 | --- | --- | --- | --- |
-| stars1523-deployment-2025 | 2025-12-01 | unbound | start-only |
-| allsky-deployment-2026 | 2026-09-05 | unbound | start-only |
+| stars1523-deployment-2025 | 2026-02-26 | unbound | start-only |
+| allsky-deployment-2026 | unbound | unbound | neither |
+
+The Allsky start is described as late September 2026 (approximate); the query intentionally does not convert it to an exact date.
 
 The [fictional deployment history](../examples/allsky-deployments.ttl)
 provides two examples of `both`. The [tests](../tests/test_deployment_period_coverage.py)

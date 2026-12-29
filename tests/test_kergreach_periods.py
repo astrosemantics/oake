@@ -13,8 +13,8 @@ SKY = Namespace(BASE + "allsky/")
 TIME = Namespace("http://www.w3.org/2006/time#")
 SOSA = Namespace("http://www.w3.org/ns/sosa/")
 EXPECTED = [
-    (TESS.stars1523, TESS["stars1523-deployment-2025"], "2025-12-01"),
-    (SKY["allsky-kersaint-plabennec"], SKY["allsky-deployment-2026"], "2026-09-05"),
+    (TESS.stars1523, TESS["stars1523-deployment-2025"], "2026-02-26"),
+    (SKY["allsky-kersaint-plabennec"], SKY["allsky-deployment-2026"], None),
 ]
 
 
@@ -40,9 +40,9 @@ class KergreachPeriods(unittest.TestCase):
                 starts.add(start)
                 self.assertIn((interval, RDF.type, TIME.Interval), g)
                 self.assertIn((start, RDF.type, TIME.Instant), g)
-                source, = self.sources.objects(deployment, SOSA.startTime)
-                self.assertEqual(source, Literal(day, datatype=XSD.date))
-                self.assertEqual(list(g.objects(start, TIME.inXSDDate)), [source])
+                source = self.sources.value(deployment, SOSA.startTime)
+                self.assertEqual(source, Literal(day, datatype=XSD.date) if day else None)
+                self.assertEqual(list(g.objects(start, TIME.inXSDDate)), [source] if day else [])
                 self.assertNotIn((start, TIME.inXSDDateTimeStamp, None), g)
                 self.assertNotIn((start, TIME.inXSDDateTime, None), g)
                 self.assertNotIn((interval, TIME.hasEnd, None), g)
@@ -55,5 +55,5 @@ class KergreachPeriods(unittest.TestCase):
         graph = self.sources + self.periods
         self.assertEqual(
             [tuple(row) for row in graph.query(query)],
-            [(s, d, Literal(day, datatype=XSD.date)) for s, d, day in EXPECTED],
+            [(s, d, Literal(day, datatype=XSD.date)) for s, d, day in EXPECTED if day],
         )

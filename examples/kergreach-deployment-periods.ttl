@@ -12,12 +12,11 @@ tess:stars1523-period-2025 a time:Interval ;
     time:hasBeginning tess:stars1523-start-2025 .
 
 tess:stars1523-start-2025 a time:Instant ;
-    time:inXSDDate "2025-12-01"^^xsd:date .
+    time:inXSDDate "2026-02-26"^^xsd:date .
 
 sky:allsky-deployment-2026 time:hasTime sky:allsky-period-2026 .
 
 sky:allsky-period-2026 a time:Interval ;
     time:hasBeginning sky:allsky-start-2026 .
 
-sky:allsky-start-2026 a time:Instant ;
-    time:inXSDDate "2026-09-05"^^xsd:date .
+sky:allsky-start-2026 a time:Instant . # Exact date unknown; see dcterms:temporal in source.

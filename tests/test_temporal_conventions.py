@@ -73,7 +73,7 @@ class TemporalConventions(unittest.TestCase):
             with self.subTest(fixture=fixture):
                 graph = example(fixture)
                 starts = list(graph.objects(None, SOSA.startTime))
-                self.assertTrue(starts)
+                self.assertEqual(len(starts), 1 if fixture == "tess-stars1523" else 0)
                 for start in starts:
                     self.assertEqual(start.datatype, XSD.date)
                 results = list(graph.objects(None, SOSA.resultTime))
