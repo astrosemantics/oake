@@ -31,3 +31,13 @@ class PortalTests(unittest.TestCase):
             self.assertIn('Pending', footer)
             graphs = json.loads((root/'ecosystem/graphs.json').read_text())['graphs']
             self.assertTrue(all(not g['live_monitoring'] for g in graphs))
+
+    def test_dashboard_content(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            links, _, _ = write_dashboards(root, '0.1.4', '10.1/release', '10.1/concept')
+            self.assertEqual(links.count('target="_blank"'), 5)
+            for page in ['registries','graphs','fairness']:
+                self.assertIn('<table>', (root/'ecosystem'/f'{page}.html').read_text())
+            self.assertTrue((root/'assets/fairness/foops-score.svg').is_file())
+            self.assertFalse((root/'assets/logos').exists())
