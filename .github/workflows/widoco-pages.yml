@@ -151,6 +151,7 @@ jobs:
     permissions:
       contents: read
       pages: read
+      actions: read
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
@@ -178,7 +179,13 @@ jobs:
           curl --fail --location --retry 3 'https://github.com/dgarijo/Widoco/releases/download/v1.4.26/widoco-1.4.26-jar-with-dependencies_JDK-17.jar' -o "$RUNNER_TEMP/widoco.jar"
           jar uf "$RUNNER_TEMP/widoco.jar" -C scripts/widoco/i18n lode -C scripts/widoco/i18n widoco
           java -jar "$RUNNER_TEMP/widoco.jar" --version
+      - name: Retrieve retained semantic quality evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/collect_quality_evidence.py
       - name: Build and verify the multilingual documentation
+        env:
+          OAKE_RELEASE_SHA: ${{ needs.readiness.outputs.tag_sha }}
         run: python scripts/widoco/build-widoco.py --jar "$RUNNER_TEMP/widoco.jar" --output _site
       - name: Build and verify versioned RDF distributions
         run: python scripts/widoco/publish-rdf-versions.py

@@ -42,12 +42,14 @@ jobs:
           java -jar robot.jar --version
 
       - name: Validate core OWL 2 DL profile
+        id: owl_2_dl
         run: |
           java -jar robot.jar validate-profile \
             --input dist/oake-core.ttl \
             --profile DL
 
       - name: Check core consistency with HermiT
+        id: hermit
         run: |
           java -Xmx4G -jar robot.jar reason \
             --input dist/oake-core.ttl \
@@ -55,4 +57,21 @@ jobs:
             --output /tmp/oake-core-reasoned.owl
 
       - name: Check named classes in reasoned core
+        id: named_classes
         run: python scripts/check_reasoned_core.py dist/oake-core.ttl /tmp/oake-core-reasoned.owl
+
+      - name: Record semantic quality evidence
+        if: ${{ always() }}
+        env:
+          CHECK_OWL_2_DL: ${{ steps.owl_2_dl.outcome }}
+          CHECK_HERMIT: ${{ steps.hermit.outcome }}
+          CHECK_NAMED_CLASSES: ${{ steps.named_classes.outcome }}
+        run: python scripts/record_quality.py owl-validation
+      - name: Upload semantic quality evidence
+        if: ${{ always() }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: semantic-quality-owl-validation
+          path: quality-report.json
+          if-no-files-found: error
+          retention-days: 90
