@@ -8,10 +8,8 @@
 # Dates mirror sosa:startTime. Neither source specifies an end.
 tess:stars1523-deployment-2025 time:hasTime tess:stars1523-period-2025 .
 
-tess:stars1523-period-2025 a time:Interval ;
-    time:hasBeginning tess:stars1523-start-2025 .
+sky:allsky-period-2026 a time:Interval .
 
-tess:stars1523-start-2025 a time:Instant ;
     time:inXSDDate "2026-02-26"^^xsd:date .
 
 sky:allsky-deployment-2026 time:hasTime sky:allsky-period-2026 .
