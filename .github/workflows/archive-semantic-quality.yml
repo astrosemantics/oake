@@ -1,0 +1,48 @@
+name: Archive semantic quality evidence
+on:
+  workflow_run:
+    workflows: [Quality checks, OWL validation]
+    types: [completed]
+    branches: [main]
+  schedule:
+    - cron: '25 3 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: semantic-quality-archive
+  cancel-in-progress: false
+jobs:
+  archive:
+    if: github.repository == 'astrosemantics/oake' && github.ref == 'refs/heads/main' && (github.event_name != 'workflow_run' || github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - name: Merge retained evidence with durable archive
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/collect_quality_evidence.py --output "$RUNNER_TEMP/history.json"
+      - name: Commit archive without changing main
+        shell: bash
+        run: |
+          set -euo pipefail
+          ref=refs/heads/automation/semantic-quality-history
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          parent=()
+          if git ls-remote --exit-code --heads origin "$ref"; then
+            git fetch --no-tags origin "$ref"
+            parent=(-p "$(git rev-parse FETCH_HEAD)")
+            if git show FETCH_HEAD:history.json | cmp -s - "$RUNNER_TEMP/history.json"; then
+              exit 0
+            fi
+          else
+            status=$?
+            test "$status" -eq 2
+          fi
+          blob=$(git hash-object -w "$RUNNER_TEMP/history.json")
+          tree=$(printf '100644 blob %s\thistory.json\n' "$blob" | git mktree)
+          commit=$(git commit-tree "$tree" "${parent[@]}" -m 'Archive semantic quality evidence')
+          git push origin "$commit:$ref"
