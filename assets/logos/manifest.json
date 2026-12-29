@@ -1,0 +1,62 @@
+{
+  "lov": {
+    "file": "lov.webp",
+    "source": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRvLDcM167uohhUgdFOFQiGFMZayNlPFwTtjdluDmpqZQ&s=10",
+    "publication_approved": false
+  },
+  "ontoportal-astro": {
+    "file": "ontoportal-astro.svg",
+    "source": "https://ontoportal-astro.eu/assets/logo-astro-80x57-753cce2140ec966ddfcb4a63de120689d33d09b740d50135b2e278639d69cb68.svg",
+    "publication_approved": false
+  },
+  "fairsharing": {
+    "file": "fairsharing.svg",
+    "source": "https://fairsharing.org/assets/fairsharing-logo.svg",
+    "publication_approved": false
+  },
+  "bartoc": {
+    "file": "bartoc.svg",
+    "source": "https://commons.wikimedia.org/wiki/File:BARTOC_Logo.svg",
+    "publication_approved": false
+  },
+  "schemascope": {
+    "file": "schemascope.webp",
+    "source": "https://www.schemascope.org/assets/brand/logo-horizontal.png",
+    "publication_approved": false
+  },
+  "bioregistry": {
+    "file": "bioregistry.webp",
+    "source": "https://github.com/biopragmatics/bioregistry/raw/main/docs/source/logo.png",
+    "publication_approved": false
+  },
+  "foops": {
+    "file": "foops.webp",
+    "source": "https://foops.linkeddata.es/assets/foopsLogo.png",
+    "publication_approved": false
+  },
+  "ofaire": {
+    "file": "ofaire.webp",
+    "source": null,
+    "publication_approved": false
+  },
+  "stars4all": {
+    "file": "stars4all.webp",
+    "source": "https://foundation.stars4all.eu/wp-content/uploads/2024/06/stars4all-2-248x300.png",
+    "publication_approved": false
+  },
+  "tess-w": {
+    "file": "tess-w.webp",
+    "source": "https://guaix.fis.ucm.es/sites/guaix.fis.ucm.es.tess/files/images/tess-w.png",
+    "publication_approved": false
+  },
+  "allsky": {
+    "file": "allsky.webp",
+    "source": "https://github.com/AllskyTeam/allsky/blob/master/html/logo-alt.png",
+    "publication_approved": false
+  },
+  "indi-allsky": {
+    "file": "indi-allsky.svg",
+    "source": "https://github.com/aaronwmorris/indi-allsky/blob/main/content/logo_inkscape.svg",
+    "publication_approved": false
+  }
+}
