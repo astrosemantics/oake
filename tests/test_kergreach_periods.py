@@ -35,20 +35,23 @@ class KergreachPeriods(unittest.TestCase):
             with self.subTest(deployment=deployment):
                 self.assertIn((deployment, SOSA.deployedSystem, system), self.sources)
                 interval, = g.objects(deployment, TIME.hasTime)
-                start, = g.objects(interval, TIME.hasBeginning)
                 intervals.add(interval)
-                starts.add(start)
                 self.assertIn((interval, RDF.type, TIME.Interval), g)
-                self.assertIn((start, RDF.type, TIME.Instant), g)
                 source = self.sources.value(deployment, SOSA.startTime)
                 self.assertEqual(source, Literal(day, datatype=XSD.date) if day else None)
-                self.assertEqual(list(g.objects(start, TIME.inXSDDate)), [source] if day else [])
-                self.assertNotIn((start, TIME.inXSDDateTimeStamp, None), g)
-                self.assertNotIn((start, TIME.inXSDDateTime, None), g)
+                if day is None:
+                    self.assertEqual(list(g.objects(interval, TIME.hasBeginning)), [])
+                else:
+                    start, = g.objects(interval, TIME.hasBeginning)
+                    starts.add(start)
+                    self.assertIn((start, RDF.type, TIME.Instant), g)
+                    self.assertEqual(list(g.objects(start, TIME.inXSDDate)), [source])
+                    self.assertNotIn((start, TIME.inXSDDateTimeStamp, None), g)
+                    self.assertNotIn((start, TIME.inXSDDateTime, None), g)
                 self.assertNotIn((interval, TIME.hasEnd, None), g)
                 self.assertNotIn((deployment, SOSA.endTime, None), self.sources + g)
         self.assertEqual(len(intervals), 2)
-        self.assertEqual(len(starts), 2)
+        self.assertEqual(len(starts), 1)
 
     def test_query_joins_both_sources(self):
         query = (ROOT / "queries/kergreach-deployment-starts.rq").read_text(encoding="utf-8")
