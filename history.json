@@ -243,5 +243,40 @@
       "distributions": "success",
       "regression_tests": "success"
     }
+  },
+  {
+    "schema_version": 1,
+    "workflow": "owl-validation",
+    "version": "0.1.4",
+    "commit": "431dda8e6bdaad96ecb368556befe44a64f90a0a",
+    "run_id": "52636560461",
+    "attempt": "1",
+    "observed_at": "2026-12-29T23:26:13.127251+00:00",
+    "source_sha256": "21ff426fc4ed455695890cafa025168aaec109bc493444953608a530e6496940",
+    "distribution_sha256": "859bad853f00c2e0ecb67ef14026a8231a8184dc3563840339485c98a69aef66",
+    "core_sha256": "cf1df278aaa6a62c67238d4c45e3a8b0638f2fe0d3cd490e7cb09eb91d906409",
+    "checks": {
+      "hermit": "success",
+      "owl_2_dl": "success",
+      "named_classes": "success"
+    }
+  },
+  {
+    "schema_version": 1,
+    "workflow": "quality-checks",
+    "version": "0.1.4",
+    "commit": "431dda8e6bdaad96ecb368556befe44a64f90a0a",
+    "run_id": "52636560281",
+    "attempt": "1",
+    "observed_at": "2026-12-29T23:26:24.347897+00:00",
+    "source_sha256": "21ff426fc4ed455695890cafa025168aaec109bc493444953608a530e6496940",
+    "distribution_sha256": "859bad853f00c2e0ecb67ef14026a8231a8184dc3563840339485c98a69aef66",
+    "core_sha256": "cf1df278aaa6a62c67238d4c45e3a8b0638f2fe0d3cd490e7cb09eb91d906409",
+    "checks": {
+      "shacl": "success",
+      "citation": "success",
+      "distributions": "success",
+      "regression_tests": "success"
+    }
   }
 ]
