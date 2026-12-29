@@ -38,7 +38,7 @@ jobs:
           python -m pip install -r requirements-fairness.txt
 
       - name: Run FAIRness regression tests
-        run: python -m unittest discover -s tests -p "test_fairness.py" -v
+        run: python -m unittest discover -s tests -p "test_fairness*.py" -v
 
       - name: Recover pending FAIR assessments
         shell: bash
@@ -48,6 +48,7 @@ jobs:
           if git ls-remote --exit-code --heads origin "$branch"; then
             git fetch --no-tags origin "$branch"
             git show FETCH_HEAD:data/fairness/history.json > "$RUNNER_TEMP/pending-fairness-history.json"
+            git show FETCH_HEAD:data/fairness/upstream-issues.json > "$RUNNER_TEMP/pending-upstream-issues.json" || rm -f "$RUNNER_TEMP/pending-upstream-issues.json"
             echo "Pending FAIRness history recovered."
           else
             status=$?
@@ -67,6 +68,11 @@ jobs:
           else
             python scripts/update_fairness.py
           fi
+
+      - name: Collect upstream issue states
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/collect_fairness_issues.py --pending "$RUNNER_TEMP/pending-upstream-issues.json"
 
       - name: Generate FAIRness dashboard
         run: python scripts/generate_fairness_dashboard.py
@@ -102,5 +108,6 @@ jobs:
           add-paths: |
             data/fairness/history.json
             data/fairness/latest.json
+            data/fairness/upstream-issues.json
             FAIRNESS.md
             docs/assets/fairness/

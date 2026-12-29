@@ -61,25 +61,54 @@ No assessable gaps recorded.
 
 ## Assessment transparency and upstream feedback
 
-Reviewed 2026-12-29 for OAKE v0.1.4; [internal audit](https://github.com/astrosemantics/oake/issues/171). Ticket statuses are reviewed snapshots, not live GitHub status. Official scores are unchanged.
+Reviewed 2026-12-29 for OAKE v0.1.4; [internal audit](https://github.com/astrosemantics/oake/issues/171). Review statuses are curated scientific judgments, distinct from GitHub issue states. Official scores are unchanged.
+
+**16 upstream tickets · 11 assessable gaps · 10 non-assessable questions.**
 
 | Criterion | Current score / question maximum | Classification | Review status | OAKE action / evidence | Upstream references |
 | --- | --- | --- | --- | --- | --- |
-| R1.3Q2 | R1.3Q2: 0/20 | Acknowledged evaluator limitation | Design discussion | Investigate genuine community membership; do not claim artificial affiliations. Hard-coded groups exclude astronomy groups; OAKE currently declares none. | [agroportal/fairness#52](https://github.com/agroportal/fairness/issues/52) · [EarthPortal/fairness#3](https://github.com/EarthPortal/fairness/issues/3) · [EarthPortal/ontoportal_web_ui#64](https://github.com/EarthPortal/ontoportal_web_ui/issues/64) · [ontoportal-astro/project-management#50](https://github.com/ontoportal-astro/project-management/issues/50) |
-| F4Q1, F4Q2 | F4Q1: 4/6; F4Q2: 0/10 | Acknowledged evaluator limitation | Upstream design discussion | Verify catalogue matching and actual registrations. Shared catalogue configuration concern; exact OAKE impact unverified. | [agroportal/fairness#54](https://github.com/agroportal/fairness/issues/54) · [agroportal/fairness#56](https://github.com/agroportal/fairness/issues/56) · [ontoportal/ontoportal_web_ui#90](https://github.com/ontoportal/ontoportal_web_ui/issues/90) · [ontoportal-astro/project-management#57](https://github.com/ontoportal-astro/project-management/issues/57) |
-| R1.3Q1 | R1.3Q1: 0/10 | Ontology improvement opportunity | Open | Document demonstrated external use and formal endorsement only.  | — |
-| A1Q3 | A1Q3: 18/24 | Evaluator limitation and suspected discrepancy | Reported | Maintain content negotiation; defer additional formats pending investigation. Scale and redirect handling concerns; deployed implementation unverified. | [agroportal/fairness#48](https://github.com/agroportal/fairness/issues/48) |
-| I2Q1 | I2Q1: 0/5 | Potential methodological limitation | To investigate | Retain selective reuse; do not add imports solely for scoring.  | — |
-| I1Q5 | I1Q5: 0/4 | Acknowledged evaluator limitation | Improvement acknowledged | Verify metadata extraction; retain semantically correct format relations. Both reports concern inverse format properties. | [agroportal/fairness#49](https://github.com/agroportal/fairness/issues/49) · [EarthPortal/fairness#5](https://github.com/EarthPortal/fairness/issues/5) |
-| I2Q7 | I2Q7: 3.25/5 | Intentional evaluator design limitation | Rationale clarified; URI concern unresolved | Retain relevant metadata vocabularies. 3.75/5 ceiling intentional in reviewed configuration; #58 closed after clarification, not demonstrated fix. | [agroportal/fairness#7](https://github.com/agroportal/fairness/issues/7) · [agroportal/fairness#58](https://github.com/agroportal/fairness/issues/58) |
-| R1.2Q2 | R1.2Q2: 4/6 | Context-dependent methodological limitation | Reported | Do not declare fictitious invalidation.  | [EarthPortal/ontoportal_web_ui#68](https://github.com/EarthPortal/ontoportal_web_ui/issues/68) |
-| R1.2Q8 | R1.2Q8: 0/2 | Context-dependent methodological limitation | Backlog | Document actual funding status; no fictitious funder.  | [agroportal/fairness#60](https://github.com/agroportal/fairness/issues/60) |
-| R1Q2 | R1Q2: 2/3 | Context-dependent metadata gap | To investigate | Review obsolete-parent metadata only if applicable. Distinct from R1 aggregation discrepancy. | — |
-| R1 | R1: — | Suspected aggregation error | Reported | Preserve official maxima and investigate aggregation. R1 score 7, portal maximum 5, assessable question maxima 8 in reviewed response. | [agroportal/fairness#61](https://github.com/agroportal/fairness/issues/61) |
+| R1.3Q2 | 0/20 | Acknowledged evaluator limitation | Design discussion | Investigate genuine community membership; do not claim artificial affiliations. Hard-coded groups exclude astronomy groups; OAKE currently declares none. | [agroportal/fairness#52](https://github.com/agroportal/fairness/issues/52) — unknown · [EarthPortal/fairness#3](https://github.com/EarthPortal/fairness/issues/3) — unknown · [EarthPortal/ontoportal_web_ui#64](https://github.com/EarthPortal/ontoportal_web_ui/issues/64) — unknown · [ontoportal-astro/project-management#50](https://github.com/ontoportal-astro/project-management/issues/50) — unknown |
+| F4Q1, F4Q2 | F4Q1: 4/6; F4Q2: 0/10 | Acknowledged evaluator limitation | Upstream design discussion | Verify catalogue matching and actual registrations. Shared catalogue configuration concern; exact OAKE impact unverified. | [agroportal/fairness#54](https://github.com/agroportal/fairness/issues/54) — unknown · [agroportal/fairness#56](https://github.com/agroportal/fairness/issues/56) — unknown · [ontoportal/ontoportal_web_ui#90](https://github.com/ontoportal/ontoportal_web_ui/issues/90) — unknown · [ontoportal-astro/project-management#57](https://github.com/ontoportal-astro/project-management/issues/57) — unknown |
+| R1.3Q1 | 0/10 | Ontology improvement opportunity | Open | Document demonstrated external use and formal endorsement only.  | — |
+| A1Q3 | 18/24 | Evaluator limitation and suspected discrepancy | Reported | Maintain content negotiation; defer additional formats pending investigation. Scale and redirect handling concerns; deployed implementation unverified. | [agroportal/fairness#48](https://github.com/agroportal/fairness/issues/48) — unknown |
+| I2Q1 | 0/5 | Potential methodological limitation | To investigate | Retain selective reuse; do not add imports solely for scoring.  | — |
+| I1Q5 | 0/4 | Acknowledged evaluator limitation | Improvement acknowledged | Verify metadata extraction; retain semantically correct format relations. Both reports concern inverse format properties. | [agroportal/fairness#49](https://github.com/agroportal/fairness/issues/49) — unknown · [EarthPortal/fairness#5](https://github.com/EarthPortal/fairness/issues/5) — unknown |
+| I2Q7 | 3.25/5 | Intentional evaluator design limitation | Rationale clarified; URI concern unresolved | Retain relevant metadata vocabularies. 3.75/5 ceiling intentional in reviewed configuration; #58 closed after clarification, not demonstrated fix. | [agroportal/fairness#7](https://github.com/agroportal/fairness/issues/7) — unknown · [agroportal/fairness#58](https://github.com/agroportal/fairness/issues/58) — unknown |
+| R1.2Q2 | 4/6 | Context-dependent methodological limitation | Reported | Do not declare fictitious invalidation.  | [EarthPortal/ontoportal_web_ui#68](https://github.com/EarthPortal/ontoportal_web_ui/issues/68) — unknown |
+| R1.2Q8 | 0/2 | Context-dependent methodological limitation | Backlog | Document actual funding status; no fictitious funder.  | [agroportal/fairness#60](https://github.com/agroportal/fairness/issues/60) — unknown |
+| R1Q2 | 2/3 | Context-dependent metadata gap | To investigate | Review obsolete-parent metadata only if applicable. Distinct from R1 aggregation discrepancy. | — |
+| R1 | — | Suspected aggregation error | Reported | Preserve official maxima and investigate aggregation. R1 score 7, portal maximum 5, assessable question maxima 8 in reviewed response. | [agroportal/fairness#61](https://github.com/agroportal/fairness/issues/61) — unknown |
+
+### Upstream issue monitoring
+
+GitHub states are observations, not proof of a fix. Last observed change is the collection time of the latest distinct API response; unavailable data are not inferred.
+
+[Machine-readable issue history](data/fairness/upstream-issues.json)
+
+| Issue | GitHub state | API updated at | Observed change | Collection |
+| --- | --- | --- | --- | --- |
+| [agroportal/fairness#52](https://github.com/agroportal/fairness/issues/52) | unknown | — | — | not collected |
+| [EarthPortal/fairness#3](https://github.com/EarthPortal/fairness/issues/3) | unknown | — | — | not collected |
+| [EarthPortal/ontoportal_web_ui#64](https://github.com/EarthPortal/ontoportal_web_ui/issues/64) | unknown | — | — | not collected |
+| [ontoportal-astro/project-management#50](https://github.com/ontoportal-astro/project-management/issues/50) | unknown | — | — | not collected |
+| [agroportal/fairness#54](https://github.com/agroportal/fairness/issues/54) | unknown | — | — | not collected |
+| [agroportal/fairness#56](https://github.com/agroportal/fairness/issues/56) | unknown | — | — | not collected |
+| [ontoportal/ontoportal_web_ui#90](https://github.com/ontoportal/ontoportal_web_ui/issues/90) | unknown | — | — | not collected |
+| [ontoportal-astro/project-management#57](https://github.com/ontoportal-astro/project-management/issues/57) | unknown | — | — | not collected |
+| [agroportal/fairness#48](https://github.com/agroportal/fairness/issues/48) | unknown | — | — | not collected |
+| [agroportal/fairness#49](https://github.com/agroportal/fairness/issues/49) | unknown | — | — | not collected |
+| [EarthPortal/fairness#5](https://github.com/EarthPortal/fairness/issues/5) | unknown | — | — | not collected |
+| [agroportal/fairness#7](https://github.com/agroportal/fairness/issues/7) | unknown | — | — | not collected |
+| [agroportal/fairness#58](https://github.com/agroportal/fairness/issues/58) | unknown | — | — | not collected |
+| [EarthPortal/ontoportal_web_ui#68](https://github.com/EarthPortal/ontoportal_web_ui/issues/68) | unknown | — | — | not collected |
+| [agroportal/fairness#60](https://github.com/agroportal/fairness/issues/60) | unknown | — | — | not collected |
+| [agroportal/fairness#61](https://github.com/agroportal/fairness/issues/61) | unknown | — | — | not collected |
 
 ### Aggregate consistency
 
 Official MAX1: 405. Sum of normalized question maxima: 406. Difference (question sum minus official): 1. These are diagnostic values, not corrected official scores.
+
+Reviewed v0.1.4 response: R1 portal maximum 5 versus question sum 8; I1 portal maximum 44 versus question sum 42. These historical discrepancies require upstream clarification.
 
 ### Questions excluded from the normalized assessable maximum
 

@@ -117,21 +117,43 @@ def principles(latest):
 def audit_section(root, assessment):
     registry = json.loads((root / 'config/fairness-issues.json').read_text(encoding='utf-8'))
     questions = assessment['criteria']
+    path = root / 'data/fairness/upstream-issues.json'
+    tracked = json.loads(path.read_text())['issues'] if path.exists() else {}
+    gaps = sum(q['max1'] > q['score'] + 1e-8 for q in questions.values())
+    excluded = sum(k != 'F3Q1' and q['max1'] == 0 and q['max2'] > 0 for k, q in questions.items())
+    def issue_link(key):
+        ref = registry['issues'][key]
+        record = tracked.get(key, {})
+        history = record.get('history', []) if record.get('url') == ref['url'] else []
+        state = history[-1]['state'] if history else 'unknown'
+        suffix = ' (stale)' if history and record.get('collection_status') != 'available' else ''
+        return f"[{ref['label']}]({ref['url']}) — {state}{suffix}"
     lines = ['', '## Assessment transparency and upstream feedback', '',
-             f"Reviewed {registry['reviewed_at']} for OAKE v{registry['reviewed_version']}; [internal audit]({registry['internal_issue']}). Ticket statuses are reviewed snapshots, not live GitHub status. Official scores are unchanged.", '',
+             f"Reviewed {registry['reviewed_at']} for OAKE v{registry['reviewed_version']}; [internal audit]({registry['internal_issue']}). Review statuses are curated scientific judgments, distinct from GitHub issue states. Official scores are unchanged.", '',
+             f"**{len(registry['issues'])} upstream tickets · {gaps} assessable gaps · {excluded} non-assessable questions.**", '',
              '| Criterion | Current score / question maximum | Classification | Review status | OAKE action / evidence | Upstream references |',
              '| --- | --- | --- | --- | --- | --- |']
     for entry in registry['entries']:
-        links = ' · '.join(f"[{registry['issues'][key]['label']}]({registry['issues'][key]['url']})" for key in entry['issues']) or '—'
+        links = ' · '.join(issue_link(key) for key in entry['issues']) or '—'
         values = []
         for key in entry['criteria']:
             q = questions.get(key)
             values.append(f"{key}: {num(q['score'])}/{num(q['max1'])}" if q and key != 'R1' else f'{key}: —')
+        if len(values) == 1:
+            values = [values[0].split(': ', 1)[-1]]
         lines.append('| ' + ' | '.join([', '.join(entry['criteria']), '; '.join(values), entry['classification'], entry['status'], entry['action'] + ' ' + entry['evidence'], links]) + ' |')
+    lines += ['', '### Upstream issue monitoring', '', 'GitHub states are observations, not proof of a fix. Last observed change is the collection time of the latest distinct API response; unavailable data are not inferred.', '', '[Machine-readable issue history](data/fairness/upstream-issues.json)', '', '| Issue | GitHub state | API updated at | Observed change | Collection |', '| --- | --- | --- | --- | --- |']
+    for key, ref in registry['issues'].items():
+        record = tracked.get(key, {})
+        if record.get('url') != ref['url']:
+            record = {}
+        last = (record.get('history') or [{}])[-1]
+        lines.append(f"| [{ref['label']}]({ref['url']}) | {last.get('state', 'unknown')} | {last.get('updated_at') or '—'} | {last.get('observed_at', '—')} | {record.get('collection_status', 'not collected')} |")
     if 'F3Q1' in questions:
         maximum = sum(q['max1'] for q in questions.values())
         lines += ['', '### Aggregate consistency', '',
                   f"Official MAX1: {num(assessment['max_assessable'])}. Sum of normalized question maxima: {num(maximum)}. Difference (question sum minus official): {num(maximum-assessment['max_assessable'])}. These are diagnostic values, not corrected official scores.", '',
+                  'Reviewed v0.1.4 response: R1 portal maximum 5 versus question sum 8; I1 portal maximum 44 versus question sum 42. These historical discrepancies require upstream clarification.', '',
                   '### Questions excluded from the normalized assessable maximum', '',
                   '| Question | Theoretical question credits | Reason |', '| --- | ---: | --- |']
         for key, q in questions.items():
