@@ -96,6 +96,10 @@ def comparison_value(group, value):
     return str(value).strip().casefold()
 
 def qualify(g):
+    snapshots = set(g.subjects(EX.window, Literal("inventory")))
+    if len(snapshots) != 1:
+        raise ValueError("Qualification requires exactly one inventory snapshot")
+    snapshot = next(iter(snapshots))
     buckets = defaultdict(lambda: defaultdict(list))
     records = list(g.subjects(RDF.type, EX.InventoryRecord))
     identifiers = {g.value(r, EX.identifier) for r in records}
@@ -117,17 +121,18 @@ def qualify(g):
             status = ('missing' if not claims else 'uncomparable' if None in values else
                       'single' if len(values)==1 else 'agreement' if len(set(values))==1 else 'divergent')
             counts[status] += 1
-            assessment = EX['assessment:'+digest(str(identifier)+'\n'+group)]
+            assessment = EX['assessment:'+digest(str(snapshot)+'\n'+str(identifier)+'\n'+group)]
             g.add((assessment, RDF.type, PROV.Entity))
             g.add((assessment, RDF.type, EX.ComparisonAssessment))
             g.add((assessment, EX.identifier, identifier))
+            g.add((assessment, EX.inventorySnapshot, snapshot))
             g.add((assessment, DCTERMS.subject, EX['field-category:'+group]))
             g.add((assessment, EX.comparisonStatus, Literal(status)))
             for claim in claims: g.add((assessment, PROV.wasDerivedFrom, claim))
         totals[group] = counts
         for status, count in counts.items():
             metric = EX['metric:'+group+':'+status]
-            measurement = EX['measurement:'+group+':'+status]
+            measurement = EX['measurement:'+digest(str(snapshot)+'\n'+group+'\n'+status)]
             g.add((metric, RDF.type, DQV.Metric))
             g.add((measurement, RDF.type, DQV.QualityMeasurement))
             g.add((measurement, DQV.isMeasurementOf, metric))
