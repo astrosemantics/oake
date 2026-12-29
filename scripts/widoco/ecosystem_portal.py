@@ -32,6 +32,10 @@ def write_dashboards(output, version, doi, concept):
         target.parent.mkdir(exist_ok=True)
         shutil.copyfile(ROOT / 'assets/logos' / item['file'], target)
         return f'<img class="registry-logo" src="../assets/logos/{html.escape(item["file"])}" alt="">'
+    def badge(status):
+        kind = {'registered': 'registered', 'pending': 'pending',
+                'pending provider approval': 'pending', 'Planned': 'planned'}.get(status, 'pilot')
+        return f'<span class="status-badge status-{kind}">{html.escape(status)}</span>'
     def table(headers, rows):
         return '<div class="table-scroll"><table><thead><tr>' + ''.join('<th scope="col">'+h+'</th>' for h in headers) + '</tr></thead><tbody>' + ''.join('<tr>'+''.join('<td>'+cell+'</td>' for cell in row)+'</tr>' for row in rows) + '</tbody></table></div>'
     # Render the generated Markdown at build time, with local chart copies.
@@ -49,6 +53,7 @@ def write_dashboards(output, version, doi, concept):
         if not dest.startswith(('https://','http://','#')):
             return '](' + REPO + '/blob/main/' + dest + ')'
         return match.group(0)
+    markdown = re.sub(r'<!--.*?-->', '', markdown, flags=re.DOTALL)
     markdown = re.sub(r'\]\(([^)]+)\)', rewrite, markdown)
     # Only the repository-generated details/summary markup is retained; other HTML escaped.
     markdown = markdown.replace('<details>', '').replace('</details>', '').replace('<summary>All archived assessments</summary>', '')
@@ -69,14 +74,18 @@ def write_dashboards(output, version, doi, concept):
     footer = '<div class="catalogue-row"><strong>Catalogues · Registered</strong>'+rows['registered']+'</div><div class="catalogue-row"><strong>Pending</strong>'+rows['pending']+'</div>'
     catalogue_details = ''.join('<li><strong>'+html.escape(c['name'])+'</strong> — '+c['status']+' · '+' · '.join(link(x['url'],x['label']) for x in c['links'])+'</li>' for c in catalogues['catalogues'])
     catalogue_keys = ['lov','ontoportal-astro','fairsharing','bartoc','schemascope','bioregistry']
-    catalogue_table = table(['Catalogue','Status','Indexed version','Links'], [(visual(k)+html.escape(c['name']), html.escape(c['status']), html.escape(c['indexed_version'] or 'Not verified'), ' · '.join(link(x['url'],x['label'],True) for x in c['links'])) for k,c in zip(catalogue_keys,catalogues['catalogues'])])
-    graph_table = table(['Knowledge graph','Status','Resource'], [(visual(k)+html.escape(g['label']),html.escape(g['status']),link(g['source'],'Details',True)) for k,g in zip(['tess-w','stars4all','allsky','indi-allsky'],graphs['graphs'])])
+    catalogue_table = table(['Catalogue','Status','Indexed version','Links'], [(visual(k)+html.escape(c['name']), badge(c['status']), html.escape(c['indexed_version'] or 'Not verified'), ' · '.join(link(x['url'],x['label'],True) for x in c['links'])) for k,c in zip(catalogue_keys,catalogues['catalogues'])])
+    graph_table = table(['Knowledge graph','Status','Resource'], [(visual(k)+html.escape(g['label']),badge(g['status']),link(g['source'],'Details',True)) for k,g in zip(['tess-w','stars4all','allsky','indi-allsky'],graphs['graphs'])])
     content = {
         'releases': f'<p>Published ontology version: {html.escape(version)}</p><p>{link("https://doi.org/"+doi,"Release DOI")} · {link("https://doi.org/"+concept,"Concept DOI")} · {link(REPO+"/releases/tag/v"+version,"Release")} · {link("../index.html","RDF distributions and documentation")}</p>',
         'fairness': '<p>Monitoring snapshot at site build; assessments may refer to different releases. '+link(REPO+'/blob/main/FAIRNESS.md','Current source',True)+'</p><div class="evaluator-logos">'+visual('foops')+visual('ofaire')+'</div><div class="fairness-content">'+fairness_html+'</div>',
         'registries': '<p>Declared catalogue status; not a live verification. Pending requests are not confirmed registrations.</p>'+catalogue_table+'<p>'+link('catalogues.json','Machine-readable catalogue registry (JSON)')+'</p>',
         'graphs': '<p>Development resources may be newer than the published ontology. No live collection or publication of network data.</p>'+graph_table+'<p>'+link('graphs.json','Machine-readable graph registry (JSON)')+'</p>',
         'quality': '<p>Detailed dashboard planned. Existing evidence: '+link(REPO+'/actions','CI checks')+' · '+link(REPO+'/blob/main/docs/audits/v0.2.0-cq-coverage.md','Development CQ coverage')+'</p>'}
+    shutil.copyfile(ROOT / 'assets/logos/README.md', assets / 'logos-attribution.md')
+    shutil.copyfile(ROOT / 'assets/logos/manifest.json', assets / 'logos-manifest.json')
+    for slug in ('fairness', 'registries', 'graphs'):
+        content[slug] += '<p class="visual-credits">' + link('../assets/logos-attribution.md', 'Visual credits and rights') + ' · ' + link('../assets/logos-manifest.json', 'Visual metadata (JSON)') + '</p>'
     parts = []
     for slug, title in DASHBOARDS:
         url = BASE+'ecosystem/'+slug+'.html'
