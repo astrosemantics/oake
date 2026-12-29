@@ -1,0 +1,9 @@
+PREFIX p: <urn:oake:prototype:stars4all:>
+PREFIX pilot: <urn:oake:pilot:stars1523:>
+PREFIX dc: <http://purl.org/dc/terms/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX schema: <https://schema.org/>
+SELECT DISTINCT ?sensor ?version ?description ?source ?date WHERE {
+ ?link a p:SensorConfirmation ; p:confirmedSensor ?sensor .
+ pilot:configuration dc:subject ?sensor ; dc:hasPart/schema:softwareVersion ?version ; dc:description ?description ; prov:wasDerivedFrom ?source ; dc:date ?date .
+}

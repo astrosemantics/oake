@@ -1,0 +1,10 @@
+PREFIX p: <urn:oake:prototype:stars4all:>
+PREFIX dc: <http://purl.org/dc/terms/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+SELECT DISTINCT ?identifier ?sensor ?field ?value ?claim ?snapshot ?endpoint WHERE {
+ ?link a p:SensorConfirmation ; p:confirmedRecord ?record ; p:confirmedSensor ?sensor .
+ ?record p:identifier/dc:identifier ?identifier ; prov:wasDerivedFrom ?snapshot .
+ ?snapshot dc:source ?endpoint .
+ ?claim a p:FieldClaim ; prov:wasDerivedFrom ?record ; p:sourceField ?field ; rdf:value ?value .
+} ORDER BY ?identifier ?field ?claim
