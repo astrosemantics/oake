@@ -1,0 +1,11 @@
+PREFIX p: <urn:oake:prototype:stars4all:>
+PREFIX dc: <http://purl.org/dc/terms/>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+SELECT DISTINCT ?identifier ?sensor ?window ?snapshot ?endpoint ?retrieved ?listed WHERE {
+ ?link a p:SensorConfirmation ; p:confirmedRecord/p:identifier ?id ; p:confirmedSensor ?sensor .
+ ?id dc:identifier ?identifier .
+ ?snapshot p:window ?window ; dc:source ?endpoint .
+ VALUES ?window { "1h" "24h" "7d" }
+ OPTIONAL { ?snapshot prov:generatedAtTime ?retrieved }
+ BIND(EXISTS { ?e a p:SourceEvidence ; p:identifier ?id ; prov:wasDerivedFrom ?snapshot } AS ?listed)
+} ORDER BY ?identifier ?window ?snapshot

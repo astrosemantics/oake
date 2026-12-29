@@ -1,0 +1,9 @@
+PREFIX p: <urn:oake:prototype:stars4all:>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX dc: <http://purl.org/dc/terms/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+SELECT DISTINCT ?identifier ?sensor ?deployment ?period ?source WHERE {
+ ?link a p:SensorConfirmation ; p:confirmedRecord/p:identifier/dc:identifier ?identifier ; p:confirmedSensor ?sensor .
+ ?deployment a sosa:Deployment ; sosa:deployedSystem ?sensor ; time:hasTime ?period ; prov:wasDerivedFrom ?source .
+} ORDER BY ?identifier ?deployment ?source
