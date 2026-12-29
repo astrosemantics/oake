@@ -1,0 +1,89 @@
+[
+  {
+    "schema_version": 1,
+    "workflow": "quality-checks",
+    "version": "0.1.4",
+    "commit": "3851aa9350a25ab7350c2ec8c4bd1b053c8d8e8c",
+    "run_id": "52580483618",
+    "attempt": "1",
+    "observed_at": "2026-12-29T17:59:19.682925+00:00",
+    "source_sha256": "21ff426fc4ed455695890cafa025168aaec109bc493444953608a530e6496940",
+    "distribution_sha256": "859bad853f00c2e0ecb67ef14026a8231a8184dc3563840339485c98a69aef66",
+    "core_sha256": "cf1df278aaa6a62c67238d4c45e3a8b0638f2fe0d3cd490e7cb09eb91d906409",
+    "checks": {
+      "shacl": "success",
+      "citation": "success",
+      "distributions": "success",
+      "regression_tests": "success"
+    }
+  },
+  {
+    "schema_version": 1,
+    "workflow": "owl-validation",
+    "version": "0.1.4",
+    "commit": "3851aa9350a25ab7350c2ec8c4bd1b053c8d8e8c",
+    "run_id": "52580483446",
+    "attempt": "1",
+    "observed_at": "2026-12-29T17:59:27.433648+00:00",
+    "source_sha256": "21ff426fc4ed455695890cafa025168aaec109bc493444953608a530e6496940",
+    "distribution_sha256": "859bad853f00c2e0ecb67ef14026a8231a8184dc3563840339485c98a69aef66",
+    "core_sha256": "cf1df278aaa6a62c67238d4c45e3a8b0638f2fe0d3cd490e7cb09eb91d906409",
+    "checks": {
+      "hermit": "success",
+      "owl_2_dl": "success",
+      "named_classes": "success"
+    }
+  },
+  {
+    "schema_version": 1,
+    "workflow": "owl-validation",
+    "version": "0.1.4",
+    "commit": "bb152485f690f30e8decf02c1d3c352411987e75",
+    "run_id": "52580719334",
+    "attempt": "1",
+    "observed_at": "2026-12-29T18:00:24.455814+00:00",
+    "source_sha256": "21ff426fc4ed455695890cafa025168aaec109bc493444953608a530e6496940",
+    "distribution_sha256": "859bad853f00c2e0ecb67ef14026a8231a8184dc3563840339485c98a69aef66",
+    "core_sha256": "cf1df278aaa6a62c67238d4c45e3a8b0638f2fe0d3cd490e7cb09eb91d906409",
+    "checks": {
+      "hermit": "success",
+      "owl_2_dl": "success",
+      "named_classes": "success"
+    }
+  },
+  {
+    "schema_version": 1,
+    "workflow": "quality-checks",
+    "version": "0.1.4",
+    "commit": "bb152485f690f30e8decf02c1d3c352411987e75",
+    "run_id": "52580719602",
+    "attempt": "1",
+    "observed_at": "2026-12-29T18:00:45.680111+00:00",
+    "source_sha256": "21ff426fc4ed455695890cafa025168aaec109bc493444953608a530e6496940",
+    "distribution_sha256": "859bad853f00c2e0ecb67ef14026a8231a8184dc3563840339485c98a69aef66",
+    "core_sha256": "cf1df278aaa6a62c67238d4c45e3a8b0638f2fe0d3cd490e7cb09eb91d906409",
+    "checks": {
+      "shacl": "success",
+      "citation": "success",
+      "distributions": "success",
+      "regression_tests": "success"
+    }
+  },
+  {
+    "schema_version": 1,
+    "workflow": "owl-validation",
+    "version": "0.1.4",
+    "commit": "bf0d81431a17c8e27027f399fb45816015dec700",
+    "run_id": "52583265900",
+    "attempt": "1",
+    "observed_at": "2026-12-29T18:14:11.655267+00:00",
+    "source_sha256": "21ff426fc4ed455695890cafa025168aaec109bc493444953608a530e6496940",
+    "distribution_sha256": "859bad853f00c2e0ecb67ef14026a8231a8184dc3563840339485c98a69aef66",
+    "core_sha256": "cf1df278aaa6a62c67238d4c45e3a8b0638f2fe0d3cd490e7cb09eb91d906409",
+    "checks": {
+      "hermit": "success",
+      "owl_2_dl": "success",
+      "named_classes": "success"
+    }
+  }
+]
