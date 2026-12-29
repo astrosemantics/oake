@@ -248,14 +248,14 @@ def write_landing_page(output, graph, version, doi, concept, languages):
     from ecosystem_portal import DASHBOARDS, ROOT
     locales = translations()
     for lang in LANGUAGES:
-        locales[lang].update(title=localized_value(graph, DCTERMS.title, lang) + ' (OAKE)',
+        locales[lang].update(title=localized_value(graph, DCTERMS.title, lang),
                              description=localized_value(graph, DCTERMS.description, lang))
     locale_payload = json.dumps(locales, ensure_ascii=False).replace('<', '\\u003c')
     def tr(key):
         return f'<span data-i18n="{key}">{escape(locales["en"][key])}</span>'
     options = ''.join(f'<option value="{lang}" lang="{language_tag(lang)}">{escape(languages[lang])}</option>' for lang in LANGUAGES)
-    docs = ''.join(f'<li data-doc="{lang}"><a lang="{language_tag(lang)}" hreflang="{language_tag(lang)}" href="{page_url(lang)}">{escape(languages[lang])}</a></li>' for lang in LANGUAGES)
-    downloads = ''.join(f'<li><a href="{BASE_URL + filename}" type="{mime}" title="{mime}">{filename}</a></li>' for filename, mime in DISTRIBUTIONS)
+    docs = ''.join(f'<li data-doc="{lang}"><a lang="{language_tag(lang)}" hreflang="{language_tag(lang)}" href="{page_url(lang)}">{tr("docs")}</a></li>' for lang in LANGUAGES)
+    downloads = ''.join(f'<li><a href="{BASE_URL + filename}" type="{mime}" title="{filename} — {mime}" aria-label="{filename} — {mime}">{Path(filename).suffix}</a></li>' for filename, mime in DISTRIBUTIONS)
     folder = output / 'ecosystem'
     cats = json.loads((folder / 'catalogues.json').read_text())['catalogues']
     graphs = json.loads((folder / 'graphs.json').read_text())['graphs']
@@ -286,11 +286,10 @@ def write_landing_page(output, graph, version, doi, concept, languages):
 <script type="application/json" id="home-locales">{locale_payload}</script>
 <script src="assets/homepage.js" defer></script>
 </head><body class="homepage"><main>
-<header><div class="language-picker"><label for="home-language">{tr("language")}</label> <select id="home-language">{options}</select></div><div class="hero"><img src="assets/oake.png" alt="OAKE — Ontology for the Astronomical Knowledge Ecosystem"><div>
-<h1 data-i18n="title">{escape(name)} (OAKE)</h1><div class="badges"><span>{tr("version")} {escape(version)}</span>{status_badge}<a href="{license_url}">CC BY 4.0</a></div></div></div>
+<div class="language-picker"><label for="home-language">{tr("language")}</label> <select id="home-language">{options}</select></div><header><h1 data-i18n="title">{escape(name)}</h1><div class="hero"><img src="assets/oake.png" alt="OAKE — Ontology for the Astronomical Knowledge Ecosystem"><div>
+<div class="acronym">OAKE</div><div class="badges"><span>{tr("version")} {escape(version)}</span>{status_badge}<a href="{license_url}">CC BY 4.0</a></div></div></div>
 <p data-i18n="description">{escape(description)}</p></header>
-<div class="grid"><section class="card"><h2>{icon("docs")}{tr("docs")}</h2><ul class="docs">{docs}</ul></section>
-<section class="card"><h2>{icon("downloads")}{tr("downloads")}</h2><ul class="downloads">{downloads}</ul></section></div>
+<section class="card quick-access"><div class="doc-access">{icon("docs")}<ul class="docs">{docs}</ul></div><div class="rdf-access"><h2>{icon("downloads")}{tr("downloads")}</h2><ul class="downloads">{downloads}</ul></div></section>
 <section class="card"><h2>{icon("resources")}{tr("resources")}</h2><ul class="resources">
 <li><a href="{escape(cq_url)}">{tr("cq")}</a></li>
 <li><a href="{ONTOLOGY_URI}">{tr("uri")}</a></li>
