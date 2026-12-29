@@ -11,12 +11,10 @@ on:
         type: boolean
         default: true
         required: true
-  push:
-    branches: [main]
-    paths: ['CITATION.cff']
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: oake-pages
@@ -40,6 +38,11 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
+      - name: Require successful validation of the selected main commit
+        if: github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/wait_for_main_validation.py "$GITHUB_SHA" --timeout 0
       - uses: actions/setup-python@v6
         with:
           python-version: '3.11'
