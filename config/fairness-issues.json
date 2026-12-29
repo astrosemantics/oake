@@ -1,0 +1,209 @@
+{
+  "schema_version": 1,
+  "reviewed_at": "2026-12-29",
+  "reviewed_version": "0.1.4",
+  "internal_issue": "https://github.com/astrosemantics/oake/issues/171",
+  "issues": {
+    "a52": {
+      "label": "agroportal/fairness#52",
+      "url": "https://github.com/agroportal/fairness/issues/52"
+    },
+    "e3": {
+      "label": "EarthPortal/fairness#3",
+      "url": "https://github.com/EarthPortal/fairness/issues/3"
+    },
+    "e64": {
+      "label": "EarthPortal/ontoportal_web_ui#64",
+      "url": "https://github.com/EarthPortal/ontoportal_web_ui/issues/64"
+    },
+    "s50": {
+      "label": "ontoportal-astro/project-management#50",
+      "url": "https://github.com/ontoportal-astro/project-management/issues/50"
+    },
+    "a54": {
+      "label": "agroportal/fairness#54",
+      "url": "https://github.com/agroportal/fairness/issues/54"
+    },
+    "a56": {
+      "label": "agroportal/fairness#56",
+      "url": "https://github.com/agroportal/fairness/issues/56"
+    },
+    "u90": {
+      "label": "ontoportal/ontoportal_web_ui#90",
+      "url": "https://github.com/ontoportal/ontoportal_web_ui/issues/90"
+    },
+    "s57": {
+      "label": "ontoportal-astro/project-management#57",
+      "url": "https://github.com/ontoportal-astro/project-management/issues/57"
+    },
+    "a48": {
+      "label": "agroportal/fairness#48",
+      "url": "https://github.com/agroportal/fairness/issues/48"
+    },
+    "a49": {
+      "label": "agroportal/fairness#49",
+      "url": "https://github.com/agroportal/fairness/issues/49"
+    },
+    "e5": {
+      "label": "EarthPortal/fairness#5",
+      "url": "https://github.com/EarthPortal/fairness/issues/5"
+    },
+    "a7": {
+      "label": "agroportal/fairness#7",
+      "url": "https://github.com/agroportal/fairness/issues/7"
+    },
+    "a58": {
+      "label": "agroportal/fairness#58",
+      "url": "https://github.com/agroportal/fairness/issues/58"
+    },
+    "e68": {
+      "label": "EarthPortal/ontoportal_web_ui#68",
+      "url": "https://github.com/EarthPortal/ontoportal_web_ui/issues/68"
+    },
+    "a60": {
+      "label": "agroportal/fairness#60",
+      "url": "https://github.com/agroportal/fairness/issues/60"
+    },
+    "a61": {
+      "label": "agroportal/fairness#61",
+      "url": "https://github.com/agroportal/fairness/issues/61"
+    }
+  },
+  "entries": [
+    {
+      "criteria": [
+        "R1.3Q2"
+      ],
+      "classification": "Acknowledged evaluator limitation",
+      "status": "Design discussion",
+      "action": "Investigate genuine community membership; do not claim artificial affiliations.",
+      "issues": [
+        "a52",
+        "e3",
+        "e64",
+        "s50"
+      ],
+      "evidence": "Hard-coded groups exclude astronomy groups; OAKE currently declares none."
+    },
+    {
+      "criteria": [
+        "F4Q1",
+        "F4Q2"
+      ],
+      "classification": "Acknowledged evaluator limitation",
+      "status": "Upstream design discussion",
+      "action": "Verify catalogue matching and actual registrations.",
+      "issues": [
+        "a54",
+        "a56",
+        "u90",
+        "s57"
+      ],
+      "evidence": "Shared catalogue configuration concern; exact OAKE impact unverified."
+    },
+    {
+      "criteria": [
+        "R1.3Q1"
+      ],
+      "classification": "Ontology improvement opportunity",
+      "status": "Open",
+      "action": "Document demonstrated external use and formal endorsement only.",
+      "issues": [],
+      "evidence": ""
+    },
+    {
+      "criteria": [
+        "A1Q3"
+      ],
+      "classification": "Evaluator limitation and suspected discrepancy",
+      "status": "Reported",
+      "action": "Maintain content negotiation; defer additional formats pending investigation.",
+      "issues": [
+        "a48"
+      ],
+      "evidence": "Scale and redirect handling concerns; deployed implementation unverified."
+    },
+    {
+      "criteria": [
+        "I2Q1"
+      ],
+      "classification": "Potential methodological limitation",
+      "status": "To investigate",
+      "action": "Retain selective reuse; do not add imports solely for scoring.",
+      "issues": [],
+      "evidence": ""
+    },
+    {
+      "criteria": [
+        "I1Q5"
+      ],
+      "classification": "Acknowledged evaluator limitation",
+      "status": "Improvement acknowledged",
+      "action": "Verify metadata extraction; retain semantically correct format relations.",
+      "issues": [
+        "a49",
+        "e5"
+      ],
+      "evidence": "Both reports concern inverse format properties."
+    },
+    {
+      "criteria": [
+        "I2Q7"
+      ],
+      "classification": "Intentional evaluator design limitation",
+      "status": "Rationale clarified; URI concern unresolved",
+      "action": "Retain relevant metadata vocabularies.",
+      "issues": [
+        "a7",
+        "a58"
+      ],
+      "evidence": "3.75/5 ceiling intentional in reviewed configuration; #58 closed after clarification, not demonstrated fix."
+    },
+    {
+      "criteria": [
+        "R1.2Q2"
+      ],
+      "classification": "Context-dependent methodological limitation",
+      "status": "Reported",
+      "action": "Do not declare fictitious invalidation.",
+      "issues": [
+        "e68"
+      ],
+      "evidence": ""
+    },
+    {
+      "criteria": [
+        "R1.2Q8"
+      ],
+      "classification": "Context-dependent methodological limitation",
+      "status": "Backlog",
+      "action": "Document actual funding status; no fictitious funder.",
+      "issues": [
+        "a60"
+      ],
+      "evidence": ""
+    },
+    {
+      "criteria": [
+        "R1Q2"
+      ],
+      "classification": "Context-dependent metadata gap",
+      "status": "To investigate",
+      "action": "Review obsolete-parent metadata only if applicable.",
+      "issues": [],
+      "evidence": "Distinct from R1 aggregation discrepancy."
+    },
+    {
+      "criteria": [
+        "R1"
+      ],
+      "classification": "Suspected aggregation error",
+      "status": "Reported",
+      "action": "Preserve official maxima and investigate aggregation.",
+      "issues": [
+        "a61"
+      ],
+      "evidence": "R1 score 7, portal maximum 5, assessable question maxima 8 in reviewed response."
+    }
+  ]
+}

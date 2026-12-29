@@ -114,6 +114,34 @@ def principles(latest):
     return svg(720,420,'FAIR principles by evaluator',parts)
 
 
+def audit_section(root, assessment):
+    registry = json.loads((root / 'config/fairness-issues.json').read_text(encoding='utf-8'))
+    questions = assessment['criteria']
+    lines = ['', '## Assessment transparency and upstream feedback', '',
+             f"Reviewed {registry['reviewed_at']} for OAKE v{registry['reviewed_version']}; [internal audit]({registry['internal_issue']}). Ticket statuses are reviewed snapshots, not live GitHub status. Official scores are unchanged.", '',
+             '| Criterion | Current score / question maximum | Classification | Review status | OAKE action / evidence | Upstream references |',
+             '| --- | --- | --- | --- | --- | --- |']
+    for entry in registry['entries']:
+        links = ' · '.join(f"[{registry['issues'][key]['label']}]({registry['issues'][key]['url']})" for key in entry['issues']) or '—'
+        values = []
+        for key in entry['criteria']:
+            q = questions.get(key)
+            values.append(f"{key}: {num(q['score'])}/{num(q['max1'])}" if q and key != 'R1' else f'{key}: —')
+        lines.append('| ' + ' | '.join([', '.join(entry['criteria']), '; '.join(values), entry['classification'], entry['status'], entry['action'] + ' ' + entry['evidence'], links]) + ' |')
+    if 'F3Q1' in questions:
+        maximum = sum(q['max1'] for q in questions.values())
+        lines += ['', '### Aggregate consistency', '',
+                  f"Official MAX1: {num(assessment['max_assessable'])}. Sum of normalized question maxima: {num(maximum)}. Difference (question sum minus official): {num(maximum-assessment['max_assessable'])}. These are diagnostic values, not corrected official scores.", '',
+                  '### Questions excluded from the normalized assessable maximum', '',
+                  '| Question | Theoretical question credits | Reason |', '| --- | ---: | --- |']
+        for key, q in questions.items():
+            if q['max1'] == 0 and q['max2'] > 0:
+                reason = 'Alternative metadata pathway (F3Q2/F3Q3)' if key == 'F3Q1' else 'Not assessable in normalized report'
+                lines.append(f"| {key} | {num(q['max2'])} | {reason} |")
+        lines += ['', 'F3Q1 is an alternative pathway, not an additional missing credit. Question-level maxima need not sum to the official theoretical maximum.']
+    return lines
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root',type=Path,default=ROOT)
@@ -161,6 +189,7 @@ def main():
         else:
             md += ['| Criterion | Score | MAX1 | Gap |','| --- | ---: | ---: | ---: |']
             md.extend(f'| `{k}` | {num(c["score"])} | {num(c["max1"])} | {num(g)} |' for g,k,c in gaps[:10])
+    md += audit_section(root, latest["O'FAIRe"])
     md += ['', '## Assessment history','', '<details>','<summary>All archived assessments</summary>','', '| Evaluator | Version | Score | MAX1 | MAX2 | Share of MAX1 | Reported | Observed |','| --- | --- | ---: | ---: | ---: | ---: | ---: | --- |']
     md.extend(row(a) for a in rows)
     md += ['', '</details>','', '## Methodology','',
