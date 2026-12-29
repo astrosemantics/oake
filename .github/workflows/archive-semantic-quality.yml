@@ -1,7 +1,7 @@
 name: Archive semantic quality evidence
 on:
   workflow_run:
-    workflows: [Quality checks, OWL validation]
+    workflows: [Quality checks]
     types: [completed]
     branches: [main]
   schedule:
@@ -20,6 +20,15 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v6
+      - name: Wait for both validations of the selected main commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TRIGGER_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = workflow_run ]; then
+            test "$TRIGGER_SHA" = "$GITHUB_SHA"
+          fi
+          python scripts/wait_for_main_validation.py "$GITHUB_SHA"
       - name: Merge retained evidence with durable archive
         env:
           GH_TOKEN: ${{ github.token }}
