@@ -1,0 +1,88 @@
+{
+  "schema_version": 1,
+  "status_basis": "project-declared; not live verified",
+  "catalogues": [
+    {
+      "name": "LOV",
+      "status": "registered",
+      "record_url": "https://lov.linkeddata.es/dataset/vocabs/oake",
+      "indexed_version": null,
+      "last_verified": null,
+      "links": [
+        {
+          "label": "Record",
+          "url": "https://lov.linkeddata.es/dataset/vocabs/oake"
+        }
+      ]
+    },
+    {
+      "name": "OntoPortal-Astro",
+      "status": "registered",
+      "record_url": "https://ontoportal-astro.eu/ontologies/OAKE",
+      "indexed_version": null,
+      "last_verified": null,
+      "links": [
+        {
+          "label": "Record",
+          "url": "https://ontoportal-astro.eu/ontologies/OAKE"
+        }
+      ]
+    },
+    {
+      "name": "FAIRsharing",
+      "status": "registered",
+      "record_url": "https://fairsharing.org/9536",
+      "indexed_version": null,
+      "last_verified": null,
+      "links": [
+        {
+          "label": "Record",
+          "url": "https://fairsharing.org/9536"
+        }
+      ]
+    },
+    {
+      "name": "BARTOC",
+      "status": "pending",
+      "record_url": null,
+      "indexed_version": null,
+      "last_verified": null,
+      "links": [
+        {
+          "label": "Issue #434",
+          "url": "https://github.com/gbv/bartoc.org/issues/434"
+        }
+      ]
+    },
+    {
+      "name": "SchemaScope",
+      "status": "pending",
+      "record_url": null,
+      "indexed_version": null,
+      "last_verified": null,
+      "links": [
+        {
+          "label": "Issue #13",
+          "url": "https://github.com/CAIRNepal/schemascope/issues/13"
+        },
+        {
+          "label": "PR #14",
+          "url": "https://github.com/CAIRNepal/schemascope/pull/14"
+        }
+      ]
+    },
+    {
+      "name": "Bioregistry",
+      "status": "pending",
+      "record_url": null,
+      "indexed_version": null,
+      "last_verified": null,
+      "links": [
+        {
+          "label": "PR #2276",
+          "url": "https://github.com/biopragmatics/bioregistry/pull/2276"
+        }
+      ]
+    }
+  ]
+}

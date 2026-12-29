@@ -239,6 +239,9 @@ def write_landing_page(output, graph, version, doi, concept, languages):
          'inLanguage': [language_tag(x) for x in LANGUAGES],
          'encoding': encodings}
     ]}
+    from ecosystem_portal import write_dashboards
+    dashboard_links, catalogue_rows, parts = write_dashboards(output, version, doi, concept)
+    metadata['@graph'][0]['hasPart'] = parts
     payload = json.dumps(metadata, ensure_ascii=False, indent=2).replace('<', '\\u003c')
     docs = '\n'.join(f'<li><a lang="{language_tag(lang)}" hreflang="{language_tag(lang)}" href="{page_url(lang)}">{escape(languages[lang])}</a></li>' for lang in LANGUAGES)
     downloads = '\n'.join(f'<li><a href="{BASE_URL + filename}" type="{mime}">{filename}</a><br>{mime}</li>' for filename, mime in DISTRIBUTIONS)
@@ -256,16 +259,7 @@ def write_landing_page(output, graph, version, doi, concept, languages):
 <link rel="canonical" href="{BASE_URL}">
 {alternates}
 <script type="application/ld+json">{payload}</script>
-<style>
-*{{box-sizing:border-box}} body{{margin:0;background:#f2f5fa;color:#172c4b;font:15px/1.45 system-ui,sans-serif}}
-main{{max-width:1180px;margin:auto;padding:20px 24px}} a{{color:#164d83;overflow-wrap:anywhere}} a:hover{{color:#795000}} a:focus-visible{{outline:3px solid #a87516;outline-offset:3px}}
-header,.card,footer{{background:white;border:1px solid #dce4ef;border-radius:12px;padding:16px 20px}}
-header{{border-top:4px solid #b88a35}} .hero{{display:flex;align-items:center;gap:26px}} .hero img{{width:300px;max-width:100%;height:auto;flex-shrink:0}}
-h1{{font-size:clamp(22px,2.4vw,32px);line-height:1.15;margin:0 0 12px}} header p{{margin:12px 0 0}} .badges{{display:flex;gap:8px;flex-wrap:wrap}} .badges>*{{background:#edf2f8;border-radius:5px;padding:4px 10px;font-weight:600}}
-.grid{{display:grid;grid-template-columns:1fr 1.15fr;gap:14px;margin:14px 0}} h2{{font-size:17px;margin:0 0 10px}} ul{{list-style:none;padding:0;margin:0}} .docs,.downloads,.resources{{display:grid;gap:6px 10px}} .docs{{grid-template-columns:repeat(3,minmax(0,1fr))}} .downloads{{grid-template-columns:repeat(2,minmax(0,1fr))}} .docs a,.resources a{{display:block;background:#f2f6fb;padding:6px 9px;border-radius:5px}} .downloads li{{background:#f2f6fb;border-radius:5px;padding:5px 9px;font-size:12px;overflow-wrap:anywhere}} .downloads a{{font-size:14px;font-weight:600}} .resources{{grid-template-columns:repeat(4,minmax(0,1fr))}} footer{{margin-top:14px;padding:10px 20px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}} footer strong{{margin-right:8px}}
-@media(max-width:760px){{main{{padding:12px}} .hero{{flex-direction:column;align-items:flex-start;gap:12px}} .grid{{grid-template-columns:1fr}} .resources{{grid-template-columns:repeat(2,minmax(0,1fr))}}}}
-@media(max-width:380px){{.docs,.downloads{{grid-template-columns:1fr 1fr}} .resources{{grid-template-columns:1fr}}}}
-</style>
+<link rel="stylesheet" href="assets/portal.css">
 </head><body><main>
 <header><div class="hero"><img src="assets/oake.png" alt="OAKE — Ontology for the Astronomical Knowledge Ecosystem"><div>
 <h1>{escape(name)} (OAKE)</h1><div class="badges"><span>Version {escape(version)}</span>{status_badge}<a href="{license_url}">CC BY 4.0</a></div></div></div>
@@ -281,6 +275,7 @@ h1{{font-size:clamp(22px,2.4vw,32px);line-height:1.15;margin:0 0 12px}} header p
 <li><a href="https://github.com/astrosemantics/oake/releases/tag/v{escape(version)}">Release</a></li>
 <li><a href="https://github.com/astrosemantics/oake/blob/main/FAIRNESS.md">FAIRness dashboard</a></li>
 <li><a href="sitemap.xml">Sitemap</a></li></ul></section>
-<footer><strong>Catalogues</strong><a href="https://lov.linkeddata.es/dataset/vocabs/oake">LOV</a><a href="https://ontoportal-astro.eu/ontologies/OAKE">OntoPortal-Astro</a><a href="https://fairsharing.org/9536">FAIRsharing</a></footer>
+<section class="card dashboard-card"><h2>Ecosystem dashboards</h2><ul class="resources dashboard-links">{dashboard_links}</ul></section>
+<footer>{catalogue_rows}</footer>
 </main></body></html>'''
     (output / 'index.html').write_text(text, encoding='utf-8')
