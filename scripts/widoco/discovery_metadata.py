@@ -6,7 +6,7 @@ import re
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-from rdflib import Namespace, URIRef
+from rdflib import Namespace, URIRef, OWL
 
 SCHEMA = Namespace("https://schema.org/")
 DCTERMS = Namespace("http://purl.org/dc/terms/")
@@ -274,6 +274,15 @@ def write_landing_page(output, graph, version, doi, concept, languages):
     if not status:
         status = str(graph.value(URIRef(ONTOLOGY_URI), Namespace("https://w3id.org/mod#").status) or '')
     status_badge = f'<span>{escape(status.capitalize())}</span>' if status else ''
+    version_iri = graph.value(URIRef(ONTOLOGY_URI), OWL.versionIRI)
+    def badge(key, url):
+        url = escape(str(url))
+        return f'<a href="{url}" title="{url}">{icon("link")}{tr(key)}</a>'
+    identifiers = badge("uri", ONTOLOGY_URI)
+    if isinstance(version_iri, URIRef):
+        identifiers += badge("version_iri", version_iri)
+    identifiers += badge("release_doi", f"https://doi.org/{doi}") + badge("concept_doi", f"https://doi.org/{concept}")
+    repo = 'https://github.com/astrosemantics/oake'
     text = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -287,17 +296,16 @@ def write_landing_page(output, graph, version, doi, concept, languages):
 <script src="assets/homepage.js" defer></script>
 </head><body class="homepage"><main>
 <div class="language-picker"><label for="home-language">{tr("language")}</label> <select id="home-language">{options}</select></div><header><h1 data-i18n="title">{escape(name)}</h1><div class="hero"><img src="assets/oake.png" alt="OAKE — Ontology for the Astronomical Knowledge Ecosystem"><div>
-<div class="acronym">OAKE</div><div class="badges"><span>{tr("version")} {escape(version)}</span>{status_badge}<a href="{license_url}">CC BY 4.0</a></div></div></div>
+<div class="acronym">OAKE</div><div class="badges"><a href="{repo}/releases/tag/v{escape(version)}">{tr("version")} {escape(version)}</a>{status_badge}<a href="{license_url}">CC BY 4.0</a></div><div class="badges identifier-badges">{identifiers}</div></div></div>
 <p data-i18n="description">{escape(description)}</p></header>
 <section class="card quick-access"><div class="doc-access">{icon("docs")}<ul class="docs">{docs}</ul></div><div class="rdf-access"><h2>{icon("downloads")}{tr("downloads")}</h2><ul class="downloads">{downloads}</ul></div></section>
 <section class="card"><h2>{icon("resources")}{tr("resources")}</h2><ul class="resources">
-<li><a href="{escape(cq_url)}">{tr("cq")}</a></li>
-<li><a href="{ONTOLOGY_URI}">{tr("uri")}</a></li>
-<li><a href="https://doi.org/{escape(doi)}">{tr("release_doi")}</a></li>
-<li><a href="https://doi.org/{escape(concept)}">{tr("concept_doi")}</a></li>
-<li><a href="https://github.com/astrosemantics/oake">{tr("repository")}</a></li>
-<li><a href="https://github.com/astrosemantics/oake/releases/tag/v{escape(version)}">{tr("release")}</a></li>
-<li><a href="sitemap.xml">{tr("sitemap")}</a></li></ul></section>
+<li><a href="{repo}">{icon("github")}{tr("repository")}</a></li>
+<li><a href="{repo}/blob/main/ROADMAP.md">{icon("roadmap")}{tr("roadmap")}</a></li>
+<li><a href="{repo}/blob/main/LICENCE">{icon("license")}{tr("license")}</a></li>
+<li><a href="{repo}/blob/main/CONTRIBUTING.md">{icon("contributing")}{tr("contributing")}</a></li>
+<li><a href="{escape(cq_url)}">{icon("cq")}{tr("cq")}</a></li>
+<li><a href="sitemap.xml">{icon("sitemap")}{tr("sitemap")}</a></li></ul></section>
 <section class="card dashboard-card"><h2>{icon("dashboards")}{tr("dashboards")}</h2><ul class="resources dashboard-links">{dashboard_links}</ul><small class="dashboard-note">{tr("english")}</small></section>
 </main></body></html>'''
     (output / 'index.html').write_text(text, encoding='utf-8')

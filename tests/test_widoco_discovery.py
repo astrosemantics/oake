@@ -159,6 +159,7 @@ class TestWidocoDiscovery(unittest.TestCase):
                 (output / f"index-{lang}.html").touch()
             from rdflib import OWL, URIRef, Literal
             self.graph.set((URIRef(ONTOLOGY_URI), OWL.versionInfo, Literal("0.1.3")))
+            self.graph.set((URIRef(ONTOLOGY_URI), OWL.versionIRI, URIRef(ONTOLOGY_URI + "0.1.3")))
             self.graph.serialize(destination=str(output / "ontology.ttl"), format="turtle")
             write_landing_page(output, self.graph, "0.1.3", "10.5281/zenodo.123456",
                                "10.5281/zenodo.25158233", dict.fromkeys(LANGUAGES, "Language"))
@@ -166,7 +167,11 @@ class TestWidocoDiscovery(unittest.TestCase):
             self.assertNotIn('http-equiv="refresh"', text)
             self.assertNotIn('Catalogues · Registered', text)
             self.assertNotIn('FAIRness dashboard', text)
-            self.assertEqual(text.count('class="portal-icon"'), 9)
+            self.assertEqual(text.count('class="portal-icon"'), 19)
+            self.assertIn(f'href="{ONTOLOGY_URI}0.1.3"', text)
+            self.assertIn('/releases/tag/v0.1.3"', text)
+            for resource in ("ROADMAP.md", "LICENCE", "CONTRIBUTING.md"):
+                self.assertIn(f"/blob/main/{resource}", text)
             locales = json.loads(re.search(r'<script type="application/json" id="home-locales">(.*?)</script>', text, re.S).group(1))
             self.assertEqual(set(locales), set(LANGUAGES))
             self.assertEqual(locales['fr']['docs'], 'Documentation')
