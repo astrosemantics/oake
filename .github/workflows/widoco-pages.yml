@@ -170,7 +170,7 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install Python dependencies
-        run: python -m pip install PyYAML==6.0.2 rdflib==7.1.4
+        run: python -m pip install PyYAML==6.0.2 rdflib==7.1.4 "mistune>=3.0,<4.0"
       - name: Download WIDOCO and add OAKE language resources
         shell: bash
         run: |
