@@ -244,8 +244,30 @@ def write_landing_page(output, graph, version, doi, concept, languages):
     dashboard_links, _, parts = write_dashboards(output, version, doi, concept)
     metadata['@graph'][0]['hasPart'] = parts
     payload = json.dumps(metadata, ensure_ascii=False, indent=2).replace('<', '\\u003c')
-    docs = '\n'.join(f'<li><a lang="{language_tag(lang)}" hreflang="{language_tag(lang)}" href="{page_url(lang)}">{escape(languages[lang])}</a></li>' for lang in LANGUAGES)
-    downloads = '\n'.join(f'<li><a href="{BASE_URL + filename}" type="{mime}">{filename}</a><br>{mime}</li>' for filename, mime in DISTRIBUTIONS)
+    from homepage_locale import translations
+    from ecosystem_portal import DASHBOARDS, ROOT
+    locales = translations()
+    for lang in LANGUAGES:
+        locales[lang].update(title=localized_value(graph, DCTERMS.title, lang) + ' (OAKE)',
+                             description=localized_value(graph, DCTERMS.description, lang))
+    locale_payload = json.dumps(locales, ensure_ascii=False).replace('<', '\\u003c')
+    def tr(key):
+        return f'<span data-i18n="{key}">{escape(locales["en"][key])}</span>'
+    options = ''.join(f'<option value="{lang}" lang="{language_tag(lang)}">{escape(languages[lang])}</option>' for lang in LANGUAGES)
+    docs = ''.join(f'<li data-doc="{lang}"><a lang="{language_tag(lang)}" hreflang="{language_tag(lang)}" href="{page_url(lang)}">{escape(languages[lang])}</a></li>' for lang in LANGUAGES)
+    downloads = ''.join(f'<li><a href="{BASE_URL + filename}" type="{mime}" title="{mime}">{filename}</a></li>' for filename, mime in DISTRIBUTIONS)
+    folder = output / 'ecosystem'
+    cats = json.loads((folder / 'catalogues.json').read_text())['catalogues']
+    graphs = json.loads((folder / 'graphs.json').read_text())['graphs']
+    cq = json.loads((folder / 'quality.json').read_text())['development_cq_checkpoint']['status']
+    assessments = json.loads((ROOT / 'data/fairness/latest.json').read_text())['assessments']
+    scores = ' · '.join(f'{a["evaluator"]} {a["reported_percentage"]:g}% (v{a["ontology_version"]})' for a in assessments if a.get('reported_percentage') is not None)
+    summaries = {'releases': 'v'+escape(version), 'fairness': escape(scores),
+                 'registries': f'{sum(c["status"]=="registered" for c in cats)} {tr("registered")} · {sum(c["status"]=="pending" for c in cats)} {tr("pending")}',
+                 'graphs': f'{sum(g["status"]=="documentary development pilot" for g in graphs)} {tr("pilot")}',
+                 'quality': f'{len(cq["T"])}/{sum(map(len,cq.values()))} {tr("demonstrated")} · {tr("development")}'}
+    dashboard_links = ''.join(f'<li><a href="ecosystem/{slug}.html" target="_blank" rel="noopener noreferrer">{icon(slug)}{tr(slug)}<small>{summaries[slug]}</small></a></li>' for slug,_ in DASHBOARDS)
+    (output / 'assets/homepage.js').write_bytes(Path(__file__).with_name('homepage.js').read_bytes())
     alternates = '\n'.join(f'<link rel="alternate" type="{mime}" href="{BASE_URL + filename}">' for filename, mime in DISTRIBUTIONS)
     cq_url = f'https://github.com/astrosemantics/oake/blob/v{version}/docs/competency-questions.md'
     status = localized_value(graph, Namespace("https://w3id.org/mod#").status, 'en')
@@ -261,20 +283,22 @@ def write_landing_page(output, graph, version, doi, concept, languages):
 {alternates}
 <script type="application/ld+json">{payload}</script>
 <link rel="stylesheet" href="assets/portal.css">
-</head><body><main>
-<header><div class="hero"><img src="assets/oake.png" alt="OAKE — Ontology for the Astronomical Knowledge Ecosystem"><div>
-<h1>{escape(name)} (OAKE)</h1><div class="badges"><span>Version {escape(version)}</span>{status_badge}<a href="{license_url}">CC BY 4.0</a></div></div></div>
-<p>{escape(description)}</p></header>
-<div class="grid"><section class="card"><h2>{icon("docs")}Documentation</h2><ul class="docs">{docs}</ul></section>
-<section class="card"><h2>{icon("downloads")}RDF distributions</h2><ul class="downloads">{downloads}</ul></section></div>
-<section class="card"><h2>{icon("resources")}Project resources</h2><ul class="resources">
-<li><a href="{escape(cq_url)}">Competency questions</a></li>
-<li><a href="{ONTOLOGY_URI}">Persistent ontology URI</a></li>
-<li><a href="https://doi.org/{escape(doi)}">Release DOI</a></li>
-<li><a href="https://doi.org/{escape(concept)}">Concept DOI</a></li>
-<li><a href="https://github.com/astrosemantics/oake">Source repository</a></li>
-<li><a href="https://github.com/astrosemantics/oake/releases/tag/v{escape(version)}">Release</a></li>
-<li><a href="sitemap.xml">Sitemap</a></li></ul></section>
-<section class="card dashboard-card"><h2>{icon("dashboards")}Ecosystem dashboards</h2><ul class="resources dashboard-links">{dashboard_links}</ul></section>
+<script type="application/json" id="home-locales">{locale_payload}</script>
+<script src="assets/homepage.js" defer></script>
+</head><body class="homepage"><main>
+<header><div class="language-picker"><label for="home-language">{tr("language")}</label> <select id="home-language">{options}</select></div><div class="hero"><img src="assets/oake.png" alt="OAKE — Ontology for the Astronomical Knowledge Ecosystem"><div>
+<h1 data-i18n="title">{escape(name)} (OAKE)</h1><div class="badges"><span>{tr("version")} {escape(version)}</span>{status_badge}<a href="{license_url}">CC BY 4.0</a></div></div></div>
+<p data-i18n="description">{escape(description)}</p></header>
+<div class="grid"><section class="card"><h2>{icon("docs")}{tr("docs")}</h2><ul class="docs">{docs}</ul></section>
+<section class="card"><h2>{icon("downloads")}{tr("downloads")}</h2><ul class="downloads">{downloads}</ul></section></div>
+<section class="card"><h2>{icon("resources")}{tr("resources")}</h2><ul class="resources">
+<li><a href="{escape(cq_url)}">{tr("cq")}</a></li>
+<li><a href="{ONTOLOGY_URI}">{tr("uri")}</a></li>
+<li><a href="https://doi.org/{escape(doi)}">{tr("release_doi")}</a></li>
+<li><a href="https://doi.org/{escape(concept)}">{tr("concept_doi")}</a></li>
+<li><a href="https://github.com/astrosemantics/oake">{tr("repository")}</a></li>
+<li><a href="https://github.com/astrosemantics/oake/releases/tag/v{escape(version)}">{tr("release")}</a></li>
+<li><a href="sitemap.xml">{tr("sitemap")}</a></li></ul></section>
+<section class="card dashboard-card"><h2>{icon("dashboards")}{tr("dashboards")}</h2><ul class="resources dashboard-links">{dashboard_links}</ul><small class="dashboard-note">{tr("english")}</small></section>
 </main></body></html>'''
     (output / 'index.html').write_text(text, encoding='utf-8')

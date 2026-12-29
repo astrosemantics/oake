@@ -167,6 +167,13 @@ class TestWidocoDiscovery(unittest.TestCase):
             self.assertNotIn('Catalogues · Registered', text)
             self.assertNotIn('FAIRness dashboard', text)
             self.assertEqual(text.count('class="portal-icon"'), 9)
+            locales = json.loads(re.search(r'<script type="application/json" id="home-locales">(.*?)</script>', text, re.S).group(1))
+            self.assertEqual(set(locales), set(LANGUAGES))
+            self.assertEqual(locales['fr']['docs'], 'Documentation')
+            self.assertTrue(all(set(v) == set(locales['en']) for v in locales.values()))
+            self.assertEqual(text.count('data-doc='), 11)
+            self.assertTrue((output / 'assets/homepage.js').is_file())
+            self.assertIn('data-i18n="development"', text)
             quality = json.loads((output / 'ecosystem/quality.json').read_text())
             self.assertEqual(quality['published']['version'], '0.1.3')
             for lang in LANGUAGES:
