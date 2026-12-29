@@ -1,6 +1,6 @@
 # Candidate dashboard visuals
 
-Third-party assets are not covered by the OAKE licence. Publication is disabled until reuse rights are verified. BARTOC attribution: JakobVoss, CC BY-SA 4.0 (user-supplied licence information; verify before enabling). TESS-W is an instrument illustration, not a station photograph.
+Third-party assets are not covered by the OAKE licence. Display is enabled at the project owner’s request; public availability does not establish permission. Rights remain unverified unless explicitly documented. No endorsement is implied. Set publication_approved to false to disable display and remove the corresponding asset from the repository if necessary. BARTOC attribution: JakobVoss, CC BY-SA 4.0 (user-supplied licence information; not independently verified). TESS-W is an instrument illustration, not a station photograph.
 
 | Asset | Source | Rights |
 | --- | --- | --- |
@@ -16,3 +16,5 @@ Third-party assets are not covered by the OAKE licence. Publication is disabled 
 | tess-w | https://guaix.fis.ucm.es/sites/guaix.fis.ucm.es.tess/files/images/tess-w.png | Unverified |
 | allsky | https://github.com/AllskyTeam/allsky/blob/master/html/logo-alt.png | Unverified |
 | indi-allsky | https://github.com/aaronwmorris/indi-allsky/blob/main/content/logo_inkscape.svg | Unverified |
+
+BARTOC licence: https://creativecommons.org/licenses/by-sa/4.0/ . The original SVG is retained unchanged.
