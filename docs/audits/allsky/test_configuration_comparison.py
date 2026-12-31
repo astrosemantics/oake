@@ -10,16 +10,19 @@ PREFIX saref: <https://saref.etsi.org/core/>
 PREFIX time: <http://www.w3.org/2006/time#>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 PREFIX dct: <http://purl.org/dc/terms/>
+PREFIX oake: <https://w3id.org/astrosemantics/oake/>
 '''
 MODELS = {
     'A': ('configuration-model-a.ttl', 'ex:describesSystem', 'saref:consistsOf'),
     'B': ('configuration-model-b.ttl', 'prov:specializationOf', 'dct:hasPart'),
     'C': ('configuration-modelling-pilot.ttl', 'ex:describesSystem', 'ex:recordsComponent'),
     'D': ('configuration-model-d.ttl', 'ex:describesState/prov:specializationOf', 'ex:recordsComponent'),
+    'D-OAKE': ('configuration-model-d-oake.ttl', 'ex:describesState/prov:specializationOf', 'ex:recordsComponent'),
 }
 
-def evaluate(graph, link, component):
+def evaluate(graph, link, component, validity='ex:validDuring'):
     def rows(query):
+        query = query.replace('ex:validDuring', validity)
         return {tuple(row) for row in graph.query(PREFIX + query)}
     def check(query, expected):
         return 'PASS' if rows(query) == expected else 'FAIL'
@@ -54,6 +57,7 @@ def evaluate(graph, link, component):
             if not any(copy.triples(pattern)):
                 return 'FAIL'  # Ensure the mutation actually removes data.
             copy.remove(pattern)
+        query = query.replace('ex:validDuring', validity)
         return 'PASS' if {tuple(row) for row in copy.query(PREFIX + query)} == expected else 'FAIL'
     TIME = Namespace('http://www.w3.org/2006/time#')
     predicates = {'saref:consistsOf': Namespace('https://saref.etsi.org/core/').consistsOf,
@@ -81,7 +85,15 @@ def evaluate(graph, link, component):
     return result
 
 def main():
-    results = {name: evaluate(Graph().parse(Path(__file__).with_name(file), format='turtle'), link, component) for name, (file, link, component) in MODELS.items()}
+    results = {
+        name: evaluate(
+            Graph().parse(Path(__file__).with_name(file), format='turtle'),
+            link,
+            component,
+            validity='oake:validDuring' if name == 'D-OAKE' else 'ex:validDuring'
+        )
+        for name, (file, link, component) in MODELS.items()
+    }
     print(f'{"Test":<6}' + ''.join(f'{name:<15}' for name in MODELS))
     for test in results['A']:
         print(f'{test:<6}' + ''.join(f'{results[name][test]:<15}' for name in MODELS))
