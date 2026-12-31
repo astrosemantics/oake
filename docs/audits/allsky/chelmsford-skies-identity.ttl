@@ -1,0 +1,46 @@
+# OAKE #167 T14.1. Private review draft. Experimental identifiers and roles.
+# P1 supports station continuity, P3 supports system continuity and a new mast.
+# These are documentary records, not deployment events or physical system states.
+@prefix ex: <https://example.org/oake/audit167/chelmsford/> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+ex:station a ex:ObservingStation ;
+    rdfs:label "Chelmsford Skies" ;
+    ex:evidence "CS-001", "CS-052" ;
+    dct:source <https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20889032>,
+               <https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20945517> .
+
+ex:system a sosa:System ;
+    ex:evidence "CS-053" ;
+    dct:source <https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20529443> .
+
+ex:mk1Record a ex:ConfigurationRecord, prov:Entity ;
+    rdfs:label "Mk I" ;
+    ex:atStation ex:station ;
+    ex:describesSystem ex:system ;
+    ex:recordsCamera ex:mono ;
+    ex:evidence "CS-001", "CS-053", "CS-008" .
+
+ex:mk2Record a ex:ConfigurationRecord, prov:Entity ;
+    rdfs:label "Mk II" ;
+    ex:atStation ex:station ;
+    ex:describesSystem ex:system ;
+    ex:recordsCamera ex:colour ;
+    ex:recordsSupport ex:newMast ;
+    ex:evidence "CS-001", "CS-053", "CS-021", "CS-054" .
+
+ex:mono a sosa:Sensor ;
+    rdfs:label "QHY5L-II monochrome" ;
+    ex:evidence "CS-008" .
+
+ex:colour a sosa:Sensor ;
+    rdfs:label "QHY5L-II Colour" ;
+    ex:evidence "CS-021" .
+
+# Missing Mk I support means unknown. No assumption about a previous mast.
+ex:newMast a sosa:Platform ;
+    rdfs:label "New mast" ;
+    ex:evidence "CS-054" .
