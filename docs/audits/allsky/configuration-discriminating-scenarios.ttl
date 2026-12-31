@@ -1,0 +1,11 @@
+@prefix ex: <https://example.org/oake/audit167/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix ssn: <http://www.w3.org/ns/ssn/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+# Synthetic requirements, not actual station metadata. Each case is isolated.
+ex:t10a a ex:Scenario ; ex:expectedSystem ex:cameraSystem ; ex:candidate ex:planned .
+ex:t10b a ex:Scenario ; ex:expectedSystem ex:cameraSystem ; ex:candidate ex:option1, ex:option2 .
+ex:t10c a ex:Scenario ; ex:expectedSystem ex:cameraSystem ; ex:candidate ex:b1 .
+ex:t10d a ex:Scenario ; ex:expectedSystem ex:cameraSystem ; ex:candidate ex:b1, ex:corrected .
+ex:t10e a ex:Scenario ; ex:expectedSystem ex:cameraSystem, ex:mk1 ; ex:candidate ex:generic .
+ex:t10f a ex:Scenario ; ex:candidate ex:published .
