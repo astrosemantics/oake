@@ -2,11 +2,40 @@
 
 **Issue #167 | 2026-12-31 | Draft for review, not approved for publication**
 
-Baseline: `oake-main(20261231-084631).zip`, `ontology/oake.ttl` declares 0.1.4 (1,676 parsed triples; four native OWL classes and eleven native object properties). This is an application-pattern audit, not a claim that external vocabulary terms are native OAKE terms. No repository files changed.
+Baseline: `oake-main(20261231-084631).zip`, `ontology/oake.ttl` declares 0.1.4 (1,676 parsed triples; four native OWL classes and eleven native object properties). This is an application-pattern audit, not a claim that external vocabulary terms are native OAKE terms. Core unchanged. Operator review pending.
 
-## Evidence boundary
+## Evidence and scope
 
-The companion CSV separates the operator's supplied statement (P1), unknowns and unverified leads (P0). The discussion URL is a source locator supplied by the user; the exact comment permalink and timestamp remain to be captured. Public website and 3D documentation were not independently retrieved in this audit; prior assistant descriptions are leads only. No manufacturer specifications, API availability, or licensing are asserted. The inventory is a working document, not a public RDF dataset. Do not publish exact coordinates, indirect geolocation clues, or private evidence. Obtain operator review before publication.
+[Inventory](chelmsford-skies-inventory.csv) retains CS-001 through CS-051 and adds CS-052 through CS-092.
+The 63 operator statements and 17 sample findings have direct source links. Twelve P0 entries remain open or unverified. Exclude P0 from factual exports.
+
+| Code | Source | Scope |
+|---|---|---|
+| P1 | [Operator, 2026-12-29 23:38:20 UTC](https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20889032) | Station, history, equipment and privacy |
+| P2 | [Operator, 2026-12-31 11:01:58 UTC](https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20945517) | Follow-up on faults, sensors, cadence, software and access |
+| P3 | [Operator, 2026-12-18 23:07:34 UTC](https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20529443) | Same system and place, new mast |
+| J1 | [Nightly JSON, day_date 2026-12-29](https://chelmsfordskies.co.uk/api/nightly/night/2026-12-29) | One response inspected on 2026-12-31, HTTP 200, application/json |
+| P0 | No sufficient source | Open questions and leads only |
+
+P2 qualifies the failure reported in P1. Mk I kept imaging with failed dew control and a cracked dome. The operator reported no significant interruption. Neither gap-free acquisition nor image quality follows. Public visibility began with the Mk II era, well after observing began.
+
+## Architectural decision under review
+
+Keep one station identifier and one continuing observing system in the pilot. Preserve the operator's two continuity claims separately without asserting equality or formal inequality between the station and system. Keep two camera records and two configuration descriptions. A new mast is documented. The same place is reported at operator precision. Do not reconstruct a location from links or publish anything more specific than Chelmsford, Essex, UK.
+
+The synthetic D fixture with two system identifiers is a contrast case. For Chelmsford, test both configurations against one system identifier. E3 allows the physical host to change independently. E2 also resolved the six synthetic queries. Their results do not establish which entity should bear validity, whether a new deployment occurred or whether a native OAKE class is needed.
+
+In T13.2e the full reference corpus also returned platforms through sosa:deployedSystem. T13.2f isolated this behaviour in a six-triple example. See [local analysis](deployment-entailment-2023.md) and [upstream question #596](https://github.com/w3c/sdw-sosa-ssn/issues/596). Compare asserted and entailed answers separately. The reduced module set is a diagnostic control. No change to external axioms is proposed here.
+
+## J1 sample audit
+
+The response describes published products. It contains no individual environmental readings or per-image exposure log. Its URL may return a later revision. No media or private database contents were retrieved. No access or redistribution rights are inferred.
+
+- Resource `nightly_latest`, schema 1, revision 179, base revision 178, generated 2026-12-30T07:36:46Z. The camera key `main` is local to the source.
+- Response SHA-256 `bc5af296abf4063da9aa6e7b5fc7b4ad84b62f2daac1d47c8ad0b5f0150ad72c`. This fingerprints the bytes inspected, without archiving them.
+- Coverage of kind `recorded_key` spans 2026-12-29T07:24:24Z to 2026-12-30T07:24:23Z. The field `closed_utc` reports 2026-12-29T08:29:25Z. Do not use it as the final exposure time. The summary has `late_rows=true`. The relation between these fields is unresolved.
+- Six products report `available` and revision 1. They include a keogram, panorama still and video, star trail, timelapse and timelapse still. The seventh, `star_trail_timelapse`, reports `not_produced` with reason `not_in_scope`. This does not indicate a station outage.
+- The panorama still's `derived_from` matches the panorama video's reported SHA-256. Test this as a provenance link after checking the publisher's conventions. The still and video poster share a digest but have different roles. Video playback at 25 fps cannot establish the acquisition interval.
 
 ## Coverage matrix
 
@@ -14,23 +43,23 @@ Status: R = reusable repository pattern, not necessarily normative; P = partial 
 
 | Requirement | CQ | Repository evidence / candidate representation | Status | Decision / acceptance test |
 |---|---|---|---|---|
-| Persistent station | 32,36,37 | `knowledge-graphs/allsky/kersaint-plabennec.ttl`: `sosa:System`, `prov:Entity` | R | One station IRI across Mk I/II; no identity equality with camera, website or assembly. |
+| Persistent station | 32,36,37 | T13.2e E2/E3, CS-001, CS-041, CS-052–054 | P | One station across a mast change. Preserve system continuity independently. |
 | Operator responsibility | 8,12 | `docs/audits/v0.2.0-modelling-decisions.md` lot 1; PROV association | P | Distinguish operator, developer and observer; verify relation and role semantics. |
 | Successive configurations | 37 | `examples/phase-b-systems.ttl`: `prov:specializationOf`, `dct:hasPart`; older `allsky-configurations.ttl` uses provisional `saref:consistsOf` | P | Prefer testing phase B pattern; define state versus documentary record explicitly; do not attach all historical parts to timeless station. |
 | Physical assemblies and cameras | 11,37 | `examples/phase-b-systems.ttl`, `docs/instrument-modelling.md`: `sosa:Sensor`, `schema:ProductModel`, `schema:model` | R | Distinct camera instances/models; distinguish assembly from station. Lens identity unresolved. |
 | Deployment history | 13,36 | `examples/allsky-deployments.ttl`, documentary graph; `sosa:Deployment`, `sosa:deployedSystem` | P | Replacement is not automatically a new deployment; qualify actual installation context; do not infer platform or site continuity. |
 | Public location | 7,13,30 | Documentary graph: `geo:Feature`, `dct:spatial`, `schema:AdministrativeArea` | R | Public locality only; distinguish site, locality and platform. |
 | Approximate dates and milestone | 34–37 | `docs/temporal-conventions.md`, documentary `dct:temporal`, optional `time:Interval` | P | Preserve approximate February 2015, exact full-time milestone 2015-06-25, October 2026 month; no midnight or fabricated bounds. |
-| Failure and replacement | 14,36,37 | `docs/deployment-modelling.md`, lot 6 | P | Distinguish failure event, replacement event, operational status and downtime; no failed component inferred. |
+| Failure and replacement | 14,36,37 | CS-016–017, CS-055–058 | P | Keep component faults, acquisition and downtime separate. |
 | Software product, release, instance | 37 | `examples/phase-b-systems.ttl`, `docs/software-modelling.md` | P | EZPlanetary, Blue Iris, INDI-AllSky fork and Debian distinct; do not require known release for deployed software. |
 | Fork and SDK workaround | 37,39 | `docs/software-modelling.md` §§6,9,11 | P | Separate product lineage, repository lineage and dependency; assess PROV derivation and CodeMeta/DOAP only against official definitions. |
 | Hardware and execution environment | 37 | `docs/software-modelling.md` §§5–6; Schema.org product pattern | P | Link actual computer and OS to deployed instance; distinguish actual use from compatibility. |
 | Control and integration | 15,32,37 | `docs/software-modelling.md` §7; candidate SOSA/SSN, SAREF | P | Distinguish controller, actuator, protocol, platform, control activity and observation; MQTT is not a sensor. |
-| Environmental measurements | 5–10,15 | `examples/phase-c-observations.ttl`, `examples/tess-stars1523.ttl` | R/U | Represent sensor/property/result/unit when evidence exists; internal temperature/humidity reported, no individual readings supplied. |
-| Data and services | 38 | `docs/audits/v0.2.0-modelling-decisions.md` lot 7 | P | Website and reported products discoverable; do not assert API, dataset distribution, licence or availability without verification. |
+| Environmental measurements | 5–10,15 | CS-061–067, examples/phase-c-observations.ttl | P | Separate air, housing, observatory and Netatmo. Rain detection and rainfall are different. No sample readings in J1. |
+| Data and services | 38 | CS-074–092 | P | Resolve individual product status, revision and media role. Licence and retention guarantees remain unknown. |
 | Derived products | 10,38,39 | `docs/provenance-pilot.md`, PROV generation/usage | P | Distinguish raw image, processing activity and derived timelapse; no invented processing execution. |
 | Documentary evidence | 39,44 | Documentary graph, `docs/provenance-pilot.md`, lot 5 | P | Each claim or homogeneous claim group must resolve to source; distinguish source date, ingestion date and fact validity. |
-| Operational status / cadence | 9,14,15 | Existing CQ and temporal conventions | U | Unknown downtime, cadence and UTC convention must remain unknown. |
+| Operational status / cadence | 9,14,15 | CS-055–058, CS-069–073 | P | Approximate day/night intervals of 15/17 seconds. Preserve local database times and published UTC separately. |
 
 ## Critical architectural findings
 
@@ -48,17 +77,17 @@ Status: R = reusable repository pattern, not necessarily normative; P = partial 
 | T1 Station identity | One station, two historical configurations; two camera models; no inferred lens continuity. |
 | T2 Temporal discovery | Both configurations discoverable with original precision; exact boundary query may return unknown, not inactive. |
 | T3 Milestones | Initial operation and full-time use remain distinct; failure date absent. |
-| T4 Software | Fork discoverable without a repository or release; actual OS distinct from supported OS. |
+| T4 Software | Find the fork despite missing release and commit. Separate runtime and compatibility. |
 | T5 Provenance | Each inventory claim resolves to evidence; unverified leads excluded from factual graph. |
 | T6 Privacy | No exact coordinates or indirect disclosure in public export; no global restriction on other graphs. |
-| T7 Observations | No invented measurements, timestamps, cadence or API. |
+| T7 Observations | Separate nominal cadence and playback fps. Preserve UTC and local time scope. Missing products do not imply downtime. |
 | T8 Cross-system | Same discovery profile works for Kersaint-Plabennec, Chelmsford and TESS-W where evidence permits. |
 | T9 Negative tests | Missing end is not ongoing; station is not camera; capability is not execution; public URL is not licence. |
 
-These are proposed acceptance tests, not executed tests. The baseline ontology parsed successfully using RDFLib. SHACL execution was not performed (pyshacl unavailable in the runtime); existing shapes and queries were inspected, not certified. Official external vocabulary definitions and versions have not yet been revalidated.
+These are proposed acceptance tests, not executed tests. The baseline ontology parsed successfully using RDFLib. SHACL execution remains pending for this case; existing shapes and queries were inspected, not certified. The synthetic regression tests do not validate this real station graph.
 
 ## Decision gates
 
-- **Before RDF:** verify source comment permalink and public documentation; reconcile operator answers; agree on configuration/deployment identity and public scope.
+- **Before RDF:** retain comment permalinks and verify any additional sources; reconcile operator answers; agree on configuration/deployment identity and public scope.
 - **Before #168 changes:** demonstrate query gaps with real and synthetic fixtures, review external terms and versions, run SHACL and regression tests, compare with TESS-W. Track decisions with existing CQ identifiers; add new CQ only if justified (software lineage and control are candidates).
 - **Before publication:** operator review, privacy check, source permissions and maintainer approval. No ontology change recommended solely from this preliminary audit.

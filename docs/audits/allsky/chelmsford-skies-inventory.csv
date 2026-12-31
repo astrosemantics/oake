@@ -1,52 +1,93 @@
 ﻿id,scope,entity_label,property,value,temporal_precision,evidence_status,source_code,source_locator,modelling_note
-CS-001,station,station,identity,Mk I and Mk II represent the same observing station,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828,Do not equate physical assemblies.
-CS-002,station,station,public locality,"Chelmsford, Essex, UK",not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828,No exact coordinates or address.
-CS-003,station,station,publication constraint,Exact coordinates not to be published,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828,
-CS-004,station,operator,name,Trevor,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828,Full identity and canonical profile not independently verified.
-CS-005,Mk I,assembly I,operation began,around February 2015,approximate month,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828,
-CS-006,Mk I,assembly I,full-time use began,2015-06-25,day,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828,
-CS-007,Mk I,assembly I,enclosure,soil-pipe,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828,
-CS-008,Mk I,camera I,model,QHY5L-II monochrome,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828,
-CS-009,Mk I,lens I,field of view,180° fisheye,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828,Axis and physical continuity unknown.
-CS-010,Mk I,acquisition software I,product,EZPlanetary,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828,
-CS-011,Mk I,CCTV system,product,Blue Iris,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828,
-CS-012,Mk I,CCTV system,function,Recording and remote viewing of live view,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828,
-CS-013,observatory,roll-off-roof observatory,operational by,2015-06-25,day upper bound,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828,
-CS-014,Mk I,station,function,Visual assessment for roof opening,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828,
-CS-015,observatory,bespoke automation,function,Necessary shutdown while operator slept,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828,
-CS-016,transition,assembly I,failure,Failed before replacement,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828,Failure date and failed component unknown.
-CS-017,transition,assembly II,replacement,October 2026,month,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828,
-CS-018,Mk II,assembly II,enclosure,Redesigned weatherproof enclosure,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828,
-CS-019,Mk II,assembly II,dew control,Active,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828,
-CS-020,Mk II,assembly II,monitoring,Internal temperature and humidity,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828,
-CS-021,Mk II,camera II,model,QHY5L-II Colour,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828,
-CS-022,Mk II,lens II,field of view,180° fisheye,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828,Do not assert same or different physical lens.
-CS-023,Mk II,computer II,model,Dell OptiPlex 3060 Micro,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828,
-CS-024,Mk II,computer II,operating system,Debian 13,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828,
-CS-025,Mk II,acquisition software II,product lineage,Operator development fork of INDI-AllSky,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828,
-CS-026,Mk II,acquisition software II,custom component,Exposure and gain controller,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828,
-CS-027,Mk II,custom controller,purpose,Work around QHYCCD SDK gain handling on QHY5L-II cameras,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828,
-CS-028,Mk II,controllers,platform,ESP32,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828,Count and individual identities unknown.
-CS-029,Mk II,controllers,functions,Dew control and environmental monitoring,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828,
-CS-030,Mk II,controllers,integration,MQTT and Home Assistant,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828,
-CS-031,station,website,URL,https://chelmsfordskies.co.uk/,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828,
-CS-032,station,website,reported resource,Live sky images,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828,"Availability reported, not independently tested."
-CS-033,station,website,reported resource,Historical observations,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828,"Availability reported, not independently tested."
-CS-034,station,website,reported resource,Timelapses,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828,"Availability reported, not independently tested."
-CS-035,station,website,reported resource,Environmental measurements,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828,"Availability reported, not independently tested."
-CS-036,station,mast documentation,URL,https://chelmsfordskies.co.uk/allsky-mast-3d/,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828,
-CS-037,station,mast documentation,content,Diagram and interactive 3D model of complete mast assembly,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828,
-CS-038,operator,AstroBin profile,URL,https://www.astrobin.com/users/trevorn/,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828,Not evidence that all images derive from this station.
-CS-039,open,station,canonical name / identifier,,not specified,unknown,P0,,Do not treat website as station identifier
-CS-040,open,transition,downtime / exact failure date,,not specified,unknown,P0,,No inferred continuous coverage
-CS-041,open,station,same physical site across configurations,,not specified,unknown,P0,,Same station does not prove same site
-CS-042,open,lens I / II,manufacturer / model / focal length / continuity,,not specified,unknown,P0,,Do not mint distinct physical lens identities as facts
-CS-043,open,controllers,sensor models / measured properties / counts,,not specified,unknown,P0,,Do not infer from ESP32
-CS-044,open,acquisition software II,repository / version / commit,,not specified,unknown,P0,,No invented release
-CS-045,open,observations,cadence / timestamp convention,,not specified,unknown,P0,,No fabricated observation instances
-CS-046,open,website,API / access conditions / licence,,not specified,unknown,P0,,Public view is not open licence
+CS-001,station,station,identity,Mk I and Mk II represent the same observing station,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20889032,Do not equate physical assemblies.
+CS-002,station,station,public locality,"Chelmsford, Essex, UK",not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20889032,No exact coordinates or address.
+CS-003,station,station,publication constraint,Exact coordinates not to be published,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20889032,
+CS-004,station,operator,name,Trevor,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20889032,Full identity and canonical profile not independently verified.
+CS-005,Mk I,assembly I,operation began,around February 2015,approximate month,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20889032,
+CS-006,Mk I,assembly I,full-time use began,2015-06-25,day,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20889032,
+CS-007,Mk I,assembly I,enclosure,soil-pipe,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20889032,
+CS-008,Mk I,camera I,model,QHY5L-II monochrome,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20889032,
+CS-009,Mk I,lens I,field of view,180° fisheye,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20889032,Axis and physical continuity unknown.
+CS-010,Mk I,acquisition software I,product,EZPlanetary,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20889032,
+CS-011,Mk I,CCTV system,product,Blue Iris,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20889032,
+CS-012,Mk I,CCTV system,function,Recording and remote viewing of live view,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20889032,
+CS-013,observatory,roll-off-roof observatory,operational by,2015-06-25,day upper bound,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20889032,
+CS-014,Mk I,station,function,Visual assessment for roof opening,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20889032,
+CS-015,observatory,bespoke automation,function,Necessary shutdown while operator slept,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20889032,
+CS-016,transition,assembly I,failure,Mk I reported as failed before replacement,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20889032,Qualified by CS-055 to CS-058. Imaging continued despite faults.
+CS-017,transition,assembly II,replacement,October 2026,month,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20889032,
+CS-018,Mk II,assembly II,enclosure,Redesigned weatherproof enclosure,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20889032,
+CS-019,Mk II,assembly II,dew control,Active,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20889032,
+CS-020,Mk II,assembly II,monitoring,Internal temperature and humidity,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20889032,
+CS-021,Mk II,camera II,model,QHY5L-II Colour,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20889032,
+CS-022,Mk II,lens II,field of view,180° fisheye,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20889032,Do not assert same or different physical lens.
+CS-023,Mk II,computer II,model,Dell OptiPlex 3060 Micro,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20889032,
+CS-024,Mk II,computer II,operating system,Debian 13,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20889032,
+CS-025,Mk II,acquisition software II,product lineage,Operator development fork of INDI-AllSky,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20889032,
+CS-026,Mk II,acquisition software II,custom component,Exposure and gain controller,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20889032,
+CS-027,Mk II,custom controller,purpose,Work around QHYCCD SDK gain handling on QHY5L-II cameras,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20889032,
+CS-028,Mk II,controllers,platform,ESP32,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20889032,Count and individual identities unknown.
+CS-029,Mk II,controllers,functions,Dew control and environmental monitoring,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20889032,
+CS-030,Mk II,controllers,integration,MQTT and Home Assistant,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20889032,
+CS-031,station,website,URL,https://chelmsfordskies.co.uk/,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20889032,
+CS-032,station,website,reported resource,Live sky images,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20889032,"Availability reported, not independently tested."
+CS-033,station,website,reported resource,Historical observations,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20889032,"Availability reported, not independently tested."
+CS-034,station,website,reported resource,Timelapses,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20889032,"Availability reported, not independently tested."
+CS-035,station,website,reported resource,Environmental measurements,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20889032,"Availability reported, not independently tested."
+CS-036,station,mast documentation,URL,https://chelmsfordskies.co.uk/allsky-mast-3d/,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20889032,
+CS-037,station,mast documentation,content,Diagram and interactive 3D model of complete mast assembly,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20889032,
+CS-038,operator,AstroBin profile,URL,https://www.astrobin.com/users/trevorn/,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20889032,Not evidence that all images derive from this station.
+CS-039,open,station,operator-issued persistent identifier,,not specified,unknown,P0,,Do not treat website as station identifier
+CS-040,open,transition,exact fault dates and any brief gaps,,not specified,unknown,P0,,No inferred continuous coverage
+CS-041,station,station,place continuity,Same place across rebuild,not specified,operator-confirmed,P3,https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20529443,Operator description only. No exact position or unchanged mounting point inferred.
+CS-042,open,lens I / II,"lens manufacturer, assignment to each build and physical reuse",,not specified,unknown,P0,,Do not mint distinct physical lens identities as facts
+CS-043,open,controllers,individual sensor and controller counts and identifiers,,not specified,unknown,P0,,Do not infer from ESP32
+CS-044,open,acquisition software II,deployed release and commit,,not specified,unknown,P0,,No invented release
+CS-045,open,observations,"per-frame timing, local time zone and DST policy",,not specified,unknown,P0,,No fabricated observation instances
+CS-046,open,website,"reuse licence, retention policy and access guarantees",,not specified,unknown,P0,,Public view is not open licence
 CS-047,open,Mk I,computer / OS / software version,,not specified,unknown,P0,,Unknown
 CS-048,open,station,operational status at reference date,,not specified,unknown,P0,,Current configuration reported; uptime not verified
-CS-049,verification queue,environment,prior assistant report,"SHT31, RG-9, Netatmo, pressure, dew point",not specified,unverified lead,P0,,Exclude from factual RDF until original public source is inspected.
-CS-050,verification queue,processing,prior assistant report,"Keogram, star trails, panorama, star count",not specified,unverified lead,P0,,Exclude from factual RDF until original public source is inspected.
+CS-049,verification queue,environment,prior assistant report,Dew point,not specified,unverified lead,P0,,Exclude from factual RDF until original public source is inspected.
+CS-050,verification queue,processing,prior assistant report,Star count,not specified,unverified lead,P0,,Exclude from factual RDF until original public source is inspected.
 CS-051,verification queue,documentation,prior assistant report,"PDF revision H, estimated dimensions, PWM details",not specified,unverified lead,P0,,Exclude from factual RDF until original public source is inspected.
+CS-052,station,station,accepted display name,Chelmsford Skies,not specified,operator-confirmed,P2,https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20945517,No operator-issued identifier supplied.
+CS-053,station,observing system,continuity,Same system across the rebuild,not specified,operator-confirmed,P3,https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20529443,Operator-level identity. No owl:sameAs between hardware instances.
+CS-054,Mk II,physical support,change,New mast,not specified,operator-confirmed,P3,https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20529443,Earlier support details unspecified.
+CS-055,transition,acquisition,interruption,No significant interruption reported,not specified,operator-confirmed,P2,https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20945517,No guarantee of gap-free observations.
+CS-056,Mk I,dew control,condition,Failed,not specified,operator-confirmed,P2,https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20945517,
+CS-057,Mk I,dome,condition,Cracked,not specified,operator-confirmed,P2,https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20945517,
+CS-058,Mk I,camera I,function during faults,Still capturing images,not specified,operator-confirmed,P2,https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20945517,No exact fault dates or image quality claim.
+CS-059,Mk I,website,public visibility,No public-facing station view before Mk II and INDI-AllSky,not specified,operator-confirmed,P2,https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20945517,Private viewing existed. See CS-012.
+CS-060,optics,Premium package lens,reported specification,All Sky Lens for QHY5-II and 1/2 Inch CS Mount Cameras (1.55 mm f/2.0),not specified,operator-confirmed,P2,https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20945517,QHY5L-II Premium package. Do not assign to both builds without evidence.
+CS-061,environment,SEN0385 (SHT31),reported measurements,external air temperature and relative humidity,not specified,operator-confirmed,P2,https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20945517,Stevenson screen
+CS-062,environment,Hydreon RG-9,reported measurements,rain detection,not specified,operator-confirmed,P2,https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20945517,Detection alone does not quantify rainfall.
+CS-063,environment,BME688,reported measurements,atmospheric pressure,not specified,operator-confirmed,P2,https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20945517,Part of the internal observatory monitor.
+CS-064,environment,SHT41,reported measurements,camera enclosure temperature and humidity,not specified,operator-confirmed,P2,https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20945517,Keep separate from outdoor air.
+CS-065,environment,Netatmo weather station,reported measurements,rainfall and wind,not specified,operator-confirmed,P2,https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20945517,"Separate station. Installation of replacement wind gauge was planned, completion unverified."
+CS-066,Mk II,THR-Monitor,application,"Custom ESP32 application for external temperature, humidity and rain detection",not specified,operator-confirmed,P2,https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20945517,SEN0385 and RG-9. Do not extend this mapping to Netatmo.
+CS-067,Mk II,ESP32 controllers,message destination,MQTT broker running on Home Assistant system,not specified,operator-confirmed,P2,https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20945517,Keep controllers distinct from sensors and broker.
+CS-068,Mk II,acquisition software II,fork repository,https://github.com/trevornicholls/indi-allsky,not specified,operator-confirmed,P2,https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20945517,Repository URL supplied by operator. Deployed revision unknown.
+CS-069,Mk II,image acquisition,day interval,Approximately 15 seconds,approximate seconds,operator-confirmed,P2,https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20945517,Regime-specific nominal interval. Not exposure duration.
+CS-070,Mk II,image acquisition,night interval,Approximately 17 seconds,approximate seconds,operator-confirmed,P2,https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20945517,Regime-specific nominal interval. Not exposure duration.
+CS-071,Mk II,acquisition,automatic control,Exposure and gain,not specified,operator-confirmed,P2,https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20945517,
+CS-072,Mk II,INDI-AllSky database,time convention,Local time,not specified,operator-confirmed,P2,https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20945517,Preserve raw timestamps. Do not assign a UTC offset without evidence.
+CS-073,Mk II,published website metadata,time convention,UTC,not specified,operator-confirmed,P2,https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20945517,Applies to published metadata only.
+CS-074,data,website,selection,Selected historical observations and environmental measurements,not specified,operator-confirmed,P2,https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20945517,Storage limits historical coverage.
+CS-075,data,nightly products,JSON example,https://chelmsfordskies.co.uk/api/nightly/night/2026-12-29,not specified,operator-confirmed,P2,https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20945517,Operator-provided example. See J1 for observed content.
+CS-076,sample 2026-12-29,nightly_latest,schema_version,1,single response,sample-observed,J1,https://chelmsfordskies.co.uk/api/nightly/night/2026-12-29,
+CS-077,sample 2026-12-29,nightly_latest,revision,179,single response,sample-observed,J1,https://chelmsfordskies.co.uk/api/nightly/night/2026-12-29,base_revision = 178. Product and summary revisions are separate.
+CS-078,sample 2026-12-29,nightly_latest,generated_utc,2026-12-30T07:36:46Z,single response,sample-observed,J1,https://chelmsfordskies.co.uk/api/nightly/night/2026-12-29,Metadata generation time.
+CS-079,sample 2026-12-29,night,camera,main,single response,sample-observed,J1,https://chelmsfordskies.co.uk/api/nightly/night/2026-12-29,Source-local key only.
+CS-080,sample 2026-12-29,night.coverage,first_recorded_utc,2026-12-29T07:24:24Z,single response,sample-observed,J1,https://chelmsfordskies.co.uk/api/nightly/night/2026-12-29,Reported coverage boundary only.
+CS-081,sample 2026-12-29,night.coverage,last_recorded_utc,2026-12-30T07:24:23Z,single response,sample-observed,J1,https://chelmsfordskies.co.uk/api/nightly/night/2026-12-29,Reported coverage boundary only.
+CS-082,sample 2026-12-29,night,closed_utc,2026-12-29T08:29:25Z,single response,sample-observed,J1,https://chelmsfordskies.co.uk/api/nightly/night/2026-12-29,Earlier than last_recorded_utc. Meaning requires clarification.
+CS-083,sample 2026-12-29,night.summary,late_rows,true,single response,sample-observed,J1,https://chelmsfordskies.co.uk/api/nightly/night/2026-12-29,No causal inference about closed_utc.
+CS-084,sample 2026-12-29,products.keogram,status,available,single response,sample-observed,J1,https://chelmsfordskies.co.uk/api/nightly/night/2026-12-29,"Media roles: image. Availability as reported, media not fetched."
+CS-085,sample 2026-12-29,products.panorama_still,status,available,single response,sample-observed,J1,https://chelmsfordskies.co.uk/api/nightly/night/2026-12-29,"Media roles: image. Availability as reported, media not fetched."
+CS-086,sample 2026-12-29,products.panorama_timelapse,status,available,single response,sample-observed,J1,https://chelmsfordskies.co.uk/api/nightly/night/2026-12-29,"Media roles: poster, video. Availability as reported, media not fetched."
+CS-087,sample 2026-12-29,products.star_trail,status,available,single response,sample-observed,J1,https://chelmsfordskies.co.uk/api/nightly/night/2026-12-29,"Media roles: image. Availability as reported, media not fetched."
+CS-088,sample 2026-12-29,products.star_trail_timelapse,status,not_produced,single response,sample-observed,J1,https://chelmsfordskies.co.uk/api/nightly/night/2026-12-29,not_in_scope
+CS-089,sample 2026-12-29,products.timelapse,status,available,single response,sample-observed,J1,https://chelmsfordskies.co.uk/api/nightly/night/2026-12-29,"Media roles: poster, video. Availability as reported, media not fetched."
+CS-090,sample 2026-12-29,products.timelapse_still,status,available,single response,sample-observed,J1,https://chelmsfordskies.co.uk/api/nightly/night/2026-12-29,"Media roles: image. Availability as reported, media not fetched."
+CS-091,sample 2026-12-29,panorama_timelapse.video,fps,25,single response,sample-observed,J1,https://chelmsfordskies.co.uk/api/nightly/night/2026-12-29,"Playback frame rate, independent of acquisition cadence."
+CS-092,sample 2026-12-29,panorama_still.image,derived_from,64f6aabbebc9577f8eba1e800a76275a86e8a8a9adf54d389d7279eb4782d499,single response,sample-observed,J1,https://chelmsfordskies.co.uk/api/nightly/night/2026-12-29,Matches panorama_timelapse.video.sha256 in this response. No media bytes verified.
