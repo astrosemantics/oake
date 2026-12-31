@@ -42,7 +42,39 @@ def evaluate(graph, link, component):
     result['T05e'] = check('SELECT ?old ?new WHERE { VALUES (?old ?new) { (ex:b1 ex:b2) } ?old ex:validDuring/time:hasEnd/time:inXSDDate ?end . ?new ex:validDuring/time:hasBeginning/time:inXSDDate ?start . FILTER(?end < ?start) }', {(EX.b1, EX.b2)})
     result['T05f'] = check('SELECT ?old ?new WHERE { VALUES (?old ?new) { (ex:c1 ex:c2) (ex:b1 ex:b2) } ?old ex:validDuring ?i . ?new ex:validDuring ?j . ?i time:hasBeginning/time:inXSDDate ?s1 ; time:hasEnd/time:inXSDDate ?e1 . ?j time:hasBeginning/time:inXSDDate ?s2 ; time:hasEnd/time:inXSDDate ?e2 . FILTER(?s1 < ?e2 && ?s2 < ?e1) }', {(EX.c1, EX.c2)})
     result['T06'] = check('SELECT ?new ?old ?source WHERE { ?new prov:wasRevisionOf ?old; prov:wasDerivedFrom ?source . ?old prov:wasDerivedFrom ?source . }', {(EX.a2, EX.a1, EX.fixture), (EX.b2, EX.b1, EX.fixture), (EX.c2, EX.c1, EX.fixture)})
-    result['T07'] = 'NOT TESTED'  # Requires explicit incomplete-data scenarios.
+    # Independent mutations of copies; never change the reference graph.
+    def partial(remove, query, expected, setup=()):
+        copy = Graph()
+        for triple in graph:
+            copy.add(triple)
+        for triple in setup:
+            copy.add(triple)
+        for pattern in remove:
+            if not any(copy.triples(pattern)):
+                return 'FAIL'  # Ensure the mutation actually removes data.
+            copy.remove(pattern)
+        return 'PASS' if {tuple(row) for row in copy.query(PREFIX + query)} == expected else 'FAIL'
+    TIME = Namespace('http://www.w3.org/2006/time#')
+    predicates = {'saref:consistsOf': Namespace('https://saref.etsi.org/core/').consistsOf,
+                  'dct:hasPart': Namespace('http://purl.org/dc/terms/').hasPart,
+                  'ex:recordsComponent': EX.recordsComponent}
+    result['T07a'] = partial([(EX.vb1, TIME.hasBeginning, None)],
+        scenario('stationB', 'FILTER(?config = ex:b1) ?config ex:validDuring ?i . FILTER NOT EXISTS { ?i time:hasBeginning ?b }'), {(EX.cameraSystem, EX.b1)})
+    result['T07b'] = partial([(EX.b1, predicates[component], EX.lensA)],
+        scenario('stationB', f'FILTER(?config = ex:b1) FILTER NOT EXISTS {{ ?config {component} ?part }}'), {(EX.cameraSystem, EX.b1)})
+    # Software and geography are absent from the reference fixtures: add
+    # identical synthetic local assertions before testing their removal.
+    result['T07c'] = partial([(EX.software, EX.softwareVersion, None)],
+        'SELECT ?software WHERE { ex:b1 ex:usesSoftware ?software . FILTER NOT EXISTS { ?software ex:softwareVersion ?v } }', {(EX.software,)},
+        [(EX.b1, EX.usesSoftware, EX.software), (EX.software, EX.softwareVersion, Literal('1.0'))])
+    result['T07d'] = partial([(EX.c1, EX.sampleIntervalSeconds, None)],
+        scenario('stationC', 'FILTER(?config = ex:c1) FILTER NOT EXISTS { ?config ex:sampleIntervalSeconds ?v }'), {(EX.photometer, EX.c1)})
+    result['T07e'] = partial([(EX.vb1, TIME.hasEnd, None)],
+        'SELECT ?old ?new WHERE { VALUES (?old ?new) { (ex:b1 ex:b2) } ?new <http://www.w3.org/ns/prov#wasRevisionOf> ?old . ?old ex:validDuring ?i . ?new ex:validDuring/time:hasBeginning ?b . FILTER NOT EXISTS { ?i time:hasEnd ?e } }', {(EX.b1, EX.b2)})
+    GEO = Namespace('http://www.opengis.net/ont/geosparql#')
+    result['T07f'] = partial([(EX.stationA, GEO.hasGeometry, None), (EX.geometry, GEO.asWKT, None)],
+        'SELECT ?station ?place WHERE { ?station a ex:Station; ex:locatedIn ?place . FILTER NOT EXISTS { ?station <http://www.opengis.net/ont/geosparql#hasGeometry> ?g } }', {(EX.stationA, EX.syntheticTown)},
+        [(EX.stationA, EX.locatedIn, EX.syntheticTown), (EX.stationA, GEO.hasGeometry, EX.geometry), (EX.geometry, GEO.asWKT, Literal('POINT(0 0)', datatype=GEO.wktLiteral))])
     result['T08'] = 'NOT TESTED'  # Requires entailment and semantic constraints.
     result['T09'] = 'NOT TESTED'  # Requires normative vocabulary review.
     return result
