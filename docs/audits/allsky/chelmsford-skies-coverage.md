@@ -37,7 +37,7 @@ The response describes published products. It contains no individual environment
 - Six products report `available` and revision 1. They include a keogram, panorama still and video, star trail, timelapse and timelapse still. The seventh, `star_trail_timelapse`, reports `not_produced` with reason `not_in_scope`. This does not indicate a station outage.
 - The panorama still's `derived_from` matches the panorama video's reported SHA-256. Test this as a provenance link after checking the publisher's conventions. The still and video poster share a digest but have different roles. Video playback at 25 fps cannot establish the acquisition interval.
 
-## Coverage matrix
+## Preliminary coverage matrix (retained for traceability)
 
 Status: R = reusable repository pattern, not necessarily normative; P = partial or requires profile work; U = unsupported by current evidence. No status implies external semantic validation.
 
@@ -70,7 +70,7 @@ Status: R = reusable repository pattern, not necessarily normative; P = partial 
 5. **Privacy is a publication profile, not a universal ontology restriction.** `shapes/allsky-documentary.ttl` prohibits four coordinate predicates globally in the loaded graph and targets a specific Kersaint site. Adapt to a scoped public export; check indirect disclosure through literals, links and documents. Do not prohibit coordinates in professional use cases generally.
 6. **Software requirements are already documented, not yet resolved.** The fork, custom controller, SDK and execution environment make a strong real-world test of the existing software specification. Assess reuse before proposing native terms.
 
-## Validation plan before a model decision
+## Original validation plan (historical)
 
 | Test | Expected outcome |
 |---|---|
@@ -84,10 +84,51 @@ Status: R = reusable repository pattern, not necessarily normative; P = partial 
 | T8 Cross-system | Same discovery profile works for Kersaint-Plabennec, Chelmsford and TESS-W where evidence permits. |
 | T9 Negative tests | Missing end is not ongoing; station is not camera; capability is not execution; public URL is not licence. |
 
-These are proposed acceptance tests, not executed tests. The baseline ontology parsed successfully using RDFLib. SHACL execution remains pending for this case; existing shapes and queries were inspected, not certified. The synthetic regression tests do not validate this real station graph.
+These were the original proposed acceptance tests. The T14 results below supersede the pending SHACL status; the original T1–T9 identifiers are not equivalent to T14 test identifiers. Cross-system validation remains pending.
 
-## Decision gates
+## Original decision gates (historical)
 
 - **Before RDF:** retain comment permalinks and verify any additional sources; reconcile operator answers; agree on configuration/deployment identity and public scope.
 - **Before #168 changes:** demonstrate query gaps with real and synthetic fixtures, review external terms and versions, run SHACL and regression tests, compare with TESS-W. Track decisions with existing CQ identifiers; add new CQ only if justified (software lineage and control are candidates).
 - **Before publication:** operator review, privacy check, source permissions and maintainer approval. No ontology change recommended solely from this preliminary audit.
+
+
+## Consolidated coverage after T14 (2026-12-31)
+
+Baseline: audit commit `8bbd314`; core OAKE 0.1.4 unchanged. This section supersedes preliminary status assessments above where T14 supplies evidence. Categories are non-exclusive: NATIVE = explicit core term; REUSE = external vocabulary used; EXPERIMENTAL = local pilot term; PARTIAL = only part of requirement demonstrated; GAP = requirement not yet represented by a validated pattern. GAP does not establish that no external vocabulary exists. External term usage is not normative certification. CQ numbers above are inherited candidate mappings, not verified query coverage.
+
+| Requirement | Actual RDF terms / pattern | Coverage | Test | Remaining decision or limitation |
+|---|---|---|---|---|
+| Persistent station | `ex:ObservingStation`, `ex:atStation` | EXPERIMENTAL | T14.1, 6a, 6d–e | Compare E2/E3 across stations; no native class decision. |
+| Continuing system and cameras | `sosa:System`, `sosa:Sensor`, `ex:describesSystem`, `ex:recordsCamera` | REUSE + EXPERIMENTAL | T14.1 | One continuing system in documentary role; cameras can also infer as systems. |
+| Configuration versus state | `ex:ConfigurationRecord`, `ex:SystemState`, `ex:describesState`, `prov:specializationOf` | REUSE + EXPERIMENTAL | T14.1–2, 6d–e | Evaluate state semantics and generic configuration application separately. |
+| Physical support | `sosa:Platform`, `ex:recordsSupport` | REUSE + EXPERIMENTAL | T14.1, 6e | Mk I support unknown; no deployment count inferred. |
+| Deployment history | No explicit deployment events in identity/history pilot | PARTIAL / GAP | T14.1–2 | Need actual deployment evidence; upstream compatibility entailment #596 remains open. |
+| Public locality | Documentary inventory and publication constraints | PARTIAL | T14.6c–e | No precise coordinates; locality is not a validated spatial RDF pattern in this case. |
+| Temporal milestones | `time:hasTime`, `time:Instant`, `time:inXSDDate`, `time:inXSDgYearMonth`, `ex:approximateMonth` | REUSE + EXPERIMENTAL | T14.2 | Approximation distinct from precision; exact validity and downtime unknown. |
+| Validity interval | `oake:validDuring` tested in synthetic D-2023-OAKE, not asserted in Chelmsford graphs | NATIVE (synthetic only) / PARTIAL | T13.1 and 2023 revalidation | Carrier and bounds unresolved; do not fabricate intervals. |
+| Faults and transition | `ex:DewControlFailure`, `ex:CrackedDome`, `ex:NoSignificantInterruptionReported`, `ex:reportedFault` | EXPERIMENTAL / PARTIAL | T14.2 | Reported continuity is not gap-free operation or quality assurance. |
+| Sensor capabilities | `sosa:Sensor`, `saref:Sensor`, `sosa:observes`, `saref:observes`, `saref:hasModel` | REUSE | T14.3 | Four reported roles; no serial numbers or actual measurements validated. |
+| Environmental context | `sosa:Property`, `sosa:FeatureOfInterest`, `sosa:isPropertyOf`, `sosa:forProperty`, `ex:reportedContext` | REUSE + EXPERIMENTAL | T14.3 | Six sensor property links and two separate weather properties; rain presence differs from rainfall. |
+| Software product and instance | `schema:SoftwareApplication`, `prov:Entity`, `ex:SoftwareInstance`, `ex:instanceOf`, `ex:usesSoftware` | REUSE + EXPERIMENTAL | T14.4 | Release, commit and installation identity not established. |
+| Fork and code | `prov:wasDerivedFrom`, `schema:SoftwareSourceCode`, `schema:codeRepository`, `dct:hasPart`, `ex:sourceCode` | REUSE + EXPERIMENTAL | T14.4 | Reported product lineage, not verified Git ancestry or build provenance. |
+| Runtime and control | `schema:Product`, `schema:ProductModel`, `schema:OperatingSystem`, `ex:runsOn`, `ex:actualOS`, `ex:automaticControl` | REUSE + EXPERIMENTAL | T14.4 | Actual runtime reported; no process execution trace. |
+| Telemetry | `ex:ControllerGroup`, `ex:MessageBroker`, `ex:Protocol`, `ex:publishesTo`, `ex:usesProtocol` | EXPERIMENTAL | T14.4 | Controller count, board assignment and protocol semantics need further review. |
+| Time conventions and cadence | `ex:timeConvention`; cadence retained in inventory | EXPERIMENTAL / PARTIAL | T14.4–5 | Local database time versus published UTC; no per-exposure cadence validation. |
+| Nightly product availability | `ex:productEntry`, `ex:product`, `ex:status`, `ex:revision`, `prov:Entity`, `prov:generatedAtTime` | REUSE + EXPERIMENTAL | T14.5, 6d–e | Six available, one not produced; not an outage indicator. |
+| Media roles and digests | `dct:format`, `ex:mediaRole`, `ex:reportedSha256`, `ex:reportedSourceDigest` | REUSE + EXPERIMENTAL | T14.5, 6e | Eight roles, six reported digests, four source matches; media bytes not verified. |
+| Product derivation | `prov:wasDerivedFrom` for report/response; reported source digest for media | REUSE / PARTIAL | T14.5 | No invented processing activities or verified media derivation. |
+| Documentary provenance | `ex:evidenceRecord`, `dct:identifier`, `prov:wasDerivedFrom`, `ex:reviewStatus` | REUSE + EXPERIMENTAL | T14.6b, 6d–e | Claim-group links, not individual triple attribution; operator review pending. |
+| Operator responsibility | Source statements and documentary links | PARTIAL / GAP | T14.6b | No validated operational agent/activity/role model; source authorship is not operational responsibility. |
+| Individual observations | No individual exposure or environmental observation instances | GAP (evidence/test scope) | T14.3, 5 | Obtain suitable evidence before evaluating observation/result patterns. |
+| Publication privacy | Existing `NoPreciseLocationShape` and local screening | REUSE (repository constraint) / PARTIAL | T14.6c–e | Manual review and approval required; no anonymity guarantee. |
+
+### Regression evidence
+
+The supplied regression JSON records 10/10 scripts passing in 21.487 s on 2026-12-31 (Python 3.13.5, RDFLib 7.5.0, OWL-RL 7.1.4, pySHACL 0.30.1). The accompanying console output reports 338 base triples, 227 provenance-overlay triples, 92 inventory rows, eight SHACL passes and 80 negative controls across the ten scripts, plus two positive SHACL controls. These are bounded test results, not a proof of global OWL consistency or completeness. The JSON is a run record, not a source-data snapshot. See [case study](chelmsford-skies-case-study.md) and `run_chelmsford_regression.py`.
+
+### Updated decision gates
+
+- Before changing OAKE: compare with other Allsky cases and TESS-W; verify external term semantics and versions; separate reusable patterns from source-specific fields; resolve validity carrier and deployment semantics. No local `ex:` term is approved for promotion by this matrix.
+- Before publication: operator factual review, manual privacy review including indirect disclosure, permissions and maintainer approval. Raw JSON and reference ontology bytes are not included in the Git archive; full reproduction requires the matching local inputs and pinned reference corpus.
+- Before claiming CQ coverage: execute actual CQ queries against the relevant graphs, with explicit versus inferred answers and unknown-data behaviour documented.
