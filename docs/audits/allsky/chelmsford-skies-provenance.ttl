@@ -1,0 +1,321 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix ex: <https://example.org/oake/audit167/chelmsford/> .
+@prefix j1: <https://example.org/oake/audit167/chelmsford/night/2026-12-29/main/r179/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+ex:blueInstall ex:evidenceRecord <https://example.org/oake/audit167/chelmsford/evidence/CS-011>,
+        <https://example.org/oake/audit167/chelmsford/evidence/CS-012> .
+
+ex:broker ex:evidenceRecord <https://example.org/oake/audit167/chelmsford/evidence/CS-067> .
+
+ex:captureReport ex:evidenceRecord <https://example.org/oake/audit167/chelmsford/evidence/CS-058> .
+
+ex:colour ex:evidenceRecord <https://example.org/oake/audit167/chelmsford/evidence/CS-021> .
+
+ex:computer ex:evidenceRecord <https://example.org/oake/audit167/chelmsford/evidence/CS-023>,
+        <https://example.org/oake/audit167/chelmsford/evidence/CS-024> .
+
+ex:controllers ex:evidenceRecord <https://example.org/oake/audit167/chelmsford/evidence/CS-028>,
+        <https://example.org/oake/audit167/chelmsford/evidence/CS-029>,
+        <https://example.org/oake/audit167/chelmsford/evidence/CS-030>,
+        <https://example.org/oake/audit167/chelmsford/evidence/CS-067> .
+
+ex:dewFault ex:evidenceRecord <https://example.org/oake/audit167/chelmsford/evidence/CS-056> .
+
+ex:domeFault ex:evidenceRecord <https://example.org/oake/audit167/chelmsford/evidence/CS-057> .
+
+ex:enclosureProbe ex:evidenceRecord <https://example.org/oake/audit167/chelmsford/evidence/CS-064> .
+
+ex:ezInstall ex:evidenceRecord <https://example.org/oake/audit167/chelmsford/evidence/CS-010> .
+
+ex:firstUse ex:evidenceRecord <https://example.org/oake/audit167/chelmsford/evidence/CS-005> .
+
+ex:forkCode ex:evidenceRecord <https://example.org/oake/audit167/chelmsford/evidence/CS-068> .
+
+ex:fullTimeUse ex:evidenceRecord <https://example.org/oake/audit167/chelmsford/evidence/CS-006> .
+
+ex:gainController ex:evidenceRecord <https://example.org/oake/audit167/chelmsford/evidence/CS-026>,
+        <https://example.org/oake/audit167/chelmsford/evidence/CS-027> .
+
+ex:indiFork ex:evidenceRecord <https://example.org/oake/audit167/chelmsford/evidence/CS-025>,
+        <https://example.org/oake/audit167/chelmsford/evidence/CS-026> .
+
+ex:indiInstall ex:evidenceRecord <https://example.org/oake/audit167/chelmsford/evidence/CS-023>,
+        <https://example.org/oake/audit167/chelmsford/evidence/CS-025>,
+        <https://example.org/oake/audit167/chelmsford/evidence/CS-071> .
+
+ex:localDatabase ex:evidenceRecord <https://example.org/oake/audit167/chelmsford/evidence/CS-072> .
+
+ex:mk1Record ex:evidenceRecord <https://example.org/oake/audit167/chelmsford/evidence/CS-001>,
+        <https://example.org/oake/audit167/chelmsford/evidence/CS-008>,
+        <https://example.org/oake/audit167/chelmsford/evidence/CS-053> .
+
+ex:mk1State ex:evidenceRecord <https://example.org/oake/audit167/chelmsford/evidence/CS-008>,
+        <https://example.org/oake/audit167/chelmsford/evidence/CS-053> .
+
+ex:mk2Record ex:evidenceRecord <https://example.org/oake/audit167/chelmsford/evidence/CS-001>,
+        <https://example.org/oake/audit167/chelmsford/evidence/CS-021>,
+        <https://example.org/oake/audit167/chelmsford/evidence/CS-053>,
+        <https://example.org/oake/audit167/chelmsford/evidence/CS-054> .
+
+ex:mk2State ex:evidenceRecord <https://example.org/oake/audit167/chelmsford/evidence/CS-021>,
+        <https://example.org/oake/audit167/chelmsford/evidence/CS-053> .
+
+ex:mono ex:evidenceRecord <https://example.org/oake/audit167/chelmsford/evidence/CS-008> .
+
+ex:newMast ex:evidenceRecord <https://example.org/oake/audit167/chelmsford/evidence/CS-054> .
+
+j1:report ex:evidenceRecord <https://example.org/oake/audit167/chelmsford/evidence/CS-076>,
+        <https://example.org/oake/audit167/chelmsford/evidence/CS-077>,
+        <https://example.org/oake/audit167/chelmsford/evidence/CS-078>,
+        <https://example.org/oake/audit167/chelmsford/evidence/CS-079>,
+        <https://example.org/oake/audit167/chelmsford/evidence/CS-080>,
+        <https://example.org/oake/audit167/chelmsford/evidence/CS-081>,
+        <https://example.org/oake/audit167/chelmsford/evidence/CS-082>,
+        <https://example.org/oake/audit167/chelmsford/evidence/CS-083>,
+        <https://example.org/oake/audit167/chelmsford/evidence/CS-084>,
+        <https://example.org/oake/audit167/chelmsford/evidence/CS-085>,
+        <https://example.org/oake/audit167/chelmsford/evidence/CS-086>,
+        <https://example.org/oake/audit167/chelmsford/evidence/CS-087>,
+        <https://example.org/oake/audit167/chelmsford/evidence/CS-088>,
+        <https://example.org/oake/audit167/chelmsford/evidence/CS-089>,
+        <https://example.org/oake/audit167/chelmsford/evidence/CS-090>,
+        <https://example.org/oake/audit167/chelmsford/evidence/CS-091>,
+        <https://example.org/oake/audit167/chelmsford/evidence/CS-092> ;
+    ex:reviewStatus "pending-operator-review" .
+
+ex:outdoorProbe ex:evidenceRecord <https://example.org/oake/audit167/chelmsford/evidence/CS-061> .
+
+ex:pressureProbe ex:evidenceRecord <https://example.org/oake/audit167/chelmsford/evidence/CS-063> .
+
+ex:publishedMetadata ex:evidenceRecord <https://example.org/oake/audit167/chelmsford/evidence/CS-073> .
+
+ex:rainDetector ex:evidenceRecord <https://example.org/oake/audit167/chelmsford/evidence/CS-062> .
+
+ex:replacement ex:evidenceRecord <https://example.org/oake/audit167/chelmsford/evidence/CS-017> .
+
+ex:station ex:evidenceRecord <https://example.org/oake/audit167/chelmsford/evidence/CS-001>,
+        <https://example.org/oake/audit167/chelmsford/evidence/CS-052> .
+
+ex:system ex:evidenceRecord <https://example.org/oake/audit167/chelmsford/evidence/CS-053> .
+
+ex:thrInstall ex:evidenceRecord <https://example.org/oake/audit167/chelmsford/evidence/CS-066> .
+
+ex:transitionReport ex:evidenceRecord <https://example.org/oake/audit167/chelmsford/evidence/CS-055> .
+
+ex:weatherStation ex:evidenceRecord <https://example.org/oake/audit167/chelmsford/evidence/CS-065> .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-005> a prov:Entity ;
+    dct:identifier "CS-005" ;
+    prov:wasDerivedFrom <https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20889032> .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-006> a prov:Entity ;
+    dct:identifier "CS-006" ;
+    prov:wasDerivedFrom <https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20889032> .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-010> a prov:Entity ;
+    dct:identifier "CS-010" ;
+    prov:wasDerivedFrom <https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20889032> .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-011> a prov:Entity ;
+    dct:identifier "CS-011" ;
+    prov:wasDerivedFrom <https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20889032> .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-012> a prov:Entity ;
+    dct:identifier "CS-012" ;
+    prov:wasDerivedFrom <https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20889032> .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-017> a prov:Entity ;
+    dct:identifier "CS-017" ;
+    prov:wasDerivedFrom <https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20889032> .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-024> a prov:Entity ;
+    dct:identifier "CS-024" ;
+    prov:wasDerivedFrom <https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20889032> .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-027> a prov:Entity ;
+    dct:identifier "CS-027" ;
+    prov:wasDerivedFrom <https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20889032> .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-028> a prov:Entity ;
+    dct:identifier "CS-028" ;
+    prov:wasDerivedFrom <https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20889032> .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-029> a prov:Entity ;
+    dct:identifier "CS-029" ;
+    prov:wasDerivedFrom <https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20889032> .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-030> a prov:Entity ;
+    dct:identifier "CS-030" ;
+    prov:wasDerivedFrom <https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20889032> .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-052> a prov:Entity ;
+    dct:identifier "CS-052" ;
+    prov:wasDerivedFrom <https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20945517> .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-055> a prov:Entity ;
+    dct:identifier "CS-055" ;
+    prov:wasDerivedFrom <https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20945517> .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-056> a prov:Entity ;
+    dct:identifier "CS-056" ;
+    prov:wasDerivedFrom <https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20945517> .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-057> a prov:Entity ;
+    dct:identifier "CS-057" ;
+    prov:wasDerivedFrom <https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20945517> .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-058> a prov:Entity ;
+    dct:identifier "CS-058" ;
+    prov:wasDerivedFrom <https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20945517> .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-061> a prov:Entity ;
+    dct:identifier "CS-061" ;
+    prov:wasDerivedFrom <https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20945517> .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-062> a prov:Entity ;
+    dct:identifier "CS-062" ;
+    prov:wasDerivedFrom <https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20945517> .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-063> a prov:Entity ;
+    dct:identifier "CS-063" ;
+    prov:wasDerivedFrom <https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20945517> .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-064> a prov:Entity ;
+    dct:identifier "CS-064" ;
+    prov:wasDerivedFrom <https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20945517> .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-065> a prov:Entity ;
+    dct:identifier "CS-065" ;
+    prov:wasDerivedFrom <https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20945517> .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-066> a prov:Entity ;
+    dct:identifier "CS-066" ;
+    prov:wasDerivedFrom <https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20945517> .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-068> a prov:Entity ;
+    dct:identifier "CS-068" ;
+    prov:wasDerivedFrom <https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20945517> .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-071> a prov:Entity ;
+    dct:identifier "CS-071" ;
+    prov:wasDerivedFrom <https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20945517> .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-072> a prov:Entity ;
+    dct:identifier "CS-072" ;
+    prov:wasDerivedFrom <https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20945517> .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-073> a prov:Entity ;
+    dct:identifier "CS-073" ;
+    prov:wasDerivedFrom <https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20945517> .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-076> a prov:Entity ;
+    dct:identifier "CS-076" ;
+    prov:wasDerivedFrom j1:response .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-077> a prov:Entity ;
+    dct:identifier "CS-077" ;
+    prov:wasDerivedFrom j1:response .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-078> a prov:Entity ;
+    dct:identifier "CS-078" ;
+    prov:wasDerivedFrom j1:response .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-079> a prov:Entity ;
+    dct:identifier "CS-079" ;
+    prov:wasDerivedFrom j1:response .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-080> a prov:Entity ;
+    dct:identifier "CS-080" ;
+    prov:wasDerivedFrom j1:response .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-081> a prov:Entity ;
+    dct:identifier "CS-081" ;
+    prov:wasDerivedFrom j1:response .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-082> a prov:Entity ;
+    dct:identifier "CS-082" ;
+    prov:wasDerivedFrom j1:response .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-083> a prov:Entity ;
+    dct:identifier "CS-083" ;
+    prov:wasDerivedFrom j1:response .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-084> a prov:Entity ;
+    dct:identifier "CS-084" ;
+    prov:wasDerivedFrom j1:response .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-085> a prov:Entity ;
+    dct:identifier "CS-085" ;
+    prov:wasDerivedFrom j1:response .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-086> a prov:Entity ;
+    dct:identifier "CS-086" ;
+    prov:wasDerivedFrom j1:response .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-087> a prov:Entity ;
+    dct:identifier "CS-087" ;
+    prov:wasDerivedFrom j1:response .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-088> a prov:Entity ;
+    dct:identifier "CS-088" ;
+    prov:wasDerivedFrom j1:response .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-089> a prov:Entity ;
+    dct:identifier "CS-089" ;
+    prov:wasDerivedFrom j1:response .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-090> a prov:Entity ;
+    dct:identifier "CS-090" ;
+    prov:wasDerivedFrom j1:response .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-091> a prov:Entity ;
+    dct:identifier "CS-091" ;
+    prov:wasDerivedFrom j1:response .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-092> a prov:Entity ;
+    dct:identifier "CS-092" ;
+    prov:wasDerivedFrom j1:response .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-023> a prov:Entity ;
+    dct:identifier "CS-023" ;
+    prov:wasDerivedFrom <https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20889032> .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-025> a prov:Entity ;
+    dct:identifier "CS-025" ;
+    prov:wasDerivedFrom <https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20889032> .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-026> a prov:Entity ;
+    dct:identifier "CS-026" ;
+    prov:wasDerivedFrom <https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20889032> .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-054> a prov:Entity ;
+    dct:identifier "CS-054" ;
+    prov:wasDerivedFrom <https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20529443> .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-067> a prov:Entity ;
+    dct:identifier "CS-067" ;
+    prov:wasDerivedFrom <https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20945517> .
+
+<https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20529443> a prov:Entity .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-001> a prov:Entity ;
+    dct:identifier "CS-001" ;
+    prov:wasDerivedFrom <https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20889032> .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-008> a prov:Entity ;
+    dct:identifier "CS-008" ;
+    prov:wasDerivedFrom <https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20889032> .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-021> a prov:Entity ;
+    dct:identifier "CS-021" ;
+    prov:wasDerivedFrom <https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20889032> .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-053> a prov:Entity ;
+    dct:identifier "CS-053" ;
+    prov:wasDerivedFrom <https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20529443> .
+
+<https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20945517> a prov:Entity .
+
+<https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20889032> a prov:Entity .
+
