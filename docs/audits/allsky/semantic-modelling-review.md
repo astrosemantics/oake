@@ -2,13 +2,13 @@
 
 **OAKE issue #167 · 31 December 2026 · Draft for internal review**
 
-Baseline: `d135bce1d97fcba1d55e420a61550327306aa697`, branch `audit/167-allsky-case-studies`. No change to the OAKE ontology is proposed for immediate merge. All experimental identifiers use `https://example.org/oake/audit167/`.
+Original T11 baseline: `d135bce1d97fcba1d55e420a61550327306aa697`, branch `audit/167-allsky-case-studies`. No change to the OAKE ontology is proposed for immediate merge. All experimental identifiers use `https://example.org/oake/audit167/`.
 
 ## 1. Scope and evidence
 
 The audit evaluates persistent station identity, physical systems, configuration descriptions, system states, deployment, temporal validity and provenance. The Chelmsford Skies inventory and coverage matrix are companion working documents, not validated public data. The fixtures are synthetic, including their dates and locations. Operator confirmation, source verification and privacy review remain prerequisites for publication.
 
-Evidence levels used below: **observed** = executed tests or inspected source; **interpretation** = semantic assessment; **candidate** = proposed change requiring validation. The archive contains the audit directory only, not the main ontology or external reference files. Functional and structural tests were rerun successfully from the supplied archive; reasoning results are transcribed from the operator's Windows execution logs, not independently rerun here.
+Evidence levels used below: **observed** = executed tests or inspected source; **interpretation** = semantic assessment; **candidate** = proposed change requiring validation. The original T11 archive contained the audit directory only, not the main ontology or external reference files. Subsequent T12–T13 results below are reported from local Windows executions; they were not independently rerun for this update. Functional and structural tests were rerun successfully from the supplied archive; reasoning results are transcribed from the operator's Windows execution logs, not independently rerun here.
 
 ## 2. Experimental models
 
@@ -34,7 +34,7 @@ The local reference files reported by the operator are listed below. Hashes refe
 | ssn.ttl | https://www.w3.org/ns/ssn/ssn.ttl | 520 | `184D86189191146E314CC52B1BCEB96FCA11E70AACBC160D71588102A5153EB9` |
 | owl-time.ttl | https://www.w3.org/2006/time#2016 (Turtle negotiation) | 1296 | `251BD6970B0D7A5EFA97FF681AFE81A297DF85DEAB3D860FA4F8EEBA72D8F16C` |
 
-Reported metadata: PROV-O Recommendation 2013-04-30; SAREF 3.2.1; OWL-Time version IRI ending `#2016`, modified 2017-04-06; SOSA/SSN 2017 modular corpus. The HTTP fragment is not transmitted to the server. SSN imports SOSA, explicitly loaded by the scripts. No automatic import closure is claimed. Record retrieval dates, resolved URLs, licenses and dependency versions in a manifest before publication. Reported owlrl version: 7.1.4; RDFLib version still to record.
+Reported metadata: PROV-O Recommendation 2013-04-30; SAREF 3.2.1; OWL-Time version IRI ending `#2016`, modified 2017-04-06; SOSA/SSN 2017 modular corpus. The HTTP fragment is not transmitted to the server. SSN imports SOSA, explicitly loaded by the scripts. No automatic import closure is claimed. The historical corpus is now recorded in a manifest with SHA-256 checks and a verification/download script (commit `023172c`). Local verification passed for all six files; fresh remote retrieval of that corpus has not been tested. Reported environment: Python 3.13, RDFLib 7.5.0, owlrl 7.1.4. Retrieval dates, resolved URLs and redistribution permissions remain to be finalized where missing.
 
 Run from repository root with Python, RDFLib and owlrl installed and the six reference files under `docs/audits/allsky/reference-ontologies/`:
 
@@ -90,7 +90,7 @@ The following decisions are candidates, based on the reported local axioms and e
 | PROV specializationOf / alternateOf | REVISE B; KEEP D candidate | Particular aspects of the same thing, not generic document-about-object relation. Check lifetime constraints in PROV-CONSTRAINTS. |
 | PROV wasRevisionOf | KEEP candidate | Documentary revision; verify derivation and generation constraints. |
 | PROV Activity, used, wasGeneratedBy, wasAssociatedWith | REUSE | Model actual application and responsible agent; generation of a new state only when justified. |
-| SSN System, Deployment, deployedSystem, deployedOnPlatform | KEEP / REUSE | Separate physical system and deployment; verify exact namespaces against target version. |
+| SOSA System, Deployment, deployedSystem, deployedOnPlatform (2023 target) | KEEP / REUSE | Separate physical system and deployment. T13.0 validates explicit migration of the first three terms in D; deployedOnPlatform was not exercised by that migration. Normative review remains pending. |
 | SOSA Sensor, Platform, hosts; SSN hasSubSystem | REUSE | Distinguish sensing, hosting and system composition. Do not equate all parts with subsystems. |
 | SAREF consistsOf | REVISE A | Reported no global domain/range, but local allValuesFrom restrictions on FeatureKind and FeatureOfInterest. Lack of Device inference does not justify documentary composition. |
 | SAREF Device, Function, hasFunction | REUSE candidate | Complement physical and functional description; verify alignment with SOSA/SSN. |
@@ -115,24 +115,82 @@ Normative reference locations: [PROV-O](https://www.w3.org/TR/prov-o/), [PROV-DM
 | Structural simplicity | Medium | Lower cost | Lower cost | Lower cost | Higher initial cost |
 | Interoperability and maintenance | High | Pending | Pending | Pending | Pending |
 
-Decision: **D is the preferred experimental candidate**, not an accepted ontology design. C remains a useful documentary alternative. A and B require semantic review of their composition and specialization patterns. Do not choose by entailment count or test count alone.
+Decision: **D (with D-2023 as the current namespace-aligned experimental fixture) is the preferred experimental candidate**, not an accepted ontology design. C remains a useful documentary alternative. A and B require semantic review of their composition and specialization patterns. Do not choose by entailment count or test count alone.
 
 ## 7. Recommendations for OAKE v0.2.0
 
 1. Preserve persistent station identity independently of replaceable systems and deployment episodes.
 2. Separate system state from documentary configuration; allow descriptions without realized states and revisions without physical changes.
 3. Evaluate `prov:Activity` with `prov:used` and state generation as a replacement or superclass for `ConfigurationApplication`. Evaluate whether a path through generated state suffices for `appliedTo`; it may not cover unsuccessful or no-change applications.
-4. Investigate existing terms for `intendedFor`, `describesState`, `recordsComponent`, `hasComponentInState` and `validDuring`. Distinguish state validity from document applicability; avoid duplicate temporal assertions without a consistency policy.
+4. Investigate existing terms for `intendedFor`, `describesState`, `recordsComponent` and `hasComponentInState`. Retain `oake:validDuring` as a tested reuse candidate; repeat its alignment test with the 2023 corpus. Distinguish state validity from document applicability; avoid duplicate temporal assertions without a consistency policy.
 5. Keep physical composition and hosting in appropriate SOSA/SSN or SAREF patterns; avoid unqualified historical component aggregation.
 6. Use explicit provenance for operator statements, documentary sources, transformations and validation. Keep public locality separate from exact private coordinates.
 
 ## 8. Pending validation and closure criteria
 
 - Complete version-specific normative review, including PROV constraints and anonymous restrictions; verify namespace consistency with the actual OAKE ontology.
-- Load OAKE and its relevant shapes into a separate integration experiment; check OWL profile, targeted entailments and SHACL. OWL-RL is not exhaustive OWL-DL consistency checking; absence of entailment is not negation.
+- T12 loaded OAKE for OWL-RL reasoning; T13.0 repeated the comparison with the 2023 corpus. Complete explicit integration, including relevant shapes, OWL profile checks and SHACL. OWL-RL is not exhaustive OWL-DL consistency checking; absence of entailment is not negation.
 - Strengthen T10 with negative controls and deliberately invalid fixtures, explicit intended applicability, unsuccessful/no-change application, temporal ordering, and preservation of physical assertions. Verify that tests fail when the targeted behavior is violated.
-- Finalize reference manifest, hashes, dependency versions and redistribution permissions; do not commit external files until cleared.
+- Reference manifests, hashes and verification scripts are in place for both corpora. Finalize retrieval metadata, license/redistribution review and exact published-draft equivalence; do not commit external Turtle files until cleared.
 - Obtain operator validation of Chelmsford Skies evidence, verify source locators, and review privacy before public RDF publication. Evaluate additional Allsky/TESS-W cases and professional generalization separately.
 - Record final architectural decisions and migration implications for existing examples, competency questions and shapes. Only then consider ontology changes and closure of issue #167.
 
-**Status:** T01–T07 and T10 targeted checks executed successfully; T08 exploratory reasoning completed, interpretation/integration pending; T09 preliminary; T11 provisional. No ontology change, public release or final architecture approval follows from this document.
+## 9. Integration and namespace alignment (T12–T13.0)
+
+### 9.1. OAKE integration and temporal property reuse
+
+T12 (commit `da0fd50`) added the 1,676-triple OAKE ontology to the historical reference corpus: 7,358 unique input triples, 17,829 baseline closure triples, zero reported diagnostics. The local inference counts for A/B/C/D remained 181/218/182/266 respectively, with no new named non-reflexive identity or diagnostics. This is a bounded OWL-RL experiment, not a complete integration or consistency proof.
+
+T13.1 (commit `3b1c52b`) replaced six `ex:validDuring` assertions with `oake:validDuring` in a separate D-OAKE fixture. All 85 functional checks across the five fixtures passed. Six `time:hasTime` relations were inferred, and an isolated probe confirmed inference of `time:Interval` from the property range. No new named non-reflexive identity or diagnostics were reported. The total closure increased by five triples while the named relation count increased by six; the exact accounting remains to be checked. The property is a KEEP candidate, pending rerun against the 2023 corpus and a decision on state validity versus documentary applicability.
+
+### 9.2. T13.0 — Reference corpus alignment
+
+OAKE targets the SOSA/SSN 2023 edition, specifically the [Working Draft of 4 December 2026](https://www.w3.org/TR/2026/WD-vocab-ssn-2023-20261204/), as recorded in `docs/semantic-alignments.md`. The 2017 corpus used in T08–T13.1 is therefore retained as historical evidence rather than treated as the target vocabulary. This mismatch is not evidence of an error in OAKE. The namespace policy is consistent with the previously reported SOSA/SSN usage-report exchange (issue #10).
+
+The 2023 reference snapshot is pinned to W3C repository commit `e6f4ed1e0575dcf781c68271760f2bb1f1f60854` (4 December 2026). It contains twelve core Turtle files: two aggregates and ten common, actuation, observation, sampling and deprecated modules. The merged corpus contains 1,993 unique triples, twelve declared ontology IRIs, eleven imported ontology IRIs and no unresolved imports within that corpus. Extensions and external alignments are not loaded. Exact equivalence to the published Working Draft remains unverified.
+
+The separate `reference-ontologies/sosa-ssn-2023/` directory contains `manifest.json`, `generate_manifest.py` and `download_reference_ontologies.py` (commit `9764471`). Local verification and fresh download into an empty temporary directory both passed for all twelve files, including byte hashes, parsed counts and merged count. Turtle files remain ignored by Git. License conditions remain under review.
+
+### 9.3. Differential OWL-RL experiment
+
+The four original fixtures were kept unchanged to isolate the reference-edition effect (commit `d95ad62`). PROV-O, SAREF, DCTERMS and OWL-Time were held constant; the 2017 and 2023 SOSA/SSN corpora were loaded separately.
+
+| Environment | Reference input triples | Baseline closure | Local inferred triples A/B/C/D |
+|---|---:|---:|---|
+| E1 — 2017 + OAKE | 7358 | 17829 | 181 / 218 / 182 / 266 |
+| E2 — 2023 + OAKE | 8535 | 20597 | 320 / 357 / 321 / 405 |
+| E3 — 2023 without OAKE | 6869 | 17293 | 320 / 357 / 321 / 405 |
+
+For each model, E1→E2 added 139 local inferred triples, including twelve named types and twenty named relations; no previously selected named types or relations were lost. Added types include `sosa:Asset`, `sosa:System` and `sosa:Deployment`; added relations include `sosa:hasDeployment`, `sosa:systemDeployment`, `sosa:deployedAsset`, `sosa:deployedSystem` and `ssn:deployedAsset`. E3→E2 showed no differences in the selected named inference sets. No new named non-reflexive `owl:sameAs` or reasoner diagnostics were reported. These results do not imply that OAKE has no semantic effects outside the tested fixtures and filter.
+
+### 9.4. Explicit migration of model D
+
+A separate `configuration-model-d-2023.ttl` fixture replaces four occurrences each of `ssn:System`, `ssn:Deployment` and `ssn:deployedSystem` with their SOSA counterparts. The historical D fixture is unchanged. Canonical RDF comparison confirmed 129 triples in each fixture, twelve removed and twelve added. An initial raw set comparison returned 42 differences in each direction because independently parsed blank-node identifiers were not normalized.
+
+| Metric | 2023 without OAKE | 2023 with OAKE |
+|---|---:|---:|
+| D closure size | 17888 | 21192 |
+| D-2023 closure size | 17888 | 21192 |
+| Named local closure triples conserved | 243/243 | 243/243 |
+| Named local closure triples added / lost | 0 / 0 | 0 / 0 |
+| Baseline / new reasoner diagnostics | 0 / 0 | 0 / 0 |
+| Named local closure equality | PASS | PASS |
+
+Explicit migration integrity also passed. Unlike the differential inference experiment, this comparison includes asserted and inferred named local triples under the script's filter. The result supports KEEP for the three explicit namespace substitutions and adoption of D-2023 as the current experimental reference. It does not establish full graph equivalence for anonymous entailments, OWL-DL equivalence, or normative conformance. The migration test was executed successfully; its Git commit has not been confirmed in the evidence available for this update.
+
+### 9.5. Reproduction and next steps
+
+From the repository root, with the recorded dependencies installed:
+
+```powershell
+python docs/audits/allsky/reference-ontologies/download_reference_ontologies.py
+python docs/audits/allsky/reference-ontologies/sosa-ssn-2023/download_reference_ontologies.py
+python docs/audits/allsky/test_configuration_oake_reasoning.py
+python docs/audits/allsky/test_configuration_oake_alignment.py
+python docs/audits/allsky/test_configuration_reference_comparison.py
+python docs/audits/allsky/test_configuration_migration_2023.py
+```
+
+Keep the historical and target corpora separate. Revalidate T13.1 with the 2023 corpus before finalizing temporal alignment; resume T13.2 on persistent station identity using the target vocabulary. In particular, distinguish a persistent observing station from its hosting platform, replaceable physical systems and deployment episodes. The Chelmsford Skies Mk I/Mk II evidence remains subject to operator validation and privacy review. Subsequent integration must cover software, composition, deployment and SHACL, and document implications for existing competency questions and examples.
+
+**Status:** T01–T07 and T10 targeted checks passed; T08 exploratory reasoning completed; T09 preliminary; T11 provisional; T12 bounded OAKE reasoning completed; T13.0 reference alignment and explicit D migration passed within the tested scope; T13.1 passed with the historical corpus and awaits target-corpus rerun; T13.2 pending. No ontology change, public release or final architecture approval follows from this document.
