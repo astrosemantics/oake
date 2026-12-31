@@ -1,0 +1,274 @@
+{
+  "manifest_version": 1,
+  "edition": "SOSA/SSN 2023",
+  "source_commit": "e6f4ed1e0575dcf781c68271760f2bb1f1f60854",
+  "reference_document": "https://www.w3.org/TR/2026/WD-vocab-ssn-2023-20261204/",
+  "snapshot_status": "working_draft_repository_snapshot",
+  "published_draft_equivalence": "pending_verification",
+  "license_verification": "pending",
+  "files": [
+    {
+      "filename": "sosa-actuation.ttl",
+      "source_url": "https://raw.githubusercontent.com/w3c/sdw-sosa-ssn/e6f4ed1e0575dcf781c68271760f2bb1f1f60854/ssn/rdf/ontology/core/sosa-actuation.ttl",
+      "sha256": "e8ea9e0de50ba3674cba866a5f93855f6c04a8d8ed286cc2c3c38e802691dd80",
+      "triple_count": 201,
+      "ontology_iris": [
+        "http://www.w3.org/ns/sosa/act/"
+      ],
+      "version_iris": [
+        "http://www.w3.org/ns/sosa/2023/act/"
+      ],
+      "version_info": [],
+      "licenses": [
+        "http://www.opengeospatial.org/ogc/Software",
+        "http://www.w3.org/Consortium/Legal/2015/copyright-software-and-document"
+      ],
+      "imports": [
+        "http://www.w3.org/ns/sosa/common/"
+      ]
+    },
+    {
+      "filename": "sosa-common.ttl",
+      "source_url": "https://raw.githubusercontent.com/w3c/sdw-sosa-ssn/e6f4ed1e0575dcf781c68271760f2bb1f1f60854/ssn/rdf/ontology/core/sosa-common.ttl",
+      "sha256": "240650855e78b5cb3d1d7f126c3e33864459aa9c39ff62fb3775d8c6b130b077",
+      "triple_count": 436,
+      "ontology_iris": [
+        "http://www.w3.org/ns/sosa/common/"
+      ],
+      "version_iris": [
+        "http://www.w3.org/ns/sosa/2023/common/"
+      ],
+      "version_info": [],
+      "licenses": [
+        "http://www.opengeospatial.org/ogc/Software",
+        "http://www.w3.org/Consortium/Legal/2015/copyright-software-and-document"
+      ],
+      "imports": []
+    },
+    {
+      "filename": "sosa-deprecated.ttl",
+      "source_url": "https://raw.githubusercontent.com/w3c/sdw-sosa-ssn/e6f4ed1e0575dcf781c68271760f2bb1f1f60854/ssn/rdf/ontology/core/sosa-deprecated.ttl",
+      "sha256": "4b0fdfd89aaa85329b27a7b7e7d17655d02cef190d0ad0ad015c0f1b2fa4d5c8",
+      "triple_count": 53,
+      "ontology_iris": [
+        "http://www.w3.org/ns/sosa/dep/"
+      ],
+      "version_iris": [
+        "http://www.w3.org/ns/sosa/2023/dep/"
+      ],
+      "version_info": [
+        "\n  New modular version of the SSN ontology. \n  "
+      ],
+      "licenses": [
+        "http://www.opengeospatial.org/ogc/Software",
+        "http://www.w3.org/Consortium/Legal/2015/copyright-software-and-document"
+      ],
+      "imports": [
+        "http://www.w3.org/ns/sosa/common/"
+      ]
+    },
+    {
+      "filename": "sosa-observation.ttl",
+      "source_url": "https://raw.githubusercontent.com/w3c/sdw-sosa-ssn/e6f4ed1e0575dcf781c68271760f2bb1f1f60854/ssn/rdf/ontology/core/sosa-observation.ttl",
+      "sha256": "347675d9e8861755b095c4e9f95893dcec6e3297baf8de565a185bbe8f0e2a26",
+      "triple_count": 290,
+      "ontology_iris": [
+        "http://www.w3.org/ns/sosa/obs/"
+      ],
+      "version_iris": [
+        "http://www.w3.org/ns/sosa/2023/obs/"
+      ],
+      "version_info": [],
+      "licenses": [
+        "http://www.opengeospatial.org/ogc/Software",
+        "http://www.w3.org/Consortium/Legal/2015/copyright-software-and-document"
+      ],
+      "imports": [
+        "http://www.w3.org/ns/sosa/common/"
+      ]
+    },
+    {
+      "filename": "sosa-sampling.ttl",
+      "source_url": "https://raw.githubusercontent.com/w3c/sdw-sosa-ssn/e6f4ed1e0575dcf781c68271760f2bb1f1f60854/ssn/rdf/ontology/core/sosa-sampling.ttl",
+      "sha256": "0983bfb24173f2b7dda610c47cd91db9c541caeb3ee3328292d62eb225bd4cbc",
+      "triple_count": 290,
+      "ontology_iris": [
+        "http://www.w3.org/ns/sosa/sam/"
+      ],
+      "version_iris": [
+        "http://www.w3.org/ns/sosa/2023/sam/"
+      ],
+      "version_info": [],
+      "licenses": [
+        "http://www.opengeospatial.org/ogc/Software",
+        "http://www.w3.org/Consortium/Legal/2015/copyright-software-and-document"
+      ],
+      "imports": [
+        "http://www.w3.org/ns/sosa/common/"
+      ]
+    },
+    {
+      "filename": "sosa.ttl",
+      "source_url": "https://raw.githubusercontent.com/w3c/sdw-sosa-ssn/e6f4ed1e0575dcf781c68271760f2bb1f1f60854/ssn/rdf/ontology/core/sosa.ttl",
+      "sha256": "c58d6b70206c1044d03632a9136235fef1650ea9159ab307fcd71acb3decae6b",
+      "triple_count": 63,
+      "ontology_iris": [
+        "http://www.w3.org/ns/sosa/"
+      ],
+      "version_iris": [
+        "http://www.w3.org/ns/sosa/2023/"
+      ],
+      "version_info": [],
+      "licenses": [
+        "http://www.opengeospatial.org/ogc/Software",
+        "http://www.w3.org/Consortium/Legal/2015/copyright-software-and-document"
+      ],
+      "imports": [
+        "http://www.w3.org/ns/sosa/act/",
+        "http://www.w3.org/ns/sosa/dep/",
+        "http://www.w3.org/ns/sosa/obs/",
+        "http://www.w3.org/ns/sosa/sam/"
+      ]
+    },
+    {
+      "filename": "ssn-actuation.ttl",
+      "source_url": "https://raw.githubusercontent.com/w3c/sdw-sosa-ssn/e6f4ed1e0575dcf781c68271760f2bb1f1f60854/ssn/rdf/ontology/core/ssn-actuation.ttl",
+      "sha256": "f96006c1610d327d4d5fd66344d5401c04a378fc414763fc274dcdbdf8aa76dd",
+      "triple_count": 106,
+      "ontology_iris": [
+        "http://www.w3.org/ns/ssn/act/"
+      ],
+      "version_iris": [
+        "http://www.w3.org/ns/ssn/2023/act/"
+      ],
+      "version_info": [],
+      "licenses": [
+        "http://www.opengeospatial.org/ogc/Software",
+        "http://www.w3.org/Consortium/Legal/2015/copyright-software-and-document"
+      ],
+      "imports": [
+        "http://www.w3.org/ns/sosa/act/",
+        "http://www.w3.org/ns/ssn/common/"
+      ]
+    },
+    {
+      "filename": "ssn-common.ttl",
+      "source_url": "https://raw.githubusercontent.com/w3c/sdw-sosa-ssn/e6f4ed1e0575dcf781c68271760f2bb1f1f60854/ssn/rdf/ontology/core/ssn-common.ttl",
+      "sha256": "39ef8e61c6e67f7df0899f83994922c0278cb2d21839c7e345402cc3818c6c03",
+      "triple_count": 179,
+      "ontology_iris": [
+        "http://www.w3.org/ns/ssn/common/"
+      ],
+      "version_iris": [
+        "http://www.w3.org/ns/ssn/2023/common/"
+      ],
+      "version_info": [],
+      "licenses": [
+        "http://www.opengeospatial.org/ogc/Software",
+        "http://www.w3.org/Consortium/Legal/2015/copyright-software-and-document"
+      ],
+      "imports": [
+        "http://www.w3.org/ns/sosa/common/"
+      ]
+    },
+    {
+      "filename": "ssn-deprecated.ttl",
+      "source_url": "https://raw.githubusercontent.com/w3c/sdw-sosa-ssn/e6f4ed1e0575dcf781c68271760f2bb1f1f60854/ssn/rdf/ontology/core/ssn-deprecated.ttl",
+      "sha256": "b900ef90e322a209a180e44d75c2770e50d640bf60b47d09331c22231b9dc190",
+      "triple_count": 284,
+      "ontology_iris": [
+        "http://www.w3.org/ns/ssn/dep/"
+      ],
+      "version_iris": [
+        "http://www.w3.org/ns/ssn/2023/dep/"
+      ],
+      "version_info": [
+        "\n  New modular version of the SSN ontology. \n  "
+      ],
+      "licenses": [
+        "http://www.opengeospatial.org/ogc/Software",
+        "http://www.w3.org/Consortium/Legal/2015/copyright-software-and-document"
+      ],
+      "imports": [
+        "http://www.w3.org/ns/sosa/common/",
+        "http://www.w3.org/ns/sosa/dep/",
+        "http://www.w3.org/ns/sosa/obs/"
+      ]
+    },
+    {
+      "filename": "ssn-observation.ttl",
+      "source_url": "https://raw.githubusercontent.com/w3c/sdw-sosa-ssn/e6f4ed1e0575dcf781c68271760f2bb1f1f60854/ssn/rdf/ontology/core/ssn-observation.ttl",
+      "sha256": "56970c6afa311490f7aec30d35174ffd4d8a80e39cf9b87e3048684cfa79752e",
+      "triple_count": 140,
+      "ontology_iris": [
+        "http://www.w3.org/ns/ssn/obs/"
+      ],
+      "version_iris": [
+        "http://www.w3.org/ns/ssn/2023/obs/"
+      ],
+      "version_info": [],
+      "licenses": [
+        "http://www.opengeospatial.org/ogc/Software",
+        "http://www.w3.org/Consortium/Legal/2015/copyright-software-and-document"
+      ],
+      "imports": [
+        "http://www.w3.org/ns/sosa/obs/",
+        "http://www.w3.org/ns/ssn/common/"
+      ]
+    },
+    {
+      "filename": "ssn-sampling.ttl",
+      "source_url": "https://raw.githubusercontent.com/w3c/sdw-sosa-ssn/e6f4ed1e0575dcf781c68271760f2bb1f1f60854/ssn/rdf/ontology/core/ssn-sampling.ttl",
+      "sha256": "b994c00834e494a6c67d3d78c38a2ae4934857c0bc87ce649f04e1aed19e7d72",
+      "triple_count": 208,
+      "ontology_iris": [
+        "http://www.w3.org/ns/ssn/sam/"
+      ],
+      "version_iris": [
+        "http://www.w3.org/ns/ssn/2023/sam/"
+      ],
+      "version_info": [],
+      "licenses": [
+        "http://www.opengeospatial.org/ogc/Software",
+        "http://www.w3.org/Consortium/Legal/2015/copyright-software-and-document"
+      ],
+      "imports": [
+        "http://www.w3.org/ns/sosa/sam/",
+        "http://www.w3.org/ns/ssn/common/"
+      ]
+    },
+    {
+      "filename": "ssn.ttl",
+      "source_url": "https://raw.githubusercontent.com/w3c/sdw-sosa-ssn/e6f4ed1e0575dcf781c68271760f2bb1f1f60854/ssn/rdf/ontology/core/ssn.ttl",
+      "sha256": "c0a92b515ff13e01267bb42a66792dc68b9b1eee508e85d981ec665d7185ade4",
+      "triple_count": 55,
+      "ontology_iris": [
+        "http://www.w3.org/ns/ssn/"
+      ],
+      "version_iris": [
+        "http://www.w3.org/ns/ssn/2023/"
+      ],
+      "version_info": [
+        "New modular version of the SSN ontology. \n\nThis ontology was originally developed in 2009-2011 by the W3C Semantic Sensor Networks Incubator Group (SSN-XG). For more information on the group's activities see: http://www.w3.org/2005/Incubator/ssn/. The ontology was revised and modularized in 2015-2017 by the W3C/OGC Spatiotemporal Data on the Web Working Group, see: https://www.w3.org/2015/spatial/wiki/Semantic_Sensor_Network_Ontology. \n\nIn particular, (a) the scope is extended to include actuation and sampling; (b) the core concepts and properties are factored out into the SOSA ontology. The SSN ontology imports SOSA and adds formal axiomatization consistent with the text definitions in SOSA, and adds classes and properties to accommodate the scope of the original SSN ontology. "
+      ],
+      "licenses": [
+        "http://www.opengeospatial.org/ogc/Software",
+        "http://www.w3.org/Consortium/Legal/2015/copyright-software-and-document"
+      ],
+      "imports": [
+        "http://www.w3.org/ns/sosa/",
+        "http://www.w3.org/ns/ssn/act/",
+        "http://www.w3.org/ns/ssn/dep/",
+        "http://www.w3.org/ns/ssn/obs/",
+        "http://www.w3.org/ns/ssn/sam/"
+      ]
+    }
+  ],
+  "summary": {
+    "file_count": 12,
+    "unique_triples": 1993,
+    "declared_ontologies": 12,
+    "imported_ontologies": 11,
+    "unresolved_imports": []
+  }
+}
