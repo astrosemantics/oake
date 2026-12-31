@@ -15,6 +15,7 @@ MODELS = {
     'A': ('configuration-model-a.ttl', 'ex:describesSystem', 'saref:consistsOf'),
     'B': ('configuration-model-b.ttl', 'prov:specializationOf', 'dct:hasPart'),
     'C': ('configuration-modelling-pilot.ttl', 'ex:describesSystem', 'ex:recordsComponent'),
+    'D': ('configuration-model-d.ttl', 'ex:describesState/prov:specializationOf', 'ex:recordsComponent'),
 }
 
 def evaluate(graph, link, component):
