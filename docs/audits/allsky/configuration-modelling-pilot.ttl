@@ -26,3 +26,21 @@ ex:deploymentA1 a ssn:Deployment ; ssn:deployedSystem ex:mk1 ; ex:atStation ex:s
 ex:deploymentA2 a ssn:Deployment ; ssn:deployedSystem ex:mk2 ; ex:atStation ex:stationA ; ex:usesConfiguration ex:a2 .
 ex:deploymentB a ssn:Deployment ; ssn:deployedSystem ex:cameraSystem ; ex:atStation ex:stationB ; ex:usesConfiguration ex:b1, ex:b2 .
 ex:deploymentC a ssn:Deployment ; ssn:deployedSystem ex:photometer ; ex:atStation ex:stationC ; ex:usesConfiguration ex:c1, ex:c2 .
+
+# T05: synthetic validity intervals, not historical station dates.
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+# Local relation denotes validity of the described configuration, not creation time.
+ex:a1 ex:validDuring ex:va1 .
+ex:a2 ex:validDuring ex:va2 .
+ex:b1 ex:validDuring ex:vb1 .
+ex:b2 ex:validDuring ex:vb2 .
+ex:c1 ex:validDuring ex:vc1 .
+ex:c2 ex:validDuring ex:vc2 .
+# Month precision alone does not establish an exact start or uncertainty bounds.
+ex:va1 a time:Interval ; time:hasBeginning [ a time:Instant ; time:inXSDgYearMonth "2015-02"^^xsd:gYearMonth ] ; time:hasEnd [ a time:Instant ; time:inXSDDate "2026-09-01"^^xsd:date ] .
+ex:va2 a time:Interval ; time:hasBeginning [ a time:Instant ; time:inXSDDate "2026-10-01"^^xsd:date ] .
+ex:vb1 a time:Interval ; time:hasBeginning [ a time:Instant ; time:inXSDDate "2026-01-01"^^xsd:date ] ; time:hasEnd [ a time:Instant ; time:inXSDDate "2026-03-01"^^xsd:date ] .
+ex:vb2 a time:Interval ; time:hasBeginning [ a time:Instant ; time:inXSDDate "2026-04-01"^^xsd:date ] .
+ex:vc1 a time:Interval ; time:hasBeginning [ a time:Instant ; time:inXSDDate "2026-01-01"^^xsd:date ] ; time:hasEnd [ a time:Instant ; time:inXSDDate "2026-04-01"^^xsd:date ] .
+ex:vc2 a time:Interval ; time:hasBeginning [ a time:Instant ; time:inXSDDate "2026-03-01"^^xsd:date ] ; time:hasEnd [ a time:Instant ; time:inXSDDate "2026-05-01"^^xsd:date ] .
