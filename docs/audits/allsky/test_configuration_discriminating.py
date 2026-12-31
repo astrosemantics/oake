@@ -10,13 +10,13 @@ D = Namespace('http://purl.org/dc/terms/')
 T = Namespace('http://www.w3.org/2006/time#')
 ROOT = Path(__file__).parent
 
-def probe(base, model, case, requirements):
+def probe(base, model, case, requirements, return_graph=False):
     g = Graph()
     for t in base: g.add(t)
     extensions = set()
     def add(s,p,o,extension=False):
         g.add((s,p,o))
-        if extension: extensions.add(p)
+        if extension: extensions.add(o if p == RDF.type else p)
     def config(c):
         add(c,RDF.type,EX.Configuration); add(c,RDF.type,P.Entity)
     def candidate(c,s):
@@ -63,6 +63,7 @@ def probe(base, model, case, requirements):
         add(EX.published,D.hasVersion,EX.publishedRevision)
         config(EX.publishedRevision); add(EX.publishedRevision,P.wasRevisionOf,EX.published)
         ok = unused(EX.published) and (EX.publishedRevision,P.wasRevisionOf,EX.published) in g and bool(list(g.objects(EX.published,D.identifier))) and bool(list(g.objects(EX.published,P.wasAttributedTo)))
+    if return_graph: return g
     return ('PASS' if ok else 'FAIL',len(set(g)-set(base)),','.join(sorted(str(p).split('/')[-1] for p in extensions)) or '-')
 
 def unused_deployment(g,c):
