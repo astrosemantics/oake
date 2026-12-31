@@ -1,0 +1,133 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix ex: <https://example.org/oake/audit167/chelmsford/> .
+@prefix j1: <https://example.org/oake/audit167/chelmsford/night/2026-12-29/main/r179/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+j1:report a prov:Entity ;
+    prov:wasDerivedFrom j1:response ;
+    ex:about ex:station ;
+    ex:cameraKey "main" ;
+    ex:closedUTC "2026-12-29T08:29:25+00:00"^^xsd:dateTime ;
+    ex:coverageKind "recorded_key" ;
+    ex:dayDate "2026-12-29"^^xsd:date ;
+    ex:firstRecordedUTC "2026-12-29T07:24:24+00:00"^^xsd:dateTime ;
+    ex:lastRecordedUTC "2026-12-30T07:24:23+00:00"^^xsd:dateTime ;
+    ex:lateRows true ;
+    ex:productEntry j1:keogram,
+        j1:panorama_still,
+        j1:panorama_timelapse,
+        j1:star_trail,
+        j1:star_trail_timelapse,
+        j1:timelapse,
+        j1:timelapse_still ;
+    ex:summaryFrozenUTC "2026-12-30T07:28:55+00:00"^^xsd:dateTime ;
+    ex:summaryRevision 2 .
+
+j1:keogram ex:product <https://example.org/oake/audit167/chelmsford/night/2026-12-29/main/r179/keogram/r1> ;
+    ex:productKey "keogram" ;
+    ex:status "available" .
+
+<https://example.org/oake/audit167/chelmsford/night/2026-12-29/main/r179/keogram/r1> a prov:Entity ;
+    prov:generatedAtTime "2026-12-30T07:25:02+00:00"^^xsd:dateTime ;
+    ex:mediaEntry <https://example.org/oake/audit167/chelmsford/night/2026-12-29/main/r179/keogram/r1/image> ;
+    ex:revision 1 .
+
+<https://example.org/oake/audit167/chelmsford/night/2026-12-29/main/r179/keogram/r1/image> dct:format "image/jpeg" ;
+    ex:mediaRole "image" ;
+    ex:reportedSha256 "7a3e0680ec6e60aacf23f2c26b672d74eceb58878ab4d79b25ae9bc54f72f72a" .
+
+j1:panorama_still ex:product <https://example.org/oake/audit167/chelmsford/night/2026-12-29/main/r179/panorama_still/r1> ;
+    ex:productKey "panorama_still" ;
+    ex:status "available" .
+
+<https://example.org/oake/audit167/chelmsford/night/2026-12-29/main/r179/panorama_still/r1> a prov:Entity ;
+    prov:generatedAtTime "2026-12-30T07:26:04+00:00"^^xsd:dateTime ;
+    ex:mediaEntry <https://example.org/oake/audit167/chelmsford/night/2026-12-29/main/r179/panorama_still/r1/image> ;
+    ex:revision 1 .
+
+<https://example.org/oake/audit167/chelmsford/night/2026-12-29/main/r179/panorama_still/r1/image> dct:format "image/jpeg" ;
+    ex:mediaRole "image" ;
+    ex:reportedSha256 "8e683c2d6f32f2132d1cd6918aef97c798a66895ac137f2daf83273a09fa68f9" ;
+    ex:reportedSourceDigest "64f6aabbebc9577f8eba1e800a76275a86e8a8a9adf54d389d7279eb4782d499" .
+
+j1:panorama_timelapse ex:product <https://example.org/oake/audit167/chelmsford/night/2026-12-29/main/r179/panorama_timelapse/r1> ;
+    ex:productKey "panorama_timelapse" ;
+    ex:status "available" .
+
+<https://example.org/oake/audit167/chelmsford/night/2026-12-29/main/r179/panorama_timelapse/r1> a prov:Entity ;
+    prov:generatedAtTime "2026-12-30T07:26:04+00:00"^^xsd:dateTime ;
+    ex:mediaEntry <https://example.org/oake/audit167/chelmsford/night/2026-12-29/main/r179/panorama_timelapse/r1/poster>,
+        <https://example.org/oake/audit167/chelmsford/night/2026-12-29/main/r179/panorama_timelapse/r1/video> ;
+    ex:revision 1 .
+
+<https://example.org/oake/audit167/chelmsford/night/2026-12-29/main/r179/panorama_timelapse/r1/poster> dct:format "image/jpeg" ;
+    ex:mediaRole "poster" ;
+    ex:reportedSha256 "8e683c2d6f32f2132d1cd6918aef97c798a66895ac137f2daf83273a09fa68f9" ;
+    ex:reportedSourceDigest "64f6aabbebc9577f8eba1e800a76275a86e8a8a9adf54d389d7279eb4782d499" .
+
+<https://example.org/oake/audit167/chelmsford/night/2026-12-29/main/r179/panorama_timelapse/r1/video> dct:format "video/mp4" ;
+    ex:mediaRole "video" ;
+    ex:playbackFPS 25 ;
+    ex:reportedSha256 "64f6aabbebc9577f8eba1e800a76275a86e8a8a9adf54d389d7279eb4782d499" .
+
+j1:response a prov:Entity ;
+    dct:source <https://chelmsfordskies.co.uk/api/nightly/night/2026-12-29> ;
+    prov:generatedAtTime "2026-12-30T07:36:46+00:00"^^xsd:dateTime ;
+    ex:baseRevision 178 ;
+    ex:responseSha256 "bc5af296abf4063da9aa6e7b5fc7b4ad84b62f2daac1d47c8ad0b5f0150ad72c" ;
+    ex:revision 179 ;
+    ex:schemaVersion 1 .
+
+j1:star_trail ex:product <https://example.org/oake/audit167/chelmsford/night/2026-12-29/main/r179/star_trail/r1> ;
+    ex:productKey "star_trail" ;
+    ex:status "available" .
+
+<https://example.org/oake/audit167/chelmsford/night/2026-12-29/main/r179/star_trail/r1> a prov:Entity ;
+    prov:generatedAtTime "2026-12-30T07:25:02+00:00"^^xsd:dateTime ;
+    ex:mediaEntry <https://example.org/oake/audit167/chelmsford/night/2026-12-29/main/r179/star_trail/r1/image> ;
+    ex:revision 1 .
+
+<https://example.org/oake/audit167/chelmsford/night/2026-12-29/main/r179/star_trail/r1/image> dct:format "image/jpeg" ;
+    ex:mediaRole "image" ;
+    ex:reportedSha256 "b5a1ef64dc063356f1a26ad50ee21ab896bc9514cc4fb3a8efbf1a97053edf1c" .
+
+j1:star_trail_timelapse ex:productKey "star_trail_timelapse" ;
+    ex:reason "not_in_scope" ;
+    ex:status "not_produced" .
+
+j1:timelapse ex:product <https://example.org/oake/audit167/chelmsford/night/2026-12-29/main/r179/timelapse/r1> ;
+    ex:productKey "timelapse" ;
+    ex:status "available" .
+
+<https://example.org/oake/audit167/chelmsford/night/2026-12-29/main/r179/timelapse/r1> a prov:Entity ;
+    prov:generatedAtTime "2026-12-30T07:25:50+00:00"^^xsd:dateTime ;
+    ex:mediaEntry <https://example.org/oake/audit167/chelmsford/night/2026-12-29/main/r179/timelapse/r1/poster>,
+        <https://example.org/oake/audit167/chelmsford/night/2026-12-29/main/r179/timelapse/r1/video> ;
+    ex:revision 1 .
+
+<https://example.org/oake/audit167/chelmsford/night/2026-12-29/main/r179/timelapse/r1/poster> dct:format "image/jpeg" ;
+    ex:mediaRole "poster" ;
+    ex:reportedSha256 "6648eaeb7bdb6eeb2d4a4cea605d01572cb8bc497aac687e122efa01bc1d9fa5" ;
+    ex:reportedSourceDigest "3f21905ef5cfa8344a5954c6ed2d9e0b827a029a26978678ca648ae441a8c778" .
+
+<https://example.org/oake/audit167/chelmsford/night/2026-12-29/main/r179/timelapse/r1/video> dct:format "video/mp4" ;
+    ex:mediaRole "video" ;
+    ex:playbackFPS 25 ;
+    ex:reportedSha256 "3f21905ef5cfa8344a5954c6ed2d9e0b827a029a26978678ca648ae441a8c778" .
+
+j1:timelapse_still ex:product <https://example.org/oake/audit167/chelmsford/night/2026-12-29/main/r179/timelapse_still/r1> ;
+    ex:productKey "timelapse_still" ;
+    ex:status "available" .
+
+<https://example.org/oake/audit167/chelmsford/night/2026-12-29/main/r179/timelapse_still/r1> a prov:Entity ;
+    prov:generatedAtTime "2026-12-30T07:25:50+00:00"^^xsd:dateTime ;
+    ex:mediaEntry <https://example.org/oake/audit167/chelmsford/night/2026-12-29/main/r179/timelapse_still/r1/image> ;
+    ex:revision 1 .
+
+<https://example.org/oake/audit167/chelmsford/night/2026-12-29/main/r179/timelapse_still/r1/image> dct:format "image/jpeg" ;
+    ex:mediaRole "image" ;
+    ex:reportedSha256 "6648eaeb7bdb6eeb2d4a4cea605d01572cb8bc497aac687e122efa01bc1d9fa5" ;
+    ex:reportedSourceDigest "3f21905ef5cfa8344a5954c6ed2d9e0b827a029a26978678ca648ae441a8c778" .
+
+
