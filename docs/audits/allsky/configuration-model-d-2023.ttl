@@ -1,0 +1,62 @@
+﻿# Audit #167: entirely synthetic fixture; no actual station metadata.
+# Pilot terms are local hypotheses, not additions to OAKE.
+@prefix ex: <https://example.org/oake/audit167/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix ssn: <http://www.w3.org/ns/ssn/> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+ex:fixture a prov:Entity ; dct:description "Synthetic scenarios inspired by Allsky and TESS-W; not verified station metadata" .
+ex:stationA a ex:Station .
+ex:stationB a ex:Station .
+ex:stationC a ex:Station .
+ex:mk1 a sosa:System .
+ex:mk2 a sosa:System .
+ex:cameraSystem a sosa:System .
+ex:photometer a sosa:System, sosa:Sensor .
+ex:lensA a ex:Component .
+ex:lensB a ex:Component .
+ex:a1 a ex:Configuration, prov:Entity ; ex:describesState ex:state_a1 ; prov:wasDerivedFrom ex:fixture .
+ex:a2 a ex:Configuration, prov:Entity ; ex:describesState ex:state_a2 ; prov:wasRevisionOf ex:a1 ; prov:wasDerivedFrom ex:fixture .
+ex:b1 a ex:Configuration, prov:Entity ; ex:describesState ex:state_b1 ; ex:recordsComponent ex:lensA ; prov:wasDerivedFrom ex:fixture .
+ex:b2 a ex:Configuration, prov:Entity ; ex:describesState ex:state_b2 ; ex:recordsComponent ex:lensB ; prov:wasRevisionOf ex:b1 ; prov:wasDerivedFrom ex:fixture .
+ex:c1 a ex:Configuration, prov:Entity ; ex:describesState ex:state_c1 ; ex:sampleIntervalSeconds 60 ; prov:wasDerivedFrom ex:fixture .
+ex:c2 a ex:Configuration, prov:Entity ; ex:describesState ex:state_c2 ; ex:sampleIntervalSeconds 30 ; prov:wasRevisionOf ex:c1 ; prov:wasDerivedFrom ex:fixture .
+ex:deploymentA1 a sosa:Deployment ; sosa:deployedSystem ex:mk1 ; ex:atStation ex:stationA ; ex:usesConfiguration ex:a1 .
+ex:deploymentA2 a sosa:Deployment ; sosa:deployedSystem ex:mk2 ; ex:atStation ex:stationA ; ex:usesConfiguration ex:a2 .
+ex:deploymentB a sosa:Deployment ; sosa:deployedSystem ex:cameraSystem ; ex:atStation ex:stationB ; ex:usesConfiguration ex:b1, ex:b2 .
+ex:deploymentC a sosa:Deployment ; sosa:deployedSystem ex:photometer ; ex:atStation ex:stationC ; ex:usesConfiguration ex:c1, ex:c2 .
+
+# T05: synthetic validity intervals, not historical station dates.
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+# Local relation denotes validity of the described configuration, not creation time.
+ex:a1 ex:validDuring ex:va1 .
+ex:a2 ex:validDuring ex:va2 .
+ex:b1 ex:validDuring ex:vb1 .
+ex:b2 ex:validDuring ex:vb2 .
+ex:c1 ex:validDuring ex:vc1 .
+ex:c2 ex:validDuring ex:vc2 .
+# Month precision alone does not establish an exact start or uncertainty bounds.
+ex:va1 a time:Interval ; time:hasBeginning [ a time:Instant ; time:inXSDgYearMonth "2015-02"^^xsd:gYearMonth ] ; time:hasEnd [ a time:Instant ; time:inXSDDate "2026-09-01"^^xsd:date ] .
+ex:va2 a time:Interval ; time:hasBeginning [ a time:Instant ; time:inXSDDate "2026-10-01"^^xsd:date ] .
+ex:vb1 a time:Interval ; time:hasBeginning [ a time:Instant ; time:inXSDDate "2026-01-01"^^xsd:date ] ; time:hasEnd [ a time:Instant ; time:inXSDDate "2026-03-01"^^xsd:date ] .
+ex:vb2 a time:Interval ; time:hasBeginning [ a time:Instant ; time:inXSDDate "2026-04-01"^^xsd:date ] .
+ex:vc1 a time:Interval ; time:hasBeginning [ a time:Instant ; time:inXSDDate "2026-01-01"^^xsd:date ] ; time:hasEnd [ a time:Instant ; time:inXSDDate "2026-04-01"^^xsd:date ] .
+ex:vc2 a time:Interval ; time:hasBeginning [ a time:Instant ; time:inXSDDate "2026-03-01"^^xsd:date ] ; time:hasEnd [ a time:Instant ; time:inXSDDate "2026-05-01"^^xsd:date ] .
+
+ex:state_a1 a ex:SystemState, prov:Entity ; prov:specializationOf ex:mk1 ; time:hasTime ex:va1 .
+
+ex:state_a2 a ex:SystemState, prov:Entity ; prov:specializationOf ex:mk2 ; time:hasTime ex:va2 .
+
+ex:state_b1 a ex:SystemState, prov:Entity ; prov:specializationOf ex:cameraSystem ; time:hasTime ex:vb1 .
+
+ex:state_b2 a ex:SystemState, prov:Entity ; prov:specializationOf ex:cameraSystem ; time:hasTime ex:vb2 .
+
+ex:state_c1 a ex:SystemState, prov:Entity ; prov:specializationOf ex:photometer ; time:hasTime ex:vc1 .
+
+ex:state_c2 a ex:SystemState, prov:Entity ; prov:specializationOf ex:photometer ; time:hasTime ex:vc2 .
+
+ex:state_b1 ex:hasComponentInState ex:lensA .
+ex:state_b2 ex:hasComponentInState ex:lensB .
+
