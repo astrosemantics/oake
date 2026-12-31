@@ -1,0 +1,17 @@
+# OAKE #167 T13.2f. One synthetic assertion and five selected axioms.
+@prefix ex: <https://example.org/oake/audit167/t132f/> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix ssn: <http://www.w3.org/ns/ssn/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+ex:deployment sosa:deployedOnPlatform ex:mast .
+
+# sosa-common.ttl, lines 638 and 633
+sosa:deployedOnPlatform rdfs:subPropertyOf sosa:deployedAsset .
+sosa:deployedAsset owl:inverseOf sosa:hasDeployment .
+
+# ssn-deprecated.ttl, lines 223, 228 and 213
+ssn:hasDeployment owl:equivalentProperty sosa:hasDeployment .
+ssn:hasDeployment owl:inverseOf ssn:deployedSystem .
+ssn:deployedSystem owl:equivalentProperty sosa:deployedSystem .
