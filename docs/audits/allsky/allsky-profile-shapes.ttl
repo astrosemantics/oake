@@ -1,0 +1,30 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix ex: <https://example.org/oake/audit167/chelmsford/> .
+@prefix ps: <https://example.org/oake/audit167/shapes/> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix schema: <https://schema.org/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+# Documentary records, not complete physical inventories.
+ps:Configuration a sh:NodeShape ; sh:targetClass ex:ConfigurationRecord ;
+ sh:property [ sh:path ex:atStation ; sh:minCount 1 ; sh:maxCount 1 ; sh:class ex:ObservingStation ] ;
+ sh:property [ sh:path ex:describesSystem ; sh:minCount 1 ; sh:maxCount 1 ; sh:class sosa:System ] ;
+ sh:property [ sh:path ex:describesState ; sh:class ex:SystemState ] ;
+ sh:property [ sh:path ex:recordsCamera ; sh:class sosa:Sensor ] ;
+ sh:property [ sh:path ex:recordsSupport ; sh:class sosa:Platform ] .
+ps:State a sh:NodeShape ; sh:targetClass ex:SystemState ;
+ sh:property [ sh:path prov:specializationOf ; sh:minCount 1 ; sh:class sosa:System ] .
+ps:Software a sh:NodeShape ; sh:targetClass ex:SoftwareInstance ;
+ sh:property [ sh:path ex:instanceOf ; sh:minCount 1 ; sh:class schema:SoftwareApplication ] .
+ps:ReportedSensor a sh:NodeShape ; sh:targetObjectsOf ex:reportsSensor ; sh:class sosa:Sensor ;
+ sh:property [ sh:path sosa:observes ; sh:minCount 1 ; sh:class sosa:Property ] .
+ps:ProductEntry a sh:NodeShape ; sh:targetObjectsOf ex:productEntry ;
+ sh:property [ sh:path ex:productKey ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path ex:status ; sh:minCount 1 ; sh:maxCount 1 ; sh:in ("available" "not_produced") ] ;
+ sh:or ( [ sh:property [ sh:path ex:status ; sh:hasValue "available" ] ; sh:property [ sh:path ex:product ; sh:minCount 1 ; sh:maxCount 1 ; sh:class prov:Entity ] ]
+ [ sh:property [ sh:path ex:status ; sh:hasValue "not_produced" ] ; sh:property [ sh:path ex:product ; sh:maxCount 0 ] ] ) .
+ps:Media a sh:NodeShape ; sh:targetObjectsOf ex:mediaEntry ;
+ sh:property [ sh:path ex:mediaRole ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path dct:format ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path ex:reportedSha256 ; sh:pattern "^[0-9a-fA-F]{64}$" ; sh:datatype xsd:string ; sh:maxCount 1 ] .

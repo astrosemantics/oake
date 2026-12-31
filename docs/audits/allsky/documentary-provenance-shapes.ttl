@@ -1,0 +1,12 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix ex: <https://example.org/oake/audit167/chelmsford/> .
+@prefix ps: <https://example.org/oake/audit167/shapes/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+# Experimental documentary profile; not a universal PROV constraint.
+ps:EvidenceLink a sh:NodeShape ; sh:targetSubjectsOf ex:evidence, ex:evidenceRecord ;
+ sh:property [ sh:path ex:evidenceRecord ; sh:minCount 1 ; sh:nodeKind sh:IRI ; sh:node ps:EvidenceRecord ] .
+ps:EvidenceRecord a sh:NodeShape ; sh:targetObjectsOf ex:evidenceRecord ; sh:class prov:Entity ;
+ sh:property [ sh:path dct:identifier ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:string ] ;
+ sh:property [ sh:path prov:wasDerivedFrom ; sh:minCount 1 ; sh:nodeKind sh:IRI ; sh:class prov:Entity ] .

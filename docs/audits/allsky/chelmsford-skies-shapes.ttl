@@ -1,0 +1,13 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix ex: <https://example.org/oake/audit167/chelmsford/> .
+@prefix ps: <https://example.org/oake/audit167/shapes/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+ps:ChelmsfordRecords a sh:NodeShape ; sh:targetNode ex:mk1Record, ex:mk2Record ; sh:class ex:ConfigurationRecord ;
+ sh:property [ sh:path ex:atStation ; sh:hasValue ex:station ] ;
+ sh:property [ sh:path ex:describesSystem ; sh:hasValue ex:system ] ;
+ sh:property [ sh:path ex:describesState ; sh:minCount 1 ; sh:maxCount 1 ] .
+ps:ChelmsfordStates a sh:NodeShape ; sh:targetNode ex:mk1State, ex:mk2State ; sh:class ex:SystemState ;
+ sh:property [ sh:path prov:specializationOf ; sh:hasValue ex:system ] .
+# Review snapshot only: not a permanent constraint after operator approval.
+ps:PendingReview a sh:NodeShape ; sh:targetSubjectsOf ex:reviewStatus ;
+ sh:property [ sh:path ex:reviewStatus ; sh:hasValue "pending-operator-review" ; sh:maxCount 1 ] .
