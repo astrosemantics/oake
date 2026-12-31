@@ -1,0 +1,65 @@
+# OAKE #167 T14.4. Draft for private review. Load with T14.1-3.
+# Local predicates test docs/software-modelling.md sections 3-10.
+# Inventory IDs point to the operator's statements. No exact software
+# release, installed Git revision, execution timestamp or IP address supplied.
+@prefix ex: <https://example.org/oake/audit167/chelmsford/> .
+@prefix schema: <https://schema.org/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+# Historical use. No assumptions about the Mk I computer or OS.
+ex:mk1State ex:usesSoftware ex:ezInstall, ex:blueInstall .
+ex:ezInstall a ex:SoftwareInstance, prov:Entity ;
+    ex:instanceOf ex:ezPlanetary ; ex:reportedRole ex:imageAcquisition ;
+    ex:evidence "CS-010" .
+ex:ezPlanetary a schema:SoftwareApplication ; schema:name "EZPlanetary" .
+ex:blueInstall a ex:SoftwareInstance, prov:Entity ;
+    ex:instanceOf ex:blueIris ; ex:reportedRole ex:recording, ex:remoteViewing ;
+    ex:receivesLiveViewFrom ex:ezInstall ; ex:evidence "CS-011", "CS-012" .
+ex:blueIris a schema:SoftwareApplication ; schema:name "Blue Iris" .
+
+# The operator reports product lineage. No GitHub parent or build asserted.
+ex:mk2State ex:usesSoftware ex:indiInstall ;
+    ex:usesControllerGroup ex:controllers .
+ex:indiInstall a ex:SoftwareInstance, prov:Entity ;
+    ex:instanceOf ex:indiFork ; ex:reportedRole ex:imageAcquisition ;
+    ex:runsOn ex:computer ; ex:automaticControl ex:exposure, ex:gain ;
+    ex:evidence "CS-023", "CS-025", "CS-071" .
+ex:indiAllSky a schema:SoftwareApplication, prov:Entity ;
+    schema:name "INDI-AllSky" .
+ex:indiFork a schema:SoftwareApplication, prov:Entity ;
+    prov:wasDerivedFrom ex:indiAllSky ;
+    ex:sourceCode ex:forkCode ;
+    dct:hasPart ex:gainController ; ex:evidence "CS-025", "CS-026" .
+ex:forkCode a schema:SoftwareSourceCode ;
+    schema:codeRepository <https://github.com/trevornicholls/indi-allsky> ;
+    ex:evidence "CS-068" .
+ex:gainController a ex:SoftwareComponent ;
+    rdfs:label "Exposure and gain controller" ;
+    ex:addressesGainHandlingIn ex:qhySdk ; ex:evidence "CS-026", "CS-027" .
+ex:qhySdk rdfs:label "QHYCCD SDK" .
+ex:computer a schema:Product ;
+    schema:model ex:computerModel ; ex:actualOS ex:debian13 ;
+    ex:evidence "CS-023", "CS-024" .
+ex:computerModel a schema:ProductModel ; schema:name "Dell OptiPlex 3060 Micro" .
+ex:debian13 a schema:OperatingSystem ; schema:name "Debian 13" .
+
+# Group-level statements avoid guessing controller count or assignment per board.
+ex:controllers a ex:ControllerGroup ;
+    ex:platformFamily "ESP32" ; ex:reportedRole ex:dewControl, ex:environmentalMonitoring ;
+    ex:includesApplication ex:thrInstall ; ex:publishesTo ex:broker ;
+    ex:usesProtocol ex:mqtt ; ex:evidence "CS-028", "CS-029", "CS-030", "CS-067" .
+ex:thrInstall a ex:SoftwareInstance, prov:Entity ;
+    ex:instanceOf ex:thrMonitor ;
+    ex:integratesSensor ex:outdoorProbe, ex:rainDetector ; ex:evidence "CS-066" .
+ex:thrMonitor a schema:SoftwareApplication ; schema:name "THR-Monitor" .
+ex:mqtt a ex:Protocol ; rdfs:label "MQTT" .
+ex:broker a ex:MessageBroker ; ex:runsOn ex:homeAssistantSystem ;
+    ex:evidence "CS-067" .
+ex:homeAssistantSystem rdfs:label "Home Assistant system" .
+
+# Time conventions apply to two data contexts, not to the computer as a whole.
+ex:localDatabase ex:databaseFor ex:indiInstall ;
+    ex:timeConvention "Local time" ; ex:evidence "CS-072" .
+ex:publishedMetadata ex:timeConvention "UTC" ; ex:evidence "CS-073" .
