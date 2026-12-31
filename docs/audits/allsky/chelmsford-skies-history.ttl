@@ -1,0 +1,56 @@
+# OAKE #167 T14.2. Private review draft. Load with chelmsford-skies-identity.ttl.
+# Local roles are experimental. A configuration record describes a system
+# state. Neither the record nor the state is an equipment replacement event.
+@prefix ex: <https://example.org/oake/audit167/chelmsford/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:mk1Record ex:describesState ex:mk1State .
+ex:mk2Record ex:describesState ex:mk2State .
+ex:mk1State a ex:SystemState, prov:Entity ;
+    prov:specializationOf ex:system ;
+    ex:evidence "CS-053", "CS-008" .
+ex:mk2State a ex:SystemState, prov:Entity ;
+    prov:specializationOf ex:system ;
+    ex:evidence "CS-053", "CS-021" .
+
+# A reference month qualified as approximate does not bound the event.
+ex:firstUse a ex:InitialOperation ;
+    ex:context ex:mk1State ;
+    ex:approximateMonth "2015-02"^^xsd:gYearMonth ;
+    ex:evidence "CS-005" .
+
+ex:fullTimeUse a ex:FullTimeUseBegan ;
+    ex:context ex:mk1State ;
+    time:hasTime ex:fullTimeDate ;
+    ex:evidence "CS-006" .
+ex:fullTimeDate a time:Instant ;
+    time:inXSDDate "2015-06-25"^^xsd:date .
+
+# Month-level evidence, no exact handover instant or deployment count.
+ex:replacement a ex:EquipmentReplacement ;
+    ex:previousState ex:mk1State ;
+    ex:nextState ex:mk2State ;
+    time:hasTime ex:replacementMonth ;
+    ex:evidence "CS-017" .
+ex:replacementMonth a time:Instant ;
+    time:inXSDgYearMonth "2026-10"^^xsd:gYearMonth .
+
+# CS-016 is qualified by CS-056 through CS-058. Fault onset dates unknown.
+ex:dewFault a ex:DewControlFailure ;
+    ex:context ex:mk1State ;
+    ex:evidence "CS-056" .
+ex:domeFault a ex:CrackedDome ;
+    ex:context ex:mk1State ;
+    ex:evidence "CS-057" .
+ex:captureReport a ex:CaptureDespiteFaults ;
+    ex:context ex:mk1State ;
+    ex:reportedFault ex:dewFault, ex:domeFault ;
+    ex:evidence "CS-058" .
+ex:transitionReport a ex:NoSignificantInterruptionReported ;
+    ex:about ex:replacement ;
+    ex:evidence "CS-055" .
+
+# No claim of uninterrupted acquisition. No evidenced validity bounds
+# or activity intervals. A missing interval does not establish inactivity.
