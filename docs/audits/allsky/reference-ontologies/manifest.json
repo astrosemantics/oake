@@ -1,0 +1,119 @@
+{
+  "manifest_version": 1,
+  "purpose": "OAKE issue #167 semantic modelling audit",
+  "ontologies": [
+    {
+      "filename": "dcterms.ttl",
+      "source_url": "https://www.dublincore.org/specifications/dublin-core/dcmi-terms/dublin_core_terms.ttl",
+      "accept": "text/turtle",
+      "sha256": "13df401072dd7015bf9d75162f3e41c8138075304b7b9cc1aa1e9c16db976797",
+      "triple_count": 700,
+      "ontology_iris": [],
+      "version_iris": [],
+      "version_info": [],
+      "declared_licenses": [],
+      "license_verification": "pending",
+      "imports": []
+    },
+    {
+      "filename": "owl-time.ttl",
+      "source_url": "https://www.w3.org/2006/time#2016",
+      "accept": "text/turtle",
+      "sha256": "251bd6970b0d7a5efa97ff681afe81a297df85deab3d860fa4f8eeba72d8f16c",
+      "triple_count": 1296,
+      "ontology_iris": [
+        "http://www.w3.org/2006/time"
+      ],
+      "version_iris": [
+        "http://www.w3.org/2006/time#2016"
+      ],
+      "version_info": [],
+      "declared_licenses": [
+        "https://creativecommons.org/licenses/by/4.0/"
+      ],
+      "license_verification": "pending",
+      "imports": []
+    },
+    {
+      "filename": "prov-o.ttl",
+      "source_url": "https://www.w3.org/ns/prov-o.ttl",
+      "accept": "text/turtle",
+      "sha256": "7d203989f67b38bca572253942acc5a1bf24ce3ccfece16f072dcb4be2b79a96",
+      "triple_count": 1146,
+      "ontology_iris": [
+        "http://www.w3.org/ns/prov#",
+        "http://www.w3.org/ns/prov-o#"
+      ],
+      "version_iris": [
+        "http://www.w3.org/ns/prov-o-20130430"
+      ],
+      "version_info": [
+        "Recommendation version 2013-04-30"
+      ],
+      "declared_licenses": [],
+      "license_verification": "pending",
+      "imports": []
+    },
+    {
+      "filename": "saref.ttl",
+      "source_url": "https://saref.etsi.org/core/v3.2.1/saref.ttl",
+      "accept": "text/turtle",
+      "sha256": "d3d859e57c7a07558a8c674868eb37a5f529636876ac7f4b26c140b2bedb218a",
+      "triple_count": 1746,
+      "ontology_iris": [
+        "https://saref.etsi.org/core/"
+      ],
+      "version_iris": [
+        "https://saref.etsi.org/core/v3.2.1/"
+      ],
+      "version_info": [
+        "v3.2.1"
+      ],
+      "declared_licenses": [
+        "https://forge.etsi.org/etsi-software-license"
+      ],
+      "license_verification": "pending",
+      "imports": []
+    },
+    {
+      "filename": "sosa.ttl",
+      "source_url": "https://www.w3.org/ns/sosa/sosa.ttl",
+      "accept": "text/turtle",
+      "sha256": "c70b0d1c843c0047e4c98e0a89392e46a05752ff6365bda7f7f55303905a0392",
+      "triple_count": 345,
+      "ontology_iris": [
+        "http://www.w3.org/ns/sosa/"
+      ],
+      "version_iris": [],
+      "version_info": [],
+      "declared_licenses": [
+        "http://www.opengeospatial.org/ogc/Software",
+        "http://www.w3.org/Consortium/Legal/2015/copyright-software-and-document"
+      ],
+      "license_verification": "pending",
+      "imports": []
+    },
+    {
+      "filename": "ssn.ttl",
+      "source_url": "https://www.w3.org/ns/ssn/ssn.ttl",
+      "accept": "text/turtle",
+      "sha256": "184d86189191146e314cc52b1bceb96fca11e70aacbc160d71588102a5153eb9",
+      "triple_count": 520,
+      "ontology_iris": [
+        "http://www.w3.org/ns/ssn/"
+      ],
+      "version_iris": [],
+      "version_info": [
+        "New modular version of the SSN ontology. \n\nThis ontology was originally developed in 2009-2011 by the W3C Semantic Sensor Networks Incubator Group (SSN-XG). For more information on the group's activities see: http://www.w3.org/2005/Incubator/ssn/. The ontology was revised and modularized in 2015-2017 by the W3C/OGC Spatial Data on the Web Working Group, see: https://www.w3.org/2015/spatial/wiki/Semantic_Sensor_Network_Ontology. \n\nIn particular, (a) the scope is extended to include actuation and sampling; (b) the core concepts and properties are factored out into the SOSA ontology. The SSN ontology imports SOSA and adds formal axiomatization consistent with the text definitions in SOSA, and adds classes and properties to accommodate the scope of the original SSN ontology. "
+      ],
+      "declared_licenses": [
+        "http://www.opengeospatial.org/ogc/Software",
+        "http://www.w3.org/Consortium/Legal/2015/copyright-software-and-document"
+      ],
+      "license_verification": "pending",
+      "imports": [
+        "http://www.w3.org/ns/sosa/"
+      ]
+    }
+  ]
+}
