@@ -29,7 +29,7 @@ def consolidate(config, report):
         return result
     for entry in result['catalogues']:
         key = entry['id'].replace('-', '_')
-        if key not in ('lov', 'ontoportal_astro', 'fairsharing', 'bioregistry'):
+        if key not in ('lov', 'ontoportal_astro', 'fairsharing', 'bioregistry', 'prefixcc'):
             continue
         data = report.get('registries', {}).get(key, {})
         service = report.get('services', {}).get(key, {})
@@ -55,6 +55,10 @@ def consolidate(config, report):
         elif key == 'fairsharing':
             if not (status == 'AVAILABLE' and data.get('record_uri') == FAIR and
                     data.get('acronym') == 'OAKE' and data.get('homepage') in (HOME, BASE)):
+                continue
+            update['status'] = 'registered'
+        elif key == 'prefixcc':
+            if status != 'AVAILABLE' or data.get('prefix') != 'oake' or data.get('ontology_uri') != BASE:
                 continue
             update['status'] = 'registered'
         else:
