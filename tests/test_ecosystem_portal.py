@@ -37,7 +37,8 @@ class PortalTests(unittest.TestCase):
             self.assertIsNone(indexed[0]['indexed_version'])
             self.assertIn('NFDI4DS', footer)
             self.assertIn('NFDI4DS', (root/'ecosystem/registries.html').read_text())
-            self.assertFalse((root/'assets/logos/nfdi4ds.svg').exists())
+            self.assertTrue((root/'assets/logos/nfdi4ds.svg').exists())
+            self.assertTrue((root/'assets/logos/prefixcc.svg').exists())
             pending = [r for r in rows if r['status']=='pending']
             self.assertEqual(len(pending), 3)
             self.assertTrue(all(r['record_url'] is None for r in pending))
