@@ -129,3 +129,20 @@ The runner executes ten scripts and exports per-script results, dependency versi
 Trevor Nicholls is acknowledged for the detailed operator statements and follow-up information that made this case study possible. This acknowledgement does not imply endorsement or approval of the model. The OAKE audit is tracked in [issue #167](https://github.com/astrosemantics/oake/issues/167). Vocabulary references include [SOSA/SSN working draft, 4 December 2026](https://www.w3.org/TR/2026/WD-vocab-ssn-2023-20261204/), [PROV-O](https://www.w3.org/TR/prov-o/), [OWL-Time](https://www.w3.org/TR/owl-time/), [SHACL](https://www.w3.org/TR/shacl/), [SAREF](https://saref.etsi.org/), [DCMI Terms](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/) and [Schema.org](https://schema.org/). These references identify vocabularies used or considered; they do not constitute a completed normative review.
 
 **Release gate:** factual review by the operator, manual privacy review and explicit publication approval are required before public release.
+
+
+## T14.7 — Documentary extension (1 January 2027)
+
+Pending operator review. W1 is the About page text supplied by the audit author; W2 is the supplied dashboard screenshots dated 1 January 2027. Neither is an independently retrieved snapshot. Inventory CS-093–CS-109 records these additions separately from the tested baseline.
+
+| Requirement | Candidate representation | Status |
+|---|---|---|
+| Two map listings, one station | OAKE `ObservingNetwork` and `NetworkParticipation`, subject to checking whether listings qualify as participation | Candidate; not asserted |
+| Map compatibility contribution | PROV-O activity and software derivation | Candidate; no commit identified |
+| Removable holder and radiation shield | Physical composition and protective function | Candidate |
+| Daylight inhibition and dusk ramp | Control procedure; distinguish command from measured power | Candidate |
+| Mast under development | Planned infrastructure distinct from existing equipment | Candidate |
+| Website and freshness | Service lifecycle, DCAT/DQV exploratory | Candidate |
+| Plot coverage and sample counts | Quality metadata with explicit metric definition | Candidate; not completeness |
+
+The previous 565-triple, six-graph baseline and 10/10 regression result remain unchanged. No new RDF or tests are claimed. The 12-year description is approximate; the mast project is not identified with the current mast. No private screenshots, exact coordinates or raw media are included.

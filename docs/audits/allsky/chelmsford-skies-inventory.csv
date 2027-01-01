@@ -1,4 +1,4 @@
-﻿id,scope,entity_label,property,value,temporal_precision,evidence_status,source_code,source_locator,modelling_note
+id,scope,entity_label,property,value,temporal_precision,evidence_status,source_code,source_locator,modelling_note
 CS-001,station,station,identity,Mk I and Mk II represent the same observing station,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20889032,Do not equate physical assemblies.
 CS-002,station,station,public locality,"Chelmsford, Essex, UK",not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20889032,No exact coordinates or address.
 CS-003,station,station,publication constraint,Exact coordinates not to be published,not specified,operator-confirmed,P1,https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20889032,
@@ -91,3 +91,20 @@ CS-089,sample 2026-12-29,products.timelapse,status,available,single response,sam
 CS-090,sample 2026-12-29,products.timelapse_still,status,available,single response,sample-observed,J1,https://chelmsfordskies.co.uk/api/nightly/night/2026-12-29,"Media roles: image. Availability as reported, media not fetched."
 CS-091,sample 2026-12-29,panorama_timelapse.video,fps,25,single response,sample-observed,J1,https://chelmsfordskies.co.uk/api/nightly/night/2026-12-29,"Playback frame rate, independent of acquisition cadence."
 CS-092,sample 2026-12-29,panorama_still.image,derived_from,64f6aabbebc9577f8eba1e800a76275a86e8a8a9adf54d389d7279eb4782d499,single response,sample-observed,J1,https://chelmsfordskies.co.uk/api/nightly/night/2026-12-29,Matches panorama_timelapse.video.sha256 in this response. No media bytes verified.
+CS-093,station,observatory,history,EQ6 mount on paving stones evolved into roll-off-roof observatory,not specified,website-excerpt-supplied,W1,https://chelmsfordskies.co.uk/about/,Do not infer dates or ownership changes.
+CS-094,network,INDI-AllSky Map,listing,Station listed on INDI-AllSky Map,not specified,website-excerpt-supplied,W1,https://chelmsfordskies.co.uk/about/,Candidate participation; listing not independently checked.
+CS-095,network,AllskyTeam Map,listing,Station listed on AllskyTeam Map,not specified,website-excerpt-supplied,W1,https://chelmsfordskies.co.uk/about/,"Separate listing, same station."
+CS-096,software,INDI-AllSky fork,contribution,Operator worked with AllskyTeam to add map support to fork,not specified,website-excerpt-supplied,W1,https://chelmsfordskies.co.uk/about/,Contribution activity candidate; no commit identified.
+CS-097,hardware,Mk II camera holder,maintenance,Removable holder secured by four grub screws,not specified,website-excerpt-supplied,W1,https://chelmsfordskies.co.uk/about/,Do not infer servicing event.
+CS-098,control,dew controller,daylight rule,Heater stays off in daylight,not specified,website-excerpt-supplied,W1,https://chelmsfordskies.co.uk/about/,"Control policy, not measured power."
+CS-099,control,dew controller,dusk rule,Gradual activation at dusk within set limit,not specified,website-excerpt-supplied,W1,https://chelmsfordskies.co.uk/about/,No exact threshold asserted.
+CS-100,hardware,THR-Monitor,radiation shield,External sensor in 3D-printed radiation shield,not specified,website-excerpt-supplied,W1,https://chelmsfordskies.co.uk/about/,No fabrication agent inferred.
+CS-101,planning,mast project,status,In development,not specified,website-excerpt-supplied,W1,https://chelmsfordskies.co.uk/about/,Do not equate with existing mast.
+CS-102,service,website,lifecycle,Developed alongside hardware,not specified,website-excerpt-supplied,W1,https://chelmsfordskies.co.uk/about/,Separate digital service lifecycle.
+CS-103,privacy,station,location policy,Approximate location only,not specified,website-excerpt-supplied,W1,https://chelmsfordskies.co.uk/about/,No precise location.
+CS-104,history,Mk I,duration,About page describes 12 years,not specified,website-excerpt-supplied,W1,https://chelmsfordskies.co.uk/about/,Approximate; retain 2015–2026 chronology without exact duration.
+CS-105,interface snapshot,live dashboard,heater command,"PWM command, not measured power",2027-01-01 screenshot,screenshot-supplied,W2,https://chelmsfordskies.co.uk/,Do not infer energy consumption.
+CS-106,interface snapshot,night dashboard,coverage,99% plotted time coverage for selected series,2027-01-01 screenshot,screenshot-supplied,W2,https://chelmsfordskies.co.uk/,Not observational completeness.
+CS-107,interface snapshot,night dashboard,sample counts,147 star-count samples; 1384 dew spread and heater command samples,2027-01-01 screenshot,screenshot-supplied,W2,https://chelmsfordskies.co.uk/,Screenshot-specific; not independent verification.
+CS-108,interface snapshot,night summary,frames,2830 frames; 1018 Moon Mode; none excluded,2027-01-01 screenshot,screenshot-supplied,W2,https://chelmsfordskies.co.uk/,Reported for night 31 Dec–1 Jan.
+CS-109,interface snapshot,dashboard,freshness,"Separate camera, outdoor, dew controller and weather freshness indicators",2027-01-01 screenshot,screenshot-supplied,W2,https://chelmsfordskies.co.uk/,Do not infer overall system availability.

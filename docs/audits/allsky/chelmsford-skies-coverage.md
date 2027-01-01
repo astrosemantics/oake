@@ -132,3 +132,20 @@ The supplied regression JSON records 10/10 scripts passing in 21.487 s on 2026-1
 - Before changing OAKE: compare with other Allsky cases and TESS-W; verify external term semantics and versions; separate reusable patterns from source-specific fields; resolve validity carrier and deployment semantics. No local `ex:` term is approved for promotion by this matrix.
 - Before publication: operator factual review, manual privacy review including indirect disclosure, permissions and maintainer approval. Raw JSON and reference ontology bytes are not included in the Git archive; full reproduction requires the matching local inputs and pinned reference corpus.
 - Before claiming CQ coverage: execute actual CQ queries against the relevant graphs, with explicit versus inferred answers and unknown-data behaviour documented.
+
+
+## T14.7 — Documentary extension (1 January 2027)
+
+Pending operator review. W1 is the About page text supplied by the audit author; W2 is the supplied dashboard screenshots dated 1 January 2027. Neither is an independently retrieved snapshot. Inventory CS-093–CS-109 records these additions separately from the tested baseline.
+
+| Requirement | Candidate representation | Status |
+|---|---|---|
+| Two map listings, one station | OAKE `ObservingNetwork` and `NetworkParticipation`, subject to checking whether listings qualify as participation | Candidate; not asserted |
+| Map compatibility contribution | PROV-O activity and software derivation | Candidate; no commit identified |
+| Removable holder and radiation shield | Physical composition and protective function | Candidate |
+| Daylight inhibition and dusk ramp | Control procedure; distinguish command from measured power | Candidate |
+| Mast under development | Planned infrastructure distinct from existing equipment | Candidate |
+| Website and freshness | Service lifecycle, DCAT/DQV exploratory | Candidate |
+| Plot coverage and sample counts | Quality metadata with explicit metric definition | Candidate; not completeness |
+
+The previous 565-triple, six-graph baseline and 10/10 regression result remain unchanged. No new RDF or tests are claimed. The 12-year description is approximate; the mast project is not identified with the current mast. No private screenshots, exact coordinates or raw media are included.

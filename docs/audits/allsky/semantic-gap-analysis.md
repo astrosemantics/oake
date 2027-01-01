@@ -73,3 +73,20 @@ G01–G04 and G12 should be addressed first because they affect identity, tempor
 Run `python docs/audits/allsky/run_chelmsford_regression.py` from the repository root with the matching local reference corpora and source JSON. The Git archive excludes ignored reference Turtle files and raw JSON. The supplied run used Python 3.13.5, RDFLib 7.5.0, OWL-RL 7.1.4 and pySHACL 0.30.1. Reference manifests pin hashes; exact published-draft equivalence and redistribution conditions remain open. No new execution or external normative verification was performed for this analysis.
 
 The case is a single operator-reported installation with one nightly API sample. Results do not establish universal Allsky coverage, full OWL-DL consistency, complete CQ coverage, verified media integrity or guaranteed confidentiality. Operator approval remains pending. Keep the audit branch local until publication gates are satisfied.
+
+
+## T14.7 — Documentary extension (1 January 2027)
+
+Pending operator review. W1 is the About page text supplied by the audit author; W2 is the supplied dashboard screenshots dated 1 January 2027. Neither is an independently retrieved snapshot. Inventory CS-093–CS-109 records these additions separately from the tested baseline.
+
+| Requirement | Candidate representation | Status |
+|---|---|---|
+| Two map listings, one station | OAKE `ObservingNetwork` and `NetworkParticipation`, subject to checking whether listings qualify as participation | Candidate; not asserted |
+| Map compatibility contribution | PROV-O activity and software derivation | Candidate; no commit identified |
+| Removable holder and radiation shield | Physical composition and protective function | Candidate |
+| Daylight inhibition and dusk ramp | Control procedure; distinguish command from measured power | Candidate |
+| Mast under development | Planned infrastructure distinct from existing equipment | Candidate |
+| Website and freshness | Service lifecycle, DCAT/DQV exploratory | Candidate |
+| Plot coverage and sample counts | Quality metadata with explicit metric definition | Candidate; not completeness |
+
+The previous 565-triple, six-graph baseline and 10/10 regression result remain unchanged. No new RDF or tests are claimed. The 12-year description is approximate; the mast project is not identified with the current mast. No private screenshots, exact coordinates or raw media are included.
