@@ -244,6 +244,16 @@
         "deprecation_status",
         "identifier_resolution"
       ]
+    },
+    "prefixcc": {
+      "name": "prefix.cc",
+      "enabled": true,
+      "record_url": "http://prefix.cc/{prefix}",
+      "api_url": "http://prefix.cc/{prefix}.file.json",
+      "checks": [
+        "availability",
+        "ontology_identity"
+      ]
     }
   }
 }

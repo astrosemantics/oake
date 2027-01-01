@@ -1475,6 +1475,31 @@ def check_fairsharing(config, ontology, timeout):
         "raw_response": data
     }
 
+def check_prefixcc(config, ontology, timeout):
+    prefix = ontology["prefix"]
+    url = config["api_url"].format(prefix=prefix)
+    result = {"source_url": url, "prefix": prefix,
+              "retrieved_at": datetime.now(timezone.utc).isoformat()}
+    MONITORING_REPORT["registries"]["prefixcc"] = result
+    try:
+        data = fetch_json(url, timeout)
+    except FetchError as error:
+        set_service_status("prefixcc", "UNAVAILABLE", str(error))
+        report("WARNING", "prefix.cc availability", str(error))
+        return
+    except ValueError:
+        set_service_status("prefixcc", "ERROR", "Invalid JSON response")
+        report("ERROR", "prefix.cc response", "Invalid JSON response")
+        return
+    if not isinstance(data, dict) or data.get(prefix) != ontology["uri"]:
+        set_service_status("prefixcc", "ERROR", "Namespace not confirmed")
+        report("ERROR", "prefix.cc ontology identity", "Namespace not confirmed")
+        return
+    result["ontology_uri"] = data[prefix]
+    set_service_status("prefixcc", "AVAILABLE")
+    report("PASS", "prefix.cc ontology identity", "Exact namespace match")
+
+
 def check_bioregistry(config, ontology, timeout):
     registry = "Bioregistry"
     prefix = ontology["prefix"]
@@ -2420,6 +2445,10 @@ def main():
             config["ontology"],
             timeout
         )
+
+    prefixcc = registries.get("prefixcc", {})
+    if prefixcc.get("enabled"):
+        run_service("prefixcc", check_prefixcc, prefixcc, config["ontology"], timeout)
 
     zenodo = registries.get("zenodo", {})
 
