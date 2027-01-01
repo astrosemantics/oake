@@ -31,7 +31,7 @@ def consolidate(config, report):
         key = entry['id'].replace('-', '_')
         if key == 'schemascope':
             key = 'schemascope_request'
-        if key not in ('lov', 'ontoportal_astro', 'fairsharing', 'bioregistry', 'prefixcc', 'bartoc', 'schemascope_request'):
+        if key not in ('lov', 'ontoportal_astro', 'fairsharing', 'bioregistry', 'prefixcc', 'bartoc', 'schemascope_request', 'nfdi4ds'):
             continue
         data = report.get('registries', {}).get(key, {})
         service = report.get('services', {}).get(key, {})
@@ -92,6 +92,23 @@ def consolidate(config, report):
                     data.get('acronym') == 'OAKE' and data.get('homepage') in (HOME, BASE)):
                 continue
             update['status'] = 'registered'
+        elif key == 'nfdi4ds':
+            z = report.get('registries', {}).get('zenodo', {})
+            version = data.get('indexed_version')
+            record_id = data.get('record_id')
+            if (status != 'AVAILABLE' or data.get('ontology_uri') != BASE
+                    or data.get('concept_doi') != '10.5281/zenodo.25158233'
+                    or data.get('source_name') != 'ZENODO'
+                    or not isinstance(record_id, str) or not record_id.isdigit()
+                    or data.get('version_doi') != '10.5281/zenodo.' + record_id
+                    or data.get('version_doi') != z.get('version_doi')
+                    or data.get('concept_doi') != z.get('concept_doi')
+                    or record_id != str(z.get('record_id'))
+                    or not isinstance(version, str) or not version
+                    or version != z.get('indexed_version')):
+                continue
+            update.update(status='indexed', indexed_version=version,
+                          indexed_doi=data['version_doi'])
         elif key == 'prefixcc':
             if status != 'AVAILABLE' or data.get('prefix') != 'oake' or data.get('ontology_uri') != BASE:
                 continue
