@@ -1,0 +1,142 @@
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix ex: <https://example.org/oake/audit167/chelmsford/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+
+ex:allskyTeamMapListing ex:evidenceRecord <https://example.org/oake/audit167/chelmsford/evidence/CS-095> .
+
+ex:allskyTeamMapNetwork ex:evidenceRecord <https://example.org/oake/audit167/chelmsford/evidence/CS-095> .
+
+ex:cameraHolder ex:evidenceRecord <https://example.org/oake/audit167/chelmsford/evidence/CS-097> .
+
+ex:daylightRule ex:evidenceRecord <https://example.org/oake/audit167/chelmsford/evidence/CS-098> .
+
+ex:dewPolicy ex:evidenceRecord <https://example.org/oake/audit167/chelmsford/evidence/CS-098>,
+        <https://example.org/oake/audit167/chelmsford/evidence/CS-099> .
+
+ex:dewSpread-20270101 ex:evidenceRecord <https://example.org/oake/audit167/chelmsford/evidence/CS-107> .
+
+ex:dewSpread-coverage ex:evidenceRecord <https://example.org/oake/audit167/chelmsford/evidence/CS-106> .
+
+ex:duskRule ex:evidenceRecord <https://example.org/oake/audit167/chelmsford/evidence/CS-099> .
+
+ex:heaterCommand-20270101 ex:evidenceRecord <https://example.org/oake/audit167/chelmsford/evidence/CS-105>,
+        <https://example.org/oake/audit167/chelmsford/evidence/CS-107> .
+
+ex:heaterCommand-coverage ex:evidenceRecord <https://example.org/oake/audit167/chelmsford/evidence/CS-106> .
+
+ex:indiMapListing ex:evidenceRecord <https://example.org/oake/audit167/chelmsford/evidence/CS-094> .
+
+ex:indiMapNetwork ex:evidenceRecord <https://example.org/oake/audit167/chelmsford/evidence/CS-094> .
+
+ex:mapSupportContribution ex:evidenceRecord <https://example.org/oake/audit167/chelmsford/evidence/CS-096> .
+
+ex:mastProject ex:evidenceRecord <https://example.org/oake/audit167/chelmsford/evidence/CS-101> .
+
+ex:nightlyAPI ex:evidenceRecord <https://example.org/oake/audit167/chelmsford/evidence/CS-075> .
+
+ex:nightlyMetadataDataset ex:evidenceRecord <https://example.org/oake/audit167/chelmsford/evidence/CS-075> .
+
+ex:nightlyMetadataJSON ex:evidenceRecord <https://example.org/oake/audit167/chelmsford/evidence/CS-075> .
+
+ex:observatory ex:evidenceRecord <https://example.org/oake/audit167/chelmsford/evidence/CS-093> .
+
+ex:radiationShield ex:evidenceRecord <https://example.org/oake/audit167/chelmsford/evidence/CS-100> .
+
+ex:starCounts-20270101 ex:evidenceRecord <https://example.org/oake/audit167/chelmsford/evidence/CS-107> .
+
+ex:starCounts-coverage ex:evidenceRecord <https://example.org/oake/audit167/chelmsford/evidence/CS-106> .
+
+ex:station ex:reviewStatus "pending-operator-review" .
+
+ex:website ex:evidenceRecord <https://example.org/oake/audit167/chelmsford/evidence/CS-102> .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-093> a prov:Entity ;
+    dct:identifier "CS-093" ;
+    prov:wasDerivedFrom <https://chelmsfordskies.co.uk/about/> ;
+    ex:evidenceStatus "website-excerpt-supplied" .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-096> a prov:Entity ;
+    dct:identifier "CS-096" ;
+    prov:wasDerivedFrom <https://chelmsfordskies.co.uk/about/> ;
+    ex:evidenceStatus "website-excerpt-supplied" .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-097> a prov:Entity ;
+    dct:identifier "CS-097" ;
+    prov:wasDerivedFrom <https://chelmsfordskies.co.uk/about/> ;
+    ex:evidenceStatus "website-excerpt-supplied" .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-100> a prov:Entity ;
+    dct:identifier "CS-100" ;
+    prov:wasDerivedFrom <https://chelmsfordskies.co.uk/about/> ;
+    ex:evidenceStatus "website-excerpt-supplied" .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-101> a prov:Entity ;
+    dct:identifier "CS-101" ;
+    prov:wasDerivedFrom <https://chelmsfordskies.co.uk/about/> ;
+    ex:evidenceStatus "website-excerpt-supplied" .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-102> a prov:Entity ;
+    dct:identifier "CS-102" ;
+    prov:wasDerivedFrom <https://chelmsfordskies.co.uk/about/> ;
+    ex:evidenceStatus "website-excerpt-supplied" .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-108> a prov:Entity ;
+    dct:identifier "CS-108" ;
+    prov:wasDerivedFrom ex:dashboardSnapshot ;
+    ex:evidenceStatus "screenshot-supplied" .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-109> a prov:Entity ;
+    dct:identifier "CS-109" ;
+    prov:wasDerivedFrom ex:dashboardSnapshot ;
+    ex:evidenceStatus "screenshot-supplied" .
+
+<https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20945517> a prov:Entity .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-094> a prov:Entity ;
+    dct:identifier "CS-094" ;
+    prov:wasDerivedFrom <https://chelmsfordskies.co.uk/about/> ;
+    ex:evidenceStatus "website-excerpt-supplied" .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-095> a prov:Entity ;
+    dct:identifier "CS-095" ;
+    prov:wasDerivedFrom <https://chelmsfordskies.co.uk/about/> ;
+    ex:evidenceStatus "website-excerpt-supplied" .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-098> a prov:Entity ;
+    dct:identifier "CS-098" ;
+    prov:wasDerivedFrom <https://chelmsfordskies.co.uk/about/> ;
+    ex:evidenceStatus "website-excerpt-supplied" .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-099> a prov:Entity ;
+    dct:identifier "CS-099" ;
+    prov:wasDerivedFrom <https://chelmsfordskies.co.uk/about/> ;
+    ex:evidenceStatus "website-excerpt-supplied" .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-105> a prov:Entity ;
+    dct:identifier "CS-105" ;
+    prov:wasDerivedFrom ex:dashboardSnapshot ;
+    ex:evidenceStatus "screenshot-supplied" .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-075> a prov:Entity ;
+    dct:identifier "CS-075" ;
+    prov:wasDerivedFrom <https://github.com/AllskyTeam/allsky/discussions/5828#discussioncomment-20945517> .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-106> a prov:Entity ;
+    dct:identifier "CS-106" ;
+    prov:wasDerivedFrom ex:dashboardSnapshot ;
+    ex:evidenceStatus "screenshot-supplied" .
+
+<https://example.org/oake/audit167/chelmsford/evidence/CS-107> a prov:Entity ;
+    dct:identifier "CS-107" ;
+    prov:wasDerivedFrom ex:dashboardSnapshot ;
+    ex:evidenceStatus "screenshot-supplied" .
+
+ex:dashboardSnapshot a prov:Entity ;
+    ex:evidenceRecord <https://example.org/oake/audit167/chelmsford/evidence/CS-105>,
+        <https://example.org/oake/audit167/chelmsford/evidence/CS-106>,
+        <https://example.org/oake/audit167/chelmsford/evidence/CS-107>,
+        <https://example.org/oake/audit167/chelmsford/evidence/CS-108>,
+        <https://example.org/oake/audit167/chelmsford/evidence/CS-109> .
+
+<https://chelmsfordskies.co.uk/about/> a prov:Entity .
+
