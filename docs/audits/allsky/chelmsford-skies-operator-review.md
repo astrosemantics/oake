@@ -45,6 +45,6 @@ The proposed scope is the corrected textual case study, structured RDF example, 
 | Semantic interpretation understandable and acceptable | Pending | Operator response not yet received |
 | Attribution, links, metadata and publication scope authorised | Pending | Explicit permission not yet received |
 | Manual privacy and rights review | Pending | Review of final material, Git history, media metadata and external link leakage required |
-| PDF/documentation/RDF cross-check | Pending | T14.7f.5–6 |
+| PDF/documentation/RDF cross-check | Completed for review draft | T14.7f.6 review record; operator acceptance pending |
 
 Record the date, response reference, scope, conditions and affected inventory IDs when a decision or correction arrives. Update affected RDF, documents and tests as necessary; re-run relevant validation and offer revised material for review. Silence is not approval. Keep the existing RDF review status pending until the relevant decision is documented. No push before the publication gate is satisfied.

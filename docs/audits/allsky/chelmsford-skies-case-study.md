@@ -1,7 +1,7 @@
 # Chelmsford Skies: a semantic modelling case study for OAKE
 
 **Status:** Draft — pending operator review; not approved for publication  
-**Date:** 1 January 2027  
+**Date:** 1 January 2027
 **Context:** OAKE v0.1.4, issue [#167](https://github.com/astrosemantics/oake/issues/167), audit branch `audit/167-allsky-case-studies`, snapshot `48ce985`.
 
 ## 1. Abstract
@@ -157,4 +157,3 @@ The runner executes 18 scripts and a final graph check and exports outcomes, dep
 Trevor Nicholls is acknowledged for the detailed operator statements and follow-up information that made this case study possible. This acknowledgement does not imply endorsement or approval of the model. The OAKE audit is tracked in [issue #167](https://github.com/astrosemantics/oake/issues/167). Vocabulary references include [SOSA/SSN working draft, 4 December 2026](https://www.w3.org/TR/2026/WD-vocab-ssn-2023-20261204/), [PROV-O](https://www.w3.org/TR/prov-o/), [OWL-Time](https://www.w3.org/TR/owl-time/), [SHACL](https://www.w3.org/TR/shacl/), [SAREF](https://saref.etsi.org/), [DCMI Terms](https://www.dublincore.org/specifications/dublin-core/dcmi-terms/) [Schema.org](https://schema.org/), [DCAT 3](https://www.w3.org/TR/vocab-dcat-3/) and [DQV](https://www.w3.org/TR/vocab-dqv/). These references identify vocabularies used or considered; they do not constitute a completed normative review.
 
 **Release gate:** factual review by the operator, manual privacy review and explicit publication approval are required before public release.
-
