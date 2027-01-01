@@ -14,13 +14,20 @@ on:
       - main
     paths:
       - 'scripts/check_external_registries.py'
+      - 'scripts/consolidate_registries.py'
+      - 'scripts/archive_registry_evidence.py'
+      - 'tests/test_archive_registry_evidence.py'
       - 'config/external_registries.json'
       - 'schemas/registry-monitoring-report.schema.json'
       - 'tests/test_external_registries.py'
       - '.github/workflows/check-external-registries.yml'
 
 permissions:
-  contents: read
+  contents: write
+
+concurrency:
+  group: external-registry-monitoring
+  cancel-in-progress: false
 
 jobs:
   monitor:
@@ -45,6 +52,7 @@ jobs:
         id: unit_tests
         run: |
           python -m unittest discover -s tests -p "test_external_registries.py" -v
+          python -m unittest discover -s tests -p "test_archive_registry_evidence.py" -v
 
       - name: Run registry monitoring
         shell: bash
@@ -56,6 +64,7 @@ jobs:
           python scripts/check_external_registries.py | tee registry-monitoring-report.txt
 
       - name: Validate monitoring report
+        id: validate_report
         if: ${{ always() && steps.unit_tests.outcome == 'success' }}
         shell: bash
         run: |
@@ -112,3 +121,29 @@ jobs:
             registry-monitoring-report.txt
             registry-monitoring-report.json
           retention-days: 30
+
+      - name: Archive public registry evidence
+        if: ${{ always() && steps.validate_report.outcome == 'success' && github.repository == 'astrosemantics/oake' && github.ref == 'refs/heads/main' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          ref=refs/heads/automation/external-registries-history
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          parent=()
+          if git ls-remote --exit-code --heads origin "$ref"; then
+            git fetch --no-tags origin "$ref"
+            parent=(-p "$(git rev-parse FETCH_HEAD)")
+            git show FETCH_HEAD:history.json > "$RUNNER_TEMP/registry-previous.json"
+          else
+            status=$?
+            test "$status" -eq 2
+          fi
+          python scripts/archive_registry_evidence.py --history "$RUNNER_TEMP/registry-previous.json" --report registry-monitoring-report.json --output "$RUNNER_TEMP/registry-history.json"
+          if [ -f "$RUNNER_TEMP/registry-previous.json" ] && cmp -s "$RUNNER_TEMP/registry-previous.json" "$RUNNER_TEMP/registry-history.json"; then
+            exit 0
+          fi
+          blob=$(git hash-object -w "$RUNNER_TEMP/registry-history.json")
+          tree=$(printf '100644 blob %s\thistory.json\n' "$blob" | git mktree)
+          commit=$(git commit-tree "$tree" "${parent[@]}" -m 'Archive external registry evidence')
+          git push origin "$commit:$ref"
