@@ -1,0 +1,28 @@
+# K04.3: reported software and settings, not a live runtime inventory.
+@prefix ex: <https://example.org/oake/audit167/kersaint/> .
+@prefix schema: <https://schema.org/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+ex:system ex:usesSoftware ex:allskyInstall ; ex:evidence "KP-036" .
+ex:allskyInstall a ex:SoftwareInstance, prov:Entity ;
+    ex:instanceOf ex:allsky ; ex:runsOn ex:computer ;
+    ex:reportedRole ex:imageAcquisition ; ex:reportedRelease ex:allskyRelease ;
+    ex:evidence "KP-035", "KP-036", "KP-037", "KP-038" .
+ex:allsky a schema:SoftwareApplication ; schema:name "Allsky" ;
+    ex:reportedProject ex:allskyProject ; ex:evidence "KP-035" .
+ex:allskyProject a ex:SoftwareProject ; rdfs:label "AllskyTeam Allsky" ; ex:evidence "KP-035" .
+ex:allskyRelease a ex:SoftwareRelease, prov:Entity ;
+    ex:releaseOf ex:allsky ; schema:softwareVersion "v2026.10.01" ; ex:evidence "KP-038" .
+ex:softwareUpdate ex:reportedRelease ex:allskyRelease ; ex:about ex:allskyInstall ; ex:evidence "KP-039" .
+ex:computer ex:actualOS ex:raspberryPiOS ; ex:reportedConnectivity ex:wifi ; ex:evidence "KP-040", "KP-041" .
+ex:raspberryPiOS a schema:OperatingSystem ; schema:name "Raspberry Pi OS" ; ex:evidence "KP-040" .
+ex:wifi a ex:ConnectivityDescription ; rdfs:label "Wi-Fi 2.4 GHz" ; ex:evidence "KP-041" .
+ex:system ex:reportedMonitoringIntegration ex:homeAssistantSystem ; ex:evidence "KP-042" .
+ex:homeAssistantSystem rdfs:label "Home Assistant system" ; ex:evidence "KP-042" .
+ex:allskyInstall ex:reportedConfiguration ex:acquisitionSettings .
+ex:acquisitionSettings a ex:ConfigurationDescription, prov:Entity ;
+    ex:nightIntervalSeconds 12 ; ex:dayIntervalSeconds 90 ; ex:evidence "KP-044", "KP-045" .
+ex:allskyInstall ex:reportedNativeIndicators ex:starCount, ex:issVisibility, ex:lunarPhase ; ex:evidence "KP-077" .
+# No measured cadence, exact configuration validity, earlier release IDs,
+# OS version, module IDs, Home Assistant host or live execution asserted.
