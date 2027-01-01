@@ -134,7 +134,7 @@ The supplied regression JSON records 10/10 scripts passing in 21.487 s on 2026-1
 - Before claiming CQ coverage: execute actual CQ queries against the relevant graphs, with explicit versus inferred answers and unknown-data behaviour documented.
 
 
-## T14.7 — Documentary extension (1 January 2027)
+## T14.7 — Documentary extension (1 January 2027; historical proposal)
 
 Pending operator review. W1 is the About page text supplied by the audit author; W2 is the supplied dashboard screenshots dated 1 January 2027. Neither is an independently retrieved snapshot. Inventory CS-093–CS-109 records these additions separately from the tested baseline.
 
@@ -148,4 +148,38 @@ Pending operator review. W1 is the About page text supplied by the audit author;
 | Website and freshness | Service lifecycle, DCAT/DQV exploratory | Candidate |
 | Plot coverage and sample counts | Quality metadata with explicit metric definition | Candidate; not completeness |
 
-The previous 565-triple, six-graph baseline and 10/10 regression result remain unchanged. No new RDF or tests are claimed. The 12-year description is approximate; the mast project is not identified with the current mast. No private screenshots, exact coordinates or raw media are included.
+The previous 565-triple, six-graph baseline and 10/10 regression result remain unchanged. No new RDF or tests were claimed at this proposal stage. The following consolidated matrix supersedes these candidate statuses. The 12-year description is approximate; the mast project is not identified with the current mast. No private screenshots, exact coordinates or raw media are included.
+
+
+## Consolidated extension coverage after T14.7e.6 (1 January 2027)
+
+This matrix complements the 23 baseline requirements above and supersedes the historical T14.7 candidate table. Categories retain their earlier non-exclusive meanings. NATIVE denotes actual use of a core OAKE term here, not approval of the interpretation or of a new core term. W1 and W2 remain supplied documentary evidence, pending operator review.
+
+| Requirement | Actual RDF terms / pattern | Coverage | Test | Remaining decision or limitation |
+|---|---|---|---|---|
+| Two public map listings | `oake:ObservingNetwork`, `oake:NetworkParticipation`, `oake:participatingEntity`, `oake:inObservingNetwork` | NATIVE | T14.7b, e.3–4, e.6 | One station, two listings; map-as-network interpretation provisional; no formal membership or participation dates asserted. |
+| Map support contribution | `prov:Activity`, `prov:wasAssociatedWith`, `ex:reportedCollaborator`, `ex:concernsSoftware`, `ex:concernsNetwork` | REUSE + EXPERIMENTAL | T14.7c, e.3, e.6 | Reported contribution, not verified commit history or general operational responsibility. |
+| Observatory infrastructure | `sosa:Platform`, `ex:reportedInfrastructure` | REUSE + EXPERIMENTAL | T14.7c, e.6 | Observatory role documented; hosting and deployment relations not inferred from the report. |
+| Mechanical holder and radiation shield | `ex:MechanicalComponent`, `ex:recordsComponent`, `ex:reportedProtection` | EXPERIMENTAL | T14.7c, e.6 | Mechanical composition and protective function need cross-case evaluation. |
+| Planned mast | `prov:Entity`, `ex:PlannedInfrastructureRecord`, `ex:reportedProject`, `ex:reportedStatus` | REUSE + EXPERIMENTAL | T14.7c, e.4, e.6 | Project is not an installed platform; relationship to existing mast unresolved. |
+| Dew control policy | `prov:Plan`, `sosa:Procedure`, `ex:ControlRule`, `ex:reportedControlPolicy`, `ex:hasReportedRule` | REUSE + EXPERIMENTAL | T14.7c, e.4, e.6 | Daylight inhibition and dusk ramp reported; no executed actuation, threshold or measured electrical power asserted. |
+| Nightly metadata access | `dcat:Dataset`, `dcat:Distribution`, `dcat:DataService`, `dcat:distribution`, `dcat:accessURL`, `dcat:accessService`, `dcat:endpointURL`, `dcat:servesDataset` | REUSE | T14.7d, e.2–4, e.6 | Documentary mapping of one dated JSON endpoint; general API contract, licence and availability guarantees unknown. |
+| Website and freshness | `prov:Entity`, `ex:reportedFreshnessScope` | REUSE + EXPERIMENTAL / PARTIAL | T14.7d, e.6 | Separate freshness scopes reported; no validated service uptime or freshness time series. |
+| Plotted time coverage | `dqv:Metric`, `dqv:QualityMeasurement`, `dqv:computedOn`, `dqv:isMeasurementOf`, `dqv:value`, `prov:wasDerivedFrom` | REUSE | T14.7d, e.2–4, e.6 | Three distinct reported values of 99 percentage points; calculation method unverified; not observation completeness. |
+| Sample and frame counts | `ex:reportedSampleCount`, `ex:reportedFrameCount`, `ex:reportedMoonModeCount`, `ex:reportedExcludedCount` | EXPERIMENTAL / PARTIAL | T14.7d, e.6 | Dashboard summaries only; raw series and frame-level data not retrieved. |
+| Extended documentary provenance | `ex:evidenceRecord`, `dct:identifier`, `prov:wasDerivedFrom`, `ex:evidenceStatus`, `ex:reviewStatus` | REUSE + EXPERIMENTAL | T14.7e.5a, e.6 | 29 new evidence links; supplied website excerpt and screenshots distinguished; no triple-level attribution or independent source verification. |
+| Extended publication privacy | Existing privacy shape and enriched documentary screening | REUSE (repository constraint) / PARTIAL | T14.7e.5b, e.6 | No media metadata, Git history or external URL inspection; manual review and operator approval required. |
+
+### Final regression evidence
+
+The 1 January 2027 enriched regression report records 19/19 passing tests in 107.305 s. Ten RDF files contain 800 distinct explicit triples (706 before the final 96-triple overlay, with two shared triples). The inventory contains 109 entries. The P2 reference corpus contains 10,621 triples; combined explicit graph: 11,421; combined OWL-RL closure: 29,788; diagnostics: zero. Five SHACL profiles pass on both the explicit and P2 graphs (10 checks). The historical 565-triple baseline remains separately tested.
+
+P2 includes the pinned SOSA/SSN 2023 snapshot, OAKE, PROV-O, SAREF, DCTERMS, OWL-Time, DCAT, SKOS and DQV. The earlier differential experiment on 706 triples also evaluated Data Cube and RDFS as additional control profiles. Inferred Data Cube observation typing must not be interpreted as astronomical observation evidence. The report records reference SHA-256 digests and software versions; see `run_chelmsford_enriched_regression.py` and the [case study](chelmsford-skies-case-study.md).
+
+### Interpretation and remaining gates
+
+- Native network terms are now explicitly exercised on real documentary data; native `oake:validDuring` remains a synthetic-only result in this audit.
+- The 12 extension rows complement rather than replace the 23 baseline rows; overlapping requirements are intentional. No percentage of ontology coverage or executed CQ coverage is claimed.
+- DCAT/DQV reuse is technically exercised under bounded OWL-RL and SHACL tests, not certified against every normative requirement. The experimental namespace is not approved for promotion.
+- Cross-case comparison, normative review, actual observation/deployment evidence and CQ execution remain necessary before final v0.2.0 decisions.
+- Operator factual validation, manual privacy review and publication permission remain pending. No global OWL-DL consistency, completeness or anonymity guarantee is claimed.
