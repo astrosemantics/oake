@@ -1,0 +1,28 @@
+# K04.4: documentary network participation and interface descriptions.
+@prefix ex: <https://example.org/oake/audit167/kersaint/> .
+@prefix oake: <https://w3id.org/astrosemantics/oake/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix schema: <https://schema.org/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+ex:allskyMap a oake:ObservingNetwork ; rdfs:label "AllskyTeam Map" ;
+    dct:relation <https://www.thomasjacquin.com/allsky-map/> ; ex:evidence "KP-059" .
+ex:allskyListing a oake:NetworkParticipation ; oake:participatingEntity ex:system ;
+    oake:inObservingNetwork ex:allskyMap ;
+    dct:description "Reported map listing; formal membership not asserted." ; ex:evidence "KP-058" .
+ex:starsNetwork a oake:ObservingNetwork ; rdfs:label "STARS4ALL" ; ex:evidence "KP-034", "KP-061" .
+ex:tessParticipation a oake:NetworkParticipation ; oake:participatingEntity ex:tess ;
+    oake:inObservingNetwork ex:starsNetwork ;
+    dct:description "Experimental participation mapping based on station identifier and STARS4ALL display." ;
+    ex:evidence "KP-034", "KP-061" .
+ex:combinedPage a schema:WebPage ; schema:hasPart ex:allskyPage, ex:tessDashboard ; ex:evidence "KP-060" .
+ex:allskyPage a schema:WebPage ; schema:about ex:system ; ex:evidence "KP-055", "KP-060" .
+ex:tessDashboard a schema:WebPage ; schema:about ex:tess ;
+    ex:reportedDisplayWindowHours 12 ; ex:evidence "KP-060", "KP-061" .
+ex:interfaceReport a prov:Entity ; ex:reportedInterface ex:combinedPage ;
+    ex:reportedPageCondition "Accessible but degraded" ;
+    ex:reportedMetadataCondition "Missing" ;
+    ex:reportedImageCondition "Missing or corrupt" ;
+    ex:evidence "KP-079", "KP-080", "KP-081", "KP-082" .
+# No private endpoint, API existence/absence, formal membership or instrument uptime assertion.
