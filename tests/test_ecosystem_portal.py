@@ -76,6 +76,24 @@ class PortalTests(unittest.TestCase):
             self.assertIn('../assets/registries.js', page)
             self.assertNotIn('>Indexed version</th>', page)
             self.assertNotIn('>Category</th>', page)
-            self.assertIn('>First detected</th>', page)
+            self.assertIn('>First documented event</th>', page)
             self.assertTrue((root/'assets/registries.js').is_file())
             self.assertNotIn('registries.js', (root/'ecosystem/graphs.html').read_text(encoding='utf-8'))
+
+    def test_registry_historical_evidence(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            write_dashboards(root, '0.1.4', '10.1/release', '10.1/concept')
+            data = json.loads((root/'ecosystem/catalogues.json').read_text())
+            rows = {r['id']: r for r in data['catalogues']}
+            self.assertEqual(data['dashboard_created_at'], '2026-12-29')
+            self.assertEqual(rows['lov']['registered_at'], '2026-12-14')
+            for key in ('bartoc', 'schemascope', 'bioregistry'):
+                self.assertEqual(rows[key]['submitted_at'], '2026-12-17')
+                self.assertIsNone(rows[key]['registered_at'])
+            for key in ('ontoportal-astro', 'prefixcc', 'fairsharing'):
+                self.assertIsNone(rows[key]['registered_at'])
+            self.assertEqual(rows['prefixcc']['last_verified'], '2027-01-01')
+            page = (root/'ecosystem/registries.html').read_text(encoding='utf-8')
+            for token in ('Dashboard established on 2026-12-29', '2026-12-14<br><small>Registration', '2026-12-17<br><small>Submission', '2026-12-14<br><small>Publication', '2026-12-31<br><small>Detection'):
+                self.assertIn(token, page)

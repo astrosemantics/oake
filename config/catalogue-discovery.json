@@ -1,13 +1,13 @@
 {
   "schema_version": 2,
-  "status_basis": "Project-declared evidence and dated monitoring snapshot; not live verified",
+  "status_basis": "Project-declared evidence, dated monitoring snapshots and manual checks; not live verified",
   "catalogues": [
     {
       "name": "LOV",
       "status": "registered",
       "record_url": "https://lov.linkeddata.es/dataset/vocabs/oake",
       "indexed_version": "0.1.4",
-      "last_verified": "2026-12-31",
+      "last_verified": "2027-01-01",
       "links": [
         {
           "label": "Record",
@@ -17,17 +17,20 @@
       "id": "lov",
       "logo_key": "lov",
       "category": "Vocabulary catalogue",
-      "registered_at": null,
+      "registered_at": "2026-12-14",
       "first_detected_at": null,
-      "registration_method": null,
-      "verification_source": "External registries monitoring report, 2026-12-31T15:11:12.102068+00:00"
+      "registration_method": "manual submission",
+      "verification_source": "LOV API, manually checked 2027-01-01",
+      "submitted_at": null,
+      "historical_date_source": "LOV API createdInLOVAt and curator review",
+      "historical_date_source_url": "https://lov.linkeddata.es/dataset/api/v2/vocabulary/info?vocab=oake"
     },
     {
       "name": "OntoPortal-Astro",
       "status": "registered",
       "record_url": "https://ontoportal-astro.eu/ontologies/OAKE",
       "indexed_version": "0.1.4",
-      "last_verified": "2026-12-31",
+      "last_verified": "2027-01-01",
       "links": [
         {
           "label": "Record",
@@ -40,7 +43,9 @@
       "registered_at": null,
       "first_detected_at": null,
       "registration_method": null,
-      "verification_source": "External registries monitoring report, 2026-12-31T15:11:12.102068+00:00"
+      "verification_source": "Public submissions page, manually checked 2027-01-01",
+      "submitted_at": null,
+      "evidence": "Five versions listed; Submitted column repeats ontology creation date, not reliable for registration date."
     },
     {
       "name": "FAIRsharing",
@@ -61,14 +66,16 @@
       "first_detected_at": null,
       "registration_method": null,
       "verification_source": "External registries monitoring report, 2026-12-31T15:11:12.102068+00:00",
-      "publication_date": "2026-12-14"
+      "publication_date": "2026-12-14",
+      "submitted_at": null,
+      "historical_date_source": "FAIRsharing publication_date in monitoring report; registration date not independently established"
     },
     {
       "name": "BARTOC",
       "status": "pending",
       "record_url": null,
       "indexed_version": null,
-      "last_verified": null,
+      "last_verified": "2027-01-01",
       "links": [
         {
           "label": "Issue #434",
@@ -80,14 +87,18 @@
       "category": "Vocabulary catalogue",
       "registered_at": null,
       "first_detected_at": null,
-      "registration_method": null
+      "registration_method": "GitHub issue",
+      "submitted_at": "2026-12-17",
+      "submitted_at_utc": "2026-12-17T09:39:20Z",
+      "verification_source": "GitHub API: request open on 2027-01-01; not proof of catalogue registration",
+      "historical_date_source_url": "https://api.github.com/repos/gbv/bartoc.org/issues/434"
     },
     {
       "name": "SchemaScope",
       "status": "pending",
       "record_url": null,
       "indexed_version": null,
-      "last_verified": null,
+      "last_verified": "2027-01-01",
       "links": [
         {
           "label": "Issue #13",
@@ -103,14 +114,19 @@
       "category": "Schema catalogue",
       "registered_at": null,
       "first_detected_at": null,
-      "registration_method": null
+      "registration_method": "GitHub issue",
+      "submitted_at": "2026-12-17",
+      "submitted_at_utc": "2026-12-17T10:00:24Z",
+      "verification_source": "GitHub API: request open on 2027-01-01; not proof of catalogue registration",
+      "historical_date_source_url": "https://api.github.com/repos/CAIRNepal/schemascope/issues/13",
+      "pull_request_created_at": "2026-12-17T10:00:52Z"
     },
     {
       "name": "Bioregistry",
       "status": "pending",
       "record_url": null,
       "indexed_version": null,
-      "last_verified": "2026-12-31",
+      "last_verified": "2027-01-01",
       "links": [
         {
           "label": "PR #2276",
@@ -122,8 +138,11 @@
       "category": "Identifier registry",
       "registered_at": null,
       "first_detected_at": null,
-      "registration_method": null,
-      "verification_source": "External registries monitoring report, 2026-12-31T15:11:12.102068+00:00"
+      "registration_method": "GitHub pull request",
+      "verification_source": "GitHub API: request open on 2027-01-01; not proof of catalogue registration",
+      "submitted_at": "2026-12-17",
+      "submitted_at_utc": "2026-12-17T10:33:45Z",
+      "historical_date_source_url": "https://api.github.com/repos/biopragmatics/bioregistry/pulls/2276"
     },
     {
       "id": "nfdi4ds",
@@ -147,7 +166,8 @@
           "label": "Zenodo DOI",
           "url": "https://doi.org/10.5281/zenodo.25688508"
         }
-      ]
+      ],
+      "submitted_at": null
     },
     {
       "id": "prefixcc",
@@ -157,18 +177,21 @@
       "status": "registered",
       "record_url": "http://prefix.cc/oake",
       "indexed_version": null,
-      "last_verified": null,
+      "last_verified": "2027-01-01",
       "registered_at": null,
       "first_detected_at": null,
       "registration_method": "manual submission",
-      "evidence": "Project owner declaration; namespace verification pending",
+      "evidence": "Namespace matches https://w3id.org/astrosemantics/oake/",
       "links": [
         {
           "label": "Record",
           "url": "http://prefix.cc/oake"
         }
-      ]
+      ],
+      "submitted_at": null,
+      "verification_source": "prefix.cc JSON endpoint, manually checked 2027-01-01",
+      "verification_source_url": "http://prefix.cc/oake.file.json"
     }
-  ]
+  ],
+  "dashboard_created_at": "2026-12-29"
 }
-
