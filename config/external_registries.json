@@ -273,6 +273,15 @@
         "availability",
         "request_state"
       ]
+    },
+    "nfdi4ds": {
+      "name": "NFDI4DS / AIX-LEU",
+      "enabled": true,
+      "search_url": "https://nfdi-search.nliwod.org/results?txtSearchTerm={query}",
+      "checks": [
+        "availability",
+        "indexed_version"
+      ]
     }
   }
 }

@@ -5,6 +5,8 @@ import re
 import sys
 import os
 import time
+from html.parser import HTMLParser
+from urllib.parse import quote
 from email.utils import parsedate_to_datetime
 from urllib.error import HTTPError, URLError
 from datetime import datetime, timezone
@@ -1561,6 +1563,75 @@ def check_prefixcc(config, ontology, timeout):
     report("PASS", "prefix.cc ontology identity", "Exact namespace match")
 
 
+class NFDISearchParser(HTMLParser):
+    """Collect actual result anchors and DOI badges, not echoed search text."""
+    def __init__(self):
+        super().__init__()
+        self.anchors = []
+        self.dois = set()
+        self.active = None
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "a" and attrs.get("href", "").startswith("/resource-details/source-name:ZENODO/source-id:"):
+            self.active = (tag, attrs["href"], [])
+        elif tag == "span" and "resource_doi" in attrs.get("class", "").split():
+            self.active = (tag, None, [])
+
+    def handle_data(self, data):
+        if self.active:
+            self.active[2].append(data)
+
+    def handle_endtag(self, tag):
+        if self.active and self.active[0] == tag:
+            _, href, chunks = self.active
+            value = " ".join("".join(chunks).split())
+            if href:
+                self.anchors.append((href, value))
+            else:
+                self.dois.add(value)
+            self.active = None
+
+
+def check_nfdi4ds(config, ontology, zenodo_config, timeout):
+    url = config["search_url"].format(query=quote(ontology["full_name"], safe=""))
+    result = {"source_url": url, "retrieved_at": datetime.now(timezone.utc).isoformat()}
+    MONITORING_REPORT["registries"]["nfdi4ds"] = result
+    z = MONITORING_REPORT["registries"].get("zenodo", {})
+    doi = z.get("version_doi")
+    version = normalize_version(z.get("indexed_version"))
+    record_id = str(z.get("record_id"))
+    title = ontology["name"] + " - " + ontology["full_name"]
+    if (MONITORING_REPORT["services"].get("zenodo", {}).get("status") != "AVAILABLE"
+            or z.get("concept_doi") != zenodo_config["concept_doi"]
+            or str(z.get("concept_record_id")) != zenodo_config["concept_record_id"]
+            or not record_id.isdigit() or doi != "10.5281/zenodo." + record_id
+            or doi == z.get("concept_doi") or not version or z.get("title") != title
+            or z.get("publication_status") != "published"):
+        set_service_status("nfdi4ds", "SKIPPED", "Latest Zenodo identity not confirmed")
+        report("SKIPPED", "NFDI4DS identity", "Latest Zenodo identity not confirmed")
+        return
+    try:
+        html = fetch(url, timeout, as_json=False, as_text=True, accept="text/html")
+        parser = NFDISearchParser()
+        parser.feed(html)
+        parser.close()
+    except (FetchError, ValueError, TypeError) as error:
+        set_service_status("nfdi4ds", "UNAVAILABLE", str(error))
+        report("WARNING", "NFDI4DS availability", str(error))
+        return
+    path = r"/resource-details/source-name:ZENODO/source-id:" + record_id + r"/ts:[A-Za-z0-9_=-]+"
+    if doi not in parser.dois or not any(re.fullmatch(path, href) and name == title for href, name in parser.anchors):
+        set_service_status("nfdi4ds", "UNAVAILABLE", "Latest record not confirmed in search results")
+        report("WARNING", "NFDI4DS index", "Latest record not confirmed in search results")
+        return
+    result.update(ontology_uri=ontology["uri"], concept_doi=z["concept_doi"],
+                  version_doi=doi, record_id=record_id, indexed_version=version,
+                  title=title, source_name="ZENODO")
+    set_service_status("nfdi4ds", "AVAILABLE")
+    report("PASS", "NFDI4DS index", f"Confirmed {doi} (version {version})")
+
+
 def check_bioregistry(config, ontology, timeout):
     registry = "Bioregistry"
     prefix = ontology["prefix"]
@@ -2528,6 +2599,10 @@ def main():
             timeout,
             config["monitoring"]["grace_period_hours"]
         )
+
+    nfdi4ds = registries.get("nfdi4ds", {})
+    if nfdi4ds.get("enabled"):
+        run_service("nfdi4ds", check_nfdi4ds, nfdi4ds, config["ontology"], zenodo, timeout)
 
     w3id = registries.get("w3id", {})
 
