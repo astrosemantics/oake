@@ -1,6 +1,6 @@
 {
-  "schema_version": 1,
-  "status_basis": "project-declared; not live verified",
+  "schema_version": 2,
+  "status_basis": "Project-declared and manually checked evidence; not live verified",
   "catalogues": [
     {
       "name": "LOV",
@@ -13,7 +13,13 @@
           "label": "Record",
           "url": "https://lov.linkeddata.es/dataset/vocabs/oake"
         }
-      ]
+      ],
+      "id": "lov",
+      "logo_key": "lov",
+      "category": "Vocabulary catalogue",
+      "registered_at": null,
+      "first_detected_at": null,
+      "registration_method": null
     },
     {
       "name": "OntoPortal-Astro",
@@ -26,7 +32,13 @@
           "label": "Record",
           "url": "https://ontoportal-astro.eu/ontologies/OAKE"
         }
-      ]
+      ],
+      "id": "ontoportal-astro",
+      "logo_key": "ontoportal-astro",
+      "category": "Ontology portal",
+      "registered_at": null,
+      "first_detected_at": null,
+      "registration_method": null
     },
     {
       "name": "FAIRsharing",
@@ -39,7 +51,13 @@
           "label": "Record",
           "url": "https://fairsharing.org/9536"
         }
-      ]
+      ],
+      "id": "fairsharing",
+      "logo_key": "fairsharing",
+      "category": "Standards registry",
+      "registered_at": null,
+      "first_detected_at": null,
+      "registration_method": null
     },
     {
       "name": "BARTOC",
@@ -52,7 +70,13 @@
           "label": "Issue #434",
           "url": "https://github.com/gbv/bartoc.org/issues/434"
         }
-      ]
+      ],
+      "id": "bartoc",
+      "logo_key": "bartoc",
+      "category": "Vocabulary catalogue",
+      "registered_at": null,
+      "first_detected_at": null,
+      "registration_method": null
     },
     {
       "name": "SchemaScope",
@@ -69,7 +93,13 @@
           "label": "PR #14",
           "url": "https://github.com/CAIRNepal/schemascope/pull/14"
         }
-      ]
+      ],
+      "id": "schemascope",
+      "logo_key": "schemascope",
+      "category": "Schema catalogue",
+      "registered_at": null,
+      "first_detected_at": null,
+      "registration_method": null
     },
     {
       "name": "Bioregistry",
@@ -81,6 +111,36 @@
         {
           "label": "PR #2276",
           "url": "https://github.com/biopragmatics/bioregistry/pull/2276"
+        }
+      ],
+      "id": "bioregistry",
+      "logo_key": "bioregistry",
+      "category": "Identifier registry",
+      "registered_at": null,
+      "first_detected_at": null,
+      "registration_method": null
+    },
+    {
+      "id": "nfdi4ds",
+      "logo_key": "nfdi4ds",
+      "name": "NFDI4DS / AIX-LEU",
+      "category": "Scientific search engine",
+      "status": "indexed",
+      "record_url": "https://nfdi-search.nliwod.org/resource-details/source-name:ZENODO/source-id:25688508/ts:MTc5ODc5OTc4MC45ODAxOTUz",
+      "indexed_version": null,
+      "last_verified": "2027-01-01",
+      "registered_at": null,
+      "first_detected_at": "2026-12-31",
+      "registration_method": "automatic indexing",
+      "evidence": "Zenodo metadata record; manually confirmed by project owner",
+      "links": [
+        {
+          "label": "Record",
+          "url": "https://nfdi-search.nliwod.org/resource-details/source-name:ZENODO/source-id:25688508/ts:MTc5ODc5OTc4MC45ODAxOTUz"
+        },
+        {
+          "label": "Zenodo DOI",
+          "url": "https://doi.org/10.5281/zenodo.25688508"
         }
       ]
     }

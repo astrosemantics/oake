@@ -29,6 +29,15 @@ class PortalTests(unittest.TestCase):
             _, footer, _ = write_dashboards(root, '0.1.4', '10.1/release', '10.1/concept')
             rows = json.loads((root/'ecosystem/catalogues.json').read_text())['catalogues']
             self.assertEqual(sum(r['status']=='registered' for r in rows), 3)
+            self.assertEqual(len({r['id'] for r in rows}), len(rows))
+            indexed = [r for r in rows if r['status']=='indexed']
+            self.assertEqual(len(indexed), 1)
+            self.assertEqual(indexed[0]['id'], 'nfdi4ds')
+            self.assertIsNone(indexed[0]['registered_at'])
+            self.assertIsNone(indexed[0]['indexed_version'])
+            self.assertIn('NFDI4DS', footer)
+            self.assertIn('NFDI4DS', (root/'ecosystem/registries.html').read_text())
+            self.assertFalse((root/'assets/logos/nfdi4ds.svg').exists())
             pending = [r for r in rows if r['status']=='pending']
             self.assertEqual(len(pending), 3)
             self.assertTrue(all(r['record_url'] is None for r in pending))

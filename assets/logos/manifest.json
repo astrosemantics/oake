@@ -85,5 +85,12 @@
     "publication_approved": true,
     "approval_basis": "Project owner requested display; not a rights-holder permission",
     "rights_status": "unverified"
+  },
+  "nfdi4ds": {
+    "file": "nfdi4ds.svg",
+    "source": "https://nfdi-search.nliwod.org/static/images/logo_NFDI4DS.svg",
+    "publication_approved": false,
+    "approval_basis": "Pending rights review",
+    "rights_status": "unverified"
   }
 }
