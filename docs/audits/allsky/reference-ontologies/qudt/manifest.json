@@ -1,0 +1,15 @@
+{
+  "version": "3.5.5",
+  "release_date": "2026-12-14",
+  "source_commit": "d7fcec0b03d5ffa613ede46436afe8a64d9398d3",
+  "repository_license": "CC-BY-4.0",
+  "file": "qudt-v3.5.5-all.ttl",
+  "url": "https://qudt.org/3.5.5/qudt-all",
+  "accept": "text/turtle",
+  "bytes": 6982142,
+  "sha256": "533c899d364e3630d5792a6d8d4255cb55b3fea2d2371b707bb50a7178fee21d",
+  "triples": 134411,
+  "ontology": "http://qudt.org/3.5.5/qudt-all",
+  "imports": ["http://www.linkedmodel.org/schema/vaem", "http://www.w3.org/2004/02/skos/core"],
+  "import_closure_verified": false
+}
