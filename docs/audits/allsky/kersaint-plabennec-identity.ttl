@@ -1,0 +1,25 @@
+# K04.1: experimental shared station, not an operator-confirmed station boundary.
+@prefix ex: <https://example.org/oake/audit167/kersaint/> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix geo: <http://www.opengis.net/ont/geosparql#> .
+
+ex:station a ex:ObservingStation ;
+    rdfs:label "Kersaint-Plabennec observing station" ;
+    ex:modellingStatus "Experimental shared station boundary" ;
+    dct:spatial ex:site ; ex:evidence "KP-004", "KP-031", "KP-060" .
+ex:site a geo:Feature, dct:Location ;
+    rdfs:label "Kersaint-Plabennec, Finistère, France" ;
+    ex:evidence "KP-004", "KP-005" .
+ex:system a sosa:System ; ex:atStation ex:station ;
+    ex:ownedBy ex:operator ; ex:operatedBy ex:operator ;
+    ex:evidence "KP-001", "KP-002", "KP-065" .
+ex:tess a sosa:System ; ex:atStation ex:station ;
+    dct:identifier "stars1523" ; ex:evidence "KP-031", "KP-034" .
+ex:operator a prov:Person ; ex:affiliatedWith ex:club ;
+    ex:evidence "KP-001", "KP-002", "KP-003", "KP-083" .
+ex:club a prov:Organization ; rdfs:label "Astro-club Alnitak" ;
+    ex:evidence "KP-003" .
+# No TESS ownership assertion, precise location, or personal identifier.
