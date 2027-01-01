@@ -34,3 +34,6 @@ h1{font-size:clamp(22px,2.4vw,32px);line-height:1.15;margin:0 0 12px} header p{m
 }
 
 .status-failure{background:#fbe5e5;color:#8b2525}
+
+/* External registries: progressive enhancement. */
+#registry-dashboard [hidden]{display:none!important}.registry-controls{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:16px 0}.registry-controls label{display:grid;gap:4px;font-weight:600}.registry-controls input,.registry-controls select,.registry-controls button{font:inherit;color:inherit;padding:7px;border:1px solid #aebed0;border-radius:5px;background:white;max-width:100%}.registry-controls button,.registry-sort{cursor:pointer}.registry-sort{font:inherit;font-weight:700;color:inherit;border:0;background:transparent;padding:0;text-align:left}.registry-sort::after{content:' ↕' }th[aria-sort=ascending] .registry-sort::after{content:' ↑'}th[aria-sort=descending] .registry-sort::after{content:' ↓'}.registry-controls :focus-visible,.registry-sort:focus-visible,#registry-dashboard .table-scroll:focus-visible{outline:3px solid #a87516;outline-offset:3px}#registry-dashboard table{min-width:1050px}#registry-dashboard td:nth-child(5),#registry-dashboard td:nth-child(6),#registry-dashboard td:nth-child(7){white-space:nowrap}.status-indexed{background:#e2eefb;color:#164d83}

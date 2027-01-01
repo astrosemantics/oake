@@ -37,7 +37,7 @@ def write_dashboards(output, version, doi, concept):
         shutil.copyfile(ROOT / 'assets/logos' / item['file'], target)
         return f'<img class="registry-logo" src="../assets/logos/{html.escape(item["file"])}" alt="">'
     def badge(status):
-        kind = {'registered': 'registered', 'pending': 'pending', 'indexed': 'registered',
+        kind = {'registered': 'registered', 'pending': 'pending', 'indexed': 'indexed',
                 'pending provider approval': 'pending', 'Planned': 'planned'}.get(status, 'pilot')
         return f'<span class="status-badge status-{kind}">{html.escape(status)}</span>'
     def table(headers, rows):
@@ -77,7 +77,31 @@ def write_dashboards(output, version, doi, concept):
         rows[status] = ''.join(link(c['links'][0]['url'], c['name']) for c in catalogues['catalogues'] if c['status']==status)
     footer = '<div class="catalogue-row"><strong>Catalogues · Registered</strong>'+rows['registered']+'</div><div class="catalogue-row"><strong>Pending</strong>'+rows['pending']+'</div><div class="catalogue-row"><strong>Indexed</strong>'+rows['indexed']+'</div>'
     catalogue_details = ''.join('<li><strong>'+html.escape(c['name'])+'</strong> — '+c['status']+' · '+' · '.join(link(x['url'],x['label']) for x in c['links'])+'</li>' for c in catalogues['catalogues'])
-    catalogue_table = table(['Catalogue','Status','Indexed version','Links'], [(visual(c.get('logo_key'))+html.escape(c['name']), badge(c['status']), html.escape(c['indexed_version'] or 'Not verified'), ' · '.join(link(x['url'],x['label'],True) for x in c['links'])) for c in catalogues['catalogues']])
+    entries = catalogues['catalogues']
+    def esc(value):
+        return html.escape(str(value), quote=True)
+    def options(values):
+        return '<option value="">All</option>' + ''.join(f'<option value="{esc(v)}">{esc(v)}</option>' for v in sorted(set(values)))
+    controls = ('<div id="registry-controls" class="registry-controls" hidden>'
+                '<label>Search <input id="registry-search" type="search"></label>'
+                '<label>Status <select id="registry-status">'+options(c['status'] for c in entries)+'</select></label>'
+                '<label>Category <select id="registry-category">'+options(c['category'] for c in entries)+'</select></label>'
+                '<button type="button" id="registry-reset">Reset filters</button></div>')
+    headers = ['Catalogue', 'Status', 'Category', 'Indexed version', 'Registered', 'First detected', 'Last verified', 'Method', 'Links']
+    head = ''.join(f'<th scope="col">{esc(h)}</th>' for h in headers)
+    registry_rows = []
+    for c in entries:
+        values = [c['name'], c['status'], c['category'], c['indexed_version'], c['registered_at'], c['first_detected_at'], c['last_verified'], c['registration_method']]
+        cells = [visual(c.get('logo_key'))+esc(c['name']), badge(c['status']), esc(c['category'])]
+        cells += [esc(v or ('Not verified' if i == 0 else 'Unknown')) for i,v in enumerate(values[3:])]
+        cells += [' · '.join(link(x['url'],x['label'],True) for x in c['links'])]
+        body = ''.join(f'<td data-sort="{esc(v or "")}">{cell}</td>' for v,cell in zip(values+[None],cells))
+        registry_rows.append(f'<tr data-status="{esc(c["status"])}" data-category="{esc(c["category"])}">{body}</tr>')
+    counts = ' · '.join(f'{status}: {sum(c["status"] == status for c in entries)}' for status in ('registered','indexed','pending'))
+    catalogue_table = ('<div id="registry-dashboard">'+controls+f'<p id="registry-count" role="status">{len(entries)} of {len(entries)} records · {counts}</p>'
+                       '<div class="table-scroll" tabindex="0" role="region" aria-label="External registry table"><table><thead><tr>'+head+'</tr></thead><tbody>'+''.join(registry_rows)+'</tbody></table></div>'
+                       '<p id="registry-empty" hidden>No matching records.</p></div>')
+    shutil.copyfile(Path(__file__).with_name('registries.js'), assets / 'registries.js')
     graph_table = table(['Knowledge graph','Status','Resource'], [(visual(k)+html.escape(g['label']),badge(g['status']),link(g['source'],'Details',True) + ('<br>Operator report: 29 Dec 2026; not operational (not live)' if g['id']=='allsky' else '')) for k,g in zip(['tess-w','stars4all','allsky','indi-allsky'],graphs['graphs'])])
     content = {
         'releases': f'<p>Published ontology version: {html.escape(version)}</p><p>{link("https://doi.org/"+doi,"Release DOI")} · {link("https://doi.org/"+concept,"Concept DOI")} · {link(REPO+"/releases/tag/v"+version,"Release")} · {link("../index.html","RDF distributions and documentation")}</p>',
@@ -93,6 +117,7 @@ def write_dashboards(output, version, doi, concept):
     for slug, title in DASHBOARDS:
         url = BASE+'ecosystem/'+slug+'.html'
         parts.append({'@type':'WebPage','name':title,'url':url})
-        (folder/(slug+'.html')).write_text(f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{html.escape(title)} — OAKE</title><link rel="canonical" href="{url}"><link rel="stylesheet" href="../assets/portal.css"></head><body><main><header><p>{link("../index.html","OAKE home")}</p><h1>{html.escape(title)}</h1></header><section class="card dashboard-card">{content[slug]}</section></main></body></html>', encoding='utf-8')
+        script = '<script src="../assets/registries.js" defer></script>' if slug == 'registries' else ''
+        (folder/(slug+'.html')).write_text(f'<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{html.escape(title)} — OAKE</title><link rel="canonical" href="{url}"><link rel="stylesheet" href="../assets/portal.css">{script}</head><body><main><header><p>{link("../index.html","OAKE home")}</p><h1>{html.escape(title)}</h1></header><section class="card dashboard-card">{content[slug]}</section></main></body></html>', encoding='utf-8')
     parts.extend({'@type':'DataDownload','name':name,'contentUrl':BASE+'ecosystem/'+filename,'encodingFormat':'application/json'} for name,filename in [('Catalogue registry','catalogues.json'),('Graph registry','graphs.json'),('Semantic quality snapshot','quality.json')])
     return ''.join('<li>'+link('ecosystem/'+slug+'.html',title,True).replace('>'+html.escape(title), '>'+icon(slug)+html.escape(title), 1)+'</li>' for slug,title in DASHBOARDS), footer, parts
