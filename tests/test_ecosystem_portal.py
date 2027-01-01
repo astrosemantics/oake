@@ -28,7 +28,7 @@ class PortalTests(unittest.TestCase):
             root = Path(tmp)
             _, footer, _ = write_dashboards(root, '0.1.4', '10.1/release', '10.1/concept')
             rows = json.loads((root/'ecosystem/catalogues.json').read_text())['catalogues']
-            self.assertEqual(sum(r['status']=='registered' for r in rows), 3)
+            self.assertEqual(sum(r['status']=='registered' for r in rows), 4)
             self.assertEqual(len({r['id'] for r in rows}), len(rows))
             indexed = [r for r in rows if r['status']=='indexed']
             self.assertEqual(len(indexed), 1)
@@ -71,8 +71,11 @@ class PortalTests(unittest.TestCase):
             root = Path(tmp)
             write_dashboards(root, '0.1.4', '10.1/release', '10.1/concept')
             page = (root/'ecosystem/registries.html').read_text(encoding='utf-8')
-            for token in ('registry-search', 'registry-status', 'registry-category', 'registry-reset', 'role="status"', '2026-12-31', '2027-01-01', 'Unknown', 'automatic indexing', 'status-indexed', '7 of 7 records'):
+            for token in ('registry-search', 'registry-status', 'registry-category', 'registry-reset', 'role="status"', '2026-12-31', '2027-01-01', 'Date not documented', 'prefix.cc', '2026-12-31', 'status-indexed', '8 of 8 records'):
                 self.assertIn(token, page)
             self.assertIn('../assets/registries.js', page)
+            self.assertNotIn('>Indexed version</th>', page)
+            self.assertNotIn('>Category</th>', page)
+            self.assertIn('>First detected</th>', page)
             self.assertTrue((root/'assets/registries.js').is_file())
             self.assertNotIn('registries.js', (root/'ecosystem/graphs.html').read_text(encoding='utf-8'))
