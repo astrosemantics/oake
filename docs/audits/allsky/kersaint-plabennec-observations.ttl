@@ -1,0 +1,26 @@
+# K05.1: documentary example, not a recovered raw acquisition record.
+@prefix ex: <https://example.org/oake/audit167/kersaint/> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix schema: <https://schema.org/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:individualImageReport a prov:Entity ; ex:about ex:system ;
+    dct:description "Individual images generated before the outage." ; ex:evidence "KP-046" .
+ex:novemberDisplay a prov:Entity ; ex:about ex:novemberImage ;
+    dct:date "2026-11-07"^^xsd:date ;
+    dct:description "Documentary reconstruction from reported screenshot transcription; raw image not inspected." ;
+    ex:evidence "KP-067", "KP-068" .
+ex:novemberObservation a sosa:Observation ; sosa:madeBySensor ex:camera ;
+    sosa:hasFeatureOfInterest ex:localSky ; sosa:observedProperty ex:skyAppearance ;
+    sosa:hasResult ex:novemberImage ; ex:documentedBy ex:novemberDisplay ;
+    ex:evidence "KP-046", "KP-067" .
+ex:localSky a sosa:FeatureOfInterest .
+ex:skyAppearance a sosa:Property .
+ex:novemberImage a schema:ImageObject, prov:Entity ;
+    ex:evidence "KP-067" .
+ex:currentImageReport a prov:Entity ; ex:about ex:allskyPage ;
+    dct:description "Current image published before outage; not an assertion of current availability." ;
+    ex:evidence "KP-047" .
+# No exact acquisition timestamp, image bytes, licence, or TESS observation asserted.
