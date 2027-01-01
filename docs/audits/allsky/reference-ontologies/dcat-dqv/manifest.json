@@ -1,0 +1,146 @@
+{
+  "manifest_version": 1,
+  "edition": "DCAT 3 / DQV reference snapshot",
+  "snapshot_date": "2027-01-01",
+  "license_verification": "pending",
+  "files": [
+    {
+      "filename": "data-cube.ttl",
+      "source_url": "https://purl.org/linked-data/cube",
+      "format": "turtle",
+      "accept": "text/turtle",
+      "sha256": "f2d67d3811762fa7796008d225c9b1f891e8a9af8fdeeb3736188fe1bcdb7235",
+      "byte_count": 15076,
+      "triple_count": 265,
+      "ontology_iris": [
+        "http://purl.org/linked-data/cube"
+      ],
+      "version_iris": [],
+      "version_info": [
+        "0.2"
+      ],
+      "licenses": [
+        "http://www.opendatacommons.org/licenses/pddl/1.0/"
+      ],
+      "imports": []
+    },
+    {
+      "filename": "dcat.ttl",
+      "source_url": "https://www.w3.org/ns/dcat3.ttl",
+      "format": "turtle",
+      "accept": "text/turtle",
+      "sha256": "d1624d3bbf364f6fc1d43b9a188bbb9e67639b1a7d46a5cb7ea3f5d47d02b62f",
+      "byte_count": 200345,
+      "triple_count": 1695,
+      "ontology_iris": [
+        "http://www.w3.org/ns/dcat"
+      ],
+      "version_iris": [
+        "http://www.w3.org/ns/dcat3"
+      ],
+      "version_info": [
+        "3"
+      ],
+      "licenses": [
+        "https://creativecommons.org/licenses/by/4.0/"
+      ],
+      "imports": [
+        "http://purl.org/dc/terms/",
+        "http://www.w3.org/2004/02/skos/core",
+        "http://www.w3.org/ns/prov-o#"
+      ]
+    },
+    {
+      "filename": "dqv.ttl",
+      "source_url": "https://www.w3.org/ns/dqv",
+      "format": "turtle",
+      "accept": "text/turtle",
+      "sha256": "cc333223d13c663e027456ea43b15a63c1a25505bc752599953f380420573863",
+      "byte_count": 12246,
+      "triple_count": 152,
+      "ontology_iris": [],
+      "version_iris": [],
+      "version_info": [],
+      "licenses": [],
+      "imports": []
+    },
+    {
+      "filename": "rdfs.ttl",
+      "source_url": "https://www.w3.org/2000/01/rdf-schema",
+      "format": "turtle",
+      "accept": "text/turtle",
+      "sha256": "ecee3a011b7c13ea2a7e40b0a208bfe6be53d69fdd53ee035e09e9f9e5108ad6",
+      "byte_count": 3790,
+      "triple_count": 87,
+      "ontology_iris": [
+        "http://www.w3.org/2000/01/rdf-schema#"
+      ],
+      "version_iris": [],
+      "version_info": [],
+      "licenses": [],
+      "imports": []
+    },
+    {
+      "filename": "skos.rdf",
+      "source_url": "https://www.w3.org/2004/02/skos/core",
+      "format": "xml",
+      "accept": "text/turtle",
+      "sha256": "e79633b8d0564816cee8a99f5c9acf9a0e6fc7257c7209acd684ecad53a89dd6",
+      "byte_count": 28966,
+      "triple_count": 252,
+      "ontology_iris": [
+        "http://www.w3.org/2004/02/skos/core"
+      ],
+      "version_iris": [],
+      "version_info": [],
+      "licenses": [],
+      "imports": []
+    }
+  ],
+  "parent_dependencies": [
+    {
+      "filename": "dcterms.ttl",
+      "source_url": "https://www.dublincore.org/specifications/dublin-core/dcmi-terms/dublin_core_terms.ttl",
+      "format": "turtle",
+      "accept": "text/turtle",
+      "sha256": "13df401072dd7015bf9d75162f3e41c8138075304b7b9cc1aa1e9c16db976797",
+      "byte_count": 47834,
+      "triple_count": 700,
+      "ontology_iris": [],
+      "version_iris": [],
+      "version_info": [],
+      "licenses": [],
+      "imports": []
+    },
+    {
+      "filename": "prov-o.ttl",
+      "source_url": "https://www.w3.org/ns/prov-o.ttl",
+      "format": "turtle",
+      "accept": "text/turtle",
+      "sha256": "7d203989f67b38bca572253942acc5a1bf24ce3ccfece16f072dcb4be2b79a96",
+      "byte_count": 68795,
+      "triple_count": 1146,
+      "ontology_iris": [
+        "http://www.w3.org/ns/prov#",
+        "http://www.w3.org/ns/prov-o#"
+      ],
+      "version_iris": [
+        "http://www.w3.org/ns/prov-o-20130430"
+      ],
+      "version_info": [
+        "Recommendation version 2013-04-30"
+      ],
+      "licenses": [],
+      "imports": []
+    }
+  ],
+  "summary": {
+    "file_count": 5,
+    "unique_triples": 2451,
+    "declared_ontologies": 4,
+    "imported_ontologies": 3,
+    "unresolved_imports": [
+      "http://purl.org/dc/terms/"
+    ]
+  }
+}
