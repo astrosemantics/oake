@@ -1,0 +1,48 @@
+# T14.7d — Candidate DCAT/DQV mapping, documentary evidence only.
+@prefix ex: <https://example.org/oake/audit167/chelmsford/> .
+@prefix j1: <https://example.org/oake/audit167/chelmsford/night/2026-12-29/main/r179/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dqv: <http://www.w3.org/ns/dqv#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:nightlyMetadataDataset a dcat:Dataset ;
+    dct:title "Nightly product metadata: 29 December 2026" ;
+    ex:about ex:station ; dct:relation j1:report ;
+    dcat:distribution ex:nightlyMetadataJSON ; ex:evidence "CS-075" .
+ex:nightlyMetadataJSON a dcat:Distribution ;
+    dcat:accessURL <https://chelmsfordskies.co.uk/api/nightly/night/2026-12-29> ;
+    dcat:accessService ex:nightlyAPI ; dct:format "application/json" ;
+    dct:relation j1:response ; ex:evidence "CS-075" .
+ex:nightlyAPI a dcat:DataService ;
+    dcat:endpointURL <https://chelmsfordskies.co.uk/api/nightly/night/2026-12-29> ;
+    dcat:servesDataset ex:nightlyMetadataDataset ; ex:evidence "CS-075" .
+ex:website a prov:Entity ; dct:relation <https://chelmsfordskies.co.uk/> ;
+    ex:about ex:station ; ex:evidence "CS-102" .
+ex:dashboardSnapshot a prov:Entity ; dct:source <https://chelmsfordskies.co.uk/> ;
+    dct:date "2027-01-01"^^xsd:date ; ex:evidence "CS-106", "CS-107", "CS-108", "CS-109", "CS-105" ;
+    dct:description "User-supplied screenshot evidence; not an independently retrieved dataset." ;
+    ex:reportedFrameCount 2830 ; ex:reportedMoonModeCount 1018 ; ex:reportedExcludedCount 0 ;
+    ex:reportedFreshnessScope "camera, outdoor, dew controller, weather" .
+ex:reportedPlottedCoverage a dqv:Metric ;
+    dct:description "Displayed plotted time coverage, percentage points; calculation method unverified. Not observation completeness." .
+ex:starCounts-20270101 a dcat:Dataset ; ex:about ex:station ;
+    dct:description "Series represented in the supplied night dashboard; raw series not retrieved." ;
+    ex:reportedSampleCount 147 ; ex:evidence "CS-107" .
+ex:starCounts-coverage a dqv:QualityMeasurement ;
+    dqv:computedOn ex:starCounts-20270101 ; dqv:isMeasurementOf ex:reportedPlottedCoverage ;
+    dqv:value 99 ; prov:wasDerivedFrom ex:dashboardSnapshot ; ex:evidence "CS-106" .
+ex:dewSpread-20270101 a dcat:Dataset ; ex:about ex:station ;
+    dct:description "Series represented in the supplied night dashboard; raw series not retrieved." ;
+    ex:reportedSampleCount 1384 ; ex:evidence "CS-107" .
+ex:dewSpread-coverage a dqv:QualityMeasurement ;
+    dqv:computedOn ex:dewSpread-20270101 ; dqv:isMeasurementOf ex:reportedPlottedCoverage ;
+    dqv:value 99 ; prov:wasDerivedFrom ex:dashboardSnapshot ; ex:evidence "CS-106" .
+ex:heaterCommand-20270101 a dcat:Dataset ; ex:about ex:station ;
+    dct:description "Series represented in the supplied night dashboard; raw series not retrieved." ;
+    ex:reportedSampleCount 1384 ; ex:evidence "CS-107" .
+ex:heaterCommand-coverage a dqv:QualityMeasurement ;
+    dqv:computedOn ex:heaterCommand-20270101 ; dqv:isMeasurementOf ex:reportedPlottedCoverage ;
+    dqv:value 99 ; prov:wasDerivedFrom ex:dashboardSnapshot ; ex:evidence "CS-106" .
+ex:heaterCommand-20270101 dct:description "PWM command, not measured electrical power." ; ex:evidence "CS-105" .
