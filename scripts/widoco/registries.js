@@ -20,7 +20,7 @@
     const counts = {registered: 0, indexed: 0, pending: 0};
     let visible = 0;
     for (const row of ordered) {
-      row.hidden = !(row.textContent.toLocaleLowerCase().includes(query) &&
+      row.hidden = !((row.textContent + " " + row.dataset.category).toLocaleLowerCase().includes(query) &&
         (!status.value || row.dataset.status === status.value) &&
         (!category.value || row.dataset.category === category.value));
       if (!row.hidden) { visible++; counts[row.dataset.status] = (counts[row.dataset.status] || 0) + 1; }

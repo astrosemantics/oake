@@ -1,13 +1,13 @@
-{
+﻿{
   "schema_version": 2,
-  "status_basis": "Project-declared and manually checked evidence; not live verified",
+  "status_basis": "Project-declared evidence and dated monitoring snapshot; not live verified",
   "catalogues": [
     {
       "name": "LOV",
       "status": "registered",
       "record_url": "https://lov.linkeddata.es/dataset/vocabs/oake",
-      "indexed_version": null,
-      "last_verified": null,
+      "indexed_version": "0.1.4",
+      "last_verified": "2026-12-31",
       "links": [
         {
           "label": "Record",
@@ -19,14 +19,15 @@
       "category": "Vocabulary catalogue",
       "registered_at": null,
       "first_detected_at": null,
-      "registration_method": null
+      "registration_method": null,
+      "verification_source": "External registries monitoring report, 2026-12-31T15:11:12.102068+00:00"
     },
     {
       "name": "OntoPortal-Astro",
       "status": "registered",
       "record_url": "https://ontoportal-astro.eu/ontologies/OAKE",
-      "indexed_version": null,
-      "last_verified": null,
+      "indexed_version": "0.1.4",
+      "last_verified": "2026-12-31",
       "links": [
         {
           "label": "Record",
@@ -38,14 +39,15 @@
       "category": "Ontology portal",
       "registered_at": null,
       "first_detected_at": null,
-      "registration_method": null
+      "registration_method": null,
+      "verification_source": "External registries monitoring report, 2026-12-31T15:11:12.102068+00:00"
     },
     {
       "name": "FAIRsharing",
       "status": "registered",
       "record_url": "https://fairsharing.org/9536",
       "indexed_version": null,
-      "last_verified": null,
+      "last_verified": "2026-12-31",
       "links": [
         {
           "label": "Record",
@@ -57,7 +59,9 @@
       "category": "Standards registry",
       "registered_at": null,
       "first_detected_at": null,
-      "registration_method": null
+      "registration_method": null,
+      "verification_source": "External registries monitoring report, 2026-12-31T15:11:12.102068+00:00",
+      "publication_date": "2026-12-14"
     },
     {
       "name": "BARTOC",
@@ -106,7 +110,7 @@
       "status": "pending",
       "record_url": null,
       "indexed_version": null,
-      "last_verified": null,
+      "last_verified": "2026-12-31",
       "links": [
         {
           "label": "PR #2276",
@@ -118,7 +122,8 @@
       "category": "Identifier registry",
       "registered_at": null,
       "first_detected_at": null,
-      "registration_method": null
+      "registration_method": null,
+      "verification_source": "External registries monitoring report, 2026-12-31T15:11:12.102068+00:00"
     },
     {
       "id": "nfdi4ds",
@@ -143,6 +148,27 @@
           "url": "https://doi.org/10.5281/zenodo.25688508"
         }
       ]
+    },
+    {
+      "id": "prefixcc",
+      "name": "prefix.cc",
+      "logo_key": "prefixcc",
+      "category": "Namespace prefix registry",
+      "status": "registered",
+      "record_url": "http://prefix.cc/oake",
+      "indexed_version": null,
+      "last_verified": null,
+      "registered_at": null,
+      "first_detected_at": null,
+      "registration_method": "manual submission",
+      "evidence": "Project owner declaration; namespace verification pending",
+      "links": [
+        {
+          "label": "Record",
+          "url": "http://prefix.cc/oake"
+        }
+      ]
     }
   ]
 }
+
