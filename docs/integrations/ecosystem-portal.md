@@ -10,6 +10,7 @@ The dashboard provides:
 - Dynamic catalogue counters.
 - Historical registration, publication, submission and detection dates.
 - Last verification dates.
+- Version indicators comparing documented stable indexed versions with the published ontology release. Unknown or non-stable versions and pending requests have no indicator.
 - Catalogue visual identities and external record links.
 - Machine-readable JSON metadata.
 

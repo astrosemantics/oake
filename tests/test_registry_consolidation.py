@@ -71,3 +71,32 @@ class ConsolidationTests(unittest.TestCase):
         for service in self.report['services'].values():
             service['updated_at'] = self.report['generated_at']
         self.assertEqual(self.entries(consolidate(self.config, self.report))['lov'], self.entries(self.config)['lov'])
+
+    def test_same_day_nfdi_enrichment(self):
+        stamp = '2027-01-01T12:03:54Z'
+        self.report['generated_at'] = stamp
+        self.report['services'] = {'nfdi4ds': {'status': 'AVAILABLE', 'updated_at': stamp}}
+        z = {'concept_doi': '10.5281/zenodo.25158233', 'version_doi': '10.5281/zenodo.25688508',
+             'record_id': 25688508, 'indexed_version': '0.1.4'}
+        self.report['registries'] = {'zenodo': z, 'nfdi4ds': dict(z, record_id='25688508', ontology_uri=BASE, source_name='ZENODO')}
+        result = consolidate(self.config, self.report)
+        before = self.entries(self.config)['nfdi4ds']
+        after = self.entries(result)['nfdi4ds']
+        self.assertEqual(after['indexed_version'], '0.1.4')
+        self.assertEqual(after['indexed_doi'], z['version_doi'])
+        self.assertEqual(after['version_verification_timestamp'], '2027-01-01T12:03:54+00:00')
+        for field in before:
+            if field != 'indexed_version':
+                self.assertEqual(after[field], before[field])
+        self.assertEqual(consolidate(result, self.report), result)
+        self.report['services']['nfdi4ds']['status'] = 'UNAVAILABLE'
+        self.assertEqual(consolidate(self.config, self.report), self.config)
+        self.report['services']['nfdi4ds']['status'] = 'AVAILABLE'
+        self.report['registries']['nfdi4ds']['version_doi'] = 'wrong'
+        self.assertEqual(consolidate(self.config, self.report), self.config)
+
+    def test_same_day_conflicting_version_preserved(self):
+        stamp = '2027-01-01T10:00:00Z'
+        self.report['generated_at'] = stamp
+        self.report['services'] = {'lov': {'status': 'AVAILABLE', 'updated_at': stamp}}
+        self.assertEqual(consolidate(self.config, self.report), self.config)

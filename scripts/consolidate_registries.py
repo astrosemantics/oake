@@ -22,6 +22,7 @@ def consolidate(config, report):
     """Return a new catalogue snapshot; failed or older checks cannot erase evidence.
 
     Date-only manual evidence wins ties on the same UTC calendar day.
+    Valid matching observations may fill missing version metadata only.
     Only selected public fields are copied from the monitoring report.
     """
     result = deepcopy(config)
@@ -74,8 +75,9 @@ def consolidate(config, report):
             continue
         previous = instant(entry.get('last_verified'))
         precise = instant(entry.get('verification_timestamp'))
+        enrich = bool(previous and stamp.date() == previous.date() and not precise)
         if previous and (stamp.date() < previous.date() or
-                         (stamp.date() == previous.date() and (not precise or stamp <= precise))):
+                         (stamp.date() == previous.date() and precise and stamp <= precise)):
             continue
         status = service.get('status')
         update = {}
@@ -129,6 +131,23 @@ def consolidate(config, report):
                 update['status'] = 'pending'
             else:
                 continue
+        if enrich:
+            if entry.get('status') != update.get('status') or entry.get('status') not in ('registered', 'indexed'):
+                continue
+            fields = ('indexed_version', 'indexed_doi')
+            if any(entry.get(field) is not None and entry[field] != update[field]
+                   for field in fields if field in update):
+                continue
+            additions = {field: update[field] for field in fields
+                         if field in update and entry.get(field) is None}
+            if additions:
+                entry.update(additions)
+                entry['version_verification_timestamp'] = stamp.isoformat()
+                entry['version_verification_source'] = f'External registries monitoring: {key} ({stamp.isoformat()})'
+            continue
+        if 'indexed_version' in update:
+            update.update(version_verification_timestamp=stamp.isoformat(),
+                          version_verification_source=f'External registries monitoring: {key} ({stamp.isoformat()})')
         update.update(last_verified=stamp.date().isoformat(), verification_timestamp=stamp.isoformat(),
                       verification_source=f'External registries monitoring: {key} ({stamp.isoformat()})')
         if entry.get('status') == 'pending' and update['status'] == 'registered' and not entry.get('first_detected_at'):

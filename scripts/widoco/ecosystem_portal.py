@@ -2,6 +2,7 @@
 import html
 import json
 import os
+import re
 import sys
 import warnings
 import shutil
@@ -40,6 +41,26 @@ def load_catalogues(config_path, history_path=None):
         return config
 
 
+def registry_version_indicator(status, indexed_version, published_version):
+    """Compare documented stable releases only; never infer unknown versions."""
+    def parse(value):
+        if not isinstance(value, str):
+            return None
+        match = re.fullmatch(r'v?(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)', value)
+        return tuple(map(int, match.groups())) if match else None
+    indexed, published = parse(indexed_version), parse(published_version)
+    if status not in ('registered', 'indexed') or indexed is None or published is None:
+        return ''
+    if indexed < published:
+        kind, label = 'outdated', 'Outdated'
+    elif indexed == published:
+        kind, label = 'current', 'Up to date'
+    else:
+        kind, label = 'newer', 'Newer than published release'
+    version_label = '.'.join(map(str, indexed))
+    return f'<small class="registry-version registry-version-{kind}">v{version_label} — {label}</small>'
+
+
 def write_dashboards(output, version, doi, concept):
     output = Path(output)
     assets = output / 'assets'
@@ -69,7 +90,6 @@ def write_dashboards(output, version, doi, concept):
         shutil.copyfile(chart, chart_dir / chart.name)
     markdown = (ROOT / 'FAIRNESS.md').read_text(encoding='utf-8')
     # Relative Markdown references point to repository resources, except local charts.
-    import re
     def rewrite(match):
         dest = match.group(1)
         if dest.startswith('docs/assets/fairness/'):
@@ -114,7 +134,7 @@ def write_dashboards(output, version, doi, concept):
         events = [(c.get(key), label) for key, label in [('registered_at', 'Registration'), ('first_detected_at', 'Detection'), ('publication_date', 'Publication'), ('submitted_at', 'Submission')] if c.get(key)]
         event_date, event_label = min(events) if events else (None, None)
         values = [c['name'], c['status'], event_date, c['last_verified']]
-        cells = ['<span class="registry-identity">'+visual(c.get('logo_key'))+esc(c['name'])+'</span>', badge(c['status'])]
+        cells = ['<span class="registry-identity">'+visual(c.get('logo_key'))+esc(c['name'])+'</span>', badge(c['status']) + registry_version_indicator(c['status'], c.get('indexed_version'), version)]
         cells += [esc(v) if v else '<span title="Date not documented" aria-label="Date not documented">—</span>' for v in values[2:]]
         if event_date:
             cells[2] += '<br><small>'+esc(event_label)+'</small>'
@@ -130,7 +150,7 @@ def write_dashboards(output, version, doi, concept):
     content = {
         'releases': f'<p>Published ontology version: {html.escape(version)}</p><p>{link("https://doi.org/"+doi,"Release DOI")} · {link("https://doi.org/"+concept,"Concept DOI")} · {link(REPO+"/releases/tag/v"+version,"Release")} · {link("../index.html","RDF distributions and documentation")}</p>',
         'fairness': '<p>Monitoring snapshot at site build; assessments may refer to different releases. '+link(REPO+'/blob/main/FAIRNESS.md','Current source',True)+'</p><div class="evaluator-logos">'+visual('foops')+visual('ofaire')+'</div><div class="fairness-content">'+fairness_html+'</div>',
-        'registries': '<p>Project-declared status and dated monitoring evidence; not a live verification. Pending requests are not confirmed registrations.</p>'+catalogue_table+'<p>'+link('catalogues.json','Machine-readable catalogue registry (JSON)')+'</p><p>Dashboard established on '+esc(catalogues['dashboard_created_at'])+'.</p>',
+        'registries': '<p>Project-declared status and dated monitoring evidence; not a live verification. Pending requests are not confirmed registrations. Version indicators compare documented stable versions with published OAKE v'+esc(version)+'.</p>'+catalogue_table+'<p>'+link('catalogues.json','Machine-readable catalogue registry (JSON)')+'</p><p>Dashboard established on '+esc(catalogues['dashboard_created_at'])+'.</p>',
         'graphs': '<p>Development resources may be newer than the published ontology. No live collection or publication of network data.</p>'+graph_table+'<p>'+link('graphs.json','Machine-readable graph registry (JSON)')+'</p>',
         'quality': render(ROOT, output, folder, version, table, link)}
     shutil.copyfile(ROOT / 'assets/logos/README.md', assets / 'logos-attribution.md')
