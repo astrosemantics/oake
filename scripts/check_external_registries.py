@@ -1501,6 +1501,41 @@ def check_bartoc(config, ontology, timeout):
            "BARTOC request state", data["state"] + "; catalogue registration not verified")
 
 
+def check_schemascope_request(config, ontology, timeout):
+    key = "schemascope_request"
+    base = "https://github.com/CAIRNepal/schemascope/"
+    try:
+        issue = fetch_json(config["issue_api_url"], timeout)
+        pr = fetch_json(config["pr_api_url"], timeout)
+    except FetchError as error:
+        set_service_status(key, "UNAVAILABLE", str(error))
+        report("WARNING", "SchemaScope request availability", str(error))
+        return
+    except ValueError:
+        issue = pr = None
+    if (not isinstance(issue, dict) or not isinstance(pr, dict)
+            or issue.get("number") != 13 or issue.get("html_url") != base + "issues/13"
+            or "pull_request" in issue or pr.get("number") != 14
+            or pr.get("html_url") != base + "pull/14"
+            or issue.get("state") not in ("open", "closed")
+            or pr.get("state") not in ("open", "closed")
+            or type(pr.get("merged")) is not bool
+            or (pr["merged"] and pr["state"] != "closed")):
+        set_service_status(key, "ERROR", "Invalid request response")
+        report("ERROR", "SchemaScope request identity", "Invalid request response")
+        return
+    MONITORING_REPORT["registries"][key] = {
+        "issue_number": 13, "issue_url": issue["html_url"], "issue_state": issue["state"],
+        "pr_number": 14, "pr_url": pr["html_url"], "pr_state": pr["state"],
+        "pr_merged": pr["merged"], "catalogue_verified": False,
+        "retrieved_at": datetime.now(timezone.utc).isoformat(),
+    }
+    set_service_status(key, "AVAILABLE")
+    review = issue["state"] == "closed" or pr["state"] == "closed"
+    report("WARNING" if review else "PENDING", "SchemaScope request state",
+           "Catalogue registration not verified")
+
+
 def check_prefixcc(config, ontology, timeout):
     prefix = ontology["prefix"]
     url = config["api_url"].format(prefix=prefix)
@@ -2471,6 +2506,11 @@ def main():
     bartoc = registries.get("bartoc", {})
     if bartoc.get("enabled"):
         run_service("bartoc", check_bartoc, bartoc, config["ontology"], timeout)
+
+    schemascope_request = registries.get("schemascope_request", {})
+    if schemascope_request.get("enabled"):
+        run_service("schemascope_request", check_schemascope_request,
+                    schemascope_request, config["ontology"], timeout)
 
     prefixcc = registries.get("prefixcc", {})
     if prefixcc.get("enabled"):

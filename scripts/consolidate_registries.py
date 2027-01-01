@@ -29,13 +29,35 @@ def consolidate(config, report):
         return result
     for entry in result['catalogues']:
         key = entry['id'].replace('-', '_')
-        if key not in ('lov', 'ontoportal_astro', 'fairsharing', 'bioregistry', 'prefixcc', 'bartoc'):
+        if key == 'schemascope':
+            key = 'schemascope_request'
+        if key not in ('lov', 'ontoportal_astro', 'fairsharing', 'bioregistry', 'prefixcc', 'bartoc', 'schemascope_request'):
             continue
         data = report.get('registries', {}).get(key, {})
         service = report.get('services', {}).get(key, {})
         stamp = instant(service.get('updated_at'))
         generated = instant(report.get('generated_at'))
         if not stamp or not generated or stamp.date() < generated.date():
+            continue
+        if key == 'schemascope_request':
+            if (service.get('status') != 'AVAILABLE' or data.get('issue_number') != 13
+                    or data.get('issue_url') != 'https://github.com/CAIRNepal/schemascope/issues/13'
+                    or data.get('pr_number') != 14
+                    or data.get('pr_url') != 'https://github.com/CAIRNepal/schemascope/pull/14'
+                    or data.get('issue_state') not in ('open', 'closed')
+                    or data.get('pr_state') not in ('open', 'closed')
+                    or type(data.get('pr_merged')) is not bool
+                    or (data['pr_merged'] and data['pr_state'] != 'closed')
+                    or data.get('catalogue_verified') is not False):
+                continue
+            previous_request = instant(entry.get('request_verified_at'))
+            if previous_request and stamp <= previous_request:
+                continue
+            entry.update(request_state=data['issue_state'], request_pr_state=data['pr_state'],
+                         request_pr_merged=data['pr_merged'], request_verified_at=stamp.isoformat(),
+                         request_verification_source=data['issue_url'], request_pr_url=data['pr_url'],
+                         request_requires_review=(data['issue_state'] == 'closed' or data['pr_state'] == 'closed')
+                         and entry.get('status') != 'registered')
             continue
         if key == 'bartoc':
             if (service.get('status') != 'AVAILABLE' or data.get('issue_number') != 434
