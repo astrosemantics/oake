@@ -1,0 +1,35 @@
+# K04.2 documentary hardware model; experimental relations remain local.
+@prefix ex: <https://example.org/oake/audit167/kersaint/> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix schema: <https://schema.org/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+ex:system dct:hasPart ex:camera, ex:lens, ex:computer, ex:enclosure, ex:heater ;
+    ex:reportedSupport ex:allskyMast .
+ex:camera a sosa:Sensor ; schema:model ex:cameraModel ; ex:evidence "KP-006", "KP-007" .
+ex:cameraModel a schema:ProductModel ; rdfs:label "ZWO ASI678MC" .
+ex:lens a ex:OpticalComponent ; ex:focalLengthMillimetres 2.5 ; ex:fNumber 1.2 ;
+    ex:evidence "KP-008", "KP-009", "KP-010" .
+ex:computer a schema:Product ; schema:model ex:computerModel ;
+    ex:reportedMemory "16 GB" ; ex:evidence "KP-011", "KP-012", "KP-013" .
+ex:computerModel a schema:ProductModel ; rdfs:label "Raspberry Pi 5" .
+ex:enclosure a ex:MechanicalComponent ; schema:brand "Altair" ; ex:evidence "KP-014", "KP-015" .
+ex:heater a ex:HeatingComponent ; rdfs:label "Heating strip" ; ex:evidence "KP-016", "KP-017" .
+ex:tess ex:reportedSupport ex:tessMast .
+ex:allskyMast a sosa:Platform ; ex:evidence "KP-025", "KP-031" .
+ex:tessMast a sosa:Platform ; ex:evidence "KP-031" .
+ex:sharedSupport a sosa:Platform ; dct:hasPart ex:allskyMast, ex:tessMast ; ex:evidence "KP-031" .
+ex:station ex:reportedInfrastructure ex:sharedSupport .
+ex:adapter a ex:MechanicalComponent, prov:Entity ; rdfs:label "3D-printed enclosure-to-mast adapter" ;
+    prov:wasGeneratedBy ex:printing ; ex:evidence "KP-019", "KP-022" .
+ex:allskyMast ex:reportedAdapter ex:adapter .
+ex:adapterDesign a prov:Entity ; prov:wasGeneratedBy ex:designing ; ex:evidence "KP-021" .
+ex:designing a prov:Activity ; prov:wasAssociatedWith ex:contributor ; ex:evidence "KP-020", "KP-021" .
+ex:printing a prov:Activity ; prov:used ex:adapterDesign ; prov:wasAssociatedWith ex:contributor ; ex:evidence "KP-020", "KP-021" .
+ex:contributor a prov:Person ; <http://www.w3.org/ns/org#memberOf> ex:club ; ex:evidence "KP-020" .
+ex:colocationReport a ex:ColocationReport ; ex:about ex:allskyMast, ex:tessMast ;
+    ex:reportedSeparation "Approximately 60 cm" ;
+    ex:reportedInterference "No mutual optical interference reported" ; ex:evidence "KP-032", "KP-033" .
+# No unverified mast diameter/azimuth, heater power, exact fabrication dates or actuation claims.
