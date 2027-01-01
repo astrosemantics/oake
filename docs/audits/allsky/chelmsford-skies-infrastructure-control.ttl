@@ -1,0 +1,47 @@
+# T14.7c — Documentary extension; private review, no core changes.
+@prefix ex: <https://example.org/oake/audit167/chelmsford/> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix saref: <https://saref.etsi.org/core/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+ex:station ex:reportedInfrastructure ex:observatory .
+ex:observatory a sosa:Platform ;
+    rdfs:label "Roll-off-roof observatory" ;
+    dct:description "Reported evolution from an EQ6 mount on paving stones." ;
+    ex:evidence "CS-093" ; dct:source <https://chelmsfordskies.co.uk/about/> .
+ex:mk2Record ex:recordsComponent ex:cameraHolder .
+ex:cameraHolder a ex:MechanicalComponent ;
+    dct:description "Removable camera holder secured by four grub screws." ;
+    ex:evidence "CS-097" ; dct:source <https://chelmsfordskies.co.uk/about/> .
+ex:outdoorProbe ex:reportedProtection ex:radiationShield .
+ex:radiationShield rdfs:label "3D-printed radiation shield" ;
+    ex:evidence "CS-100" ; dct:source <https://chelmsfordskies.co.uk/about/> .
+ex:station ex:reportedProject ex:mastProject .
+ex:mastProject a prov:Entity, ex:PlannedInfrastructureRecord ;
+    ex:reportedStatus "in development" ;
+    dct:description "Project to carry camera and outdoor sensors; relationship to existing mast unresolved." ;
+    ex:evidence "CS-101" ; dct:source <https://chelmsfordskies.co.uk/about/> .
+
+ex:mapSupportContribution a prov:Activity ;
+    prov:wasAssociatedWith ex:operator ;
+    ex:reportedCollaborator ex:allskyTeam ;
+    ex:concernsSoftware ex:indiFork ;
+    ex:concernsNetwork ex:allskyTeamMapNetwork ;
+    dct:description "Reported collaboration to add AllskyTeam map support to the fork." ;
+    ex:evidence "CS-096" ; dct:source <https://chelmsfordskies.co.uk/about/> .
+ex:operator a prov:Person ; rdfs:label "Station operator" .
+ex:allskyTeam rdfs:label "AllskyTeam" .
+
+# Policy, not execution; no actuator instance, measured power or threshold invented.
+ex:controllers ex:reportedControlPolicy ex:dewPolicy .
+ex:dewPolicy a prov:Plan, sosa:Procedure ;
+    ex:hasReportedRule ex:daylightRule, ex:duskRule ;
+    ex:evidence "CS-098", "CS-099" ; dct:source <https://chelmsfordskies.co.uk/about/> .
+ex:daylightRule a ex:ControlRule ;
+    dct:description "Heater stays off in daylight." ;
+    ex:evidence "CS-098" ; dct:source <https://chelmsfordskies.co.uk/about/> .
+ex:duskRule a ex:ControlRule ;
+    dct:description "Gradual activation at dusk within a set limit." ;
+    ex:evidence "CS-099" ; dct:source <https://chelmsfordskies.co.uk/about/> .
