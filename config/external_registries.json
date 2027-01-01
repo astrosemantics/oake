@@ -254,6 +254,15 @@
         "availability",
         "ontology_identity"
       ]
+    },
+    "bartoc": {
+      "name": "BARTOC",
+      "enabled": true,
+      "api_url": "https://api.github.com/repos/gbv/bartoc.org/issues/434",
+      "checks": [
+        "availability",
+        "request_state"
+      ]
     }
   }
 }

@@ -1975,7 +1975,8 @@ class TestMonitoringReport(unittest.TestCase):
         self.addCleanup(p.stop)
         monitor.initialize_services({'registries': {
             'ontoportal_astro': {'name': 'OntoPortal-Astro', 'enabled': True},
-            'foops': {'name': 'FOOPS!', 'enabled': False}
+            'foops': {'name': 'FOOPS!', 'enabled': False},
+            'bartoc': {'name': 'BARTOC', 'enabled': True}
         }})
         monitor.record_execution_context()
         monitor.summarize_checks()
@@ -2034,7 +2035,7 @@ class TestMonitoringReport(unittest.TestCase):
     def test_service_initialization(self):
         services = self.result['services']
         for key, status in [('ontoportal_astro', 'NOT_RUN'), ('ofaire', 'NOT_RUN'),
-                            ('foops', 'DISABLED'), ('bartoc', 'DEFERRED')]:
+                            ('foops', 'DISABLED'), ('bartoc', 'NOT_RUN')]:
             self.assertEqual(services[key]['status'], status)
         monitor.initialize_services({'registries': {'ontoportal_astro': {'name': 'Portal', 'enabled': False}}})
         self.assertEqual(self.result['services']['ofaire']['status'], 'DISABLED')

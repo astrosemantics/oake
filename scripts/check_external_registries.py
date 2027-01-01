@@ -1475,6 +1475,32 @@ def check_fairsharing(config, ontology, timeout):
         "raw_response": data
     }
 
+def check_bartoc(config, ontology, timeout):
+    url = config["api_url"]
+    try:
+        data = fetch_json(url, timeout)
+    except FetchError as error:
+        set_service_status("bartoc", "UNAVAILABLE", str(error))
+        report("WARNING", "BARTOC request availability", str(error))
+        return
+    except ValueError:
+        data = None
+    if (not isinstance(data, dict) or data.get("number") != 434
+            or data.get("html_url") != "https://github.com/gbv/bartoc.org/issues/434"
+            or data.get("state") not in ("open", "closed") or "pull_request" in data):
+        set_service_status("bartoc", "ERROR", "Invalid issue response")
+        report("ERROR", "BARTOC request identity", "Invalid issue response")
+        return
+    MONITORING_REPORT["registries"]["bartoc"] = {
+        "source_url": url, "issue_number": 434, "issue_state": data["state"],
+        "issue_url": data["html_url"], "catalogue_verified": False,
+        "retrieved_at": datetime.now(timezone.utc).isoformat(),
+    }
+    set_service_status("bartoc", "AVAILABLE")
+    report("PENDING" if data["state"] == "open" else "WARNING",
+           "BARTOC request state", data["state"] + "; catalogue registration not verified")
+
+
 def check_prefixcc(config, ontology, timeout):
     prefix = ontology["prefix"]
     url = config["api_url"].format(prefix=prefix)
@@ -2272,11 +2298,7 @@ def initialize_services(config):
         "status": "NOT_RUN" if services["ontoportal_astro"]["enabled"] else "DISABLED"
     }
 
-    services["bartoc"] = {
-        "name": "BARTOC",
-        "enabled": False,
-        "status": "DEFERRED"
-    }
+
 
     MONITORING_REPORT["services"] = services
 
@@ -2445,6 +2467,10 @@ def main():
             config["ontology"],
             timeout
         )
+
+    bartoc = registries.get("bartoc", {})
+    if bartoc.get("enabled"):
+        run_service("bartoc", check_bartoc, bartoc, config["ontology"], timeout)
 
     prefixcc = registries.get("prefixcc", {})
     if prefixcc.get("enabled"):
