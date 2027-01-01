@@ -1,0 +1,38 @@
+# K03 experimental history, separate from the documentary baseline.
+@prefix ex: <https://example.org/oake/audit167/kersaint/> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+ex:system a sosa:System, prov:Entity ;
+    ex:evidence "KP-007", "KP-010", "KP-013", "KP-015", "KP-017" .
+ex:tess a sosa:System ; ex:evidence "KP-034" .
+ex:mastInstallation a ex:InfrastructureInstallation ;
+    ex:context ex:system ; time:hasTime ex:installationMonth ;
+    ex:evidence "KP-025" .
+ex:installationMonth a time:Instant ; time:inXSDgYearMonth "2026-02"^^xsd:gYearMonth .
+ex:indoor a sosa:Deployment ; sosa:deployedSystem ex:system ;
+    ex:approximatePeriod "Summer 2026" ; ex:precedes ex:window ;
+    ex:evidence "KP-026", "KP-028" .
+ex:window a sosa:Deployment ; sosa:deployedSystem ex:system ;
+    ex:approximatePeriod "Summer 2026" ; ex:precedes ex:permanent ;
+    ex:evidence "KP-027", "KP-029" .
+ex:permanent a sosa:Deployment ; sosa:deployedSystem ex:system ;
+    ex:approximateStart "Late September 2026" ; ex:evidence "KP-029" .
+ex:softwareUpdate a ex:SoftwareUpdate ; ex:context ex:system ;
+    ex:reportedVersion "v2026.10.01" ; time:hasTime ex:updateDate ;
+    ex:evidence "KP-036", "KP-037", "KP-038", "KP-039" .
+ex:updateDate a time:Instant ; time:inXSDDate "2026-11-02"^^xsd:date .
+ex:outage a ex:AcquisitionOutage ; ex:context ex:system ;
+    ex:approximateStart "Early December 2026" ; ex:evidence "KP-063" .
+ex:statusReport a ex:OutageStatusReport ; ex:about ex:outage ;
+    time:hasTime ex:reportDate ; ex:reportedStatus "Still unavailable" ;
+    ex:evidence "KP-064", "KP-065" .
+ex:reportDate a time:Instant ; time:inXSDDate "2027-01-01"^^xsd:date .
+ex:causeHypothesis a ex:UnconfirmedHypothesis ; ex:about ex:outage ;
+    ex:reportedHypothesis "Camera-to-Pi connection issue" ; ex:evidence "KP-066" .
+ex:interfaceReport a ex:InterfaceStatusReport ; ex:context ex:tess ;
+    ex:reportedStatus "TESS plot visible despite Allsky outage" ;
+    time:hasTime ex:reportDate ; ex:evidence "KP-082" .
+# No exact trial bounds, inferred repair date, confirmed cause or TESS uptime.
