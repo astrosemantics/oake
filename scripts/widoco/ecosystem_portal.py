@@ -1,6 +1,9 @@
 """Compact static dashboard navigation; no live collection or private metrics."""
 import html
 import json
+import os
+import sys
+import warnings
 import shutil
 import mistune
 from portal_icons import icon
@@ -18,6 +21,23 @@ DASHBOARDS = [('releases', 'Ontology & Releases'), ('fairness', 'FAIRness'),
 def link(url, label, new_tab=False):
     attrs = ' target="_blank" rel="noopener noreferrer"' if new_tab else ""
     return f'<a href="{html.escape(url, quote=True)}"{attrs}>{html.escape(label)}</a>'
+
+
+def load_catalogues(config_path, history_path=None):
+    config = json.loads(Path(config_path).read_text(encoding='utf-8'))
+    if not history_path:
+        return config
+    # The archive helper lives in scripts/, outside the WIDOCO module directory.
+    scripts = str(ROOT / 'scripts')
+    if scripts not in sys.path:
+        sys.path.insert(0, scripts)
+    from archive_registry_evidence import replay
+    try:
+        history = json.loads(Path(history_path).read_text(encoding='utf-8'))
+        return replay(config, history)
+    except (OSError, ValueError, TypeError, AttributeError, KeyError) as exc:
+        warnings.warn(f'Registry history unavailable or invalid ({type(exc).__name__}); using declared metadata', RuntimeWarning)
+        return config
 
 
 def write_dashboards(output, version, doi, concept):
@@ -64,7 +84,7 @@ def write_dashboards(output, version, doi, concept):
     fairness_html = mistune.create_markdown(escape=True, plugins=['table'])(markdown)
     folder = output / 'ecosystem'
     folder.mkdir(exist_ok=True)
-    catalogues = json.loads((ROOT / 'config/catalogue-discovery.json').read_text(encoding='utf-8'))
+    catalogues = load_catalogues(ROOT / 'config/catalogue-discovery.json', os.environ.get('OAKE_REGISTRY_HISTORY'))
     graphs = {'schema_version': 1, 'ontology_release': version, 'graphs': [
         {'id': 'stars1523', 'label': 'TESS-W stars1523', 'status': 'documentary development pilot', 'source': REPO+'/blob/main/examples/stars1523-real-pilot.ttl', 'live_monitoring': False, 'last_retrieval': None},
         {'id': 'stars4all', 'label': 'STARS4ALL', 'status': 'pending provider approval', 'source': REPO+'/issues/206', 'live_monitoring': False, 'last_retrieval': None},
