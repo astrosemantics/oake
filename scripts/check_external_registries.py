@@ -5,6 +5,8 @@ import re
 import sys
 import os
 import time
+from html.parser import HTMLParser
+from urllib.parse import quote
 from email.utils import parsedate_to_datetime
 from urllib.error import HTTPError, URLError
 from datetime import datetime, timezone
@@ -1475,6 +1477,161 @@ def check_fairsharing(config, ontology, timeout):
         "raw_response": data
     }
 
+def check_bartoc(config, ontology, timeout):
+    url = config["api_url"]
+    try:
+        data = fetch_json(url, timeout)
+    except FetchError as error:
+        set_service_status("bartoc", "UNAVAILABLE", str(error))
+        report("WARNING", "BARTOC request availability", str(error))
+        return
+    except ValueError:
+        data = None
+    if (not isinstance(data, dict) or data.get("number") != 434
+            or data.get("html_url") != "https://github.com/gbv/bartoc.org/issues/434"
+            or data.get("state") not in ("open", "closed") or "pull_request" in data):
+        set_service_status("bartoc", "ERROR", "Invalid issue response")
+        report("ERROR", "BARTOC request identity", "Invalid issue response")
+        return
+    MONITORING_REPORT["registries"]["bartoc"] = {
+        "source_url": url, "issue_number": 434, "issue_state": data["state"],
+        "issue_url": data["html_url"], "catalogue_verified": False,
+        "retrieved_at": datetime.now(timezone.utc).isoformat(),
+    }
+    set_service_status("bartoc", "AVAILABLE")
+    report("PENDING" if data["state"] == "open" else "WARNING",
+           "BARTOC request state", data["state"] + "; catalogue registration not verified")
+
+
+def check_schemascope_request(config, ontology, timeout):
+    key = "schemascope_request"
+    base = "https://github.com/CAIRNepal/schemascope/"
+    try:
+        issue = fetch_json(config["issue_api_url"], timeout)
+        pr = fetch_json(config["pr_api_url"], timeout)
+    except FetchError as error:
+        set_service_status(key, "UNAVAILABLE", str(error))
+        report("WARNING", "SchemaScope request availability", str(error))
+        return
+    except ValueError:
+        issue = pr = None
+    if (not isinstance(issue, dict) or not isinstance(pr, dict)
+            or issue.get("number") != 13 or issue.get("html_url") != base + "issues/13"
+            or "pull_request" in issue or pr.get("number") != 14
+            or pr.get("html_url") != base + "pull/14"
+            or issue.get("state") not in ("open", "closed")
+            or pr.get("state") not in ("open", "closed")
+            or type(pr.get("merged")) is not bool
+            or (pr["merged"] and pr["state"] != "closed")):
+        set_service_status(key, "ERROR", "Invalid request response")
+        report("ERROR", "SchemaScope request identity", "Invalid request response")
+        return
+    MONITORING_REPORT["registries"][key] = {
+        "issue_number": 13, "issue_url": issue["html_url"], "issue_state": issue["state"],
+        "pr_number": 14, "pr_url": pr["html_url"], "pr_state": pr["state"],
+        "pr_merged": pr["merged"], "catalogue_verified": False,
+        "retrieved_at": datetime.now(timezone.utc).isoformat(),
+    }
+    set_service_status(key, "AVAILABLE")
+    review = issue["state"] == "closed" or pr["state"] == "closed"
+    report("WARNING" if review else "PENDING", "SchemaScope request state",
+           "Catalogue registration not verified")
+
+
+def check_prefixcc(config, ontology, timeout):
+    prefix = ontology["prefix"]
+    url = config["api_url"].format(prefix=prefix)
+    result = {"source_url": url, "prefix": prefix,
+              "retrieved_at": datetime.now(timezone.utc).isoformat()}
+    MONITORING_REPORT["registries"]["prefixcc"] = result
+    try:
+        data = fetch_json(url, timeout)
+    except FetchError as error:
+        set_service_status("prefixcc", "UNAVAILABLE", str(error))
+        report("WARNING", "prefix.cc availability", str(error))
+        return
+    except ValueError:
+        set_service_status("prefixcc", "ERROR", "Invalid JSON response")
+        report("ERROR", "prefix.cc response", "Invalid JSON response")
+        return
+    if not isinstance(data, dict) or data.get(prefix) != ontology["uri"]:
+        set_service_status("prefixcc", "ERROR", "Namespace not confirmed")
+        report("ERROR", "prefix.cc ontology identity", "Namespace not confirmed")
+        return
+    result["ontology_uri"] = data[prefix]
+    set_service_status("prefixcc", "AVAILABLE")
+    report("PASS", "prefix.cc ontology identity", "Exact namespace match")
+
+
+class NFDISearchParser(HTMLParser):
+    """Collect actual result anchors and DOI badges, not echoed search text."""
+    def __init__(self):
+        super().__init__()
+        self.anchors = []
+        self.dois = set()
+        self.active = None
+
+    def handle_starttag(self, tag, attrs):
+        attrs = dict(attrs)
+        if tag == "a" and attrs.get("href", "").startswith("/resource-details/source-name:ZENODO/source-id:"):
+            self.active = (tag, attrs["href"], [])
+        elif tag == "span" and "resource_doi" in attrs.get("class", "").split():
+            self.active = (tag, None, [])
+
+    def handle_data(self, data):
+        if self.active:
+            self.active[2].append(data)
+
+    def handle_endtag(self, tag):
+        if self.active and self.active[0] == tag:
+            _, href, chunks = self.active
+            value = " ".join("".join(chunks).split())
+            if href:
+                self.anchors.append((href, value))
+            else:
+                self.dois.add(value)
+            self.active = None
+
+
+def check_nfdi4ds(config, ontology, zenodo_config, timeout):
+    url = config["search_url"].format(query=quote(ontology["full_name"], safe=""))
+    result = {"source_url": url, "retrieved_at": datetime.now(timezone.utc).isoformat()}
+    MONITORING_REPORT["registries"]["nfdi4ds"] = result
+    z = MONITORING_REPORT["registries"].get("zenodo", {})
+    doi = z.get("version_doi")
+    version = normalize_version(z.get("indexed_version"))
+    record_id = str(z.get("record_id"))
+    title = ontology["name"] + " - " + ontology["full_name"]
+    if (MONITORING_REPORT["services"].get("zenodo", {}).get("status") != "AVAILABLE"
+            or z.get("concept_doi") != zenodo_config["concept_doi"]
+            or str(z.get("concept_record_id")) != zenodo_config["concept_record_id"]
+            or not record_id.isdigit() or doi != "10.5281/zenodo." + record_id
+            or doi == z.get("concept_doi") or not version or z.get("title") != title
+            or z.get("publication_status") != "published"):
+        set_service_status("nfdi4ds", "SKIPPED", "Latest Zenodo identity not confirmed")
+        report("SKIPPED", "NFDI4DS identity", "Latest Zenodo identity not confirmed")
+        return
+    try:
+        html = fetch(url, timeout, as_json=False, as_text=True, accept="text/html")
+        parser = NFDISearchParser()
+        parser.feed(html)
+        parser.close()
+    except (FetchError, ValueError, TypeError) as error:
+        set_service_status("nfdi4ds", "UNAVAILABLE", str(error))
+        report("WARNING", "NFDI4DS availability", str(error))
+        return
+    path = r"/resource-details/source-name:ZENODO/source-id:" + record_id + r"/ts:[A-Za-z0-9_=-]+"
+    if doi not in parser.dois or not any(re.fullmatch(path, href) and name == title for href, name in parser.anchors):
+        set_service_status("nfdi4ds", "UNAVAILABLE", "Latest record not confirmed in search results")
+        report("WARNING", "NFDI4DS index", "Latest record not confirmed in search results")
+        return
+    result.update(ontology_uri=ontology["uri"], concept_doi=z["concept_doi"],
+                  version_doi=doi, record_id=record_id, indexed_version=version,
+                  title=title, source_name="ZENODO")
+    set_service_status("nfdi4ds", "AVAILABLE")
+    report("PASS", "NFDI4DS index", f"Confirmed {doi} (version {version})")
+
+
 def check_bioregistry(config, ontology, timeout):
     registry = "Bioregistry"
     prefix = ontology["prefix"]
@@ -2247,11 +2404,7 @@ def initialize_services(config):
         "status": "NOT_RUN" if services["ontoportal_astro"]["enabled"] else "DISABLED"
     }
 
-    services["bartoc"] = {
-        "name": "BARTOC",
-        "enabled": False,
-        "status": "DEFERRED"
-    }
+
 
     MONITORING_REPORT["services"] = services
 
@@ -2421,6 +2574,19 @@ def main():
             timeout
         )
 
+    bartoc = registries.get("bartoc", {})
+    if bartoc.get("enabled"):
+        run_service("bartoc", check_bartoc, bartoc, config["ontology"], timeout)
+
+    schemascope_request = registries.get("schemascope_request", {})
+    if schemascope_request.get("enabled"):
+        run_service("schemascope_request", check_schemascope_request,
+                    schemascope_request, config["ontology"], timeout)
+
+    prefixcc = registries.get("prefixcc", {})
+    if prefixcc.get("enabled"):
+        run_service("prefixcc", check_prefixcc, prefixcc, config["ontology"], timeout)
+
     zenodo = registries.get("zenodo", {})
 
     if zenodo.get("enabled"):
@@ -2433,6 +2599,10 @@ def main():
             timeout,
             config["monitoring"]["grace_period_hours"]
         )
+
+    nfdi4ds = registries.get("nfdi4ds", {})
+    if nfdi4ds.get("enabled"):
+        run_service("nfdi4ds", check_nfdi4ds, nfdi4ds, config["ontology"], zenodo, timeout)
 
     w3id = registries.get("w3id", {})
 

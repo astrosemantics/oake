@@ -190,6 +190,17 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python scripts/collect_quality_evidence.py
+      - name: Retrieve retained external registry evidence
+        shell: bash
+        run: |
+          set -euo pipefail
+          ref=refs/remotes/origin/automation/external-registries-history
+          if git show-ref --verify --quiet "$ref"; then
+            git show "$ref:history.json" > "$RUNNER_TEMP/registry-history.json"
+            echo "OAKE_REGISTRY_HISTORY=$RUNNER_TEMP/registry-history.json" >> "$GITHUB_ENV"
+          else
+            echo "::notice::No retained registry history; using declared catalogue metadata"
+          fi
       - name: Build and verify the multilingual documentation
         env:
           OAKE_RELEASE_SHA: ${{ needs.readiness.outputs.tag_sha }}

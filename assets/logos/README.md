@@ -16,5 +16,6 @@ Third-party assets are not covered by the OAKE licence. Display is enabled at th
 | tess-w | https://guaix.fis.ucm.es/sites/guaix.fis.ucm.es.tess/files/images/tess-w.png | Unverified |
 | allsky | https://github.com/AllskyTeam/allsky/blob/master/html/logo-alt.png | Unverified |
 | indi-allsky | https://github.com/aaronwmorris/indi-allsky/blob/main/content/logo_inkscape.svg | Unverified |
+| nfdi4ds | https://nfdi-search.nliwod.org/static/images/logo_NFDI4DS.svg | Unverified; display disabled |
 
 BARTOC licence: https://creativecommons.org/licenses/by-sa/4.0/ . The original SVG is retained unchanged.

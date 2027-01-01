@@ -85,5 +85,20 @@
     "publication_approved": true,
     "approval_basis": "Project owner requested display; not a rights-holder permission",
     "rights_status": "unverified"
+  },
+  "nfdi4ds": {
+    "file": "nfdi4ds.svg",
+    "source": "https://nfdi-search.nliwod.org/static/images/logo_NFDI4DS.svg",
+    "publication_approved": true,
+    "approval_basis": "Project owner requested display; not a rights-holder permission",
+    "rights_status": "unverified"
+  },
+  "prefixcc": {
+    "file": "prefixcc.svg",
+    "source": "http://prefix.cc/",
+    "publication_approved": true,
+    "approval_basis": "Project owner requested display",
+    "rights_status": "locally created typographic representation",
+    "description": "Unofficial typographic representation based on the website visual identity"
   }
 }
