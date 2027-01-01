@@ -27,7 +27,9 @@ def write_dashboards(output, version, doi, concept):
     (assets / 'portal.css').write_bytes(Path(__file__).with_name('portal.css').read_bytes())
     manifest = json.loads((ROOT / 'assets/logos/manifest.json').read_text(encoding='utf-8'))
     def visual(key):
-        item = manifest[key]
+        item = manifest.get(key)
+        if item is None:
+            return ''
         if not item['publication_approved']:
             return ''
         target = assets / 'logos' / item['file']
@@ -35,7 +37,7 @@ def write_dashboards(output, version, doi, concept):
         shutil.copyfile(ROOT / 'assets/logos' / item['file'], target)
         return f'<img class="registry-logo" src="../assets/logos/{html.escape(item["file"])}" alt="">'
     def badge(status):
-        kind = {'registered': 'registered', 'pending': 'pending',
+        kind = {'registered': 'registered', 'pending': 'pending', 'indexed': 'registered',
                 'pending provider approval': 'pending', 'Planned': 'planned'}.get(status, 'pilot')
         return f'<span class="status-badge status-{kind}">{html.escape(status)}</span>'
     def table(headers, rows):
@@ -71,12 +73,11 @@ def write_dashboards(output, version, doi, concept):
     for filename, data in [('catalogues.json', catalogues), ('graphs.json', graphs)]:
         (folder / filename).write_text(json.dumps(data, indent=2)+'\n', encoding='utf-8')
     rows = {}
-    for status, label in [('registered','Registered'), ('pending','Pending')]:
+    for status, label in [('registered','Registered'), ('pending','Pending'), ('indexed','Indexed')]:
         rows[status] = ''.join(link(c['links'][0]['url'], c['name']) for c in catalogues['catalogues'] if c['status']==status)
-    footer = '<div class="catalogue-row"><strong>Catalogues · Registered</strong>'+rows['registered']+'</div><div class="catalogue-row"><strong>Pending</strong>'+rows['pending']+'</div>'
+    footer = '<div class="catalogue-row"><strong>Catalogues · Registered</strong>'+rows['registered']+'</div><div class="catalogue-row"><strong>Pending</strong>'+rows['pending']+'</div><div class="catalogue-row"><strong>Indexed</strong>'+rows['indexed']+'</div>'
     catalogue_details = ''.join('<li><strong>'+html.escape(c['name'])+'</strong> — '+c['status']+' · '+' · '.join(link(x['url'],x['label']) for x in c['links'])+'</li>' for c in catalogues['catalogues'])
-    catalogue_keys = ['lov','ontoportal-astro','fairsharing','bartoc','schemascope','bioregistry']
-    catalogue_table = table(['Catalogue','Status','Indexed version','Links'], [(visual(k)+html.escape(c['name']), badge(c['status']), html.escape(c['indexed_version'] or 'Not verified'), ' · '.join(link(x['url'],x['label'],True) for x in c['links'])) for k,c in zip(catalogue_keys,catalogues['catalogues'])])
+    catalogue_table = table(['Catalogue','Status','Indexed version','Links'], [(visual(c.get('logo_key'))+html.escape(c['name']), badge(c['status']), html.escape(c['indexed_version'] or 'Not verified'), ' · '.join(link(x['url'],x['label'],True) for x in c['links'])) for c in catalogues['catalogues']])
     graph_table = table(['Knowledge graph','Status','Resource'], [(visual(k)+html.escape(g['label']),badge(g['status']),link(g['source'],'Details',True) + ('<br>Operator report: 29 Dec 2026; not operational (not live)' if g['id']=='allsky' else '')) for k,g in zip(['tess-w','stars4all','allsky','indi-allsky'],graphs['graphs'])])
     content = {
         'releases': f'<p>Published ontology version: {html.escape(version)}</p><p>{link("https://doi.org/"+doi,"Release DOI")} · {link("https://doi.org/"+concept,"Concept DOI")} · {link(REPO+"/releases/tag/v"+version,"Release")} · {link("../index.html","RDF distributions and documentation")}</p>',
