@@ -1,0 +1,28 @@
+# T14.7b — Experimental mapping of public listings, not formal membership.
+@prefix ex: <https://example.org/oake/audit167/chelmsford/> .
+@prefix oake: <https://w3id.org/astrosemantics/oake/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+ex:indiMapNetwork a oake:ObservingNetwork ;
+    rdfs:label "INDI-AllSky Map" ;
+    dct:relation <https://allsky-map.com/> ;
+    dct:source <https://chelmsfordskies.co.uk/about/> ;
+    ex:evidence "CS-094" .
+ex:allskyTeamMapNetwork a oake:ObservingNetwork ;
+    rdfs:label "AllskyTeam Map" ;
+    dct:relation <https://www.thomasjacquin.com/allsky-map/> ;
+    dct:source <https://chelmsfordskies.co.uk/about/> ;
+    ex:evidence "CS-095" .
+ex:indiMapListing a oake:NetworkParticipation ;
+    oake:participatingEntity ex:station ;
+    oake:inObservingNetwork ex:indiMapNetwork ;
+    dct:description "Reported public map listing; formal membership not asserted." ;
+    dct:source <https://chelmsfordskies.co.uk/about/> ;
+    ex:evidence "CS-094" .
+ex:allskyTeamMapListing a oake:NetworkParticipation ;
+    oake:participatingEntity ex:station ;
+    oake:inObservingNetwork ex:allskyTeamMapNetwork ;
+    dct:description "Reported public map listing; formal membership not asserted." ;
+    dct:source <https://chelmsfordskies.co.uk/about/> ;
+    ex:evidence "CS-095" .
