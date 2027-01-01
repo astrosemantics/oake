@@ -1,0 +1,34 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix ex: <https://example.org/oake/audit167/chelmsford/> .
+@prefix ps: <https://example.org/oake/audit167/shapes/> .
+@prefix oake: <https://w3id.org/astrosemantics/oake/> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dqv: <http://www.w3.org/ns/dqv#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+# Case-specific documentary constraints, not universal ontology restrictions.
+ps:Listing a sh:NodeShape ; sh:targetNode ex:indiMapListing, ex:allskyTeamMapListing ;
+ sh:class oake:NetworkParticipation ;
+ sh:property [ sh:path oake:participatingEntity ; sh:hasValue ex:station ; sh:maxCount 1 ] ;
+ sh:property [ sh:path oake:inObservingNetwork ; sh:minCount 1 ; sh:maxCount 1 ; sh:class oake:ObservingNetwork ] .
+ps:Project a sh:NodeShape ; sh:targetNode ex:mastProject ;
+ sh:class ex:PlannedInfrastructureRecord ; sh:not [ sh:class sosa:Platform ] ;
+ sh:property [ sh:path ex:reportedStatus ; sh:hasValue "in development" ; sh:maxCount 1 ] .
+ps:Policy a sh:NodeShape ; sh:targetNode ex:dewPolicy ; sh:class prov:Plan ; sh:class sosa:Procedure ;
+ sh:not [ sh:class sosa:Actuation ] ; sh:not [ sh:class prov:Activity ] ;
+ sh:property [ sh:path ex:hasReportedRule ; sh:minCount 2 ; sh:class ex:ControlRule ] .
+ps:NightDataset a sh:NodeShape ; sh:targetNode ex:nightlyMetadataDataset ; sh:class dcat:Dataset ;
+ sh:property [ sh:path dcat:distribution ; sh:hasValue ex:nightlyMetadataJSON ; sh:class dcat:Distribution ] .
+ps:NightDistribution a sh:NodeShape ; sh:targetNode ex:nightlyMetadataJSON ; sh:class dcat:Distribution ;
+ sh:property [ sh:path dcat:accessURL ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+ sh:property [ sh:path dcat:accessService ; sh:hasValue ex:nightlyAPI ; sh:class dcat:DataService ] .
+ps:NightService a sh:NodeShape ; sh:targetNode ex:nightlyAPI ; sh:class dcat:DataService ;
+ sh:property [ sh:path dcat:endpointURL ; sh:minCount 1 ; sh:nodeKind sh:IRI ] ;
+ sh:property [ sh:path dcat:servesDataset ; sh:hasValue ex:nightlyMetadataDataset ] .
+ps:Coverage a sh:NodeShape ; sh:targetNode ex:starCounts-coverage, ex:dewSpread-coverage, ex:heaterCommand-coverage ;
+ sh:class dqv:QualityMeasurement ; sh:not [ sh:class sosa:Observation ] ;
+ sh:property [ sh:path dqv:computedOn ; sh:minCount 1 ; sh:maxCount 1 ; sh:class dcat:Dataset ] ;
+ sh:property [ sh:path dqv:isMeasurementOf ; sh:hasValue ex:reportedPlottedCoverage ; sh:maxCount 1 ; sh:class dqv:Metric ] ;
+ sh:property [ sh:path dqv:value ; sh:minCount 1 ; sh:maxCount 1 ; sh:datatype xsd:integer ; sh:minInclusive 0 ; sh:maxInclusive 100 ] ;
+ sh:property [ sh:path prov:wasDerivedFrom ; sh:hasValue ex:dashboardSnapshot ] .
