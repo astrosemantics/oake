@@ -203,6 +203,115 @@
           "updated_at": "2027-01-01T15:44:14.326487+00:00"
         }
       }
+    },
+    {
+      "ontology": {
+        "uri": "https://w3id.org/astrosemantics/oake/"
+      },
+      "generated_at": "2027-01-02T14:21:34.810910+00:00",
+      "registries": {
+        "lov": {
+          "ontology_uri": "https://w3id.org/astrosemantics/oake/",
+          "indexed_version": "0.1.4"
+        },
+        "ontoportal_astro": {
+          "ontology_uri": "https://w3id.org/astrosemantics/oake/",
+          "indexed_version": "0.1.4",
+          "processing_status": [
+            "UPLOADED",
+            "RDF",
+            "RDF_LABELS",
+            "OBSOLETE",
+            "INDEXED",
+            "INDEXED_ALL_DATA",
+            "INDEXED_PROPERTIES",
+            "METRICS",
+            "ANNOTATOR",
+            "DIFF"
+          ]
+        },
+        "fairsharing": {
+          "record_uri": "https://fairsharing.org/9536",
+          "acronym": "OAKE",
+          "homepage": "https://astrosemantics.github.io/oake/"
+        },
+        "bioregistry": {
+          "prefix": "oake",
+          "http_status": 404,
+          "registration_status": "pending"
+        },
+        "bartoc": {
+          "issue_number": 434,
+          "issue_url": "https://github.com/gbv/bartoc.org/issues/434",
+          "issue_state": "open",
+          "catalogue_verified": false
+        },
+        "schemascope_request": {
+          "issue_number": 13,
+          "issue_url": "https://github.com/CAIRNepal/schemascope/issues/13",
+          "pr_number": 14,
+          "pr_url": "https://github.com/CAIRNepal/schemascope/pull/14",
+          "issue_state": "open",
+          "pr_state": "open",
+          "pr_merged": false,
+          "catalogue_verified": false
+        },
+        "prefixcc": {
+          "prefix": "oake"
+        },
+        "zenodo": {
+          "concept_doi": "10.5281/zenodo.25158233",
+          "version_doi": "10.5281/zenodo.25688508",
+          "record_id": 25688508,
+          "indexed_version": "0.1.4"
+        },
+        "nfdi4ds": {
+          "ontology_uri": "https://w3id.org/astrosemantics/oake/",
+          "concept_doi": "10.5281/zenodo.25158233",
+          "source_name": "ZENODO",
+          "record_id": "25688508",
+          "version_doi": "10.5281/zenodo.25688508",
+          "indexed_version": "0.1.4"
+        }
+      },
+      "services": {
+        "lov": {
+          "status": "AVAILABLE",
+          "updated_at": "2027-01-02T14:21:35.830481+00:00"
+        },
+        "ontoportal_astro": {
+          "status": "AVAILABLE",
+          "updated_at": "2027-01-02T14:21:37.283117+00:00"
+        },
+        "fairsharing": {
+          "status": "AVAILABLE",
+          "updated_at": "2027-01-02T14:21:39.059077+00:00"
+        },
+        "zenodo": {
+          "status": "AVAILABLE",
+          "updated_at": "2027-01-02T14:21:41.175870+00:00"
+        },
+        "bioregistry": {
+          "status": "PENDING",
+          "updated_at": "2027-01-02T14:21:39.184595+00:00"
+        },
+        "prefixcc": {
+          "status": "UNAVAILABLE",
+          "updated_at": "2027-01-02T14:21:40.645408+00:00"
+        },
+        "bartoc": {
+          "status": "AVAILABLE",
+          "updated_at": "2027-01-02T14:21:39.517389+00:00"
+        },
+        "schemascope_request": {
+          "status": "AVAILABLE",
+          "updated_at": "2027-01-02T14:21:40.352662+00:00"
+        },
+        "nfdi4ds": {
+          "status": "AVAILABLE",
+          "updated_at": "2027-01-02T14:21:53.342255+00:00"
+        }
+      }
     }
   ]
 }
